@@ -65,11 +65,14 @@ internal class ProtoktStructValue(
 
     private val celType: CelType = StructTypeReference.create(descriptor.fullName)
 
-    override fun value(): ProtoktStructValue = this
+    override fun value(): ProtoktStructValue =
+        this
 
-    override fun celType(): CelType = celType
+    override fun celType(): CelType =
+        celType
 
-    override fun isZeroValue(): Boolean = message == null
+    override fun isZeroValue(): Boolean =
+        message == null
 
     override fun select(field: String): Any {
         val fd = findField(field) ?: throw IllegalArgumentException(
@@ -110,23 +113,31 @@ internal class ProtoktStructValue(
     private fun scalarCelValue(fd: FieldDescriptor, raw: Any): Any =
         when (raw) {
             is Enum -> raw.value.toLong()
+
             is Float -> raw.toDouble()
+
             is Int ->
                 if (fd.type == Type.UINT32 || fd.type == Type.FIXED32) {
                     UnsignedLong.valueOf(raw.toLong() and 0xFFFFFFFFL)
                 } else {
                     raw.toLong()
                 }
+
             is UInt -> UnsignedLong.valueOf(raw.toLong() and 0xFFFFFFFFL)
+
             is Long ->
                 if (fd.type == Type.UINT64 || fd.type == Type.FIXED64) {
                     UnsignedLong.fromLongBits(raw)
                 } else {
                     raw
                 }
+
             is ULong -> UnsignedLong.fromLongBits(raw.toLong())
+
             is Bytes -> CelByteString.of(raw.bytes)
+
             is Message -> wrapMessage(raw, fd.messageType, context)
+
             else -> raw
         }
 
@@ -142,13 +153,18 @@ internal class ProtoktStructValue(
         when (messageType.fullName) {
             // Unset wrapper fields are NULL_VALUE per CEL spec.
             in WellKnownTypes.WRAPPER_TYPES -> NullValue.NULL_VALUE
+
             // Unset concrete WKTs: default values.
             "google.protobuf.Duration" -> java.time.Duration.ZERO
+
             "google.protobuf.Timestamp" -> Instant.EPOCH
+
             "google.protobuf.Empty" -> emptyMap<Any, Any>()
+
             // Open WKTs: hand the planner a DynamicMessage default; it converts on read.
             in WellKnownTypes.OPEN_TYPES ->
                 com.google.protobuf.DynamicMessage.getDefaultInstance(messageType)
+
             // Non-WKT messages: empty ProtoktStructValue.
             else -> ProtoktStructValue(null, messageType, context)
         }
@@ -183,8 +199,10 @@ internal object WellKnownTypes {
         "google.protobuf.ListValue",
     )
 
-    fun isConcrete(typeName: String): Boolean = typeName in CONCRETE_TYPES
-    fun isOpen(typeName: String): Boolean = typeName in OPEN_TYPES
+    fun isConcrete(typeName: String): Boolean =
+        typeName in CONCRETE_TYPES
+    fun isOpen(typeName: String): Boolean =
+        typeName in OPEN_TYPES
 }
 
 internal fun wrapMessage(
@@ -203,25 +221,37 @@ internal fun wrapMessage(
 private fun unwrapConcreteWkt(raw: Message, messageType: Descriptor): Any {
     // Each concrete WKT has a known field layout; we read fields off the protokt message by
     // number and map to the CEL-native form directly.
-    fun field(number: Int): Any? = raw.getField(messageType.findFieldByNumber(number))
+    fun field(number: Int): Any? =
+        raw.getField(messageType.findFieldByNumber(number))
     return when (messageType.fullName) {
         "google.protobuf.Duration" ->
             java.time.Duration.ofSeconds(field(1) as? Long ?: 0L, (field(2) as? Int ?: 0).toLong())
+
         "google.protobuf.Timestamp" ->
             Instant.ofEpochSecond(field(1) as? Long ?: 0L, (field(2) as? Int ?: 0).toLong())
+
         "google.protobuf.Empty" -> emptyMap<Any, Any>()
+
         "google.protobuf.BoolValue" -> field(1) as? Boolean ?: false
+
         "google.protobuf.StringValue" -> field(1) as? String ?: ""
+
         "google.protobuf.BytesValue" -> CelByteString.of((field(1) as? Bytes ?: Bytes.empty()).bytes)
+
         "google.protobuf.DoubleValue" -> field(1) as? Double ?: 0.0
+
         "google.protobuf.FloatValue" -> (field(1) as? Float ?: 0.0f).toDouble()
+
         "google.protobuf.Int32Value" -> (field(1) as? Int ?: 0).toLong()
+
         "google.protobuf.Int64Value" -> field(1) as? Long ?: 0L
+
         "google.protobuf.UInt32Value" ->
             UnsignedLong.valueOf(((field(1) as? UInt)?.toLong() ?: 0L) and 0xFFFFFFFFL)
+
         "google.protobuf.UInt64Value" ->
             UnsignedLong.fromLongBits((field(1) as? ULong)?.toLong() ?: 0L)
+
         else -> error("unhandled concrete WKT: ${messageType.fullName}")
     }
 }
-

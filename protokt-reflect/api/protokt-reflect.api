@@ -1034,8 +1034,15 @@ public final class protokt/v1/google/protobuf/Messages {
 }
 
 public final class protokt/v1/google/protobuf/RuntimeContext {
+	public static final field Companion Lprotokt/v1/google/protobuf/RuntimeContext$Companion;
 	public fun <init> (Ljava/lang/Iterable;)V
 	public final fun convertValue (Ljava/lang/Object;)Ljava/lang/Object;
+	public static final fun getEMPTY ()Lprotokt/v1/google/protobuf/RuntimeContext;
+	public final fun plus (Lcom/google/protobuf/Descriptors$Descriptor;)Lprotokt/v1/google/protobuf/RuntimeContext;
+}
+
+public final class protokt/v1/google/protobuf/RuntimeContext$Companion {
+	public final fun getEMPTY ()Lprotokt/v1/google/protobuf/RuntimeContext;
 }
 
 public final class protokt/v1/protokt_file_descriptor {

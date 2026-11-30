@@ -45,7 +45,8 @@ internal class ProtoktValidateMessage(
     val descriptor: Descriptor,
     val context: RuntimeContext,
 ) : ValidateMessage {
-    override fun getDescriptorForType(): Descriptor = descriptor
+    override fun getDescriptorForType(): Descriptor =
+        descriptor
 
     override fun hasField(field: FieldDescriptor) =
         message.hasField(field)
@@ -116,7 +117,9 @@ internal class ProtoktObjectValue(
                     scalarCelValue(keyDesc, k!!) to scalarCelValue(valDesc, v!!)
                 }
             }
+
             is List<*> -> value.map { scalarCelValue(fieldDescriptor, it!!) }
+
             else -> scalarCelValue(fieldDescriptor, value)
         }
 
@@ -168,6 +171,7 @@ private fun mapEntriesOf(field: FieldDescriptor, raw: Map<*, *>): List<MapEntry<
     val entryDescriptor = field.messageType
     val keyDesc = entryDescriptor.findFieldByNumber(1)
     val valDesc = entryDescriptor.findFieldByNumber(2)
+
     @Suppress("UNCHECKED_CAST")
     val defaultEntry =
         MapEntry.newDefaultInstance(
@@ -202,7 +206,8 @@ internal class JvmValidateMessage(
     private val descriptor: Descriptor,
     private val context: RuntimeContext,
 ) : ValidateMessage {
-    override fun getDescriptorForType(): Descriptor = descriptor
+    override fun getDescriptorForType(): Descriptor =
+        descriptor
 
     override fun hasField(field: FieldDescriptor) =
         if (field.hasPresence()) message.hasField(field) else !field.isDefaultValue(message.getField(field))
@@ -210,7 +215,8 @@ internal class JvmValidateMessage(
     override fun getField(field: FieldDescriptor): Value =
         JvmObjectValue(field, message.getField(field), context)
 
-    override fun celValue(): Any = message
+    override fun celValue(): Any =
+        message
 }
 
 private fun FieldDescriptor.isDefaultValue(value: Any?): Boolean =
@@ -225,9 +231,11 @@ internal class JvmObjectValue(
     private val value: Any,
     private val context: RuntimeContext,
 ) : Value {
-    override fun fieldDescriptor() = fieldDescriptor
+    override fun fieldDescriptor() =
+        fieldDescriptor
 
-    override fun rawValue(): Any = value
+    override fun rawValue(): Any =
+        value
 
     override fun messageValue(): ValidateMessage =
         JvmValidateMessage(value as JvmMessage, fieldDescriptor.messageType, context)
@@ -244,7 +252,9 @@ internal class JvmObjectValue(
         }
     }
 
-    override fun celValue(): Any = value
+    override fun celValue(): Any =
+        value
 
-    override fun <T : Any> jvmValue(clazz: Class<T>): T? = clazz.cast(value)
+    override fun <T : Any> jvmValue(clazz: Class<T>): T? =
+        clazz.cast(value)
 }
