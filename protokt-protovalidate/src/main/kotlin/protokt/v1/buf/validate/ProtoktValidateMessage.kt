@@ -15,7 +15,7 @@
 
 package protokt.v1.buf.validate
 
-import build.buf.protovalidate.MessageReflector
+import build.buf.protovalidate.ValidateMessage
 import build.buf.protovalidate.Value
 import com.google.common.primitives.UnsignedLong
 import com.google.protobuf.Descriptors.Descriptor
@@ -37,14 +37,14 @@ import protokt.v1.google.protobuf.wrap
 import com.google.protobuf.Message as JvmMessage
 
 /**
- * A [MessageReflector] backed by a protokt [Message]. Exposes the message's fields to
+ * A [ValidateMessage] backed by a protokt [Message]. Exposes the message's fields to
  * protovalidate-java's evaluators via protokt reflection.
  */
-internal class ProtoktMessageReflector(
+internal class ProtoktValidateMessage(
     val message: Message,
     val descriptor: Descriptor,
     val context: RuntimeContext,
-) : MessageReflector {
+) : ValidateMessage {
     override fun getDescriptorForType(): Descriptor = descriptor
 
     override fun hasField(field: FieldDescriptor) =
@@ -85,10 +85,10 @@ internal class ProtoktObjectValue(
     override fun rawValue(): Any =
         rawValueOf(fieldDescriptor, value)
 
-    override fun messageValue(): MessageReflector =
+    override fun messageValue(): ValidateMessage =
         when (value) {
-            is Message -> ProtoktMessageReflector(value, fieldDescriptor.messageType, context)
-            is JvmMessage -> JvmMessageReflector(value, fieldDescriptor.messageType, context)
+            is Message -> ProtoktValidateMessage(value, fieldDescriptor.messageType, context)
+            is JvmMessage -> JvmValidateMessage(value, fieldDescriptor.messageType, context)
             else -> error("messageValue called on non-message ${value::class}")
         }
 
@@ -196,12 +196,12 @@ private fun defaultForMapField(fd: FieldDescriptor): Any? =
     }
 
 // Adapts a com.google.protobuf.Message (the result of unwrapping a protokt-side wrapper field)
-// to the MessageReflector interface so native rule evaluators can navigate its fields.
-internal class JvmMessageReflector(
+// to the ValidateMessage interface so native rule evaluators can navigate its fields.
+internal class JvmValidateMessage(
     private val message: JvmMessage,
     private val descriptor: Descriptor,
     private val context: RuntimeContext,
-) : MessageReflector {
+) : ValidateMessage {
     override fun getDescriptorForType(): Descriptor = descriptor
 
     override fun hasField(field: FieldDescriptor) =
@@ -229,8 +229,8 @@ internal class JvmObjectValue(
 
     override fun rawValue(): Any = value
 
-    override fun messageValue(): MessageReflector =
-        JvmMessageReflector(value as JvmMessage, fieldDescriptor.messageType, context)
+    override fun messageValue(): ValidateMessage =
+        JvmValidateMessage(value as JvmMessage, fieldDescriptor.messageType, context)
 
     override fun repeatedValue() =
         (value as List<*>).map { JvmObjectValue(fieldDescriptor, it!!, context) }

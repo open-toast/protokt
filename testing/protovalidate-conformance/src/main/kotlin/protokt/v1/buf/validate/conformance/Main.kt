@@ -47,6 +47,7 @@ object Main {
                 Config.newBuilder()
                     .setTypeRegistry(createTypeRegistry(fileDescriptors))
                     .setExtensionRegistry(createExtensionRegistry(fileDescriptors))
+                    .setEnableNativeRules(System.getenv("ENABLE_NATIVE_RULES")?.toBooleanStrictOrNull() ?: true)
                     .build()
             )
         loadValidDescriptors(validator, descriptorMap.values)
