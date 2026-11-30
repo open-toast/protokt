@@ -28,6 +28,11 @@ apply(plugin = "net.vivin.gradle-semantic-build-versioning")
 dependencyResolutionManagement {
     repositories {
         mavenCentral()
+        mavenLocal {
+            content {
+                includeModule("build.buf", "protovalidate")
+            }
+        }
         google()
         maven("https://packages.jetbrains.team/maven/p/krpc/grpc")
     }

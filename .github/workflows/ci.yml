@@ -22,23 +22,36 @@ jobs:
       with:
         fetch-depth: 0
     - uses: ./.github/actions/gradle-cache
-    - name: Set up java
+    - name: Set up java for protovalidate
       uses: actions/setup-java@v6
       with:
         distribution: corretto
-        java-version: 17
+        java-version: 21
     - name: Set up go
       uses: actions/setup-go@v7
       with:
         go-version: stable
     - name: Set up js
       run: npm install protobufjs@7.2.6 long@5.2.3
+    - name: Build protovalidate dependency
+      run: |
+        git clone --filter=blob:none --no-checkout https://github.com/andrewparmet/protovalidate-java.git "$RUNNER_TEMP/protovalidate-java"
+        git -C "$RUNNER_TEMP/protovalidate-java" checkout e93bc748f89dfbc0000e0359775645630494438f
+        version=$(sed -n 's/^protovalidateJava = "\(.*\)"/\1/p' gradle/libs.versions.toml)
+        "$RUNNER_TEMP/protovalidate-java/gradlew" -p "$RUNNER_TEMP/protovalidate-java" publishToMavenLocal -PreleaseVersion="$version" --no-daemon
+    - name: Set up java
+      uses: actions/setup-java@v6
+      with:
+        distribution: corretto
+        java-version: 17
     - name: Build, test, and publish integration repo
       run: ./gradlew clean check :protokt-codegen:verifyBootstrap publishToIntegrationRepository -x :testing:protovalidate-conformance:conformance -x :testing:protovalidate-conformance:test --stacktrace --no-daemon
       env:
         GRADLE_OPTS: "-Xmx4g"
     - name: Run protovalidate conformance
-      run: ./gradlew :testing:protovalidate-conformance:conformance --stacktrace --no-daemon
+      run: |
+        ENABLE_NATIVE_RULES=true ./gradlew :testing:protovalidate-conformance:conformance --stacktrace --no-daemon
+        ENABLE_NATIVE_RULES=false ./gradlew :testing:protovalidate-conformance:conformance --stacktrace --no-daemon
       env:
         GRADLE_OPTS: "-Xmx4g"
     - uses: actions/upload-artifact@v7
