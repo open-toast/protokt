@@ -14,14 +14,14 @@
 [versions]
 autoService = "1.1.1"
 cel = "0.15.0"
-grpc-java = "1.81.0"
+grpc-java = "1.82.2"
 grpc-kotlin = "1.5.0"
-kotlinLogging = "8.0.02"
+kotlinLogging = "8.0.4"
 kotlinPoet = "2.3.0"
 kotlinx-collectionsImmutable = "0.4.0"
 kotlinx-coroutines = "1.11.0"
 kotlinx-rpc = "0.11.0-grpc-188"
-kotlinx-io = "0.9.0"
+kotlinx-io = "0.9.1"
 kotlinx-serialization = "1.11.0"
 ktlint = "1.8.0"
 protobuf-java = "4.30.1"
@@ -29,19 +29,19 @@ protobuf-js = "7.4.0"
 protobufGradlePlugin = "0.10.0"
 protovalidate = "1.2.0"
 protovalidateJava = "1.2.3-SNAPSHOT"
-slf4j = "2.0.17"
+slf4j = "2.0.18"
 
 # build
 androidGradlePlugin = "8.12.3"
 expediter = "0.2.0"
 binaryCompatibilityValidator = "0.18.1"
 buildConfig = "6.0.9"
-gradleMavenPublishPlugin = "0.36.0"
+gradleMavenPublishPlugin = "0.37.0"
 java = "17"
-kotlin = "2.3.21"
-krpcKotlin = "2.3.20" # kotlinx-rpc compiler plugin only supports up to this version
+kotlin = "2.4.10"
+krpcKotlin = "2.4.0" # kotlinx-rpc compiler plugin only supports up to this version
 pluginPublish = "2.1.1"
-spotless = "8.4.0"
+spotless = "8.10.1"
 
 # benchmarks
 datasets = "0.1.0"
@@ -56,11 +56,11 @@ buf = "1.47.2"
 okio = "3.17.0"
 classgraph = "4.8.184"
 grpc-js = "1.12.4"
-junit = "6.0.3"
+junit = "6.1.0"
 truth = "1.4.5"
 
 # third party
-protoGoogleCommonProtos = "2.71.0"
+protoGoogleCommonProtos = "2.73.0"
 
 [plugins]
 buildConfig = { id = "com.github.gmazzo.buildconfig", version.ref = "buildConfig" }

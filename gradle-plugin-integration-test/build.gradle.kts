@@ -14,6 +14,7 @@
  */
 
 import com.diffplug.gradle.spotless.SpotlessExtension
+import com.diffplug.spotless.LineEnding
 import org.gradle.api.tasks.compile.JavaCompile
 import org.jetbrains.kotlin.gradle.dsl.KotlinVersion
 import org.jetbrains.kotlin.gradle.tasks.KotlinCompile
@@ -40,7 +41,7 @@ buildscript {
         classpath("com.toasttab.protokt.v1:protokt-gradle-plugin:$protoktVersion")
         classpath("org.jetbrains.kotlin:kotlin-gradle-plugin:${System.getProperty("kotlin-integration.version", libs.versions.kotlin.get())}")
         classpath("com.diffplug.spotless:spotless-plugin-gradle:${libs.versions.spotless.get()}")
-        classpath("com.android.tools.build:gradle:${libs.versions.androidGradlePlugin.get()}")
+        classpath("com.android.tools.build:gradle:${System.getProperty("android-integration.version", libs.versions.androidGradlePlugin.get())}")
     }
 }
 
@@ -57,6 +58,8 @@ allprojects {
     apply(plugin = "com.diffplug.spotless")
 
     configure<SpotlessExtension> {
+        lineEndings = LineEnding.UNIX
+
         val editorConfigOverride =
             mapOf(
                 "ktlint_standard_trailing-comma-on-call-site" to "disabled",
@@ -67,19 +70,20 @@ allprojects {
             )
 
         kotlinGradle {
-            target("**/*.kts")
-            targetExclude("**/build/generated/**")
+            target("build.gradle.kts")
+            if (this@allprojects == rootProject) {
+                target("settings.gradle.kts")
+            }
             ktlint(libs.versions.ktlint.get()).editorConfigOverride(editorConfigOverride)
         }
 
         kotlin {
-            target("**/*.kt")
-            targetExclude("**/build/generated/**")
+            target("src/**/*.kt")
             ktlint(libs.versions.ktlint.get()).editorConfigOverride(editorConfigOverride)
         }
 
         format("kotlinLicense") {
-            target("**/*.kt")
+            target("src/**/*.kt")
             licenseHeaderFile(
                 rootProject.file("gradle/license-header-c-style"),
                 "(package |@file|import |fun )"
@@ -88,7 +92,7 @@ allprojects {
         }
 
         format("protobufLicense") {
-            target("**/*.proto")
+            target("src/**/*.proto")
             licenseHeaderFile(
                 rootProject.file("gradle/license-header-c-style"),
                 "(syntax )"

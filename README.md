@@ -37,7 +37,7 @@ for use with [grpc-java](#integrating-with-grpcs-java-api),
 The Gradle plugin requires Java 17+ and Gradle 8.0+. It runs on recent versions of
 MacOS, Linux, and Windows.
 
-The runtime and generated code are compatible with Kotlin 2.1+, Java 17+, and Android 5.0+.
+The runtime and generated code are compatible with Kotlin 2.2+, Java 17+, and Android 5.0+.
 
 ## Usage
 
@@ -360,7 +360,7 @@ dependencies. The default is `optimal()`, which auto-detects the best codec
 based on your Kotlin plugin type:
 
 - **`kotlin("jvm")`** projects get `protokt-runtime-protobuf-java` + `protobuf-java`
-- **`kotlin("android")`** projects get `protokt-runtime-protobuf-java` + `protobuf-javalite`
+- **Android** projects (`kotlin("android")` or AGP 9+ built-in Kotlin) get `protokt-runtime-protobuf-java` + `protobuf-javalite`
 - **`kotlin("multiplatform")`** projects get `protokt-runtime-kotlinx-io` for all targets,
   plus `protokt-runtime-protobuf-java` and the appropriate `protobuf-java`/`protobuf-javalite`
   added to JVM/Android target-specific configurations
@@ -657,26 +657,31 @@ message WrapperMessage {
 ```
 
 Converters implement the
-[Converter](extensions/protokt-extensions-api/src/commonMain/kotlin/protokt/v1/Converter.kt)
+[Converter](protokt-runtime/src/commonMain/kotlin/protokt/v1/Converter.kt)
 interface:
 
 ```kotlin
-interface Converter<WireT : Any, KotlinT : Any> {
-  val wrapper: KClass<KotlinT>
+interface Converter<WireT : Any, ValueT : Any> {
+  val wireType: KClass<WireT>
 
-  val wrapped: KClass<WireT>
+  val valueType: KClass<ValueT>
 
-  fun wrap(unwrapped: WireT): KotlinT
+  fun wrap(unwrapped: WireT): ValueT
 
-  fun unwrap(wrapped: KotlinT): WireT
+  fun unwrap(wrapped: ValueT): WireT
 }
 ```
 
-and protokt will reference the converter's methods to wrap and unwrap from
-protobuf primitives:
+The wire and value types must be runtime-disjoint. Protokt rejects converters whose types are identical, related through inheritance, or otherwise match the same runtime value.
+
+Protokt references the converter's methods to wrap and unwrap protobuf values:
 
 ```kotlin
-object InstantConverter : AbstractConverter<Timestamp, Instant>() {
+object InstantConverter : Converter<Timestamp, Instant> {
+    override val wireType = Timestamp::class
+
+    override val valueType = Instant::class
+
     override fun wrap(unwrapped: Timestamp): Instant =
         Instant.ofEpochSecond(unwrapped.seconds, unwrapped.nanos.toLong())
 
@@ -691,10 +696,10 @@ object InstantConverter : AbstractConverter<Timestamp, Instant>() {
 All wrapper types use lazy conversion via `LazyReference`. The wire-form value
 is stored at deserialization time and only converted to the Kotlin type on first
 access. This means:
-- Deserialization never invokes the converter's `wrap()` — it only reads the
+
+- Deserialization never invokes the converter's `wrap()`; it only reads the
   raw wire value
-- Serialization uses `wireValue()` to write the original wire form without
-  re-encoding
+- `LazyReference` retains one representation at a time to avoid holding both values
 - Conversion exceptions (e.g. malformed data) are deferred to the point of
   access rather than thrown during deserialization
 
@@ -1279,6 +1284,7 @@ protokt % ./gradlew assemble
 
 protokt % protoc \
     --plugin=protoc-gen-custom=protokt-codegen/build/install/protoc-gen-protokt/bin/protoc-gen-protokt \
+    --custom_opt=kotlin_target=jvm \
     --custom_out=<output-directory> \
     -I<path-to-proto-file-containing-directory> \
     -Iprotokt-runtime/src/main/resources \
@@ -1291,6 +1297,7 @@ located at `protokt/test.proto`:
 ```sh
 protokt % protoc \
     --plugin=protoc-gen-custom=protokt-codegen/build/install/protoc-gen-protokt/bin/protoc-gen-protokt \
+    --custom_opt=kotlin_target=jvm \
     --custom_out=foo \
     -I. \
     -Iprotokt-runtime/src/main/resources \
@@ -1307,7 +1314,7 @@ To enable rapid development of the code generator, the protobuf conformance
 tests have been compiled and included in the `testing` project. They run on
 macOS and Linux as part of normal Gradle builds.
 
-Integration tests run on Linux, macOS, and Windows across Kotlin 2.1-2.3 and
+Integration tests run on Linux, macOS, and Windows across Kotlin 2.2-2.4 and
 JDK 17, 21, and 25.
 
 When integration testing the Gradle plugin, note that after changing the plugin

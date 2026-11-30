@@ -27,3 +27,8 @@ listOf(
     "wrapper-types",
     "android-test-fixtures"
 ).forEach { include(it) }
+
+// uses AGP 9's `kotlin.android` KMP target DSL
+if (System.getProperty("android-integration.version", "8").substringBefore(".").toInt() >= 9) {
+    include("multiplatform-android")
+}
