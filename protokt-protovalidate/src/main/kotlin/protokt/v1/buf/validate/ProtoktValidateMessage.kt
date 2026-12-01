@@ -18,9 +18,12 @@ package protokt.v1.buf.validate
 import build.buf.protovalidate.ValidateMessage
 import build.buf.protovalidate.Value
 import com.google.common.primitives.UnsignedLong
+import com.google.protobuf.ByteString
 import com.google.protobuf.Descriptors.Descriptor
+import com.google.protobuf.Descriptors.EnumValueDescriptor
 import com.google.protobuf.Descriptors.FieldDescriptor
 import com.google.protobuf.Descriptors.FieldDescriptor.Type
+import com.google.protobuf.Descriptors.OneofDescriptor
 import com.google.protobuf.DynamicMessage
 import com.google.protobuf.MapEntry
 import com.google.protobuf.UnsafeByteOperations
@@ -48,8 +51,18 @@ internal class ProtoktValidateMessage(
     override fun getDescriptorForType(): Descriptor =
         descriptor
 
-    override fun hasField(field: FieldDescriptor) =
-        message.hasField(field)
+    override fun hasField(field: FieldDescriptor): Boolean {
+        val value = message.getField(field)
+        return when {
+            field.isMapField -> (value as Map<*, *>).isNotEmpty()
+            field.isRepeated -> (value as List<*>).isNotEmpty()
+            !field.hasPresence() && value is Enum -> value.value != (field.defaultValue as EnumValueDescriptor).number
+            else -> message.hasField(field)
+        }
+    }
+
+    override fun isEmpty() =
+        message.unknownFields.isEmpty() && super<ValidateMessage>.isEmpty()
 
     override fun getField(field: FieldDescriptor): Value {
         val raw = message.getField(field)!!
@@ -86,18 +99,18 @@ internal class ProtoktObjectValue(
     override fun rawValue(): Any =
         rawValueOf(fieldDescriptor, value)
 
-    override fun messageValue(): ValidateMessage =
+    override fun messageValue(): ValidateMessage? =
         when (value) {
             is Message -> ProtoktValidateMessage(value, fieldDescriptor.messageType, context)
             is JvmMessage -> JvmValidateMessage(value, fieldDescriptor.messageType, context)
-            else -> error("messageValue called on non-message ${value::class}")
+            else -> null
         }
 
     override fun repeatedValue() =
-        (value as List<*>).map { ProtoktObjectValue(fieldDescriptor, it!!, context) }
+        (value as? List<*>)?.map { ProtoktObjectValue(fieldDescriptor, it!!, context) } ?: emptyList()
 
     override fun mapValue(): Map<Value, Value> {
-        val input = value as Map<*, *>
+        val input = value as? Map<*, *> ?: return emptyMap()
         val keyDesc = fieldDescriptor.messageType.findFieldByNumber(1)
         val valDesc = fieldDescriptor.messageType.findFieldByNumber(2)
         return input.entries.associate { (k, v) ->
@@ -129,23 +142,17 @@ internal class ProtoktObjectValue(
             is Float -> raw.toDouble()
             is Int -> raw.toLong()
             is UInt -> UnsignedLong.valueOf(raw.toLong())
-            is ULong -> UnsignedLong.valueOf(raw.toLong())
+            is ULong -> UnsignedLong.fromLongBits(raw.toLong())
             is Bytes -> CelByteString.of(raw.bytes)
+            is ByteString -> CelByteString.of(raw.toByteArray())
+            is EnumValueDescriptor -> raw.number.toLong()
             is Message -> wrapMessage(raw, fd.messageType, context)
             is JvmMessage -> raw
             else -> raw
         }
 
-    override fun <T : Any> jvmValue(clazz: Class<T>): T? =
-        context.convertValue(value)
-            ?.let {
-                when (it) {
-                    is Int -> it.toLong()
-                    is Float -> it.toDouble()
-                    else -> it
-                }
-            }
-            ?.let(clazz::cast)
+    override fun <T : Any> jvmValue(clazz: Class<T>): T =
+        clazz.cast(if (value is Message || value is JvmMessage) value else celValue())
 }
 
 // Native rule evaluators (NumericRulesEvaluator, BytesRulesEvaluator, etc.) consume rawValue() as
@@ -210,7 +217,13 @@ internal class JvmValidateMessage(
         descriptor
 
     override fun hasField(field: FieldDescriptor) =
-        if (field.hasPresence()) message.hasField(field) else !field.isDefaultValue(message.getField(field))
+        if (field.isRepeated) message.getRepeatedFieldCount(field) > 0 else message.hasField(field)
+
+    override fun getOneofFieldDescriptor(oneof: OneofDescriptor): FieldDescriptor? =
+        message.getOneofFieldDescriptor(oneof)
+
+    override fun isEmpty() =
+        message == message.defaultInstanceForType
 
     override fun getField(field: FieldDescriptor): Value =
         JvmObjectValue(field, message.getField(field), context)
@@ -218,13 +231,6 @@ internal class JvmValidateMessage(
     override fun celValue(): Any =
         message
 }
-
-private fun FieldDescriptor.isDefaultValue(value: Any?): Boolean =
-    when {
-        value == null -> true
-        isRepeated -> (value as List<*>).isEmpty()
-        else -> value == defaultValue
-    }
 
 internal class JvmObjectValue(
     private val fieldDescriptor: FieldDescriptor,
@@ -237,24 +243,45 @@ internal class JvmObjectValue(
     override fun rawValue(): Any =
         value
 
-    override fun messageValue(): ValidateMessage =
-        JvmValidateMessage(value as JvmMessage, fieldDescriptor.messageType, context)
+    override fun messageValue(): ValidateMessage? =
+        (value as? JvmMessage)?.let { JvmValidateMessage(it, fieldDescriptor.messageType, context) }
 
     override fun repeatedValue() =
-        (value as List<*>).map { JvmObjectValue(fieldDescriptor, it!!, context) }
+        if (fieldDescriptor.isMapField) emptyList() else (value as? List<*>)?.map { JvmObjectValue(fieldDescriptor, it!!, context) } ?: emptyList()
 
     override fun mapValue(): Map<Value, Value> {
-        val input = value as Map<*, *>
+        if (!fieldDescriptor.isMapField) {
+            return emptyMap()
+        }
+        val input = value as List<*>
         val keyDesc = fieldDescriptor.messageType.findFieldByNumber(1)
         val valDesc = fieldDescriptor.messageType.findFieldByNumber(2)
-        return input.entries.associate { (k, v) ->
-            Pair(JvmObjectValue(keyDesc, k!!, context), JvmObjectValue(valDesc, v!!, context))
+        return input.associate { entry ->
+            val message = entry as JvmMessage
+            Pair(JvmObjectValue(keyDesc, message.getField(keyDesc), context), JvmObjectValue(valDesc, message.getField(valDesc), context))
         }
     }
 
     override fun celValue(): Any =
-        value
+        jvmValue(Any::class.java)
 
-    override fun <T : Any> jvmValue(clazz: Class<T>): T? =
-        clazz.cast(value)
+    override fun <T : Any> jvmValue(clazz: Class<T>): T {
+        if (fieldDescriptor.isMapField && value is List<*>) {
+            return clazz.cast(mapValue().entries.associate { (key, item) -> key.jvmValue(Any::class.java) to item.jvmValue(Any::class.java) })
+        }
+        if (value is List<*>) {
+            return clazz.cast(repeatedValue().map { it.jvmValue(Any::class.java) })
+        }
+        return clazz.cast(
+            when (fieldDescriptor.type) {
+                Type.INT32, Type.SINT32, Type.SFIXED32 -> (value as Int).toLong()
+                Type.UINT32, Type.FIXED32 -> UnsignedLong.valueOf((value as Int).toLong() and 0xFFFFFFFFL)
+                Type.UINT64, Type.FIXED64 -> UnsignedLong.fromLongBits(value as Long)
+                Type.FLOAT -> (value as Float).toDouble()
+                Type.BYTES -> CelByteString.of((value as ByteString).toByteArray())
+                Type.ENUM -> (value as EnumValueDescriptor).number.toLong()
+                else -> value
+            }
+        )
+    }
 }

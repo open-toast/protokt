@@ -36,7 +36,7 @@ jobs:
     - name: Build protovalidate dependency
       run: |
         git clone --filter=blob:none --no-checkout https://github.com/andrewparmet/protovalidate-java.git "$RUNNER_TEMP/protovalidate-java"
-        git -C "$RUNNER_TEMP/protovalidate-java" checkout e93bc748f89dfbc0000e0359775645630494438f
+        git -C "$RUNNER_TEMP/protovalidate-java" checkout 7aa122245520a35e188cdfcfafad78e6b243e1af
         version=$(sed -n 's/^protovalidateJava = "\(.*\)"/\1/p' gradle/libs.versions.toml)
         "$RUNNER_TEMP/protovalidate-java/gradlew" -p "$RUNNER_TEMP/protovalidate-java" publishToMavenLocal -PreleaseVersion="$version" --no-daemon
     - name: Set up java
