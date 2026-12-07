@@ -27,5 +27,5 @@ class Marshaller<T : Message>(
         value.serialize().inputStream()
 
     override fun parse(stream: InputStream) =
-        deserializer.deserialize(stream)
+        deserializer.deserialize(stream.readBytes())
 }
