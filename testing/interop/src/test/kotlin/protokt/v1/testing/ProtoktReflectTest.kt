@@ -17,6 +17,8 @@ package protokt.v1.testing
 
 import com.google.common.truth.Truth.assertThat
 import com.google.protobuf.ByteString
+import com.google.protobuf.DescriptorProtos
+import com.google.protobuf.Descriptors
 import com.google.protobuf.Descriptors.FieldDescriptor
 import com.google.protobuf.DynamicMessage
 import com.google.protobuf.InvalidProtocolBufferException
@@ -31,8 +33,10 @@ import protokt.v1.Bytes
 import protokt.v1.ProtoktDecodeException
 import protokt.v1.UnknownField
 import protokt.v1.UnknownFieldSet
+import protokt.v1.google.protobuf.RuntimeContext
 import protokt.v1.google.protobuf.getField
 import protokt.v1.google.protobuf.hasField
+import protokt.v1.google.protobuf.toDynamicMessage
 import protokt.v1.proto3_unittest.TestAllTypes
 import protokt.v1.proto3_unittest.TestEmptyMessage
 
@@ -184,6 +188,53 @@ class ProtoktReflectTest {
         val message = unknownMessage(UnknownField.varint(field.number.toUInt(), 123))
 
         assertThat((message.getField(field) as protokt.v1.Enum).value).isEqualTo(123)
+    }
+
+    @Test
+    fun `dynamic message keeps one copy of fields known only to the descriptor`() {
+        val evolved =
+            Descriptors.FileDescriptor.buildFrom(
+                DescriptorProtos.FileDescriptorProto.newBuilder()
+                    .setName("evolved.proto")
+                    .setPackage("proto3_unittest")
+                    .setSyntax("proto3")
+                    .addMessageType(
+                        DescriptorProtos.DescriptorProto.newBuilder()
+                            .setName("TestEmptyMessage")
+                            .addField(
+                                DescriptorProtos.FieldDescriptorProto.newBuilder()
+                                    .setName("values")
+                                    .setNumber(1)
+                                    .setLabel(DescriptorProtos.FieldDescriptorProto.Label.LABEL_REPEATED)
+                                    .setType(DescriptorProtos.FieldDescriptorProto.Type.TYPE_INT32)
+                            )
+                    )
+                    .build(),
+                arrayOf()
+            ).findMessageTypeByName("TestEmptyMessage")
+        val values = evolved.findFieldByName("values")
+        val message = TestEmptyMessage.deserialize(byteArrayOf(10, 2, 1, 2, 16, 7))
+
+        val dynamicMessage = message.toDynamicMessage(RuntimeContext(listOf(evolved)))
+
+        assertThat(dynamicMessage.getField(values)).isEqualTo(listOf(1, 2))
+        assertThat(dynamicMessage.toByteArray()).isEqualTo(byteArrayOf(10, 2, 1, 2, 16, 7))
+    }
+
+    @Test
+    fun `unknown nested messages reject trailing data after an end tag`() {
+        val field = descriptor.findFieldByName("optional_nested_message")
+        val message = unknownMessage(UnknownField.lengthDelimited(field.number.toUInt(), byteArrayOf(8, 1, 0, 8, 2)))
+
+        assertThrows<ProtoktDecodeException> { message.getField(field) }
+    }
+
+    @Test
+    fun `unknown enum fields use the descriptor name for declared numbers`() {
+        val field = descriptor.findFieldByName("optional_nested_enum")
+
+        assertThat(unknownMessage(UnknownField.varint(field.number.toUInt(), 1)).getField(field).toString()).isEqualTo("FOO")
+        assertThat(unknownMessage(UnknownField.varint(field.number.toUInt(), 123)).getField(field).toString()).isEqualTo("UNRECOGNIZED")
     }
 
     companion object {

@@ -46,7 +46,6 @@ internal object ProtoktReflect {
             { field, message ->
                 topLevelProperty(messageClass)(field, message)
                     ?: oneofProperty(messageClass)(field, message)
-                    ?: getUnknownField(field, message)
             }
         }
 
@@ -142,7 +141,7 @@ internal object ProtoktReflect {
             Type.SINT32 -> ExtensionCodecs.sint32
             Type.SINT64 -> ExtensionCodecs.sint64
             Type.BOOL -> ExtensionCodecs.bool
-            Type.ENUM -> ExtensionCodecs.enum(ReflectedUnknownEnum)
+            Type.ENUM -> ExtensionCodecs.enum(ReflectedUnknownEnum.deserializer(field))
             Type.FIXED32 -> ExtensionCodecs.fixed32
             Type.SFIXED32 -> ExtensionCodecs.sfixed32
             Type.FLOAT -> ExtensionCodecs.float
@@ -165,22 +164,27 @@ internal object ProtoktReflect {
         when (field.type) {
             Type.UINT32, Type.FIXED32 -> (value as Int).toUInt()
             Type.UINT64, Type.FIXED64 -> (value as Long).toULong()
-            Type.ENUM -> ReflectedUnknownEnum((value as EnumValueDescriptor).number)
+            Type.ENUM -> ReflectedUnknownEnum.deserializer(field).deserialize((value as EnumValueDescriptor).number)
             Type.BYTES -> Bytes.from((value as ByteString).toByteArray())
             else -> value
         }
 
     fun getField(message: Message, field: FieldDescriptor): Any? =
+        getDeclaredField(message, field) ?: getUnknownField(field, message)
+
+    fun getDeclaredField(message: Message, field: FieldDescriptor): Any? =
         getReflectedGettersByClass(message::class)(field, message)
 }
 
 private class ReflectedUnknownEnum(
-    override val value: Int
+    override val value: Int,
+    override val name: String
 ) : Enum() {
-    override val name = "UNRECOGNIZED"
-
-    companion object : EnumDeserializer<ReflectedUnknownEnum> {
-        override fun deserialize(value: Int) =
-            ReflectedUnknownEnum(value)
+    companion object {
+        fun deserializer(field: FieldDescriptor) =
+            object : EnumDeserializer<ReflectedUnknownEnum> {
+                override fun deserialize(value: Int) =
+                    ReflectedUnknownEnum(value, field.enumType.findValueByNumber(value)?.name ?: "UNRECOGNIZED")
+            }
     }
 }
