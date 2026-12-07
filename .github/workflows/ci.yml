@@ -35,8 +35,8 @@ jobs:
       run: npm install protobufjs@7.2.6 long@5.2.3
     - name: Build protovalidate dependency
       run: |
-        git clone --filter=blob:none --no-checkout https://github.com/andrewparmet/protovalidate-java.git "$RUNNER_TEMP/protovalidate-java"
-        git -C "$RUNNER_TEMP/protovalidate-java" checkout 90e5d3e2ee12c4f7b3c2c487d05ead12824b386a
+        git clone --filter=blob:none --no-checkout https://github.com/bufbuild/protovalidate-java.git "$RUNNER_TEMP/protovalidate-java"
+        git -C "$RUNNER_TEMP/protovalidate-java" checkout f269f5369f760644561120922b6cc7a29d387048
         version=$(sed -n 's/^protovalidateJava = "\(.*\)"/\1/p' gradle/libs.versions.toml)
         "$RUNNER_TEMP/protovalidate-java/gradlew" -p "$RUNNER_TEMP/protovalidate-java" publishToMavenLocal -PreleaseVersion="$version" --no-daemon
     - name: Set up java

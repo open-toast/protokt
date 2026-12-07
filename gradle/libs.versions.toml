@@ -27,8 +27,8 @@ ktlint = "1.8.0"
 protobuf-java = "4.30.1"
 protobuf-js = "7.4.0"
 protobufGradlePlugin = "0.10.0"
-protovalidate = "1.2.0"
-protovalidateJava = "1.2.3-SNAPSHOT"
+protovalidate = "1.3.0"
+protovalidateJava = "1.3.2-SNAPSHOT"
 slf4j = "2.0.18"
 
 # build

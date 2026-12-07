@@ -15,81 +15,59 @@
 
 package protokt.v1.buf.validate
 
-import com.google.common.primitives.UnsignedLong
+import build.buf.protovalidate.ValidateMessage
 import com.google.common.truth.Truth.assertThat
 import com.google.protobuf.ByteString
-import com.google.protobuf.BytesValue
-import com.google.protobuf.DescriptorProtos.DescriptorProto
-import com.google.protobuf.DescriptorProtos.FieldDescriptorProto
-import com.google.protobuf.DescriptorProtos.FileDescriptorProto
-import com.google.protobuf.Descriptors.FileDescriptor
-import com.google.protobuf.NullValue
-import com.google.protobuf.Struct
-import com.google.protobuf.UnknownFieldSet
-import com.google.protobuf.Value
-import dev.cel.common.values.CelByteString
+import com.google.protobuf.Descriptors.Descriptor
 import org.junit.jupiter.api.Test
+import protokt.v1.Bytes
+import protokt.v1.Message
+import protokt.v1.google.protobuf.BytesValue
+import protokt.v1.google.protobuf.Empty
 import protokt.v1.google.protobuf.RuntimeContext
+import protokt.v1.google.protobuf.Struct
+import protokt.v1.google.protobuf.Syntax
+import protokt.v1.google.protobuf.Type
+import protokt.v1.google.protobuf.UInt32Value
+import protokt.v1.google.protobuf.UInt64Value
+import protokt.v1.google.protobuf.Value
 
 class ValueContractTest {
     @Test
-    fun `repeated unsigned values preserve their bits`() {
-        val protobuf = JvmObjectValue(uintsField, listOf(0, -1), RuntimeContext.EMPTY)
-        val protokt = ProtoktObjectValue(uintsField, listOf(0u, UInt.MAX_VALUE), RuntimeContext.EMPTY)
-        val expected = listOf(UnsignedLong.ZERO, UnsignedLong.valueOf(0xFFFFFFFFL))
-        assertThat(protobuf.jvmValue(List::class.java)).isEqualTo(expected)
-        assertThat(protokt.jvmValue(List::class.java)).isEqualTo(expected)
-        assertThat(protobuf.celValue()).isEqualTo(expected)
-        assertThat(protokt.celValue()).isEqualTo(expected)
+    fun `unsigned values keep their bits in signed types`() {
+        val uint32 = adapt(UInt32Value { value = UInt.MAX_VALUE }, com.google.protobuf.UInt32Value.getDescriptor())
+        val uint64 = adapt(UInt64Value { value = ULong.MAX_VALUE }, com.google.protobuf.UInt64Value.getDescriptor())
+        assertThat(uint32.getField(uint32.descriptorForType.findFieldByName("value"))).isEqualTo(-1)
+        assertThat(uint64.getField(uint64.descriptorForType.findFieldByName("value"))).isEqualTo(-1L)
     }
 
     @Test
-    fun `protobuf map entries expose map values`() {
-        val item = Value.newBuilder().setStringValue("value").build()
-        val struct = Struct.newBuilder().putFields("key", item).build()
-        val field = Struct.getDescriptor().findFieldByName("fields")
-        val value = JvmObjectValue(field, struct.getField(field), RuntimeContext.EMPTY)
-        assertThat(value.jvmValue(Map::class.java)).isEqualTo(mapOf("key" to item))
-        assertThat(value.celValue()).isEqualTo(mapOf("key" to item))
-        assertThat(value.mapValue()).hasSize(1)
-        assertThat(value.repeatedValue()).isEmpty()
-        assertThat(JvmValidateMessage(struct, Struct.getDescriptor(), RuntimeContext.EMPTY).hasField(field)).isTrue()
-        assertThat(JvmValidateMessage(Struct.getDefaultInstance(), Struct.getDescriptor(), RuntimeContext.EMPTY).hasField(field)).isFalse()
+    fun `bytes and enums use protobuf-java scalar types`() {
+        val bytes = adapt(BytesValue { value = Bytes.from(byteArrayOf(1, 2)) }, com.google.protobuf.BytesValue.getDescriptor())
+        val type = adapt(Type { syntax = Syntax.PROTO3 }, com.google.protobuf.Type.getDescriptor())
+        assertThat(bytes.getField(bytes.descriptorForType.findFieldByName("value"))).isEqualTo(ByteString.copyFrom(byteArrayOf(1, 2)))
+        assertThat(type.getField(type.descriptorForType.findFieldByName("syntax"))).isEqualTo(1)
     }
 
     @Test
-    fun `bytes and enums expose JVM scalar values`() {
-        val bytes = JvmObjectValue(BytesValue.getDescriptor().findFieldByName("value"), ByteString.EMPTY, RuntimeContext.EMPTY)
-        val enum = JvmObjectValue(Value.getDescriptor().findFieldByName("null_value"), NullValue.NULL_VALUE.valueDescriptor, RuntimeContext.EMPTY)
-        assertThat(bytes.jvmValue(Any::class.java)).isEqualTo(CelByteString.EMPTY)
-        assertThat(enum.jvmValue(Number::class.java).toLong()).isEqualTo(0L)
+    fun `map values are messages described by the field's entry type`() {
+        val field = com.google.protobuf.Struct.getDescriptor().findFieldByName("fields")
+        val empty = adapt(Struct {}, com.google.protobuf.Struct.getDescriptor())
+        val struct = adapt(Struct { fields = mapOf("key" to Value {}) }, com.google.protobuf.Struct.getDescriptor())
+        val value = (struct.getField(field) as Map<*, *>).entries.single()
+        assertThat(empty.hasField(field)).isFalse()
+        assertThat(struct.hasField(field)).isTrue()
+        assertThat(value.key).isEqualTo("key")
+        assertThat((value.value as ValidateMessage).descriptorForType).isSameInstanceAs(field.messageType.findFieldByNumber(2).messageType)
     }
 
     @Test
     fun `unknown fields make a message nonempty`() {
-        val message =
-            BytesValue.newBuilder()
-                .setUnknownFields(UnknownFieldSet.newBuilder().addField(100, UnknownFieldSet.Field.newBuilder().addVarint(1).build()).build())
-                .build()
-        assertThat(JvmValidateMessage(message, BytesValue.getDescriptor(), RuntimeContext.EMPTY).isEmpty()).isFalse()
+        val message = Empty.deserialize(byteArrayOf(0xA0.toByte(), 0x06, 0x01))
+        assertThat(adapt(Empty {}, com.google.protobuf.Empty.getDescriptor()).isEmpty).isTrue()
+        assertThat(adapt(message, com.google.protobuf.Empty.getDescriptor()).isEmpty).isFalse()
     }
 }
 
-private val uintsField =
-    FileDescriptor.buildFrom(
-        FileDescriptorProto.newBuilder()
-            .setName("uints.proto")
-            .setSyntax("proto3")
-            .addMessageType(
-                DescriptorProto.newBuilder().setName("UInts")
-                    .addField(
-                        FieldDescriptorProto.newBuilder()
-                            .setName("values")
-                            .setNumber(1)
-                            .setLabel(FieldDescriptorProto.Label.LABEL_REPEATED)
-                            .setType(FieldDescriptorProto.Type.TYPE_UINT32)
-                    )
-            )
-            .build(),
-        emptyArray(),
-    ).messageTypes.single().fields.single()
+private fun adapt(message: Message, descriptor: Descriptor): ValidateMessage =
+    ProtoktValidateMessage(message, descriptor, RuntimeContext(emptyList()))

@@ -34,17 +34,14 @@ class Validator @JvmOverloads constructor(
 
     private val descriptorsByFullName = ConcurrentHashMap<String, Descriptor>()
 
-    @Volatile
-    private var runtimeContext = RuntimeContext.EMPTY
+    private val runtimeContext = RuntimeContext(emptyList())
 
     fun load(descriptor: Descriptor) {
         doLoad(descriptor)
     }
 
     private fun doLoad(descriptor: Descriptor) {
-        if (descriptorsByFullName.putIfAbsent(descriptor.fullName, descriptor) == null) {
-            runtimeContext = runtimeContext + descriptor
-        }
+        descriptorsByFullName.putIfAbsent(descriptor.fullName, descriptor)
         descriptor.nestedTypes.forEach(::doLoad)
     }
 
