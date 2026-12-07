@@ -25,7 +25,6 @@ trackKotlinApiCompatibility()
 dependencies {
     implementation(project(":protokt-reflect"))
     implementation(kotlin("reflect"))
-    implementation(libs.cel)
     implementation(libs.protovalidateJava)
 }
 

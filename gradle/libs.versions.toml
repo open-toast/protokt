@@ -13,7 +13,6 @@
 
 [versions]
 autoService = "1.1.1"
-cel = "0.15.0"
 grpc-java = "1.82.2"
 grpc-kotlin = "1.5.0"
 kotlinLogging = "8.0.4"
@@ -72,7 +71,6 @@ wire = { id = "com.squareup.wire", version.ref = "wire" }
 [libraries]
 autoService = { module = "com.google.auto.service:auto-service", version.ref = "autoService" }
 autoServiceAnnotations = { module = "com.google.auto.service:auto-service-annotations", version.ref = "autoService" }
-cel = { module = "dev.cel:cel", version.ref = "cel" }
 grpc-kotlin-gen = { module = "io.grpc:protoc-gen-grpc-kotlin", version.ref = "grpc-kotlin" }
 grpc-netty = { module = "io.grpc:grpc-netty", version.ref = "grpc-java" }
 grpc-stub = { module = "io.grpc:grpc-stub", version.ref = "grpc-java" }
