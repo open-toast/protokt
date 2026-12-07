@@ -37,7 +37,7 @@ fun Message.hasField(field: FieldDescriptor): Boolean {
     return if (field.hasPresence()) {
         value != null
     } else {
-        value != defaultValue(field)
+        value != null && value != defaultValue(field)
     }
 }
 
@@ -50,6 +50,6 @@ private fun defaultValue(field: FieldDescriptor) =
         Type.UINT64, Type.FIXED64 -> 0uL
         Type.UINT32, Type.FIXED32 -> 0u
         Type.BYTES -> Bytes.empty()
-        Type.ENUM -> (field.defaultValue as EnumValueDescriptor).number
+        Type.ENUM -> if (field.isRepeated) field.defaultValue else (field.defaultValue as EnumValueDescriptor).number
         else -> field.defaultValue
     }
