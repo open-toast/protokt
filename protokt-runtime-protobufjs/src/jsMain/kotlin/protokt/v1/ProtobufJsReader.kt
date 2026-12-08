@@ -90,11 +90,10 @@ internal class ProtobufJsReader(
     }
 
     override fun readBytes() =
-        decode { Bytes(reader.bytes().asByteArray()) }
+        decode { Bytes(reader.bytes().asByteArray().copyOf()) }
 
-    // Does protobufjs support reading a slice?
     override fun readBytesSlice() =
-        readBytes().toBytesSlice()
+        decode { BytesSlice(reader.bytes().asByteArray()) }
 
     override fun readRepeated(packed: Boolean, acc: Reader.() -> Unit) {
         if (!packed || WireFormat.getTagWireType(_lastTag.toInt()) != WireFormat.WIRETYPE_LENGTH_DELIMITED) {
