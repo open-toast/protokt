@@ -31,7 +31,7 @@ internal object PersistentCollectionFactory : CollectionFactory {
 
     override fun <T> freezeList(list: List<T>): List<T> =
         when {
-            list.isEmpty() -> list
+            list.isEmpty() -> emptyList()
             list is UnmodifiableList -> list
             list is PersistentList -> list
             list is LazyConvertingList<*, *> -> list
