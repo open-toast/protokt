@@ -158,14 +158,10 @@ private class MessageSizeGenerator(
             add("@%T(\"UNCHECKED_CAST\")\n", Suppress::class)
             add("(%N as %T<%T, %T>).let·{·list·->\n", p, LazyConvertingList::class, wireType, com.squareup.kotlinpoet.ANY)
             indent()
-            add("(%M(${f.tag}u) * list.size) + ", sizeOf)
-            when (val sizeFn = f.type.sizeFn) {
-                is SizeFn.Const ->
-                    add("(list.size * %L)", sizeFn.size)
-
-                is SizeFn.Method -> {
-                    add("run·{·var·sum·=·0;·for·(i·in·list.indices)·sum·+=·%M(list.wireGet(i));·sum·}", sizeFn.method)
-                }
+            if (f.packed) {
+                add("%M(${f.tag}u) + %L.let·{·it·+·%M(it.toUInt())·}", sizeOf, f.wireElementsSize(), sizeOf)
+            } else {
+                add("(%M(${f.tag}u) * list.size) + %L", sizeOf, f.wireElementsSize())
             }
             add("\n")
             endControlFlowWithoutNewline()
@@ -289,6 +285,15 @@ private fun StandardField.sizeOf(value: CodeBlock): CodeBlock =
     when (val fn = type.sizeFn) {
         is SizeFn.Const -> CodeBlock.of(fn.size.toString())
         is SizeFn.Method -> CodeBlock.of("%M(%L)", fn.method, value)
+    }
+
+internal fun StandardField.wireElementsSize() =
+    when (val sizeFn = type.sizeFn) {
+        is SizeFn.Const ->
+            CodeBlock.of("(list.size * %L)", sizeFn.size)
+
+        is SizeFn.Method ->
+            CodeBlock.of("run·{·var·sum·=·0;·for·(i·in·list.indices)·sum·+=·%M(list.wireGet(i));·sum·}", sizeFn.method)
     }
 
 internal fun StandardField.elementsSize(
