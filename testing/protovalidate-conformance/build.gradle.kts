@@ -33,7 +33,6 @@ dependencies {
     implementation(project(":protokt-protovalidate"))
     implementation(project(":protokt-reflect"))
     implementation(kotlin("reflect"))
-    implementation(libs.cel)
     implementation(libs.classgraph)
     implementation(libs.protovalidateJava)
 

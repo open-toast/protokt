@@ -13,7 +13,6 @@
 
 [versions]
 autoService = "1.1.1"
-cel = "0.12.0"
 grpc-java = "1.82.2"
 grpc-kotlin = "1.5.0"
 kotlinLogging = "8.0.4"
@@ -27,8 +26,8 @@ ktlint = "1.8.0"
 protobuf-java = "4.30.1"
 protobuf-js = "7.4.0"
 protobufGradlePlugin = "0.10.0"
-protovalidate = "1.1.1"
-protovalidateJava = "1.2.2"
+protovalidate = "1.3.0"
+protovalidateJava = "1.3.2-SNAPSHOT"
 slf4j = "2.0.18"
 
 # build
@@ -72,7 +71,6 @@ wire = { id = "com.squareup.wire", version.ref = "wire" }
 [libraries]
 autoService = { module = "com.google.auto.service:auto-service", version.ref = "autoService" }
 autoServiceAnnotations = { module = "com.google.auto.service:auto-service-annotations", version.ref = "autoService" }
-cel = { module = "dev.cel:cel", version.ref = "cel" }
 grpc-kotlin-gen = { module = "io.grpc:protoc-gen-grpc-kotlin", version.ref = "grpc-kotlin" }
 grpc-netty = { module = "io.grpc:grpc-netty", version.ref = "grpc-java" }
 grpc-stub = { module = "io.grpc:grpc-stub", version.ref = "grpc-java" }
