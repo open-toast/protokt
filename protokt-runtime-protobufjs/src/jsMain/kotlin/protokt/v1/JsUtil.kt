@@ -31,7 +31,7 @@ internal fun ByteArray.asUint8Array() =
 internal fun BytesSlice.asUint8Array() =
     Uint8Array(
         array.unsafeCast<Int8Array>().buffer,
-        offset,
+        array.unsafeCast<Int8Array>().byteOffset + offset,
         length,
     )
 
