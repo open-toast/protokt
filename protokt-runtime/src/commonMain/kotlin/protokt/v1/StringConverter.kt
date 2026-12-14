@@ -15,13 +15,14 @@
 
 package protokt.v1
 
+@OnlyForUseByGeneratedProtoCode
 object StringConverter : Converter<Bytes, String> {
     override val wireType = Bytes::class
 
     override val valueType = String::class
 
     override fun wrap(unwrapped: Bytes): String =
-        unwrapped.value.decodeToString()
+        decodeUtf8(unwrapped.value)
 
     override fun unwrap(wrapped: String): Bytes =
         Bytes(wrapped.encodeToByteArray())
