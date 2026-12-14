@@ -18,4 +18,7 @@ package protokt.v1.codegen.generate
 import io.grpc.kotlin.generator.protoc.ProtoMethodName
 
 internal val ProtoMethodName.decapitalized
-    get() = toMemberSimpleName().name.replaceFirstChar { it.lowercase() }
+    get() = toMemberSimpleName().name.decapitalize()
+
+internal fun String.decapitalize() =
+    replaceFirstChar { it.lowercaseChar() }

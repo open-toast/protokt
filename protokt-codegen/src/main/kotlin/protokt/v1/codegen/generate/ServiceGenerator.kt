@@ -73,7 +73,7 @@ private class ServiceGenerator(
         toMemberSimpleName().withSuffix("Method")
 
     private val ProtoMethodName.decapitalizedMethod
-        get() = withMethodSuffix().name.replaceFirstChar { it.lowercase() }
+        get() = withMethodSuffix().name.decapitalize()
 
     private fun grpcImplementations(): List<TypeSpec> =
         if (supportedPlugin()) {
@@ -493,6 +493,3 @@ private fun methodType(m: Method) =
         m.serverStreaming -> MethodType.SERVER_STREAMING
         else -> MethodType.UNARY
     }
-
-private fun String.decapitalize() =
-    replaceFirstChar { it.lowercaseChar() }
