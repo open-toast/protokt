@@ -19,6 +19,7 @@ import com.google.protobuf.Descriptors
 import com.google.protobuf.Descriptors.FieldDescriptor
 import com.google.protobuf.Descriptors.FieldDescriptor.Type
 import com.google.protobuf.DynamicMessage
+import com.google.protobuf.InvalidProtocolBufferException
 import com.google.protobuf.MapEntry
 import com.google.protobuf.UnknownFieldSet
 import com.google.protobuf.UnknownFieldSet.Field
@@ -31,6 +32,7 @@ import protokt.v1.Converter
 import protokt.v1.Enum
 import protokt.v1.GeneratedMessage
 import protokt.v1.Message
+import protokt.v1.ProtoktDecodeException
 import protokt.v1.reflect.ClassLookup
 import protokt.v1.reflect.FieldType
 import protokt.v1.reflect.WellKnownTypes
@@ -96,7 +98,7 @@ private fun toDynamicMessage(
     return DynamicMessage.newBuilder(descriptor)
         .apply {
             descriptor.fields.forEach { field ->
-                message.getField(field)?.let { value ->
+                ProtoktReflect.getDeclaredField(message, field)?.let { value ->
                     val fieldOptions = fieldOptions(field)
 
                     setField(
@@ -128,9 +130,16 @@ private fun toDynamicMessage(
                 }
             }
         }
-        .setUnknownFields(mapUnknownFields(message))
+        .mergeUnknownFields(message)
         .build()
 }
+
+private fun DynamicMessage.Builder.mergeUnknownFields(message: Message) =
+    try {
+        mergeFrom(mapUnknownFields(message).toByteString())
+    } catch (e: InvalidProtocolBufferException) {
+        throw ProtoktDecodeException(e.message ?: "Malformed protobuf input", e)
+    }
 
 private fun fieldOptions(field: FieldDescriptor): ProtoktProtos.FieldOptions {
     val options = field.toProto().options
