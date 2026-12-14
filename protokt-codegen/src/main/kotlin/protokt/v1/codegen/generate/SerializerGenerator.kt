@@ -97,8 +97,17 @@ private class SerializerGenerator(
             val wireType = repeatedWireTypeName(info)
             beginControlFlow("if (%N.isNotEmpty())", p)
             add("@%T(\"UNCHECKED_CAST\")\n", Suppress::class)
-            add("(%N as %T<%T, %T>).wireForEach·{·", p, LazyConvertingList::class, wireType, com.squareup.kotlinpoet.ANY)
-            add("$WRITER.writeTag(${f.tag.value}u).%L·}\n", f.write(CodeBlock.of("it")))
+            if (f.packed) {
+                add("(%N as %T<%T, %T>).let·{·list·->\n", p, LazyConvertingList::class, wireType, com.squareup.kotlinpoet.ANY)
+                indent()
+                add("$WRITER.writeTag(${f.tag.value}u).%L(%L.toUInt())\n", Writer::writeUInt32.name, f.wireElementsSize())
+                add("list.wireForEach·{·$WRITER.%L·}\n", f.write(CodeBlock.of("it")))
+                unindent()
+                add("}\n")
+            } else {
+                add("(%N as %T<%T, %T>).wireForEach·{·", p, LazyConvertingList::class, wireType, com.squareup.kotlinpoet.ANY)
+                add("$WRITER.writeTag(${f.tag.value}u).%L·}\n", f.write(CodeBlock.of("it")))
+            }
             endControlFlowWithoutNewline()
         }
 
