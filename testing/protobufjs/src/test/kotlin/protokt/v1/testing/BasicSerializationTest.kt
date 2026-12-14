@@ -16,6 +16,7 @@
 package protokt.v1.testing
 
 import protokt.v1.configureLong
+import protokt.v1.configureProtobufJsCodec
 import protokt.v1.google.protobuf.Timestamp
 import kotlin.test.BeforeTest
 import kotlin.test.Test
@@ -25,6 +26,7 @@ class BasicSerializationTest {
     @BeforeTest
     fun before() {
         configureLong()
+        configureProtobufJsCodec()
     }
 
     @Test
