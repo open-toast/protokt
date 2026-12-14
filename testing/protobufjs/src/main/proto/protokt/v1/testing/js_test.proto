@@ -22,3 +22,13 @@ import "protokt/v1/protokt.proto";
 message JsTest {
   string foo = 1;
 }
+
+message JsBytesTest {
+  string prefix = 1;
+
+  bytes owned = 2;
+
+  bytes slice = 3 [
+    (.protokt.v1.property).bytes_slice = true
+  ];
+}
