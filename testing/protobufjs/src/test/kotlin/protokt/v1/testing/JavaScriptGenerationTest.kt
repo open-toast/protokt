@@ -16,7 +16,6 @@
 package protokt.v1.testing
 
 import protokt.v1.configureLong
-import protokt.v1.configureProtobufJsCodec
 import kotlin.test.BeforeTest
 import kotlin.test.Test
 import kotlin.test.assertEquals
@@ -25,7 +24,7 @@ class JavaScriptGenerationTest {
     @BeforeTest
     fun before() {
         configureLong()
-        configureProtobufJsCodec()
+        configureRuntime()
     }
 
     @Test
