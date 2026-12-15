@@ -27,7 +27,7 @@ protobuf-java = "4.30.1"
 protobuf-js = "7.4.0"
 protobufGradlePlugin = "0.10.0"
 protovalidate = "1.3.0"
-protovalidateJava = "1.3.2-SNAPSHOT"
+protovalidateJava = "1.4.0"
 slf4j = "2.0.18"
 
 # build
