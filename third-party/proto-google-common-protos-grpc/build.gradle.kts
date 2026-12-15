@@ -30,6 +30,7 @@ protokt {
     generate {
         types = false
         descriptors = false
+        externalDescriptors = true
         grpcDescriptors = true
     }
 }

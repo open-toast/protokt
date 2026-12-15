@@ -73,6 +73,14 @@ open class ProtoktExtension @Inject constructor(objects: ObjectFactory) {
         val descriptors: Property<Boolean> = objects.property(Boolean::class.java).convention(DEFAULT_GENERATE_DESCRIPTORS)
 
         /**
+         * Whether a dependency generated with [descriptors] enabled supplies the embedded descriptors for these protobuf
+         * files. Generated gRPC descriptors then reference them without this project generating its own.
+         *
+         * That dependency must be on this project's compile classpath.
+         */
+        val externalDescriptors: Property<Boolean> = objects.property(Boolean::class.java).convention(DEFAULT_EXTERNAL_DESCRIPTORS)
+
+        /**
          * Whether to generate platform-neutral gRPC descriptors.
          */
         val grpcDescriptors: Property<Boolean> = objects.property(Boolean::class.java).convention(DEFAULT_GENERATE_GRPC_DESCRIPTORS)
@@ -125,6 +133,7 @@ open class ProtoktExtension @Inject constructor(objects: ObjectFactory) {
         internal fun finalizeValues() {
             types.finalizeValue()
             descriptors.finalizeValue()
+            externalDescriptors.finalizeValue()
             grpcDescriptors.finalizeValue()
             grpcKotlinStubs.finalizeValue()
             grpcKrpc.finalizeValue()

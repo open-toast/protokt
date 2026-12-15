@@ -28,6 +28,7 @@ internal class GeneratorContext(
     val classLookup = params.classLookup
     val generateTypes = params.generateTypes
     val generateDescriptors = params.generateDescriptors
+    val externalDescriptors = params.externalDescriptors
     val generateGrpcDescriptors = params.generateGrpcDescriptors
     val generateGrpcKotlinStubs = params.generateGrpcKotlinStubs
     val generateGrpcKrpc = params.generateGrpcKrpc

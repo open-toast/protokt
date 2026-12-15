@@ -82,6 +82,7 @@ internal fun configureProtobufPlugin(
                     id(target.protocPluginName) {
                         option("$GENERATE_TYPES=${ext.generate.types.get()}")
                         option("$GENERATE_DESCRIPTORS=${ext.generate.descriptors.get()}")
+                        option("$EXTERNAL_DESCRIPTORS=${ext.generate.externalDescriptors.get()}")
                         option("$GENERATE_GRPC_DESCRIPTORS=${ext.generate.grpcDescriptors.get()}")
                         option("$GENERATE_GRPC_KOTLIN_STUBS=${ext.generate.grpcKotlinStubs.get()}")
                         option("$GENERATE_GRPC_KRPC=${ext.generate.grpcKrpc.get()}")

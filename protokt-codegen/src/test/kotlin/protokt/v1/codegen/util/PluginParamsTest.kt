@@ -27,6 +27,7 @@ class PluginParamsTest {
 
         assertThat(params.generateTypes).isTrue()
         assertThat(params.generateDescriptors).isTrue()
+        assertThat(params.externalDescriptors).isFalse()
         assertThat(params.generateGrpcDescriptors).isFalse()
         assertThat(params.generateGrpcKotlinStubs).isFalse()
         assertThat(params.generateGrpcKrpc).isFalse()

@@ -448,7 +448,7 @@ private class ServiceGenerator(
             CodeBlock.of(".addMethod(_${it.name.decapitalizedMethod})\n")
         } +
             if (pivotPlugin(jvm = true, js = false)) {
-                if (ctx.info.context.generateDescriptors) {
+                if (ctx.info.context.generateDescriptors || ctx.info.context.externalDescriptors) {
                     CodeBlock.of(
                         ".setSchemaDescriptor(%T(serviceName = %S, fileDescriptorProvider = %T { %L.descriptor }))\n",
                         SchemaDescriptor::class,

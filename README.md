@@ -1110,6 +1110,26 @@ protokt {
 
 The options can be enabled independently of each other.
 
+A project that generates gRPC descriptors with `descriptors = false` cannot
+supply a file descriptor for its services. If a dependency generates embedded
+descriptors for the same protobuf files, set `externalDescriptors` so the gRPC
+descriptors reference them:
+
+```kotlin
+protokt {
+    generate {
+        types = false
+        descriptors = false
+        externalDescriptors = true
+        grpcDescriptors = true
+    }
+}
+
+dependencies {
+    api(project(":protos-with-descriptors"))
+}
+```
+
 ### Generated gRPC code
 
 #### `grpcDescriptors`
