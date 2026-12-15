@@ -131,7 +131,7 @@ class TaskCacheabilityTest {
         val populate: TaskFixture.() -> Unit = {
             file("tools/harness").script(
                 """
-                echo "PASS native=${'$'}ENABLE_NATIVE_RULES runner=${'$'}{5##*/}"
+                echo "PASS native=${'$'}ENABLE_NATIVE_RULES runner=${'$'}{7##*/}"
                 echo conformance >> "${invocations.absolutePath}"
                 """.trimIndent()
             )
@@ -144,6 +144,7 @@ class TaskCacheabilityTest {
                     runnerDistribution.from(layout.projectDirectory.dir("install"))
                     runner = layout.projectDirectory.file("install/bin/runner")
                     expectedFailures = layout.projectDirectory.file("expected_failures.yaml")
+                    suiteTimeout = "60s"
                     enableNativeRules = providers.environmentVariable("ENABLE_NATIVE_RULES")
                     report = layout.buildDirectory.file("report.txt")
                 }
@@ -184,6 +185,7 @@ class TaskCacheabilityTest {
                         runnerDistribution.from(layout.projectDirectory.dir("install"))
                         runner = layout.projectDirectory.file("install/bin/runner")
                         expectedFailures = layout.projectDirectory.file("expected_failures.yaml")
+                        suiteTimeout = "60s"
                         report = layout.buildDirectory.file("report.txt")
                     }
                     """.trimIndent()

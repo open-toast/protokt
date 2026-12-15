@@ -74,6 +74,7 @@ val conformance by tasks.registering(ProtovalidateConformance::class) {
     runner = layout.file(distribution.map { it.resolve("bin/${project.name}") })
     expectedFailures = layout.projectDirectory.file("expected_failures.yaml")
     enableNativeRules = providers.environmentVariable("ENABLE_NATIVE_RULES")
+    suiteTimeout = "60s"
     report = layout.buildDirectory.file("reports/conformance/conformance.txt")
 }
 

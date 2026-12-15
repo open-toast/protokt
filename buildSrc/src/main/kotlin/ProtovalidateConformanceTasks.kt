@@ -109,6 +109,9 @@ abstract class ProtovalidateConformance @Inject constructor(
     @get:Optional
     abstract val enableNativeRules: Property<String>
 
+    @get:Input
+    abstract val suiteTimeout: Property<String>
+
     @get:OutputFile
     abstract val report: RegularFileProperty
 
@@ -124,6 +127,8 @@ abstract class ProtovalidateConformance @Inject constructor(
                     harness.get().asFile.absolutePath,
                     "--strict_message",
                     "--strict_error",
+                    "--timeout",
+                    suiteTimeout.get(),
                     "--expected_failures",
                     expectedFailures.get().asFile.absolutePath,
                     runner.get().asFile.absolutePath
