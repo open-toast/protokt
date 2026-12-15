@@ -38,7 +38,9 @@ jobs:
       env:
         GRADLE_OPTS: "-Xmx4g"
     - name: Run protovalidate conformance
-      run: ./gradlew :testing:protovalidate-conformance:conformance --stacktrace --no-daemon
+      run: |
+        ENABLE_NATIVE_RULES=true ./gradlew :testing:protovalidate-conformance:conformance --stacktrace --no-daemon
+        ENABLE_NATIVE_RULES=false ./gradlew :testing:protovalidate-conformance:conformance --stacktrace --no-daemon
       env:
         GRADLE_OPTS: "-Xmx4g"
     - uses: actions/upload-artifact@v7
