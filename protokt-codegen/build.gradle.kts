@@ -95,13 +95,23 @@ dependencies {
     testImplementation(libs.truth)
 }
 
+val grpcKotlinGeneratorClasses =
+    tasks.register<Sync>("extractGrpcKotlinGeneratorClasses") {
+        from(
+            provider {
+                zipTree(grpcKotlinGenerator.singleFile)
+                    .matching { include("io/grpc/kotlin/generator/**") }
+            }
+        )
+        into(layout.buildDirectory.dir("grpc-kotlin-generator-classes"))
+    }
+
+dependencies {
+    testRuntimeOnly(files(grpcKotlinGeneratorClasses))
+}
+
 val codegenJar = tasks.named<Jar>("jar") {
-    from(
-        provider {
-            zipTree(grpcKotlinGenerator.singleFile)
-                .matching { include("io/grpc/kotlin/generator/**") }
-        }
-    )
+    from(grpcKotlinGeneratorClasses)
 }
 
 val verifyGrpcKotlinGeneratorPackaging by tasks.registering {
