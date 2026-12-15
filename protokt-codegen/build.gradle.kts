@@ -22,6 +22,22 @@ plugins {
     application
 }
 
+val grpcKotlinGenerator = configurations.create("grpcKotlinGenerator")
+configurations.compileOnly {
+    extendsFrom(grpcKotlinGenerator)
+}
+
+dependencies {
+    grpcKotlinGenerator(libs.grpc.kotlin.gen) {
+        artifact {
+            name = "protoc-gen-grpc-kotlin"
+            classifier = "jdk8"
+            type = "jar"
+            extension = "jar"
+        }
+    }
+}
+
 defaultProtoc()
 
 enablePublishing(defaultJars = false)
@@ -60,8 +76,6 @@ dependencies {
     implementation(project(":protokt-bootstrap"))
     implementation(project(":protokt-runtime-protobuf-java"))
     implementation(project(":protokt-runtime-grpc-lite"))
-    implementation(project(":grpc-kotlin-shim"))
-
     implementation(kotlin("reflect"))
 
     implementation(libs.grpc.kotlin.stub)
@@ -78,6 +92,39 @@ dependencies {
 
     testImplementation(libs.junit.jupiter)
     testImplementation(libs.truth)
+}
+
+val grpcKotlinGeneratorClasses =
+    tasks.register<Sync>("extractGrpcKotlinGeneratorClasses") {
+        from(
+            provider {
+                zipTree(grpcKotlinGenerator.singleFile)
+                    .matching { include("io/grpc/kotlin/generator/**") }
+            }
+        )
+        into(layout.buildDirectory.dir("grpc-kotlin-generator-classes"))
+    }
+
+dependencies {
+    testRuntimeOnly(files(grpcKotlinGeneratorClasses))
+}
+
+tasks.named<Jar>("jar") {
+    from(grpcKotlinGeneratorClasses)
+}
+
+val verifyGrpcKotlinGeneratorPackaging by tasks.registering(VerifyGrpcKotlinGeneratorPackaging::class) {
+    codegenJar = tasks.named<Jar>("jar").flatMap { it.archiveFile }
+    report = layout.buildDirectory.file("reports/packaging/grpc-kotlin-generator-classes.txt")
+}
+
+val verifyCodegenDistribution by tasks.registering(VerifyCodegenDistribution::class) {
+    jars.from(tasks.named<Sync>("installDist").map { fileTree(it.destinationDir.resolve("lib")) { include("*.jar") } })
+    report = layout.buildDirectory.file("reports/packaging/codegen-distribution.txt")
+}
+
+tasks.named("check") {
+    dependsOn(verifyGrpcKotlinGeneratorPackaging, verifyCodegenDistribution)
 }
 
 configure<PublishingExtension> {
