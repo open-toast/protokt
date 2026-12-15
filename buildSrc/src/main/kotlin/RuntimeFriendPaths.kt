@@ -14,12 +14,14 @@
  */
 
 import org.gradle.api.Project
+import org.gradle.api.artifacts.component.ProjectComponentIdentifier
 import org.gradle.kotlin.dsl.configure
 import org.jetbrains.kotlin.gradle.dsl.KotlinMultiplatformExtension
 import org.jetbrains.kotlin.gradle.plugin.KotlinCompilation
 import org.jetbrains.kotlin.gradle.plugin.KotlinPlatformType
 import org.jetbrains.kotlin.gradle.plugin.KotlinSourceSet
 import org.jetbrains.kotlin.gradle.tasks.BaseKotlinCompile
+import org.jetbrains.kotlin.gradle.tasks.KotlinCompile
 import org.jetbrains.kotlin.gradle.tasks.KotlinNativeCompile
 import java.io.File
 
@@ -89,6 +91,19 @@ fun Project.friendPaths(vararg friendProjectPaths: String) {
                 }
             }
         }
+    }
+}
+
+fun Project.jvmFriendPaths(vararg friendProjectPaths: String) {
+    val friends =
+        configurations.named("compileClasspath").map { classpath ->
+            classpath.incoming.artifactView {
+                componentFilter { it is ProjectComponentIdentifier && it.projectPath in friendProjectPaths }
+            }.files
+        }
+
+    tasks.named("compileKotlin", KotlinCompile::class.java).configure {
+        friendPaths.from(friends)
     }
 }
 
