@@ -23,6 +23,7 @@ import org.gradle.api.tasks.InputDirectory
 import org.gradle.api.tasks.InputFile
 import org.gradle.api.tasks.Internal
 import org.gradle.api.tasks.OutputDirectory
+import org.gradle.api.tasks.OutputFile
 import org.gradle.api.tasks.PathSensitive
 import org.gradle.api.tasks.PathSensitivity
 import org.gradle.api.tasks.TaskAction
@@ -115,6 +116,7 @@ abstract class RegenerateBootstrap @Inject constructor(
     }
 }
 
+@CacheableTask
 abstract class VerifyBootstrap : DefaultTask() {
     @get:InputDirectory
     @get:PathSensitive(PathSensitivity.RELATIVE)
@@ -123,6 +125,9 @@ abstract class VerifyBootstrap : DefaultTask() {
     @get:InputDirectory
     @get:PathSensitive(PathSensitivity.RELATIVE)
     abstract val bootstrapDir: DirectoryProperty
+
+    @get:OutputFile
+    abstract val report: RegularFileProperty
 
     @TaskAction
     fun verify() {
@@ -134,5 +139,7 @@ abstract class VerifyBootstrap : DefaultTask() {
                     "Run: ./gradlew :protokt-codegen:regenerateBootstrap"
             }
         }
+
+        report.get().asFile.writeText(BOOTSTRAP_FILES.joinToString(separator = "\n", postfix = "\n") { it.second })
     }
 }

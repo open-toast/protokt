@@ -132,6 +132,7 @@ val verifyBootstrap by tasks.registering(VerifyBootstrap::class) {
 
     generatedDir = regenerateBootstrap.flatMap { it.generatedDir }
     bootstrapDir = layout.projectDirectory.dir(bootstrapDirPath)
+    report = layout.buildDirectory.file("reports/bootstrap/verified-files.txt")
 }
 
 sourceSets {
