@@ -37,7 +37,7 @@ configure<ExpediterExtension> {
 protokt {
     generate {
         types = false
-        descriptors = false
+        descriptors.none()
         grpcKotlinStubs = true
     }
 }

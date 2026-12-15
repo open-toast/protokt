@@ -29,8 +29,7 @@ trackKotlinApiCompatibility()
 protokt {
     generate {
         types = false
-        descriptors = false
-        externalDescriptors = true
+        descriptors.external()
         grpcDescriptors = true
     }
 }

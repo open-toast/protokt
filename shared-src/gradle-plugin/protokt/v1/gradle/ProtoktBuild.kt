@@ -287,7 +287,7 @@ private fun Project.resolveProtoktGrpcDep(protoktVersion: Any?): Dependency? {
 
 private fun Project.resolveDependency(rootArtifactId: String, protoktVersion: Any?): Dependency? {
     val artifactId =
-        if (the<ProtoktExtension>().generate.descriptors.get()) {
+        if (the<ProtoktExtension>().generate.descriptors.selection.get() == ProtoktExtension.DescriptorsSelection.GENERATE) {
             rootArtifactId
         } else {
             "$rootArtifactId-lite"
