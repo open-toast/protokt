@@ -47,7 +47,29 @@ class RuntimeContext internal constructor(
     descriptors: Iterable<Descriptors.Descriptor>,
     private val classLookup: ClassLookup
 ) {
-    constructor(descriptors: Iterable<Descriptors.Descriptor>) : this(descriptors, ClassLookup(emptyList()))
+    /**
+     * Discovers converters through the current thread's context class loader.
+     */
+    constructor(descriptors: Iterable<Descriptors.Descriptor>) : this(
+        descriptors,
+        ClassLookup.fromClassLoader(Thread.currentThread().contextClassLoader ?: RuntimeContext::class.java.classLoader),
+    )
+
+    /**
+     * Discovers converters through [classLoader].
+     */
+    constructor(descriptors: Iterable<Descriptors.Descriptor>, classLoader: ClassLoader) : this(
+        descriptors,
+        ClassLookup.fromClassLoader(classLoader),
+    )
+
+    /**
+     * Resolves wrapped fields only from [converters].
+     */
+    constructor(descriptors: Iterable<Descriptors.Descriptor>, converters: Iterable<Converter<*, *>>) : this(
+        descriptors,
+        ClassLookup.fromConverters(converters),
+    )
 
     internal val descriptorsByTypeName = descriptors.associateBy { it.fullName }
 
@@ -141,7 +163,7 @@ private fun DynamicMessage.Builder.mergeUnknownFields(message: Message) =
         throw ProtoktDecodeException(e.message ?: "Malformed protobuf input", e)
     }
 
-private fun fieldOptions(field: FieldDescriptor): ProtoktProtos.FieldOptions {
+internal fun fieldOptions(field: FieldDescriptor): ProtoktProtos.FieldOptions {
     val options = field.toProto().options
 
     return if (options.hasField(ProtoktProtos.property.descriptor)) {
@@ -157,7 +179,7 @@ private fun fieldOptions(field: FieldDescriptor): ProtoktProtos.FieldOptions {
     }
 }
 
-private fun wrap(field: FieldDescriptor, fieldOptions: ProtoktProtos.FieldOptions) =
+internal fun wrap(field: FieldDescriptor, fieldOptions: ProtoktProtos.FieldOptions) =
     getClassName(fieldOptions.wrap, field)
 
 private fun getClassName(wrap: String, field: FieldDescriptor): String? =
