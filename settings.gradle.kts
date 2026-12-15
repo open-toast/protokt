@@ -102,5 +102,6 @@ include(
     "third-party:proto-google-common-protos-grpc",
     "third-party:proto-google-common-protos-grpc-kotlin",
     "third-party:proto-google-common-protos-grpc-krpc",
+    "third-party:proto-google-common-protos-grpc-lite",
     "third-party:proto-google-common-protos-lite"
 )
