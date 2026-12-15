@@ -16,6 +16,7 @@
 import org.gradle.api.Project
 import org.gradle.api.artifacts.component.ProjectComponentIdentifier
 import org.gradle.kotlin.dsl.configure
+import org.gradle.kotlin.dsl.named
 import org.jetbrains.kotlin.gradle.dsl.KotlinMultiplatformExtension
 import org.jetbrains.kotlin.gradle.plugin.KotlinCompilation
 import org.jetbrains.kotlin.gradle.plugin.KotlinPlatformType
@@ -102,7 +103,7 @@ fun Project.jvmFriendPaths(vararg friendProjectPaths: String) {
             }.files
         }
 
-    tasks.named("compileKotlin", KotlinCompile::class.java).configure {
+    tasks.named<KotlinCompile>("compileKotlin") {
         friendPaths.from(friends)
     }
 }
