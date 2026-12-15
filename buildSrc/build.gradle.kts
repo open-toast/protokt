@@ -51,6 +51,15 @@ dependencies {
     constraints {
         implementation(libs.kotlinPoet)
     }
+
+    testImplementation(gradleTestKit())
+    testImplementation(libs.junit.jupiter)
+    testImplementation(libs.truth)
+    testRuntimeOnly(libs.junit.platformLauncher)
+}
+
+tasks.test {
+    useJUnitPlatform()
 }
 
 sourceSets {

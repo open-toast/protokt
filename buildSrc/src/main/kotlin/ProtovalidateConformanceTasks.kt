@@ -38,11 +38,18 @@ import javax.inject.Inject
 abstract class GoInstall @Inject constructor(
     private val execOperations: ExecOperations
 ) : DefaultTask() {
+    @get:Internal
+    abstract val go: Property<String>
+
     @get:Input
     abstract val module: Property<String>
 
     @get:OutputFile
     abstract val executable: RegularFileProperty
+
+    init {
+        go.convention("go")
+    }
 
     @TaskAction
     fun install() {
@@ -50,7 +57,7 @@ abstract class GoInstall @Inject constructor(
 
         execOperations.exec {
             environment("GOBIN", gobin)
-            commandLine("go", "install", module.get())
+            commandLine(go.get(), "install", module.get())
         }
     }
 }
