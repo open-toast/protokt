@@ -29,7 +29,7 @@ trackKotlinApiCompatibility()
 protokt {
     generate {
         types = false
-        descriptors.none()
+        descriptors = none
         grpcDescriptors = true
     }
 }

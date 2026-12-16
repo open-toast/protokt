@@ -62,7 +62,7 @@ the<SourceSetContainer>().named("main") {
 protokt {
     generate {
         types = false
-        descriptors.none()
+        descriptors = none
         grpcDescriptors = true
         grpcKotlinStubs = true
     }

@@ -506,7 +506,7 @@ while using the lite runtime:
 ```kotlin
 protokt {
     generate {
-        descriptors.none()
+        descriptors = none
     }
 }
 ```
@@ -1110,16 +1110,16 @@ protokt {
 
 The options can be enabled independently of each other.
 
-A project that generates gRPC descriptors with `descriptors.none()` cannot
+A project that generates gRPC descriptors with `descriptors = none` cannot
 supply a file descriptor for its services. If a dependency generates embedded
-descriptors for the same protobuf files, use `descriptors.external()` so the
+descriptors for the same protobuf files, use `descriptors = external` so the
 gRPC descriptors reference them:
 
 ```kotlin
 protokt {
     generate {
         types = false
-        descriptors.external()
+        descriptors = external
         grpcDescriptors = true
     }
 }
