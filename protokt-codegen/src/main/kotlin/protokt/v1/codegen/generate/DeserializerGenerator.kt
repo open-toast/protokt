@@ -18,7 +18,6 @@ package protokt.v1.codegen.generate
 import com.squareup.kotlinpoet.CodeBlock
 import com.squareup.kotlinpoet.KModifier
 import com.squareup.kotlinpoet.LambdaTypeName
-import com.squareup.kotlinpoet.MemberName
 import com.squareup.kotlinpoet.ParameterizedTypeName
 import com.squareup.kotlinpoet.ParameterizedTypeName.Companion.parameterizedBy
 import com.squareup.kotlinpoet.TypeSpec
@@ -217,7 +216,7 @@ private class DeserializerGenerator(
     private fun cachingDeserialize(info: CachingFieldInfo, field: StandardField) =
         when (info) {
             is CachingFieldInfo.PlainString -> CodeBlock.of("%T.readValidatedBytes($READER)", StringConverter::class)
-            is CachingFieldInfo.Converted -> CodeBlock.of("$READER.%L", field.readFn())
+            is CachingFieldInfo.Converted -> field.read()
         }
 
     private fun repeatedCachingDeserialize(
@@ -234,7 +233,7 @@ private class DeserializerGenerator(
                 CodeBlock.of("%T.readValidatedBytes($READER)", StringConverter::class)
 
             is RepeatedCachingInfo.Converted ->
-                CodeBlock.of("$READER.%L", field.readFn())
+                field.read()
         }
 
         return buildCodeBlock {
@@ -248,7 +247,7 @@ private class DeserializerGenerator(
     }
 
     private fun mapCachingDeserialize(info: MapCachingInfo, field: StandardField): CodeBlock {
-        val read = CodeBlock.of("$READER.%L", interceptRead(field, field.readFn()))
+        val read = interceptRead(field, field.read())
 
         return buildCodeBlock {
             add("\n(%N ?: %M())", field.fieldName, mapBuilderFactory)
@@ -327,7 +326,7 @@ private class DeserializerGenerator(
 }
 
 internal fun deserialize(f: StandardField, ctx: Context, packed: Boolean = false): CodeBlock {
-    val read = CodeBlock.of("$READER.%L", interceptRead(f, f.readFn()))
+    val read = interceptRead(f, f.read())
     val wrappedRead = wrapField(f, ctx, read) ?: read
 
     return when {
@@ -360,7 +359,14 @@ private fun deserializeMap(f: StandardField, read: CodeBlock): CodeBlock =
         endControlFlowWithoutNewline()
     }
 
-internal fun StandardField.readFn() =
+internal fun StandardField.read() =
+    if (type == Enum) {
+        CodeBlock.of("%T.deserialize($READER.readInt32())", className)
+    } else {
+        CodeBlock.of("$READER.%L", readFn())
+    }
+
+private fun StandardField.readFn() =
     when (type) {
         SFixed32 -> CodeBlock.of("readSFixed32()")
 
@@ -375,8 +381,6 @@ internal fun StandardField.readFn() =
         UInt64 -> CodeBlock.of("readUInt64()")
 
         // by default for DOUBLE we get readDouble, for BOOL we get readBool(), etc.
-        Enum -> CodeBlock.of("%M(%T::deserialize)", MemberName("protokt.v1", "readEnum", isExtension = true), className)
-
         else -> buildCodeBlock {
             add("read${type::class.simpleName}(")
             if (type == FieldType.Message) {

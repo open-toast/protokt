@@ -35,7 +35,6 @@ import protokt.v1.LazyReference
 import protokt.v1.ListBuilder
 import protokt.v1.OnlyForUseByGeneratedProtoCode
 import protokt.v1.Reader
-import protokt.v1.readEnum
 import protokt.v1.Sizes.sizeOf
 import protokt.v1.StringConverter
 import protokt.v1.UnknownFieldSet
@@ -721,7 +720,7 @@ public class FileDescriptorProto private constructor(
           }
 
           112u -> {
-            edition = reader.readEnum(Edition::deserialize)
+            edition = Edition.deserialize(reader.readInt32())
           }
 
           else -> {
@@ -1577,7 +1576,7 @@ public class ExtensionRangeOptions private constructor(
           }
 
           24u -> {
-            verification = reader.readEnum(VerificationState::deserialize)
+            verification = VerificationState.deserialize(reader.readInt32())
           }
 
           402u -> {
@@ -2222,11 +2221,11 @@ public class FieldDescriptorProto private constructor(
           }
 
           32u -> {
-            label = reader.readEnum(Label::deserialize)
+            label = Label.deserialize(reader.readInt32())
           }
 
           40u -> {
-            type = reader.readEnum(Type::deserialize)
+            type = Type.deserialize(reader.readInt32())
           }
 
           50u -> {
@@ -4130,7 +4129,7 @@ public class FileOptions private constructor(
           }
 
           72u -> {
-            optimizeFor = reader.readEnum(OptimizeMode::deserialize)
+            optimizeFor = OptimizeMode.deserialize(reader.readInt32())
           }
 
           80u -> {
@@ -4901,7 +4900,7 @@ public class FieldOptions private constructor(
           }
 
           8u -> {
-            ctype = reader.readEnum(CType::deserialize)
+            ctype = CType.deserialize(reader.readInt32())
           }
 
           16u -> {
@@ -4917,7 +4916,7 @@ public class FieldOptions private constructor(
           }
 
           48u -> {
-            jstype = reader.readEnum(JSType::deserialize)
+            jstype = JSType.deserialize(reader.readInt32())
           }
 
           80u -> {
@@ -4933,14 +4932,14 @@ public class FieldOptions private constructor(
           }
 
           136u -> {
-            retention = reader.readEnum(OptionRetention::deserialize)
+            retention = OptionRetention.deserialize(reader.readInt32())
           }
 
           152u -> {
             targets =
               (targets ?: listBuilder()).apply {
                 reader.readRepeated(false) {
-                  add(reader.readEnum(OptionTargetType::deserialize))
+                  add(OptionTargetType.deserialize(reader.readInt32()))
                 }
               }
           }
@@ -4949,7 +4948,7 @@ public class FieldOptions private constructor(
             targets =
               (targets ?: listBuilder()).apply {
                 reader.readRepeated(true) {
-                  add(reader.readEnum(OptionTargetType::deserialize))
+                  add(OptionTargetType.deserialize(reader.readInt32()))
                 }
               }
           }
@@ -5297,7 +5296,7 @@ public class FieldOptions private constructor(
             }
 
             24u -> {
-              edition = reader.readEnum(Edition::deserialize)
+              edition = Edition.deserialize(reader.readInt32())
             }
 
             else -> {
@@ -5485,11 +5484,11 @@ public class FieldOptions private constructor(
             }
 
             8u -> {
-              editionIntroduced = reader.readEnum(Edition::deserialize)
+              editionIntroduced = Edition.deserialize(reader.readInt32())
             }
 
             16u -> {
-              editionDeprecated = reader.readEnum(Edition::deserialize)
+              editionDeprecated = Edition.deserialize(reader.readInt32())
             }
 
             26u -> {
@@ -5497,7 +5496,7 @@ public class FieldOptions private constructor(
             }
 
             32u -> {
-              editionRemoved = reader.readEnum(Edition::deserialize)
+              editionRemoved = Edition.deserialize(reader.readInt32())
             }
 
             else -> {
@@ -6430,7 +6429,7 @@ public class MethodOptions private constructor(
           }
 
           272u -> {
-            idempotencyLevel = reader.readEnum(IdempotencyLevel::deserialize)
+            idempotencyLevel = IdempotencyLevel.deserialize(reader.readInt32())
           }
 
           282u -> {
@@ -7110,31 +7109,31 @@ public class FeatureSet private constructor(
           }
 
           8u -> {
-            fieldPresence = reader.readEnum(FieldPresence::deserialize)
+            fieldPresence = FieldPresence.deserialize(reader.readInt32())
           }
 
           16u -> {
-            enumType = reader.readEnum(EnumType::deserialize)
+            enumType = EnumType.deserialize(reader.readInt32())
           }
 
           24u -> {
-            repeatedFieldEncoding = reader.readEnum(RepeatedFieldEncoding::deserialize)
+            repeatedFieldEncoding = RepeatedFieldEncoding.deserialize(reader.readInt32())
           }
 
           32u -> {
-            utf8Validation = reader.readEnum(Utf8Validation::deserialize)
+            utf8Validation = Utf8Validation.deserialize(reader.readInt32())
           }
 
           40u -> {
-            messageEncoding = reader.readEnum(MessageEncoding::deserialize)
+            messageEncoding = MessageEncoding.deserialize(reader.readInt32())
           }
 
           48u -> {
-            jsonFormat = reader.readEnum(JsonFormat::deserialize)
+            jsonFormat = JsonFormat.deserialize(reader.readInt32())
           }
 
           56u -> {
-            enforceNamingStyle = reader.readEnum(EnforceNamingStyle::deserialize)
+            enforceNamingStyle = EnforceNamingStyle.deserialize(reader.readInt32())
           }
 
           else -> {
@@ -7519,11 +7518,11 @@ public class FeatureSetDefaults private constructor(
           }
 
           32u -> {
-            minimumEdition = reader.readEnum(Edition::deserialize)
+            minimumEdition = Edition.deserialize(reader.readInt32())
           }
 
           40u -> {
-            maximumEdition = reader.readEnum(Edition::deserialize)
+            maximumEdition = Edition.deserialize(reader.readInt32())
           }
 
           else -> {
@@ -7678,7 +7677,7 @@ public class FeatureSetDefaults private constructor(
             }
 
             24u -> {
-              edition = reader.readEnum(Edition::deserialize)
+              edition = Edition.deserialize(reader.readInt32())
             }
 
             34u -> {
@@ -8480,7 +8479,7 @@ public class GeneratedCodeInfo private constructor(
             }
 
             40u -> {
-              semantic = reader.readEnum(Semantic::deserialize)
+              semantic = Semantic.deserialize(reader.readInt32())
             }
 
             else -> {
