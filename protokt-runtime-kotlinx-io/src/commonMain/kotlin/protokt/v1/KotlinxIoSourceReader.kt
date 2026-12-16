@@ -37,7 +37,7 @@ internal class KotlinxIoSourceReader(
             _lastTag = 0
             return 0u
         }
-        _lastTag = readRawVarint32()
+        _lastTag = readRawTag()
         protoktCheck(_lastTag != 0 && WireFormat.getTagFieldNumber(_lastTag) != 0) { "Invalid tag: $_lastTag" }
         return _lastTag.toUInt()
     }
@@ -127,6 +127,23 @@ internal class KotlinxIoSourceReader(
     private fun readSourceByteArray(length: Int): ByteArray {
         bytesRead += length
         return source.readByteArray(length)
+    }
+
+    private fun readRawTag(): Int {
+        var result = 0
+        for (shift in 0..21 step 7) {
+            checkAvailable(1)
+            val b = readSourceByte().toInt()
+            result = result or ((b and 0x7f) shl shift)
+            if (b and 0x80 == 0) {
+                return result
+            }
+        }
+        checkAvailable(1)
+        val b = readSourceByte().toInt()
+        protoktCheck(b and 0x80 == 0) { WireFormat.MALFORMED_VARINT }
+        protoktCheck(b and 0x70 == 0) { WireFormat.TAG_TOO_LARGE }
+        return result or (b shl 28)
     }
 
     private fun readRawVarint32(): Int {

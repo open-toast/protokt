@@ -24,8 +24,10 @@ internal class ProtobufJavaReader(
 ) : Reader {
     private var messageDepth: Int = 0
 
+    private var _lastTag = 0u
+
     override val lastTag: UInt
-        get() = stream.lastTag.toUInt()
+        get() = _lastTag
 
     override fun readDouble() =
         decode { stream.readDouble() }
@@ -60,8 +62,22 @@ internal class ProtobufJavaReader(
     override fun readUInt64() =
         decode { stream.readUInt64().toULong() }
 
-    override fun readTag() =
-        decode { stream.readTag().toUInt() }
+    override fun readTag(): UInt {
+        _lastTag =
+            decode {
+                if (stream.isAtEnd) {
+                    0u
+                } else {
+                    val start = stream.totalBytesRead
+                    val tag = stream.readRawVarint64()
+                    protoktCheck(stream.totalBytesRead - start <= WireFormat.MAX_TAG_BYTES) { WireFormat.MALFORMED_VARINT }
+                    protoktCheck(tag ushr 32 == 0L) { WireFormat.TAG_TOO_LARGE }
+                    protoktCheck(tag.toInt() ushr 3 != 0) { "Invalid tag: $tag" }
+                    tag.toUInt()
+                }
+            }
+        return _lastTag
+    }
 
     override fun readBytes() =
         decode { Bytes(stream.readByteArray()) }
