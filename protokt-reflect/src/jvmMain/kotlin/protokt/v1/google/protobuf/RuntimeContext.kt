@@ -19,6 +19,7 @@ import com.google.protobuf.Descriptors
 import com.google.protobuf.Descriptors.FieldDescriptor
 import com.google.protobuf.Descriptors.FieldDescriptor.Type
 import com.google.protobuf.DynamicMessage
+import com.google.protobuf.InvalidProtocolBufferException
 import com.google.protobuf.MapEntry
 import com.google.protobuf.UnknownFieldSet
 import com.google.protobuf.UnknownFieldSet.Field
@@ -31,6 +32,7 @@ import protokt.v1.Converter
 import protokt.v1.Enum
 import protokt.v1.GeneratedMessage
 import protokt.v1.Message
+import protokt.v1.ProtoktDecodeException
 import protokt.v1.reflect.ClassLookup
 import protokt.v1.reflect.FieldType
 import protokt.v1.reflect.WellKnownTypes
@@ -45,7 +47,29 @@ class RuntimeContext internal constructor(
     descriptors: Iterable<Descriptors.Descriptor>,
     private val classLookup: ClassLookup
 ) {
-    constructor(descriptors: Iterable<Descriptors.Descriptor>) : this(descriptors, ClassLookup(emptyList()))
+    /**
+     * Discovers converters through the current thread's context class loader.
+     */
+    constructor(descriptors: Iterable<Descriptors.Descriptor>) : this(
+        descriptors,
+        ClassLookup.fromClassLoader(Thread.currentThread().contextClassLoader ?: RuntimeContext::class.java.classLoader),
+    )
+
+    /**
+     * Discovers converters through [classLoader].
+     */
+    constructor(descriptors: Iterable<Descriptors.Descriptor>, classLoader: ClassLoader) : this(
+        descriptors,
+        ClassLookup.fromClassLoader(classLoader),
+    )
+
+    /**
+     * Resolves wrapped fields only from [converters].
+     */
+    constructor(descriptors: Iterable<Descriptors.Descriptor>, converters: Iterable<Converter<*, *>>) : this(
+        descriptors,
+        ClassLookup.fromConverters(converters),
+    )
 
     internal val descriptorsByTypeName = descriptors.associateBy { it.fullName }
 
@@ -96,7 +120,7 @@ private fun toDynamicMessage(
     return DynamicMessage.newBuilder(descriptor)
         .apply {
             descriptor.fields.forEach { field ->
-                message.getField(field)?.let { value ->
+                ProtoktReflect.getDeclaredField(message, field)?.let { value ->
                     val fieldOptions = fieldOptions(field)
 
                     setField(
@@ -128,11 +152,18 @@ private fun toDynamicMessage(
                 }
             }
         }
-        .setUnknownFields(mapUnknownFields(message))
+        .mergeUnknownFields(message)
         .build()
 }
 
-private fun fieldOptions(field: FieldDescriptor): ProtoktProtos.FieldOptions {
+private fun DynamicMessage.Builder.mergeUnknownFields(message: Message) =
+    try {
+        mergeFrom(mapUnknownFields(message).toByteString())
+    } catch (e: InvalidProtocolBufferException) {
+        throw ProtoktDecodeException(e.message ?: "Malformed protobuf input", e)
+    }
+
+internal fun fieldOptions(field: FieldDescriptor): ProtoktProtos.FieldOptions {
     val options = field.toProto().options
 
     return if (options.hasField(ProtoktProtos.property.descriptor)) {
@@ -148,7 +179,7 @@ private fun fieldOptions(field: FieldDescriptor): ProtoktProtos.FieldOptions {
     }
 }
 
-private fun wrap(field: FieldDescriptor, fieldOptions: ProtoktProtos.FieldOptions) =
+internal fun wrap(field: FieldDescriptor, fieldOptions: ProtoktProtos.FieldOptions) =
     getClassName(fieldOptions.wrap, field)
 
 private fun getClassName(wrap: String, field: FieldDescriptor): String? =

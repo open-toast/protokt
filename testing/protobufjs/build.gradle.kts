@@ -17,13 +17,24 @@ import protokt.v1.gradle.protoktExtensions
 
 plugins {
     `kotlin-multiplatform`
+    id("protokt.common-conventions")
 }
 
 kotlin {
-    js(IR) { configureJsTests() }
+    js(IR) {
+        configureJsTests()
+
+        nodejs {
+            testTask {
+                environment("PROTOKT_V1_CODEC", "protokt.v1.ProtobufJsCodec")
+            }
+        }
+    }
 
     sourceSets {
         val jsTest by getting {
+            kotlin.srcDir("src/test/kotlin")
+
             dependencies {
                 api(kotlin("test"))
                 implementation(project(":protokt-runtime-protobufjs"))

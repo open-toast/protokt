@@ -16,6 +16,7 @@
 package protokt.v1.codegen.generate
 
 import com.squareup.kotlinpoet.CodeBlock
+import com.squareup.kotlinpoet.FunSpec
 import com.squareup.kotlinpoet.KModifier
 import com.squareup.kotlinpoet.PropertySpec
 import com.squareup.kotlinpoet.asTypeName
@@ -37,8 +38,9 @@ import protokt.v1.codegen.util.sizeFn
 import protokt.v1.reflect.FieldType
 
 internal const val SERIALIZED_SIZE = "__serializedSize"
+internal const val COMPUTE_SERIALIZED_SIZE = "__computeSerializedSize"
 
-internal fun generateMessageSize(
+internal fun generateComputeSerializedSize(
     msg: Message,
     properties: List<PropertySpec>,
     ctx: Context,
@@ -64,7 +66,7 @@ private class MessageSizeGenerator(
     private fun propertyInfoForField(f: StandardField): PropertyInfo? =
         propertyInfoList.firstOrNull { it.name == f.fieldName }
 
-    fun generate(): PropertySpec {
+    fun generate(): FunSpec {
         val fieldSizes =
             msg.mapFields(
                 ctx,
@@ -92,24 +94,19 @@ private class MessageSizeGenerator(
                 { oneof, std, _ -> sizeofOneof(oneof, std) }
             )
 
-        return PropertySpec.builder(SERIALIZED_SIZE, Int::class)
+        return FunSpec.builder(COMPUTE_SERIALIZED_SIZE)
             .addModifiers(KModifier.PRIVATE)
-            .delegate(
-                buildCodeBlock {
-                    beginControlFlow("lazy")
-                    add(
-                        if (fieldSizes.isEmpty()) {
-                            CodeBlock.of("unknownFields.size()")
-                        } else {
-                            buildCodeBlock {
-                                addStatement("var·$resultVarName·=·0")
-                                fieldSizes.forEach { fs -> add(fs) }
-                                addStatement("$resultVarName·+=·unknownFields.size()")
-                                addStatement(resultVarName)
-                            }
-                        }
-                    )
-                    endControlFlow()
+            .returns(Int::class)
+            .addCode(
+                if (fieldSizes.isEmpty()) {
+                    CodeBlock.of("return·unknownFields.size()")
+                } else {
+                    buildCodeBlock {
+                        addStatement("var·$resultVarName·=·0")
+                        fieldSizes.forEach { fs -> add(fs) }
+                        addStatement("$resultVarName·+=·unknownFields.size()")
+                        addStatement("return·$resultVarName")
+                    }
                 }
             )
             .build()
@@ -161,14 +158,10 @@ private class MessageSizeGenerator(
             add("@%T(\"UNCHECKED_CAST\")\n", Suppress::class)
             add("(%N as %T<%T, %T>).let·{·list·->\n", p, LazyConvertingList::class, wireType, com.squareup.kotlinpoet.ANY)
             indent()
-            add("(%M(${f.tag}u) * list.size) + ", sizeOf)
-            when (val sizeFn = f.type.sizeFn) {
-                is SizeFn.Const ->
-                    add("(list.size * %L)", sizeFn.size)
-
-                is SizeFn.Method -> {
-                    add("run·{·var·sum·=·0;·for·(i·in·list.indices)·sum·+=·%M(list.wireGet(i));·sum·}", sizeFn.method)
-                }
+            if (f.packed) {
+                add("%M(${f.tag}u) + %L.let·{·it·+·%M(it.toUInt())·}", sizeOf, f.wireElementsSize(), sizeOf)
+            } else {
+                add("(%M(${f.tag}u) * list.size) + %L", sizeOf, f.wireElementsSize())
             }
             add("\n")
             endControlFlowWithoutNewline()
@@ -292,6 +285,15 @@ private fun StandardField.sizeOf(value: CodeBlock): CodeBlock =
     when (val fn = type.sizeFn) {
         is SizeFn.Const -> CodeBlock.of(fn.size.toString())
         is SizeFn.Method -> CodeBlock.of("%M(%L)", fn.method, value)
+    }
+
+internal fun StandardField.wireElementsSize() =
+    when (val sizeFn = type.sizeFn) {
+        is SizeFn.Const ->
+            CodeBlock.of("(list.size * %L)", sizeFn.size)
+
+        is SizeFn.Method ->
+            CodeBlock.of("run·{·var·sum·=·0;·for·(i·in·list.indices)·sum·+=·%M(list.wireGet(i));·sum·}", sizeFn.method)
     }
 
 internal fun StandardField.elementsSize(
