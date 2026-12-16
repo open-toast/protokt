@@ -23,7 +23,6 @@ import com.squareup.kotlinpoet.ParameterizedTypeName.Companion.parameterizedBy
 import com.squareup.kotlinpoet.TypeSpec
 import com.squareup.kotlinpoet.asTypeName
 import com.squareup.kotlinpoet.buildCodeBlock
-import com.squareup.kotlinpoet.withIndent
 import protokt.v1.AbstractDeserializer
 import protokt.v1.LazyReference
 import protokt.v1.Reader
@@ -48,13 +47,14 @@ import protokt.v1.reflect.FieldType.UInt64
 
 internal val READER = Reader::class.simpleName!!.lowercase()
 
-internal fun generateDeserializer(msg: Message, ctx: Context, properties: List<PropertyInfo>) =
-    DeserializerGenerator(msg, ctx, properties).generate()
+internal fun generateDeserializer(msg: Message, ctx: Context, properties: List<PropertyInfo>, construction: MessageConstruction) =
+    DeserializerGenerator(msg, ctx, properties, construction).generate()
 
 private class DeserializerGenerator(
     private val msg: Message,
     private val ctx: Context,
-    private val properties: List<PropertyInfo>
+    private val properties: List<PropertyInfo>,
+    private val construction: MessageConstruction
 ) {
     fun generate(): TypeSpec {
         val deserializerInfo = deserializerInfo()
@@ -79,15 +79,13 @@ private class DeserializerGenerator(
                     addStatement("var·unknownFields:·%T?·=·null\n", UnknownFieldSet.Builder::class)
                     beginControlFlow("while (true)")
                     beginControlFlow("when ($READER.readTag())")
-                    val constructor =
-                        buildCodeBlock {
-                            add("0u·->·return·%T(\n", msg.className)
-                            withIndent {
-                                constructorLines(properties).forEach(::add)
-                            }
-                            add("\n)")
-                        }
-                    addStatement("%L", constructor)
+                    addStatement(
+                        "0u·->·return·%L",
+                        construction.construct(
+                            properties.map(::wrapDeserializedBuilderValueForConstructor),
+                            CodeBlock.of("%T.from(unknownFields)", UnknownFieldSet::class)
+                        )
+                    )
                     deserializerInfo.forEach {
                         addStatement(
                             "%Lu -> %N = %L",
@@ -171,10 +169,6 @@ private class DeserializerGenerator(
 
             else -> p.deserializeType
         }
-
-    private fun constructorLines(properties: List<PropertyInfo>) =
-        properties.map { CodeBlock.of("%L,\n", wrapDeserializedBuilderValueForConstructor(it)) } +
-            CodeBlock.of("%T.from(unknownFields)", UnknownFieldSet::class)
 
     private class DeserializerInfo(
         val tag: UInt,

@@ -24,7 +24,6 @@ import com.squareup.kotlinpoet.PropertySpec
 import com.squareup.kotlinpoet.TypeSpec
 import com.squareup.kotlinpoet.asTypeName
 import com.squareup.kotlinpoet.buildCodeBlock
-import com.squareup.kotlinpoet.withIndent
 import protokt.v1.BuilderDsl
 import protokt.v1.BuilderScope
 import protokt.v1.Bytes
@@ -39,12 +38,13 @@ import protokt.v1.codegen.util.BUILDER
 import protokt.v1.codegen.util.Message
 import protokt.v1.reflect.FieldType
 
-internal fun TypeSpec.Builder.handleBuilder(msg: Message, properties: List<PropertyInfo>) =
-    apply { BuilderGenerator(msg, properties).addBuilder(this) }
+internal fun TypeSpec.Builder.handleBuilder(msg: Message, properties: List<PropertyInfo>, construction: MessageConstruction) =
+    apply { BuilderGenerator(msg, properties, construction).addBuilder(this) }
 
 private class BuilderGenerator(
     private val msg: Message,
-    private val properties: List<PropertyInfo>
+    private val properties: List<PropertyInfo>,
+    private val construction: MessageConstruction
 ) {
     fun addBuilder(builder: TypeSpec.Builder) {
         builder.addFunction(
@@ -127,16 +127,13 @@ private class BuilderGenerator(
                             if (properties.isEmpty()) {
                                 CodeBlock.of("return %T(unknownFields)", msg.className)
                             } else {
-                                buildCodeBlock {
-                                    add("return %T(\n", msg.className)
-                                    withIndent {
-                                        properties
-                                            .map { wrapDeserializedValueForConstructor(it, fromBuilder = true) }
-                                            .forEach { add("%L,\n", it) }
-                                        add("unknownFields\n")
-                                    }
-                                    add(")")
-                                }
+                                CodeBlock.of(
+                                    "return %L",
+                                    construction.construct(
+                                        properties.map { wrapDeserializedValueForConstructor(it, fromBuilder = true) },
+                                        CodeBlock.of("unknownFields")
+                                    )
+                                )
                             }
                         )
                         .build()

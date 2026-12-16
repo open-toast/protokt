@@ -49,8 +49,10 @@ private class MessageGenerator(
     private val msg: Message,
     private val ctx: Context
 ) {
+    private val properties = annotateProperties(msg, ctx)
+    private val construction = MessageConstruction(msg, properties)
+
     fun generate(): TypeSpec {
-        val properties = annotateProperties(msg, ctx)
         val msgProps = properties(properties)
 
         return TypeSpec.classBuilder(msg.className).apply {
@@ -64,8 +66,8 @@ private class MessageGenerator(
             handleEquals(properties)
             handleHashCode(properties)
             handleToString(properties)
-            handleBuilder(msg, properties)
-            addType(generateDeserializer(msg, ctx, properties))
+            handleBuilder(msg, properties, construction)
+            addType(generateDeserializer(msg, ctx, properties, construction))
             addTypes(properties.filter { it.isMap }.map { generateMapEntry(it.mapEntry!!, ctx, it.mapCachingInfo) })
             addTypes(msg.nestedTypes.filterNot { it is Message && it.mapEntry }.flatMap { generate(it, ctx) })
         }.build()
@@ -93,28 +95,38 @@ private class MessageGenerator(
             addProperty(
                 PropertySpec.builder("unknownFields", UnknownFieldSet::class)
                     .addModifiers(KModifier.OVERRIDE)
-                    .initializer("unknownFields")
+                    .initializer(construction.unknownFieldsInitializer())
                     .build()
             )
-            primaryConstructor(
-                FunSpec.constructorBuilder()
-                    .addModifiers(KModifier.PRIVATE)
-                    .addParameters(
-                        props.constructorEntries.map { entry ->
-                            when (entry) {
-                                is ConstructorEntry.ValProp -> ParameterSpec(entry.spec.name, entry.spec.type)
-                                is ConstructorEntry.PlainParam -> entry.spec
+            if (construction.usesHolder) {
+                addType(construction.holderType())
+                primaryConstructor(
+                    FunSpec.constructorBuilder()
+                        .addModifiers(KModifier.PRIVATE)
+                        .addParameter(construction.holderParameter())
+                        .build()
+                )
+            } else {
+                primaryConstructor(
+                    FunSpec.constructorBuilder()
+                        .addModifiers(KModifier.PRIVATE)
+                        .addParameters(
+                            props.constructorEntries.map { entry ->
+                                when (entry) {
+                                    is ConstructorEntry.ValProp -> ParameterSpec(entry.spec.name, entry.spec.type)
+                                    is ConstructorEntry.PlainParam -> entry.spec
+                                }
                             }
-                        }
-                    )
-                    .addParameter(
-                        ParameterSpec.builder("unknownFields", UnknownFieldSet::class)
-                            .defaultValue("%T.empty()", UnknownFieldSet::class)
-                            .build()
-                    )
-                    .addParameters(props.trailingParams)
-                    .build()
-            )
+                        )
+                        .addParameter(
+                            ParameterSpec.builder("unknownFields", UnknownFieldSet::class)
+                                .defaultValue("%T.empty()", UnknownFieldSet::class)
+                                .build()
+                        )
+                        .addParameters(props.trailingParams)
+                        .build()
+                )
+            }
             handleSuperInterface(msg, ctx)
         }
 
@@ -159,7 +171,7 @@ private class MessageGenerator(
                         .build()
                 )
             }
-            initializer(property.name)
+            initializer(construction.initializer(property))
             if (property.overrides) {
                 addModifiers(KModifier.OVERRIDE)
             }
@@ -187,7 +199,7 @@ private class MessageGenerator(
             if (property.overrides) {
                 addModifiers(KModifier.OVERRIDE)
             }
-            initializer(property.name)
+            initializer(construction.initializer(property))
         }.build()
 
         val delegateProp = PropertySpec.builder(nonNullPropName(property.name), property.propertyType.copy(nullable = false)).apply {
@@ -220,7 +232,7 @@ private class MessageGenerator(
 
         val backingProp = PropertySpec.builder("_${property.name}", backingType)
             .addModifiers(KModifier.PRIVATE)
-            .initializer("_${property.name}")
+            .initializer(construction.initializer(property))
             .build()
 
         val valueAccessCode = if (info.nullable) "_${property.name}?.value()" else "_${property.name}.value()"
