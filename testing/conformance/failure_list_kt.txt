@@ -16,3 +16,9 @@ Required.Editions.ProtobufInput.ValidDelimitedField.NotGroupLike.ProtobufOutput
 Recommended.Proto2.ProtobufInput.ValidDataOneofBinary.MESSAGE.Merge.ProtobufOutput
 Required.Proto2.ProtobufInput.RepeatedScalarMessageMerge.ProtobufOutput
 Required.Proto2.ProtobufInput.ValidDataOneof.MESSAGE.Merge.ProtobufOutput
+
+# protobuf-java and protobuf-javalite do not reject these either
+Required.*.ProtobufInput.BadTag_FieldNumberTooHigh
+Required.*.ProtobufInput.BadTag_FieldNumberSlightlyTooHigh
+Required.*.ProtobufInput.BadTag_OverlongVarint
+Recommended.Editions.ProtobufInput.RejectInvalidUtf8.String.Extension

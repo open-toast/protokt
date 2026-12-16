@@ -67,6 +67,8 @@ public class Edition private constructor(
     EDITION_PROTO3,
     EDITION_2023,
     EDITION_2024,
+    EDITION_2026,
+    EDITION_UNSTABLE,
     EDITION_1_TEST_ONLY,
     EDITION_2_TEST_ONLY,
     EDITION_99997_TEST_ONLY,
@@ -88,6 +90,10 @@ public class Edition private constructor(
     public val EDITION_2023: Edition = Edition(1_000, "EDITION_2023", Kind.EDITION_2023)
 
     public val EDITION_2024: Edition = Edition(1_001, "EDITION_2024", Kind.EDITION_2024)
+
+    public val EDITION_2026: Edition = Edition(1_002, "EDITION_2026", Kind.EDITION_2026)
+
+    public val EDITION_UNSTABLE: Edition = Edition(9_999, "EDITION_UNSTABLE", Kind.EDITION_UNSTABLE)
 
     public val EDITION_1_TEST_ONLY: Edition =
       Edition(1, "EDITION_1_TEST_ONLY", Kind.EDITION_1_TEST_ONLY)
@@ -114,6 +120,8 @@ public class Edition private constructor(
         999 -> EDITION_PROTO3
         1_000 -> EDITION_2023
         1_001 -> EDITION_2024
+        1_002 -> EDITION_2026
+        9_999 -> EDITION_UNSTABLE
         1 -> EDITION_1_TEST_ONLY
         2 -> EDITION_2_TEST_ONLY
         99_997 -> EDITION_99997_TEST_ONLY
@@ -121,6 +129,44 @@ public class Edition private constructor(
         99_999 -> EDITION_99999_TEST_ONLY
         2_147_483_647 -> EDITION_MAX
         else -> Edition(value, "UNRECOGNIZED", Kind.UNRECOGNIZED)
+      }
+  }
+}
+
+/**
+ * Describes a complete .proto file.
+ */
+public class SymbolVisibility private constructor(
+  override val `value`: Int,
+  override val name: String,
+  public val kind: Kind
+) : Enum() {
+  public enum class Kind {
+    VISIBILITY_UNSET,
+    VISIBILITY_LOCAL,
+    VISIBILITY_EXPORT,
+    UNRECOGNIZED
+  }
+
+  public companion object {
+    public val VISIBILITY_UNSET: SymbolVisibility =
+      SymbolVisibility(0, "VISIBILITY_UNSET", Kind.VISIBILITY_UNSET)
+
+    public val VISIBILITY_LOCAL: SymbolVisibility =
+      SymbolVisibility(1, "VISIBILITY_LOCAL", Kind.VISIBILITY_LOCAL)
+
+    /**
+     * Names of files imported by this file.
+     */
+    public val VISIBILITY_EXPORT: SymbolVisibility =
+      SymbolVisibility(2, "VISIBILITY_EXPORT", Kind.VISIBILITY_EXPORT)
+
+    public fun deserialize(`value`: Int): SymbolVisibility =
+      when (value) {
+        0 -> VISIBILITY_UNSET
+        1 -> VISIBILITY_LOCAL
+        2 -> VISIBILITY_EXPORT
+        else -> SymbolVisibility(value, "UNRECOGNIZED", Kind.UNRECOGNIZED)
       }
   }
 }
@@ -293,6 +339,11 @@ public class FileDescriptorProto private constructor(
    */
   @GeneratedProperty(14)
   public val edition: Edition?,
+  /**
+   * Names of files imported by this file purely for the purpose of providing option extensions. These are excluded from the dependency list above.
+   */
+  @GeneratedProperty(15)
+  public val optionDependency: List<String>,
   override val unknownFields: UnknownFieldSet = UnknownFieldSet.empty()
 ) : AbstractMessage() {
   @Transient
@@ -365,6 +416,18 @@ public class FileDescriptorProto private constructor(
     if (edition != null) {
       result += sizeOf(112u) + sizeOf(edition)
     }
+    if (optionDependency.isNotEmpty()) {
+      result +=
+        @Suppress("UNCHECKED_CAST")
+        (optionDependency as LazyConvertingList<Bytes, Any>).let { list ->
+          (sizeOf(122u) * list.size) +
+            run {
+              var sum = 0
+              for (i in list.indices) sum += sizeOf(list.wireGet(i))
+              sum
+            }
+        }
+    }
     result += unknownFields.size()
     return result
   }
@@ -407,6 +470,10 @@ public class FileDescriptorProto private constructor(
     if (edition != null) {
       writer.writeTag(112u).write(edition)
     }
+    if (optionDependency.isNotEmpty()) {
+      @Suppress("UNCHECKED_CAST")
+      (optionDependency as LazyConvertingList<Bytes, Any>).wireForEach { writer.writeTag(122u).write(it) }
+    }
     writer.writeUnknown(unknownFields)
   }
 
@@ -425,6 +492,7 @@ public class FileDescriptorProto private constructor(
       other.weakDependency == this.weakDependency &&
       other.syntax == this.syntax &&
       other.edition == this.edition &&
+      other.optionDependency == this.optionDependency &&
       other.unknownFields == unknownFields
 
   override fun hashCode(): Int {
@@ -442,6 +510,7 @@ public class FileDescriptorProto private constructor(
     result = 31 * result + weakDependency.hashCode()
     result = 31 * result + syntax.hashCode()
     result = 31 * result + edition.hashCode()
+    result = 31 * result + optionDependency.hashCode()
     return result
   }
 
@@ -459,7 +528,8 @@ public class FileDescriptorProto private constructor(
       "publicDependency=$publicDependency, " +
       "weakDependency=$weakDependency, " +
       "syntax=$syntax, " +
-      "edition=$edition" +
+      "edition=$edition, " +
+      "optionDependency=$optionDependency" +
       if (unknownFields.isEmpty()) ")" else ", unknownFields=$unknownFields)"
 
   public fun toBuilder(): Builder =
@@ -535,6 +605,11 @@ public class FileDescriptorProto private constructor(
 
     public var edition: Edition? = null
 
+    public var optionDependency: List<String> = emptyList()
+      set(newValue) {
+        field = LazyConvertingList.fromKotlin(newValue, StringConverter)
+      }
+
     public var unknownFields: UnknownFieldSet = UnknownFieldSet.empty()
 
     public fun build(): FileDescriptorProto =
@@ -552,6 +627,7 @@ public class FileDescriptorProto private constructor(
         freezeList(weakDependency),
         _syntaxRef,
         edition,
+        optionDependency,
         unknownFields
       )
 
@@ -572,6 +648,7 @@ public class FileDescriptorProto private constructor(
           it.weakDependency = msg.weakDependency
           it._syntaxRef = msg._syntax
           it.edition = msg.edition
+          it.optionDependency = msg.optionDependency
           it.unknownFields = msg.unknownFields
         }
     }
@@ -593,6 +670,7 @@ public class FileDescriptorProto private constructor(
       var weakDependency: ListBuilder<Int>? = null
       var syntax: Bytes? = null
       var edition: Edition? = null
+      var optionDependency: ListBuilder<Any?>? = null
       var unknownFields: UnknownFieldSet.Builder? = null
 
       while (true) {
@@ -612,6 +690,7 @@ public class FileDescriptorProto private constructor(
               weakDependency?.build() ?: emptyList(),
               syntax?.let { LazyReference(it, StringConverter) },
               edition,
+              optionDependency?.build()?.let { LazyConvertingList<Bytes, String>(it, StringConverter) } ?: emptyList(),
               UnknownFieldSet.from(unknownFields)
             )
           }
@@ -721,6 +800,15 @@ public class FileDescriptorProto private constructor(
             edition = Edition.deserialize(reader.readInt32())
           }
 
+          122u -> {
+            optionDependency =
+              (optionDependency ?: listBuilder()).apply {
+                reader.readRepeated(false) {
+                  add(LazyReference(StringConverter.readValidatedBytes(reader), StringConverter))
+                }
+              }
+          }
+
           else -> {
             unknownFields =
               (unknownFields ?: UnknownFieldSet.Builder()).also {
@@ -764,6 +852,11 @@ public class DescriptorProto private constructor(
    */
   @GeneratedProperty(10)
   public val reservedName: List<String>,
+  /**
+   * Support for `export` and `local` keywords on enums.
+   */
+  @GeneratedProperty(11)
+  public val visibility: SymbolVisibility?,
   override val unknownFields: UnknownFieldSet = UnknownFieldSet.empty()
 ) : AbstractMessage() {
   @Transient
@@ -814,6 +907,9 @@ public class DescriptorProto private constructor(
             }
         }
     }
+    if (visibility != null) {
+      result += sizeOf(88u) + sizeOf(visibility)
+    }
     result += unknownFields.size()
     return result
   }
@@ -845,6 +941,9 @@ public class DescriptorProto private constructor(
       @Suppress("UNCHECKED_CAST")
       (reservedName as LazyConvertingList<Bytes, Any>).wireForEach { writer.writeTag(82u).write(it) }
     }
+    if (visibility != null) {
+      writer.writeTag(88u).write(visibility)
+    }
     writer.writeUnknown(unknownFields)
   }
 
@@ -860,6 +959,7 @@ public class DescriptorProto private constructor(
       other.oneofDecl == this.oneofDecl &&
       other.reservedRange == this.reservedRange &&
       other.reservedName == this.reservedName &&
+      other.visibility == this.visibility &&
       other.unknownFields == unknownFields
 
   override fun hashCode(): Int {
@@ -874,6 +974,7 @@ public class DescriptorProto private constructor(
     result = 31 * result + oneofDecl.hashCode()
     result = 31 * result + reservedRange.hashCode()
     result = 31 * result + reservedName.hashCode()
+    result = 31 * result + visibility.hashCode()
     return result
   }
 
@@ -888,7 +989,8 @@ public class DescriptorProto private constructor(
       "options=$options, " +
       "oneofDecl=$oneofDecl, " +
       "reservedRange=$reservedRange, " +
-      "reservedName=$reservedName" +
+      "reservedName=$reservedName, " +
+      "visibility=$visibility" +
       if (unknownFields.isEmpty()) ")" else ", unknownFields=$unknownFields)"
 
   public fun toBuilder(): Builder =
@@ -949,6 +1051,8 @@ public class DescriptorProto private constructor(
         field = LazyConvertingList.fromKotlin(newValue, StringConverter)
       }
 
+    public var visibility: SymbolVisibility? = null
+
     public var unknownFields: UnknownFieldSet = UnknownFieldSet.empty()
 
     public fun build(): DescriptorProto =
@@ -963,6 +1067,7 @@ public class DescriptorProto private constructor(
         freezeList(oneofDecl),
         freezeList(reservedRange),
         reservedName,
+        visibility,
         unknownFields
       )
 
@@ -980,6 +1085,7 @@ public class DescriptorProto private constructor(
           it.oneofDecl = msg.oneofDecl
           it.reservedRange = msg.reservedRange
           it.reservedName = msg.reservedName
+          it.visibility = msg.visibility
           it.unknownFields = msg.unknownFields
         }
     }
@@ -998,6 +1104,7 @@ public class DescriptorProto private constructor(
       var oneofDecl: ListBuilder<OneofDescriptorProto>? = null
       var reservedRange: ListBuilder<ReservedRange>? = null
       var reservedName: ListBuilder<Any?>? = null
+      var visibility: SymbolVisibility? = null
       var unknownFields: UnknownFieldSet.Builder? = null
 
       while (true) {
@@ -1014,6 +1121,7 @@ public class DescriptorProto private constructor(
               oneofDecl?.build() ?: emptyList(),
               reservedRange?.build() ?: emptyList(),
               reservedName?.build()?.let { LazyConvertingList<Bytes, String>(it, StringConverter) } ?: emptyList(),
+              visibility,
               UnknownFieldSet.from(unknownFields)
             )
           }
@@ -1096,6 +1204,10 @@ public class DescriptorProto private constructor(
                   add(LazyReference(StringConverter.readValidatedBytes(reader), StringConverter))
                 }
               }
+          }
+
+          88u -> {
+            visibility = SymbolVisibility.deserialize(reader.readInt32())
           }
 
           else -> {
@@ -2571,6 +2683,11 @@ public class EnumDescriptorProto private constructor(
    */
   @GeneratedProperty(5)
   public val reservedName: List<String>,
+  /**
+   * Support for `export` and `local` keywords on enums.
+   */
+  @GeneratedProperty(6)
+  public val visibility: SymbolVisibility?,
   override val unknownFields: UnknownFieldSet = UnknownFieldSet.empty()
 ) : AbstractMessage() {
   @Transient
@@ -2606,6 +2723,9 @@ public class EnumDescriptorProto private constructor(
             }
         }
     }
+    if (visibility != null) {
+      result += sizeOf(48u) + sizeOf(visibility)
+    }
     result += unknownFields.size()
     return result
   }
@@ -2632,6 +2752,9 @@ public class EnumDescriptorProto private constructor(
       @Suppress("UNCHECKED_CAST")
       (reservedName as LazyConvertingList<Bytes, Any>).wireForEach { writer.writeTag(42u).write(it) }
     }
+    if (visibility != null) {
+      writer.writeTag(48u).write(visibility)
+    }
     writer.writeUnknown(unknownFields)
   }
 
@@ -2642,6 +2765,7 @@ public class EnumDescriptorProto private constructor(
       other.options == this.options &&
       other.reservedRange == this.reservedRange &&
       other.reservedName == this.reservedName &&
+      other.visibility == this.visibility &&
       other.unknownFields == unknownFields
 
   override fun hashCode(): Int {
@@ -2651,6 +2775,7 @@ public class EnumDescriptorProto private constructor(
     result = 31 * result + options.hashCode()
     result = 31 * result + reservedRange.hashCode()
     result = 31 * result + reservedName.hashCode()
+    result = 31 * result + visibility.hashCode()
     return result
   }
 
@@ -2660,7 +2785,8 @@ public class EnumDescriptorProto private constructor(
       "`value`=$`value`, " +
       "options=$options, " +
       "reservedRange=$reservedRange, " +
-      "reservedName=$reservedName" +
+      "reservedName=$reservedName, " +
+      "visibility=$visibility" +
       if (unknownFields.isEmpty()) ")" else ", unknownFields=$unknownFields)"
 
   public fun toBuilder(): Builder =
@@ -2696,6 +2822,8 @@ public class EnumDescriptorProto private constructor(
         field = LazyConvertingList.fromKotlin(newValue, StringConverter)
       }
 
+    public var visibility: SymbolVisibility? = null
+
     public var unknownFields: UnknownFieldSet = UnknownFieldSet.empty()
 
     public fun build(): EnumDescriptorProto =
@@ -2705,6 +2833,7 @@ public class EnumDescriptorProto private constructor(
         options,
         freezeList(reservedRange),
         reservedName,
+        visibility,
         unknownFields
       )
 
@@ -2717,6 +2846,7 @@ public class EnumDescriptorProto private constructor(
           it.options = msg.options
           it.reservedRange = msg.reservedRange
           it.reservedName = msg.reservedName
+          it.visibility = msg.visibility
           it.unknownFields = msg.unknownFields
         }
     }
@@ -2730,6 +2860,7 @@ public class EnumDescriptorProto private constructor(
       var options: EnumOptions? = null
       var reservedRange: ListBuilder<EnumReservedRange>? = null
       var reservedName: ListBuilder<Any?>? = null
+      var visibility: SymbolVisibility? = null
       var unknownFields: UnknownFieldSet.Builder? = null
 
       while (true) {
@@ -2741,6 +2872,7 @@ public class EnumDescriptorProto private constructor(
               options,
               reservedRange?.build() ?: emptyList(),
               reservedName?.build()?.let { LazyConvertingList<Bytes, String>(it, StringConverter) } ?: emptyList(),
+              visibility,
               UnknownFieldSet.from(unknownFields)
             )
           }
@@ -2778,6 +2910,10 @@ public class EnumDescriptorProto private constructor(
                   add(LazyReference(StringConverter.readValidatedBytes(reader), StringConverter))
                 }
               }
+          }
+
+          48u -> {
+            visibility = SymbolVisibility.deserialize(reader.readInt32())
           }
 
           else -> {
@@ -4578,9 +4714,10 @@ public class FieldOptions private constructor(
   @GeneratedProperty(6)
   public val jstype: JSType?,
   /**
-   * For Google-internal migration only. Do not use.
+   * DEPRECATED. DO NOT USE! For Google-internal migration only. Do not use.
    */
   @GeneratedProperty(10)
+  @Deprecated("deprecated in proto")
   public val weak: Boolean?,
   /**
    * unverified_lazy does no correctness checks on the byte stream. This should only be used where lazy with verification is prohibitive for performance reasons.
@@ -4785,6 +4922,7 @@ public class FieldOptions private constructor(
 
     public var jstype: JSType? = null
 
+    @Deprecated("deprecated in proto")
     public var weak: Boolean? = null
 
     public var unverifiedLazy: Boolean? = null
@@ -5334,6 +5472,7 @@ public class FieldOptions private constructor(
      */
     @GeneratedProperty(4)
     public val editionRemoved: Edition?,
+    private val _removalError: LazyReference<Bytes, String>?,
     override val unknownFields: UnknownFieldSet = UnknownFieldSet.empty()
   ) : AbstractMessage() {
     @Transient
@@ -5345,6 +5484,13 @@ public class FieldOptions private constructor(
     @GeneratedProperty(3)
     public val deprecationWarning: String?
       get() = _deprecationWarning?.value()
+
+    /**
+     * The removal error text if this feature is used after the edition it was removed in.
+     */
+    @GeneratedProperty(5)
+    public val removalError: String?
+      get() = _removalError?.value()
 
     private fun __computeSerializedSize(): Int {
       var result = 0
@@ -5359,6 +5505,9 @@ public class FieldOptions private constructor(
       }
       if (editionRemoved != null) {
         result += sizeOf(32u) + sizeOf(editionRemoved)
+      }
+      if (_removalError != null) {
+        result += sizeOf(42u) + sizeOf(_removalError.wireValue())
       }
       result += unknownFields.size()
       return result
@@ -5386,6 +5535,9 @@ public class FieldOptions private constructor(
       if (editionRemoved != null) {
         writer.writeTag(32u).write(editionRemoved)
       }
+      if (_removalError != null) {
+        writer.writeTag(42u).write(_removalError.wireValue())
+      }
       writer.writeUnknown(unknownFields)
     }
 
@@ -5395,6 +5547,7 @@ public class FieldOptions private constructor(
         other.editionDeprecated == this.editionDeprecated &&
         other.deprecationWarning == this.deprecationWarning &&
         other.editionRemoved == this.editionRemoved &&
+        other.removalError == this.removalError &&
         other.unknownFields == unknownFields
 
     override fun hashCode(): Int {
@@ -5403,6 +5556,7 @@ public class FieldOptions private constructor(
       result = 31 * result + editionDeprecated.hashCode()
       result = 31 * result + deprecationWarning.hashCode()
       result = 31 * result + editionRemoved.hashCode()
+      result = 31 * result + removalError.hashCode()
       return result
     }
 
@@ -5411,7 +5565,8 @@ public class FieldOptions private constructor(
         "editionIntroduced=$editionIntroduced, " +
         "editionDeprecated=$editionDeprecated, " +
         "deprecationWarning=$deprecationWarning, " +
-        "editionRemoved=$editionRemoved" +
+        "editionRemoved=$editionRemoved, " +
+        "removalError=$removalError" +
         if (unknownFields.isEmpty()) ")" else ", unknownFields=$unknownFields)"
 
     public fun toBuilder(): Builder =
@@ -5436,6 +5591,14 @@ public class FieldOptions private constructor(
 
       public var editionRemoved: Edition? = null
 
+      private var _removalErrorRef: LazyReference<Bytes, String>? = null
+
+      public var removalError: String?
+        get() = _removalErrorRef?.value()
+        set(newValue) {
+          _removalErrorRef = newValue?.let { LazyReference(it, StringConverter) }
+        }
+
       public var unknownFields: UnknownFieldSet = UnknownFieldSet.empty()
 
       public fun build(): FeatureSupport =
@@ -5444,6 +5607,7 @@ public class FieldOptions private constructor(
           editionDeprecated,
           _deprecationWarningRef,
           editionRemoved,
+          _removalErrorRef,
           unknownFields
         )
 
@@ -5455,6 +5619,7 @@ public class FieldOptions private constructor(
             it.editionDeprecated = msg.editionDeprecated
             it._deprecationWarningRef = msg._deprecationWarning
             it.editionRemoved = msg.editionRemoved
+            it._removalErrorRef = msg._removalError
             it.unknownFields = msg.unknownFields
           }
       }
@@ -5467,6 +5632,7 @@ public class FieldOptions private constructor(
         var editionDeprecated: Edition? = null
         var deprecationWarning: Bytes? = null
         var editionRemoved: Edition? = null
+        var removalError: Bytes? = null
         var unknownFields: UnknownFieldSet.Builder? = null
 
         while (true) {
@@ -5477,6 +5643,7 @@ public class FieldOptions private constructor(
                 editionDeprecated,
                 deprecationWarning?.let { LazyReference(it, StringConverter) },
                 editionRemoved,
+                removalError?.let { LazyReference(it, StringConverter) },
                 UnknownFieldSet.from(unknownFields)
               )
             }
@@ -5495,6 +5662,10 @@ public class FieldOptions private constructor(
 
             32u -> {
               editionRemoved = Edition.deserialize(reader.readInt32())
+            }
+
+            42u -> {
+              removalError = StringConverter.readValidatedBytes(reader)
             }
 
             else -> {
@@ -6927,6 +7098,8 @@ public class FeatureSet private constructor(
   public val jsonFormat: JsonFormat?,
   @GeneratedProperty(7)
   public val enforceNamingStyle: EnforceNamingStyle?,
+  @GeneratedProperty(8)
+  public val defaultSymbolVisibility: VisibilityFeature.DefaultSymbolVisibility?,
   override val unknownFields: UnknownFieldSet = UnknownFieldSet.empty()
 ) : AbstractMessage() {
   @Transient
@@ -6954,6 +7127,9 @@ public class FeatureSet private constructor(
     }
     if (enforceNamingStyle != null) {
       result += sizeOf(56u) + sizeOf(enforceNamingStyle)
+    }
+    if (defaultSymbolVisibility != null) {
+      result += sizeOf(64u) + sizeOf(defaultSymbolVisibility)
     }
     result += unknownFields.size()
     return result
@@ -6990,6 +7166,9 @@ public class FeatureSet private constructor(
     if (enforceNamingStyle != null) {
       writer.writeTag(56u).write(enforceNamingStyle)
     }
+    if (defaultSymbolVisibility != null) {
+      writer.writeTag(64u).write(defaultSymbolVisibility)
+    }
     writer.writeUnknown(unknownFields)
   }
 
@@ -7002,6 +7181,7 @@ public class FeatureSet private constructor(
       other.messageEncoding == this.messageEncoding &&
       other.jsonFormat == this.jsonFormat &&
       other.enforceNamingStyle == this.enforceNamingStyle &&
+      other.defaultSymbolVisibility == this.defaultSymbolVisibility &&
       other.unknownFields == unknownFields
 
   override fun hashCode(): Int {
@@ -7013,6 +7193,7 @@ public class FeatureSet private constructor(
     result = 31 * result + messageEncoding.hashCode()
     result = 31 * result + jsonFormat.hashCode()
     result = 31 * result + enforceNamingStyle.hashCode()
+    result = 31 * result + defaultSymbolVisibility.hashCode()
     return result
   }
 
@@ -7024,7 +7205,8 @@ public class FeatureSet private constructor(
       "utf8Validation=$utf8Validation, " +
       "messageEncoding=$messageEncoding, " +
       "jsonFormat=$jsonFormat, " +
-      "enforceNamingStyle=$enforceNamingStyle" +
+      "enforceNamingStyle=$enforceNamingStyle, " +
+      "defaultSymbolVisibility=$defaultSymbolVisibility" +
       if (unknownFields.isEmpty()) ")" else ", unknownFields=$unknownFields)"
 
   public fun toBuilder(): Builder =
@@ -7049,6 +7231,8 @@ public class FeatureSet private constructor(
 
     public var enforceNamingStyle: EnforceNamingStyle? = null
 
+    public var defaultSymbolVisibility: VisibilityFeature.DefaultSymbolVisibility? = null
+
     public var unknownFields: UnknownFieldSet = UnknownFieldSet.empty()
 
     public fun build(): FeatureSet =
@@ -7060,6 +7244,7 @@ public class FeatureSet private constructor(
         messageEncoding,
         jsonFormat,
         enforceNamingStyle,
+        defaultSymbolVisibility,
         unknownFields
       )
 
@@ -7074,6 +7259,7 @@ public class FeatureSet private constructor(
           it.messageEncoding = msg.messageEncoding
           it.jsonFormat = msg.jsonFormat
           it.enforceNamingStyle = msg.enforceNamingStyle
+          it.defaultSymbolVisibility = msg.defaultSymbolVisibility
           it.unknownFields = msg.unknownFields
         }
     }
@@ -7089,6 +7275,7 @@ public class FeatureSet private constructor(
       var messageEncoding: MessageEncoding? = null
       var jsonFormat: JsonFormat? = null
       var enforceNamingStyle: EnforceNamingStyle? = null
+      var defaultSymbolVisibility: VisibilityFeature.DefaultSymbolVisibility? = null
       var unknownFields: UnknownFieldSet.Builder? = null
 
       while (true) {
@@ -7102,6 +7289,7 @@ public class FeatureSet private constructor(
               messageEncoding,
               jsonFormat,
               enforceNamingStyle,
+              defaultSymbolVisibility,
               UnknownFieldSet.from(unknownFields)
             )
           }
@@ -7132,6 +7320,10 @@ public class FeatureSet private constructor(
 
           56u -> {
             enforceNamingStyle = EnforceNamingStyle.deserialize(reader.readInt32())
+          }
+
+          64u -> {
+            defaultSymbolVisibility = VisibilityFeature.DefaultSymbolVisibility.deserialize(reader.readInt32())
           }
 
           else -> {
@@ -7346,6 +7538,7 @@ public class FeatureSet private constructor(
       ENFORCE_NAMING_STYLE_UNKNOWN,
       STYLE2024,
       STYLE_LEGACY,
+      STYLE2026,
       UNRECOGNIZED
     }
 
@@ -7358,13 +7551,153 @@ public class FeatureSet private constructor(
       public val STYLE_LEGACY: EnforceNamingStyle =
         EnforceNamingStyle(2, "STYLE_LEGACY", Kind.STYLE_LEGACY)
 
+      public val STYLE2026: EnforceNamingStyle = EnforceNamingStyle(3, "STYLE2026", Kind.STYLE2026)
+
       public fun deserialize(`value`: Int): EnforceNamingStyle =
         when (value) {
           0 -> ENFORCE_NAMING_STYLE_UNKNOWN
           1 -> STYLE2024
           2 -> STYLE_LEGACY
+          3 -> STYLE2026
           else -> EnforceNamingStyle(value, "UNRECOGNIZED", Kind.UNRECOGNIZED)
         }
+    }
+  }
+
+  @GeneratedMessage("google.protobuf.FeatureSet.VisibilityFeature")
+  public class VisibilityFeature private constructor(
+    override val unknownFields: UnknownFieldSet = UnknownFieldSet.empty()
+  ) : AbstractMessage() {
+    @Transient
+    private var __serializedSize: Int = -1
+
+    private fun __computeSerializedSize(): Int =
+      unknownFields.size()
+
+    override fun serializedSize(): Int {
+      var size = __serializedSize
+      if (size == -1) {
+        size = __computeSerializedSize()
+        __serializedSize = size
+      }
+      return size
+    }
+
+    override fun serialize(writer: Writer) {
+      writer.writeUnknown(unknownFields)
+    }
+
+    override fun equals(other: Any?): Boolean =
+      other is VisibilityFeature && other.unknownFields == unknownFields
+
+    override fun hashCode(): Int =
+      unknownFields.hashCode()
+
+    override fun toString(): String =
+      "VisibilityFeature(${if (unknownFields.isEmpty()) ")" else "unknownFields=$unknownFields)"}"
+
+    public fun toBuilder(): Builder =
+      Builder.from(this)
+
+    public fun copy(builder: Builder.() -> Unit): VisibilityFeature =
+      toBuilder().apply { builder() }.build()
+
+    @BuilderDsl
+    public class Builder : BuilderScope {
+      public var unknownFields: UnknownFieldSet = UnknownFieldSet.empty()
+
+      public fun build(): VisibilityFeature =
+        VisibilityFeature(unknownFields)
+
+      public companion object Factory {
+        @OnlyForUseByGeneratedProtoCode
+        internal fun from(msg: VisibilityFeature): Builder =
+          Builder().also {
+            it.unknownFields = msg.unknownFields
+          }
+      }
+    }
+
+    public companion object Deserializer : AbstractDeserializer<VisibilityFeature>() {
+      @JvmStatic
+      override fun deserialize(reader: Reader): VisibilityFeature {
+        var unknownFields: UnknownFieldSet.Builder? = null
+
+        while (true) {
+          when (reader.readTag()) {
+            0u -> {
+              return VisibilityFeature(
+                UnknownFieldSet.from(unknownFields)
+              )
+            }
+
+            else -> {
+              unknownFields =
+                (unknownFields ?: UnknownFieldSet.Builder()).also {
+                  it.add(reader.readUnknown())
+                }
+            }
+          }
+        }
+      }
+
+      @JvmStatic
+      public operator fun invoke(dsl: Builder.() -> Unit): VisibilityFeature =
+        Builder().apply(dsl).build()
+    }
+
+    public class DefaultSymbolVisibility private constructor(
+      override val `value`: Int,
+      override val name: String,
+      public val kind: Kind
+    ) : Enum() {
+      public enum class Kind {
+        DEFAULT_SYMBOL_VISIBILITY_UNKNOWN,
+        EXPORT_ALL,
+        EXPORT_TOP_LEVEL,
+        LOCAL_ALL,
+        STRICT,
+        UNRECOGNIZED
+      }
+
+      public companion object {
+        public val DEFAULT_SYMBOL_VISIBILITY_UNKNOWN: DefaultSymbolVisibility =
+          DefaultSymbolVisibility(0, "DEFAULT_SYMBOL_VISIBILITY_UNKNOWN", Kind.DEFAULT_SYMBOL_VISIBILITY_UNKNOWN)
+
+        /**
+         * Default pre-EDITION_2024, all UNSET visibility are export.
+         */
+        public val EXPORT_ALL: DefaultSymbolVisibility =
+          DefaultSymbolVisibility(1, "EXPORT_ALL", Kind.EXPORT_ALL)
+
+        /**
+         * All top-level symbols default to export, nested default to local.
+         */
+        public val EXPORT_TOP_LEVEL: DefaultSymbolVisibility =
+          DefaultSymbolVisibility(2, "EXPORT_TOP_LEVEL", Kind.EXPORT_TOP_LEVEL)
+
+        /**
+         * All symbols default to local.
+         */
+        public val LOCAL_ALL: DefaultSymbolVisibility =
+          DefaultSymbolVisibility(3, "LOCAL_ALL", Kind.LOCAL_ALL)
+
+        /**
+         * All symbols local by default. Nested types cannot be exported. With special case caveat for message { enum {} reserved 1 to max; } This is the recommended setting for new protos.
+         */
+        public val STRICT: DefaultSymbolVisibility =
+          DefaultSymbolVisibility(4, "STRICT", Kind.STRICT)
+
+        public fun deserialize(`value`: Int): DefaultSymbolVisibility =
+          when (value) {
+            0 -> DEFAULT_SYMBOL_VISIBILITY_UNKNOWN
+            1 -> EXPORT_ALL
+            2 -> EXPORT_TOP_LEVEL
+            3 -> LOCAL_ALL
+            4 -> STRICT
+            else -> DefaultSymbolVisibility(value, "UNRECOGNIZED", Kind.UNRECOGNIZED)
+          }
+      }
     }
   }
 }
