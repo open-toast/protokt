@@ -1,5 +1,5 @@
 /*
- * Copyright (c) 2023 Toast, Inc.
+ * Copyright (c) 2026 Toast, Inc.
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
  * you may not use this file except in compliance with the License.
@@ -13,13 +13,12 @@
  * limitations under the License.
  */
 
-spotless {
-    kotlin {
-        targetExclude(
-            "protokt-extensions/src/jvmMain/kotlin/com/toasttab/protokt/ext/inet_socket_address.kt",
-            "protokt-extensions/src/jvmMain/kotlin/com/toasttab/protokt/ext/protokt.kt",
-            "protokt-extensions-lite/src/jvmMain/kotlin/com/toasttab/protokt/ext/inet_socket_address.kt",
-            "protokt-extensions-lite/src/jvmMain/kotlin/com/toasttab/protokt/ext/protokt.kt"
-        )
-    }
-}
+package protokt.v1.codegen.generate
+
+import io.grpc.kotlin.generator.protoc.ProtoMethodName
+
+internal val ProtoMethodName.decapitalized
+    get() = toMemberSimpleName().name.decapitalize()
+
+internal fun String.decapitalize() =
+    replaceFirstChar { it.lowercaseChar() }

@@ -1,5 +1,5 @@
 /*
- * Copyright (c) 2023 Toast, Inc.
+ * Copyright (c) 2026 Toast, Inc.
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
  * you may not use this file except in compliance with the License.
@@ -13,26 +13,24 @@
  * limitations under the License.
  */
 
-plugins {
-    id("protokt.jvm-conventions")
+syntax = "proto2";
+
+package protokt.v1.testing;
+
+option java_package = "com.toasttab.protokt.v1.testing";
+
+message PackedExtensionContainer {
+  extensions 100 to max;
 }
 
-val grpcKotlinGenerator = configurations.create("grpcKotlinGenerator")
-
-dependencies {
-    grpcKotlinGenerator(libs.grpc.kotlin.gen) {
-        artifact {
-            name = "protoc-gen-grpc-kotlin"
-            classifier = "jdk8"
-            type = "jar"
-            extension = "jar"
-        }
-    }
+enum PackedExtensionEnum {
+  ZERO = 0;
+  ONE = 1;
+  TWO = 2;
 }
 
-tasks.withType<Jar> {
-    from(
-        zipTree(grpcKotlinGenerator.singleFile)
-            .matching { include("**/io/grpc/kotlin/**") }
-    )
+extend PackedExtensionContainer {
+  repeated int32 packed_int32_extension = 100 [packed = true];
+  repeated PackedExtensionEnum packed_enum_extension = 101 [packed = true];
+  repeated fixed32 unpacked_fixed32_extension = 102 [packed = false];
 }
