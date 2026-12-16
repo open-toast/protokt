@@ -511,11 +511,12 @@ protokt {
 }
 ```
 
-| Value | Effect |
-|---|---|
-| `generate` (default) | Embeds descriptors. |
-| `external` | Embeds none; gRPC services reference the descriptors a dependency generated for the same files. |
-| `none` | Embeds none. |
+`descriptors` takes one of three values:
+
+- `generate` (the default): embeds descriptors in the generated code.
+- `external`: embeds none; generated gRPC services reference the descriptors that a dependency generated for the same
+  protobuf files. See [gRPC](#grpc).
+- `none`: embeds none.
 
 #### Interop with `protobuf-java`
 
