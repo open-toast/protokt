@@ -47,7 +47,8 @@ abstract class DownloadWellKnownProtos : DefaultTask() {
 
     @TaskAction
     fun download() {
-        val baseUrl = "https://raw.githubusercontent.com/protocolbuffers/protobuf/v${protobufVersion.get()}/src"
+        val releaseTag = "v" + protobufVersion.get().substringAfter(".")
+        val baseUrl = "https://raw.githubusercontent.com/protocolbuffers/protobuf/$releaseTag/src"
         listOf(
             "google/protobuf/descriptor.proto",
             "google/protobuf/compiler/plugin.proto"
