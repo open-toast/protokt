@@ -13,7 +13,7 @@
  * limitations under the License.
  */
 
-package protokt.v1.testing
+package protokt.v1.testing.large
 
 import com.google.common.truth.Truth.assertThat
 import org.junit.jupiter.api.Test
@@ -80,5 +80,52 @@ class LargeMessageTest {
 
         assertThat(LargeStrings.deserialize(message.serialize())).isEqualTo(message)
         assertThat(LargeStrings { }.field250).isEmpty()
+    }
+
+    @Test
+    fun `message with 1500 string fields round trips`() {
+        val message =
+            VeryLargeStrings {
+                field1 = "first"
+                field750 = "middle"
+                field1500 = "last"
+            }
+
+        val deserialized = VeryLargeStrings.deserialize(message.serialize())
+
+        assertThat(deserialized).isEqualTo(message)
+        assertThat(deserialized.hashCode()).isEqualTo(message.hashCode())
+        assertThat(deserialized.field750).isEqualTo("middle")
+        assertThat(deserialized.field1500).isEqualTo("last")
+        assertThat(deserialized.toString()).contains("field1500=last")
+    }
+
+    @Test
+    fun `message with 1000 mixed fields and a oneof round trips`() {
+        val message =
+            VeryLargeMixed {
+                field1 = "first"
+                field9 = listOf("a", "b")
+                field11 = mapOf("k" to 1)
+                field984 = LargeNested { value = 984 }
+                field1000 = LargeNested { value = 1000 }
+                choice = VeryLargeMixed.Choice.ChoiceB(5)
+            }
+
+        val deserialized = VeryLargeMixed.deserialize(message.serialize())
+
+        assertThat(deserialized).isEqualTo(message)
+        assertThat(deserialized.field9).containsExactly("a", "b").inOrder()
+        assertThat(deserialized.field1000).isEqualTo(LargeNested { value = 1000 })
+        assertThat(deserialized.choice).isEqualTo(VeryLargeMixed.Choice.ChoiceB(5))
+    }
+
+    @Test
+    fun `large message preserves unknown fields`() {
+        val withExtra = VeryLargeStrings { field1500 = "last" }
+        val asSmaller = LargeStrings.deserialize(withExtra.serialize())
+
+        assertThat(asSmaller.unknownFields.isEmpty()).isFalse()
+        assertThat(VeryLargeStrings.deserialize(asSmaller.serialize())).isEqualTo(withExtra)
     }
 }
