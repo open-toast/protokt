@@ -90,7 +90,7 @@ private fun codecFor(ext: ProtoExtension): CodeBlock =
             CodeBlock.of("%T.message(%T)", ExtensionCodecs::class, ext.valueClassName!!)
 
         FieldType.Enum ->
-            CodeBlock.of("%T.enum(%T)", ExtensionCodecs::class, ext.valueClassName!!)
+            CodeBlock.of("%T.enum(%T::deserialize)", ExtensionCodecs::class, ext.valueClassName!!)
 
         FieldType.Bool -> CodeBlock.of("%T.bool", ExtensionCodecs::class)
 

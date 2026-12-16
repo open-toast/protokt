@@ -330,16 +330,15 @@ public final class protokt/v1/google/api/BackendRule$Deserializer : protokt/v1/A
 }
 
 public final class protokt/v1/google/api/BackendRule$PathTranslation : protokt/v1/Enum {
-	public static final field Deserializer Lprotokt/v1/google/api/BackendRule$PathTranslation$Deserializer;
+	public static final field Companion Lprotokt/v1/google/api/BackendRule$PathTranslation$Companion;
 	public synthetic fun <init> (ILjava/lang/String;Lprotokt/v1/google/api/BackendRule$PathTranslation$Kind;Lkotlin/jvm/internal/DefaultConstructorMarker;)V
 	public final fun getKind ()Lprotokt/v1/google/api/BackendRule$PathTranslation$Kind;
 	public fun getName ()Ljava/lang/String;
 	public fun getValue ()I
 }
 
-public final class protokt/v1/google/api/BackendRule$PathTranslation$Deserializer : protokt/v1/EnumDeserializer {
-	public synthetic fun deserialize (I)Lprotokt/v1/Enum;
-	public fun deserialize (I)Lprotokt/v1/google/api/BackendRule$PathTranslation;
+public final class protokt/v1/google/api/BackendRule$PathTranslation$Companion {
+	public final fun deserialize (I)Lprotokt/v1/google/api/BackendRule$PathTranslation;
 	public final fun getAPPEND_PATH_TO_ADDRESS ()Lprotokt/v1/google/api/BackendRule$PathTranslation;
 	public final fun getCONSTANT_ADDRESS ()Lprotokt/v1/google/api/BackendRule$PathTranslation;
 	public final fun getPATH_TRANSLATION_UNSPECIFIED ()Lprotokt/v1/google/api/BackendRule$PathTranslation;
@@ -564,16 +563,15 @@ public final class protokt/v1/google/api/Billing$Deserializer : protokt/v1/Abstr
 }
 
 public final class protokt/v1/google/api/ChangeType : protokt/v1/Enum {
-	public static final field Deserializer Lprotokt/v1/google/api/ChangeType$Deserializer;
+	public static final field Companion Lprotokt/v1/google/api/ChangeType$Companion;
 	public synthetic fun <init> (ILjava/lang/String;Lprotokt/v1/google/api/ChangeType$Kind;Lkotlin/jvm/internal/DefaultConstructorMarker;)V
 	public final fun getKind ()Lprotokt/v1/google/api/ChangeType$Kind;
 	public fun getName ()Ljava/lang/String;
 	public fun getValue ()I
 }
 
-public final class protokt/v1/google/api/ChangeType$Deserializer : protokt/v1/EnumDeserializer {
-	public synthetic fun deserialize (I)Lprotokt/v1/Enum;
-	public fun deserialize (I)Lprotokt/v1/google/api/ChangeType;
+public final class protokt/v1/google/api/ChangeType$Companion {
+	public final fun deserialize (I)Lprotokt/v1/google/api/ChangeType;
 	public final fun getADDED ()Lprotokt/v1/google/api/ChangeType;
 	public final fun getCHANGE_TYPE_UNSPECIFIED ()Lprotokt/v1/google/api/ChangeType;
 	public final fun getMODIFIED ()Lprotokt/v1/google/api/ChangeType;
@@ -599,16 +597,15 @@ public final class protokt/v1/google/api/ClientKt {
 }
 
 public final class protokt/v1/google/api/ClientLibraryDestination : protokt/v1/Enum {
-	public static final field Deserializer Lprotokt/v1/google/api/ClientLibraryDestination$Deserializer;
+	public static final field Companion Lprotokt/v1/google/api/ClientLibraryDestination$Companion;
 	public synthetic fun <init> (ILjava/lang/String;Lprotokt/v1/google/api/ClientLibraryDestination$Kind;Lkotlin/jvm/internal/DefaultConstructorMarker;)V
 	public final fun getKind ()Lprotokt/v1/google/api/ClientLibraryDestination$Kind;
 	public fun getName ()Ljava/lang/String;
 	public fun getValue ()I
 }
 
-public final class protokt/v1/google/api/ClientLibraryDestination$Deserializer : protokt/v1/EnumDeserializer {
-	public synthetic fun deserialize (I)Lprotokt/v1/Enum;
-	public fun deserialize (I)Lprotokt/v1/google/api/ClientLibraryDestination;
+public final class protokt/v1/google/api/ClientLibraryDestination$Companion {
+	public final fun deserialize (I)Lprotokt/v1/google/api/ClientLibraryDestination;
 	public final fun getCLIENT_LIBRARY_DESTINATION_UNSPECIFIED ()Lprotokt/v1/google/api/ClientLibraryDestination;
 	public final fun getGITHUB ()Lprotokt/v1/google/api/ClientLibraryDestination;
 	public final fun getPACKAGE_MANAGER ()Lprotokt/v1/google/api/ClientLibraryDestination;
@@ -625,16 +622,15 @@ public final class protokt/v1/google/api/ClientLibraryDestination$Kind : java/la
 }
 
 public final class protokt/v1/google/api/ClientLibraryOrganization : protokt/v1/Enum {
-	public static final field Deserializer Lprotokt/v1/google/api/ClientLibraryOrganization$Deserializer;
+	public static final field Companion Lprotokt/v1/google/api/ClientLibraryOrganization$Companion;
 	public synthetic fun <init> (ILjava/lang/String;Lprotokt/v1/google/api/ClientLibraryOrganization$Kind;Lkotlin/jvm/internal/DefaultConstructorMarker;)V
 	public final fun getKind ()Lprotokt/v1/google/api/ClientLibraryOrganization$Kind;
 	public fun getName ()Ljava/lang/String;
 	public fun getValue ()I
 }
 
-public final class protokt/v1/google/api/ClientLibraryOrganization$Deserializer : protokt/v1/EnumDeserializer {
-	public synthetic fun deserialize (I)Lprotokt/v1/Enum;
-	public fun deserialize (I)Lprotokt/v1/google/api/ClientLibraryOrganization;
+public final class protokt/v1/google/api/ClientLibraryOrganization$Companion {
+	public final fun deserialize (I)Lprotokt/v1/google/api/ClientLibraryOrganization;
 	public final fun getADS ()Lprotokt/v1/google/api/ClientLibraryOrganization;
 	public final fun getCLIENT_LIBRARY_ORGANIZATION_UNSPECIFIED ()Lprotokt/v1/google/api/ClientLibraryOrganization;
 	public final fun getCLOUD ()Lprotokt/v1/google/api/ClientLibraryOrganization;
@@ -1512,16 +1508,15 @@ public final class protokt/v1/google/api/Endpoint$Deserializer : protokt/v1/Abst
 }
 
 public final class protokt/v1/google/api/ErrorReason : protokt/v1/Enum {
-	public static final field Deserializer Lprotokt/v1/google/api/ErrorReason$Deserializer;
+	public static final field Companion Lprotokt/v1/google/api/ErrorReason$Companion;
 	public synthetic fun <init> (ILjava/lang/String;Lprotokt/v1/google/api/ErrorReason$Kind;Lkotlin/jvm/internal/DefaultConstructorMarker;)V
 	public final fun getKind ()Lprotokt/v1/google/api/ErrorReason$Kind;
 	public fun getName ()Ljava/lang/String;
 	public fun getValue ()I
 }
 
-public final class protokt/v1/google/api/ErrorReason$Deserializer : protokt/v1/EnumDeserializer {
-	public synthetic fun deserialize (I)Lprotokt/v1/Enum;
-	public fun deserialize (I)Lprotokt/v1/google/api/ErrorReason;
+public final class protokt/v1/google/api/ErrorReason$Companion {
+	public final fun deserialize (I)Lprotokt/v1/google/api/ErrorReason;
 	public final fun getACCESS_TOKEN_EXPIRED ()Lprotokt/v1/google/api/ErrorReason;
 	public final fun getACCESS_TOKEN_SCOPE_INSUFFICIENT ()Lprotokt/v1/google/api/ErrorReason;
 	public final fun getACCESS_TOKEN_TYPE_UNSUPPORTED ()Lprotokt/v1/google/api/ErrorReason;
@@ -1620,16 +1615,15 @@ public final class protokt/v1/google/api/ErrorReason$Kind : java/lang/Enum {
 }
 
 public final class protokt/v1/google/api/FieldBehavior : protokt/v1/Enum {
-	public static final field Deserializer Lprotokt/v1/google/api/FieldBehavior$Deserializer;
+	public static final field Companion Lprotokt/v1/google/api/FieldBehavior$Companion;
 	public synthetic fun <init> (ILjava/lang/String;Lprotokt/v1/google/api/FieldBehavior$Kind;Lkotlin/jvm/internal/DefaultConstructorMarker;)V
 	public final fun getKind ()Lprotokt/v1/google/api/FieldBehavior$Kind;
 	public fun getName ()Ljava/lang/String;
 	public fun getValue ()I
 }
 
-public final class protokt/v1/google/api/FieldBehavior$Deserializer : protokt/v1/EnumDeserializer {
-	public synthetic fun deserialize (I)Lprotokt/v1/Enum;
-	public fun deserialize (I)Lprotokt/v1/google/api/FieldBehavior;
+public final class protokt/v1/google/api/FieldBehavior$Companion {
+	public final fun deserialize (I)Lprotokt/v1/google/api/FieldBehavior;
 	public final fun getFIELD_BEHAVIOR_UNSPECIFIED ()Lprotokt/v1/google/api/FieldBehavior;
 	public final fun getIDENTIFIER ()Lprotokt/v1/google/api/FieldBehavior;
 	public final fun getIMMUTABLE ()Lprotokt/v1/google/api/FieldBehavior;
@@ -1696,16 +1690,15 @@ public final class protokt/v1/google/api/FieldInfo$Deserializer : protokt/v1/Abs
 }
 
 public final class protokt/v1/google/api/FieldInfo$Format : protokt/v1/Enum {
-	public static final field Deserializer Lprotokt/v1/google/api/FieldInfo$Format$Deserializer;
+	public static final field Companion Lprotokt/v1/google/api/FieldInfo$Format$Companion;
 	public synthetic fun <init> (ILjava/lang/String;Lprotokt/v1/google/api/FieldInfo$Format$Kind;Lkotlin/jvm/internal/DefaultConstructorMarker;)V
 	public final fun getKind ()Lprotokt/v1/google/api/FieldInfo$Format$Kind;
 	public fun getName ()Ljava/lang/String;
 	public fun getValue ()I
 }
 
-public final class protokt/v1/google/api/FieldInfo$Format$Deserializer : protokt/v1/EnumDeserializer {
-	public synthetic fun deserialize (I)Lprotokt/v1/Enum;
-	public fun deserialize (I)Lprotokt/v1/google/api/FieldInfo$Format;
+public final class protokt/v1/google/api/FieldInfo$Format$Companion {
+	public final fun deserialize (I)Lprotokt/v1/google/api/FieldInfo$Format;
 	public final fun getFORMAT_UNSPECIFIED ()Lprotokt/v1/google/api/FieldInfo$Format;
 	public final fun getIPV4 ()Lprotokt/v1/google/api/FieldInfo$Format;
 	public final fun getIPV4_OR_IPV6 ()Lprotokt/v1/google/api/FieldInfo$Format;
@@ -1775,16 +1768,15 @@ public final class protokt/v1/google/api/Field_infoKt {
 }
 
 public final class protokt/v1/google/api/FlowControlLimitExceededBehaviorProto : protokt/v1/Enum {
-	public static final field Deserializer Lprotokt/v1/google/api/FlowControlLimitExceededBehaviorProto$Deserializer;
+	public static final field Companion Lprotokt/v1/google/api/FlowControlLimitExceededBehaviorProto$Companion;
 	public synthetic fun <init> (ILjava/lang/String;Lprotokt/v1/google/api/FlowControlLimitExceededBehaviorProto$Kind;Lkotlin/jvm/internal/DefaultConstructorMarker;)V
 	public final fun getKind ()Lprotokt/v1/google/api/FlowControlLimitExceededBehaviorProto$Kind;
 	public fun getName ()Ljava/lang/String;
 	public fun getValue ()I
 }
 
-public final class protokt/v1/google/api/FlowControlLimitExceededBehaviorProto$Deserializer : protokt/v1/EnumDeserializer {
-	public synthetic fun deserialize (I)Lprotokt/v1/Enum;
-	public fun deserialize (I)Lprotokt/v1/google/api/FlowControlLimitExceededBehaviorProto;
+public final class protokt/v1/google/api/FlowControlLimitExceededBehaviorProto$Companion {
+	public final fun deserialize (I)Lprotokt/v1/google/api/FlowControlLimitExceededBehaviorProto;
 	public final fun getBLOCK ()Lprotokt/v1/google/api/FlowControlLimitExceededBehaviorProto;
 	public final fun getIGNORE ()Lprotokt/v1/google/api/FlowControlLimitExceededBehaviorProto;
 	public final fun getTHROW_EXCEPTION ()Lprotokt/v1/google/api/FlowControlLimitExceededBehaviorProto;
@@ -2192,16 +2184,15 @@ public final class protokt/v1/google/api/LabelDescriptor$Deserializer : protokt/
 }
 
 public final class protokt/v1/google/api/LabelDescriptor$ValueType : protokt/v1/Enum {
-	public static final field Deserializer Lprotokt/v1/google/api/LabelDescriptor$ValueType$Deserializer;
+	public static final field Companion Lprotokt/v1/google/api/LabelDescriptor$ValueType$Companion;
 	public synthetic fun <init> (ILjava/lang/String;Lprotokt/v1/google/api/LabelDescriptor$ValueType$Kind;Lkotlin/jvm/internal/DefaultConstructorMarker;)V
 	public final fun getKind ()Lprotokt/v1/google/api/LabelDescriptor$ValueType$Kind;
 	public fun getName ()Ljava/lang/String;
 	public fun getValue ()I
 }
 
-public final class protokt/v1/google/api/LabelDescriptor$ValueType$Deserializer : protokt/v1/EnumDeserializer {
-	public synthetic fun deserialize (I)Lprotokt/v1/Enum;
-	public fun deserialize (I)Lprotokt/v1/google/api/LabelDescriptor$ValueType;
+public final class protokt/v1/google/api/LabelDescriptor$ValueType$Companion {
+	public final fun deserialize (I)Lprotokt/v1/google/api/LabelDescriptor$ValueType;
 	public final fun getBOOL ()Lprotokt/v1/google/api/LabelDescriptor$ValueType;
 	public final fun getINT64 ()Lprotokt/v1/google/api/LabelDescriptor$ValueType;
 	public final fun getSTRING ()Lprotokt/v1/google/api/LabelDescriptor$ValueType;
@@ -2218,16 +2209,15 @@ public final class protokt/v1/google/api/LabelDescriptor$ValueType$Kind : java/l
 }
 
 public final class protokt/v1/google/api/LaunchStage : protokt/v1/Enum {
-	public static final field Deserializer Lprotokt/v1/google/api/LaunchStage$Deserializer;
+	public static final field Companion Lprotokt/v1/google/api/LaunchStage$Companion;
 	public synthetic fun <init> (ILjava/lang/String;Lprotokt/v1/google/api/LaunchStage$Kind;Lkotlin/jvm/internal/DefaultConstructorMarker;)V
 	public final fun getKind ()Lprotokt/v1/google/api/LaunchStage$Kind;
 	public fun getName ()Ljava/lang/String;
 	public fun getValue ()I
 }
 
-public final class protokt/v1/google/api/LaunchStage$Deserializer : protokt/v1/EnumDeserializer {
-	public synthetic fun deserialize (I)Lprotokt/v1/Enum;
-	public fun deserialize (I)Lprotokt/v1/google/api/LaunchStage;
+public final class protokt/v1/google/api/LaunchStage$Companion {
+	public final fun deserialize (I)Lprotokt/v1/google/api/LaunchStage;
 	public final fun getALPHA ()Lprotokt/v1/google/api/LaunchStage;
 	public final fun getBETA ()Lprotokt/v1/google/api/LaunchStage;
 	public final fun getDEPRECATED ()Lprotokt/v1/google/api/LaunchStage;
@@ -2647,16 +2637,15 @@ public final class protokt/v1/google/api/MetricDescriptor$MetricDescriptorMetada
 }
 
 public final class protokt/v1/google/api/MetricDescriptor$MetricDescriptorMetadata$TimeSeriesResourceHierarchyLevel : protokt/v1/Enum {
-	public static final field Deserializer Lprotokt/v1/google/api/MetricDescriptor$MetricDescriptorMetadata$TimeSeriesResourceHierarchyLevel$Deserializer;
+	public static final field Companion Lprotokt/v1/google/api/MetricDescriptor$MetricDescriptorMetadata$TimeSeriesResourceHierarchyLevel$Companion;
 	public synthetic fun <init> (ILjava/lang/String;Lprotokt/v1/google/api/MetricDescriptor$MetricDescriptorMetadata$TimeSeriesResourceHierarchyLevel$Kind;Lkotlin/jvm/internal/DefaultConstructorMarker;)V
 	public final fun getKind ()Lprotokt/v1/google/api/MetricDescriptor$MetricDescriptorMetadata$TimeSeriesResourceHierarchyLevel$Kind;
 	public fun getName ()Ljava/lang/String;
 	public fun getValue ()I
 }
 
-public final class protokt/v1/google/api/MetricDescriptor$MetricDescriptorMetadata$TimeSeriesResourceHierarchyLevel$Deserializer : protokt/v1/EnumDeserializer {
-	public synthetic fun deserialize (I)Lprotokt/v1/Enum;
-	public fun deserialize (I)Lprotokt/v1/google/api/MetricDescriptor$MetricDescriptorMetadata$TimeSeriesResourceHierarchyLevel;
+public final class protokt/v1/google/api/MetricDescriptor$MetricDescriptorMetadata$TimeSeriesResourceHierarchyLevel$Companion {
+	public final fun deserialize (I)Lprotokt/v1/google/api/MetricDescriptor$MetricDescriptorMetadata$TimeSeriesResourceHierarchyLevel;
 	public final fun getFOLDER ()Lprotokt/v1/google/api/MetricDescriptor$MetricDescriptorMetadata$TimeSeriesResourceHierarchyLevel;
 	public final fun getORGANIZATION ()Lprotokt/v1/google/api/MetricDescriptor$MetricDescriptorMetadata$TimeSeriesResourceHierarchyLevel;
 	public final fun getPROJECT ()Lprotokt/v1/google/api/MetricDescriptor$MetricDescriptorMetadata$TimeSeriesResourceHierarchyLevel;
@@ -2675,16 +2664,15 @@ public final class protokt/v1/google/api/MetricDescriptor$MetricDescriptorMetada
 }
 
 public final class protokt/v1/google/api/MetricDescriptor$MetricKind : protokt/v1/Enum {
-	public static final field Deserializer Lprotokt/v1/google/api/MetricDescriptor$MetricKind$Deserializer;
+	public static final field Companion Lprotokt/v1/google/api/MetricDescriptor$MetricKind$Companion;
 	public synthetic fun <init> (ILjava/lang/String;Lprotokt/v1/google/api/MetricDescriptor$MetricKind$Kind;Lkotlin/jvm/internal/DefaultConstructorMarker;)V
 	public final fun getKind ()Lprotokt/v1/google/api/MetricDescriptor$MetricKind$Kind;
 	public fun getName ()Ljava/lang/String;
 	public fun getValue ()I
 }
 
-public final class protokt/v1/google/api/MetricDescriptor$MetricKind$Deserializer : protokt/v1/EnumDeserializer {
-	public synthetic fun deserialize (I)Lprotokt/v1/Enum;
-	public fun deserialize (I)Lprotokt/v1/google/api/MetricDescriptor$MetricKind;
+public final class protokt/v1/google/api/MetricDescriptor$MetricKind$Companion {
+	public final fun deserialize (I)Lprotokt/v1/google/api/MetricDescriptor$MetricKind;
 	public final fun getCUMULATIVE ()Lprotokt/v1/google/api/MetricDescriptor$MetricKind;
 	public final fun getDELTA ()Lprotokt/v1/google/api/MetricDescriptor$MetricKind;
 	public final fun getGAUGE ()Lprotokt/v1/google/api/MetricDescriptor$MetricKind;
@@ -2703,16 +2691,15 @@ public final class protokt/v1/google/api/MetricDescriptor$MetricKind$Kind : java
 }
 
 public final class protokt/v1/google/api/MetricDescriptor$ValueType : protokt/v1/Enum {
-	public static final field Deserializer Lprotokt/v1/google/api/MetricDescriptor$ValueType$Deserializer;
+	public static final field Companion Lprotokt/v1/google/api/MetricDescriptor$ValueType$Companion;
 	public synthetic fun <init> (ILjava/lang/String;Lprotokt/v1/google/api/MetricDescriptor$ValueType$Kind;Lkotlin/jvm/internal/DefaultConstructorMarker;)V
 	public final fun getKind ()Lprotokt/v1/google/api/MetricDescriptor$ValueType$Kind;
 	public fun getName ()Ljava/lang/String;
 	public fun getValue ()I
 }
 
-public final class protokt/v1/google/api/MetricDescriptor$ValueType$Deserializer : protokt/v1/EnumDeserializer {
-	public synthetic fun deserialize (I)Lprotokt/v1/Enum;
-	public fun deserialize (I)Lprotokt/v1/google/api/MetricDescriptor$ValueType;
+public final class protokt/v1/google/api/MetricDescriptor$ValueType$Companion {
+	public final fun deserialize (I)Lprotokt/v1/google/api/MetricDescriptor$ValueType;
 	public final fun getBOOL ()Lprotokt/v1/google/api/MetricDescriptor$ValueType;
 	public final fun getDISTRIBUTION ()Lprotokt/v1/google/api/MetricDescriptor$ValueType;
 	public final fun getDOUBLE ()Lprotokt/v1/google/api/MetricDescriptor$ValueType;
@@ -3207,16 +3194,15 @@ public final class protokt/v1/google/api/Property$Deserializer : protokt/v1/Abst
 }
 
 public final class protokt/v1/google/api/Property$PropertyType : protokt/v1/Enum {
-	public static final field Deserializer Lprotokt/v1/google/api/Property$PropertyType$Deserializer;
+	public static final field Companion Lprotokt/v1/google/api/Property$PropertyType$Companion;
 	public synthetic fun <init> (ILjava/lang/String;Lprotokt/v1/google/api/Property$PropertyType$Kind;Lkotlin/jvm/internal/DefaultConstructorMarker;)V
 	public final fun getKind ()Lprotokt/v1/google/api/Property$PropertyType$Kind;
 	public fun getName ()Ljava/lang/String;
 	public fun getValue ()I
 }
 
-public final class protokt/v1/google/api/Property$PropertyType$Deserializer : protokt/v1/EnumDeserializer {
-	public synthetic fun deserialize (I)Lprotokt/v1/Enum;
-	public fun deserialize (I)Lprotokt/v1/google/api/Property$PropertyType;
+public final class protokt/v1/google/api/Property$PropertyType$Companion {
+	public final fun deserialize (I)Lprotokt/v1/google/api/Property$PropertyType;
 	public final fun getBOOL ()Lprotokt/v1/google/api/Property$PropertyType;
 	public final fun getDOUBLE ()Lprotokt/v1/google/api/Property$PropertyType;
 	public final fun getINT64 ()Lprotokt/v1/google/api/Property$PropertyType;
@@ -3534,16 +3520,15 @@ public final class protokt/v1/google/api/ResourceDescriptor$Deserializer : proto
 }
 
 public final class protokt/v1/google/api/ResourceDescriptor$History : protokt/v1/Enum {
-	public static final field Deserializer Lprotokt/v1/google/api/ResourceDescriptor$History$Deserializer;
+	public static final field Companion Lprotokt/v1/google/api/ResourceDescriptor$History$Companion;
 	public synthetic fun <init> (ILjava/lang/String;Lprotokt/v1/google/api/ResourceDescriptor$History$Kind;Lkotlin/jvm/internal/DefaultConstructorMarker;)V
 	public final fun getKind ()Lprotokt/v1/google/api/ResourceDescriptor$History$Kind;
 	public fun getName ()Ljava/lang/String;
 	public fun getValue ()I
 }
 
-public final class protokt/v1/google/api/ResourceDescriptor$History$Deserializer : protokt/v1/EnumDeserializer {
-	public synthetic fun deserialize (I)Lprotokt/v1/Enum;
-	public fun deserialize (I)Lprotokt/v1/google/api/ResourceDescriptor$History;
+public final class protokt/v1/google/api/ResourceDescriptor$History$Companion {
+	public final fun deserialize (I)Lprotokt/v1/google/api/ResourceDescriptor$History;
 	public final fun getFUTURE_MULTI_PATTERN ()Lprotokt/v1/google/api/ResourceDescriptor$History;
 	public final fun getHISTORY_UNSPECIFIED ()Lprotokt/v1/google/api/ResourceDescriptor$History;
 	public final fun getORIGINALLY_SINGLE_PATTERN ()Lprotokt/v1/google/api/ResourceDescriptor$History;
@@ -3560,16 +3545,15 @@ public final class protokt/v1/google/api/ResourceDescriptor$History$Kind : java/
 }
 
 public final class protokt/v1/google/api/ResourceDescriptor$Style : protokt/v1/Enum {
-	public static final field Deserializer Lprotokt/v1/google/api/ResourceDescriptor$Style$Deserializer;
+	public static final field Companion Lprotokt/v1/google/api/ResourceDescriptor$Style$Companion;
 	public synthetic fun <init> (ILjava/lang/String;Lprotokt/v1/google/api/ResourceDescriptor$Style$Kind;Lkotlin/jvm/internal/DefaultConstructorMarker;)V
 	public final fun getKind ()Lprotokt/v1/google/api/ResourceDescriptor$Style$Kind;
 	public fun getName ()Ljava/lang/String;
 	public fun getValue ()I
 }
 
-public final class protokt/v1/google/api/ResourceDescriptor$Style$Deserializer : protokt/v1/EnumDeserializer {
-	public synthetic fun deserialize (I)Lprotokt/v1/Enum;
-	public fun deserialize (I)Lprotokt/v1/google/api/ResourceDescriptor$Style;
+public final class protokt/v1/google/api/ResourceDescriptor$Style$Companion {
+	public final fun deserialize (I)Lprotokt/v1/google/api/ResourceDescriptor$Style;
 	public final fun getDECLARATIVE_FRIENDLY ()Lprotokt/v1/google/api/ResourceDescriptor$Style;
 	public final fun getSTYLE_UNSPECIFIED ()Lprotokt/v1/google/api/ResourceDescriptor$Style;
 }
@@ -4327,16 +4311,15 @@ public final class protokt/v1/google/apps/card/v1/Action$Deserializer : protokt/
 }
 
 public final class protokt/v1/google/apps/card/v1/Action$Interaction : protokt/v1/Enum {
-	public static final field Deserializer Lprotokt/v1/google/apps/card/v1/Action$Interaction$Deserializer;
+	public static final field Companion Lprotokt/v1/google/apps/card/v1/Action$Interaction$Companion;
 	public synthetic fun <init> (ILjava/lang/String;Lprotokt/v1/google/apps/card/v1/Action$Interaction$Kind;Lkotlin/jvm/internal/DefaultConstructorMarker;)V
 	public final fun getKind ()Lprotokt/v1/google/apps/card/v1/Action$Interaction$Kind;
 	public fun getName ()Ljava/lang/String;
 	public fun getValue ()I
 }
 
-public final class protokt/v1/google/apps/card/v1/Action$Interaction$Deserializer : protokt/v1/EnumDeserializer {
-	public synthetic fun deserialize (I)Lprotokt/v1/Enum;
-	public fun deserialize (I)Lprotokt/v1/google/apps/card/v1/Action$Interaction;
+public final class protokt/v1/google/apps/card/v1/Action$Interaction$Companion {
+	public final fun deserialize (I)Lprotokt/v1/google/apps/card/v1/Action$Interaction;
 	public final fun getINTERACTION_UNSPECIFIED ()Lprotokt/v1/google/apps/card/v1/Action$Interaction;
 	public final fun getOPEN_DIALOG ()Lprotokt/v1/google/apps/card/v1/Action$Interaction;
 }
@@ -4351,16 +4334,15 @@ public final class protokt/v1/google/apps/card/v1/Action$Interaction$Kind : java
 }
 
 public final class protokt/v1/google/apps/card/v1/Action$LoadIndicator : protokt/v1/Enum {
-	public static final field Deserializer Lprotokt/v1/google/apps/card/v1/Action$LoadIndicator$Deserializer;
+	public static final field Companion Lprotokt/v1/google/apps/card/v1/Action$LoadIndicator$Companion;
 	public synthetic fun <init> (ILjava/lang/String;Lprotokt/v1/google/apps/card/v1/Action$LoadIndicator$Kind;Lkotlin/jvm/internal/DefaultConstructorMarker;)V
 	public final fun getKind ()Lprotokt/v1/google/apps/card/v1/Action$LoadIndicator$Kind;
 	public fun getName ()Ljava/lang/String;
 	public fun getValue ()I
 }
 
-public final class protokt/v1/google/apps/card/v1/Action$LoadIndicator$Deserializer : protokt/v1/EnumDeserializer {
-	public synthetic fun deserialize (I)Lprotokt/v1/Enum;
-	public fun deserialize (I)Lprotokt/v1/google/apps/card/v1/Action$LoadIndicator;
+public final class protokt/v1/google/apps/card/v1/Action$LoadIndicator$Companion {
+	public final fun deserialize (I)Lprotokt/v1/google/apps/card/v1/Action$LoadIndicator;
 	public final fun getNONE ()Lprotokt/v1/google/apps/card/v1/Action$LoadIndicator;
 	public final fun getSPINNER ()Lprotokt/v1/google/apps/card/v1/Action$LoadIndicator;
 }
@@ -4393,16 +4375,15 @@ public final class protokt/v1/google/apps/card/v1/BorderStyle : protokt/v1/Abstr
 }
 
 public final class protokt/v1/google/apps/card/v1/BorderStyle$BorderType : protokt/v1/Enum {
-	public static final field Deserializer Lprotokt/v1/google/apps/card/v1/BorderStyle$BorderType$Deserializer;
+	public static final field Companion Lprotokt/v1/google/apps/card/v1/BorderStyle$BorderType$Companion;
 	public synthetic fun <init> (ILjava/lang/String;Lprotokt/v1/google/apps/card/v1/BorderStyle$BorderType$Kind;Lkotlin/jvm/internal/DefaultConstructorMarker;)V
 	public final fun getKind ()Lprotokt/v1/google/apps/card/v1/BorderStyle$BorderType$Kind;
 	public fun getName ()Ljava/lang/String;
 	public fun getValue ()I
 }
 
-public final class protokt/v1/google/apps/card/v1/BorderStyle$BorderType$Deserializer : protokt/v1/EnumDeserializer {
-	public synthetic fun deserialize (I)Lprotokt/v1/Enum;
-	public fun deserialize (I)Lprotokt/v1/google/apps/card/v1/BorderStyle$BorderType;
+public final class protokt/v1/google/apps/card/v1/BorderStyle$BorderType$Companion {
+	public final fun deserialize (I)Lprotokt/v1/google/apps/card/v1/BorderStyle$BorderType;
 	public final fun getBORDER_TYPE_UNSPECIFIED ()Lprotokt/v1/google/apps/card/v1/BorderStyle$BorderType;
 	public final fun getNO_BORDER ()Lprotokt/v1/google/apps/card/v1/BorderStyle$BorderType;
 	public final fun getSTROKE ()Lprotokt/v1/google/apps/card/v1/BorderStyle$BorderType;
@@ -4495,16 +4476,15 @@ public final class protokt/v1/google/apps/card/v1/Button$Deserializer : protokt/
 }
 
 public final class protokt/v1/google/apps/card/v1/Button$Type : protokt/v1/Enum {
-	public static final field Deserializer Lprotokt/v1/google/apps/card/v1/Button$Type$Deserializer;
+	public static final field Companion Lprotokt/v1/google/apps/card/v1/Button$Type$Companion;
 	public synthetic fun <init> (ILjava/lang/String;Lprotokt/v1/google/apps/card/v1/Button$Type$Kind;Lkotlin/jvm/internal/DefaultConstructorMarker;)V
 	public final fun getKind ()Lprotokt/v1/google/apps/card/v1/Button$Type$Kind;
 	public fun getName ()Ljava/lang/String;
 	public fun getValue ()I
 }
 
-public final class protokt/v1/google/apps/card/v1/Button$Type$Deserializer : protokt/v1/EnumDeserializer {
-	public synthetic fun deserialize (I)Lprotokt/v1/Enum;
-	public fun deserialize (I)Lprotokt/v1/google/apps/card/v1/Button$Type;
+public final class protokt/v1/google/apps/card/v1/Button$Type$Companion {
+	public final fun deserialize (I)Lprotokt/v1/google/apps/card/v1/Button$Type;
 	public final fun getBORDERLESS ()Lprotokt/v1/google/apps/card/v1/Button$Type;
 	public final fun getFILLED ()Lprotokt/v1/google/apps/card/v1/Button$Type;
 	public final fun getFILLED_TONAL ()Lprotokt/v1/google/apps/card/v1/Button$Type;
@@ -4739,16 +4719,15 @@ public final class protokt/v1/google/apps/card/v1/Card$Deserializer : protokt/v1
 }
 
 public final class protokt/v1/google/apps/card/v1/Card$DisplayStyle : protokt/v1/Enum {
-	public static final field Deserializer Lprotokt/v1/google/apps/card/v1/Card$DisplayStyle$Deserializer;
+	public static final field Companion Lprotokt/v1/google/apps/card/v1/Card$DisplayStyle$Companion;
 	public synthetic fun <init> (ILjava/lang/String;Lprotokt/v1/google/apps/card/v1/Card$DisplayStyle$Kind;Lkotlin/jvm/internal/DefaultConstructorMarker;)V
 	public final fun getKind ()Lprotokt/v1/google/apps/card/v1/Card$DisplayStyle$Kind;
 	public fun getName ()Ljava/lang/String;
 	public fun getValue ()I
 }
 
-public final class protokt/v1/google/apps/card/v1/Card$DisplayStyle$Deserializer : protokt/v1/EnumDeserializer {
-	public synthetic fun deserialize (I)Lprotokt/v1/Enum;
-	public fun deserialize (I)Lprotokt/v1/google/apps/card/v1/Card$DisplayStyle;
+public final class protokt/v1/google/apps/card/v1/Card$DisplayStyle$Companion {
+	public final fun deserialize (I)Lprotokt/v1/google/apps/card/v1/Card$DisplayStyle;
 	public final fun getDISPLAY_STYLE_UNSPECIFIED ()Lprotokt/v1/google/apps/card/v1/Card$DisplayStyle;
 	public final fun getPEEK ()Lprotokt/v1/google/apps/card/v1/Card$DisplayStyle;
 	public final fun getREPLACE ()Lprotokt/v1/google/apps/card/v1/Card$DisplayStyle;
@@ -4765,16 +4744,15 @@ public final class protokt/v1/google/apps/card/v1/Card$DisplayStyle$Kind : java/
 }
 
 public final class protokt/v1/google/apps/card/v1/Card$DividerStyle : protokt/v1/Enum {
-	public static final field Deserializer Lprotokt/v1/google/apps/card/v1/Card$DividerStyle$Deserializer;
+	public static final field Companion Lprotokt/v1/google/apps/card/v1/Card$DividerStyle$Companion;
 	public synthetic fun <init> (ILjava/lang/String;Lprotokt/v1/google/apps/card/v1/Card$DividerStyle$Kind;Lkotlin/jvm/internal/DefaultConstructorMarker;)V
 	public final fun getKind ()Lprotokt/v1/google/apps/card/v1/Card$DividerStyle$Kind;
 	public fun getName ()Ljava/lang/String;
 	public fun getValue ()I
 }
 
-public final class protokt/v1/google/apps/card/v1/Card$DividerStyle$Deserializer : protokt/v1/EnumDeserializer {
-	public synthetic fun deserialize (I)Lprotokt/v1/Enum;
-	public fun deserialize (I)Lprotokt/v1/google/apps/card/v1/Card$DividerStyle;
+public final class protokt/v1/google/apps/card/v1/Card$DividerStyle$Companion {
+	public final fun deserialize (I)Lprotokt/v1/google/apps/card/v1/Card$DividerStyle;
 	public final fun getDIVIDER_STYLE_UNSPECIFIED ()Lprotokt/v1/google/apps/card/v1/Card$DividerStyle;
 	public final fun getNO_DIVIDER ()Lprotokt/v1/google/apps/card/v1/Card$DividerStyle;
 	public final fun getSOLID_DIVIDER ()Lprotokt/v1/google/apps/card/v1/Card$DividerStyle;
@@ -5070,16 +5048,15 @@ public final class protokt/v1/google/apps/card/v1/ChipList$Deserializer : protok
 }
 
 public final class protokt/v1/google/apps/card/v1/ChipList$Layout : protokt/v1/Enum {
-	public static final field Deserializer Lprotokt/v1/google/apps/card/v1/ChipList$Layout$Deserializer;
+	public static final field Companion Lprotokt/v1/google/apps/card/v1/ChipList$Layout$Companion;
 	public synthetic fun <init> (ILjava/lang/String;Lprotokt/v1/google/apps/card/v1/ChipList$Layout$Kind;Lkotlin/jvm/internal/DefaultConstructorMarker;)V
 	public final fun getKind ()Lprotokt/v1/google/apps/card/v1/ChipList$Layout$Kind;
 	public fun getName ()Ljava/lang/String;
 	public fun getValue ()I
 }
 
-public final class protokt/v1/google/apps/card/v1/ChipList$Layout$Deserializer : protokt/v1/EnumDeserializer {
-	public synthetic fun deserialize (I)Lprotokt/v1/Enum;
-	public fun deserialize (I)Lprotokt/v1/google/apps/card/v1/ChipList$Layout;
+public final class protokt/v1/google/apps/card/v1/ChipList$Layout$Companion {
+	public final fun deserialize (I)Lprotokt/v1/google/apps/card/v1/ChipList$Layout;
 	public final fun getHORIZONTAL_SCROLLABLE ()Lprotokt/v1/google/apps/card/v1/ChipList$Layout;
 	public final fun getLAYOUT_UNSPECIFIED ()Lprotokt/v1/google/apps/card/v1/ChipList$Layout;
 	public final fun getWRAPPED ()Lprotokt/v1/google/apps/card/v1/ChipList$Layout;
@@ -5210,16 +5187,15 @@ public final class protokt/v1/google/apps/card/v1/Columns$Column$Deserializer : 
 }
 
 public final class protokt/v1/google/apps/card/v1/Columns$Column$HorizontalSizeStyle : protokt/v1/Enum {
-	public static final field Deserializer Lprotokt/v1/google/apps/card/v1/Columns$Column$HorizontalSizeStyle$Deserializer;
+	public static final field Companion Lprotokt/v1/google/apps/card/v1/Columns$Column$HorizontalSizeStyle$Companion;
 	public synthetic fun <init> (ILjava/lang/String;Lprotokt/v1/google/apps/card/v1/Columns$Column$HorizontalSizeStyle$Kind;Lkotlin/jvm/internal/DefaultConstructorMarker;)V
 	public final fun getKind ()Lprotokt/v1/google/apps/card/v1/Columns$Column$HorizontalSizeStyle$Kind;
 	public fun getName ()Ljava/lang/String;
 	public fun getValue ()I
 }
 
-public final class protokt/v1/google/apps/card/v1/Columns$Column$HorizontalSizeStyle$Deserializer : protokt/v1/EnumDeserializer {
-	public synthetic fun deserialize (I)Lprotokt/v1/Enum;
-	public fun deserialize (I)Lprotokt/v1/google/apps/card/v1/Columns$Column$HorizontalSizeStyle;
+public final class protokt/v1/google/apps/card/v1/Columns$Column$HorizontalSizeStyle$Companion {
+	public final fun deserialize (I)Lprotokt/v1/google/apps/card/v1/Columns$Column$HorizontalSizeStyle;
 	public final fun getFILL_AVAILABLE_SPACE ()Lprotokt/v1/google/apps/card/v1/Columns$Column$HorizontalSizeStyle;
 	public final fun getFILL_MINIMUM_SPACE ()Lprotokt/v1/google/apps/card/v1/Columns$Column$HorizontalSizeStyle;
 	public final fun getHORIZONTAL_SIZE_STYLE_UNSPECIFIED ()Lprotokt/v1/google/apps/card/v1/Columns$Column$HorizontalSizeStyle;
@@ -5236,16 +5212,15 @@ public final class protokt/v1/google/apps/card/v1/Columns$Column$HorizontalSizeS
 }
 
 public final class protokt/v1/google/apps/card/v1/Columns$Column$VerticalAlignment : protokt/v1/Enum {
-	public static final field Deserializer Lprotokt/v1/google/apps/card/v1/Columns$Column$VerticalAlignment$Deserializer;
+	public static final field Companion Lprotokt/v1/google/apps/card/v1/Columns$Column$VerticalAlignment$Companion;
 	public synthetic fun <init> (ILjava/lang/String;Lprotokt/v1/google/apps/card/v1/Columns$Column$VerticalAlignment$Kind;Lkotlin/jvm/internal/DefaultConstructorMarker;)V
 	public final fun getKind ()Lprotokt/v1/google/apps/card/v1/Columns$Column$VerticalAlignment$Kind;
 	public fun getName ()Ljava/lang/String;
 	public fun getValue ()I
 }
 
-public final class protokt/v1/google/apps/card/v1/Columns$Column$VerticalAlignment$Deserializer : protokt/v1/EnumDeserializer {
-	public synthetic fun deserialize (I)Lprotokt/v1/Enum;
-	public fun deserialize (I)Lprotokt/v1/google/apps/card/v1/Columns$Column$VerticalAlignment;
+public final class protokt/v1/google/apps/card/v1/Columns$Column$VerticalAlignment$Companion {
+	public final fun deserialize (I)Lprotokt/v1/google/apps/card/v1/Columns$Column$VerticalAlignment;
 	public final fun getBOTTOM ()Lprotokt/v1/google/apps/card/v1/Columns$Column$VerticalAlignment;
 	public final fun getCENTER ()Lprotokt/v1/google/apps/card/v1/Columns$Column$VerticalAlignment;
 	public final fun getTOP ()Lprotokt/v1/google/apps/card/v1/Columns$Column$VerticalAlignment;
@@ -5440,16 +5415,15 @@ public final class protokt/v1/google/apps/card/v1/DateTimePicker$Builder$Factory
 }
 
 public final class protokt/v1/google/apps/card/v1/DateTimePicker$DateTimePickerType : protokt/v1/Enum {
-	public static final field Deserializer Lprotokt/v1/google/apps/card/v1/DateTimePicker$DateTimePickerType$Deserializer;
+	public static final field Companion Lprotokt/v1/google/apps/card/v1/DateTimePicker$DateTimePickerType$Companion;
 	public synthetic fun <init> (ILjava/lang/String;Lprotokt/v1/google/apps/card/v1/DateTimePicker$DateTimePickerType$Kind;Lkotlin/jvm/internal/DefaultConstructorMarker;)V
 	public final fun getKind ()Lprotokt/v1/google/apps/card/v1/DateTimePicker$DateTimePickerType$Kind;
 	public fun getName ()Ljava/lang/String;
 	public fun getValue ()I
 }
 
-public final class protokt/v1/google/apps/card/v1/DateTimePicker$DateTimePickerType$Deserializer : protokt/v1/EnumDeserializer {
-	public synthetic fun deserialize (I)Lprotokt/v1/Enum;
-	public fun deserialize (I)Lprotokt/v1/google/apps/card/v1/DateTimePicker$DateTimePickerType;
+public final class protokt/v1/google/apps/card/v1/DateTimePicker$DateTimePickerType$Companion {
+	public final fun deserialize (I)Lprotokt/v1/google/apps/card/v1/DateTimePicker$DateTimePickerType;
 	public final fun getDATE_AND_TIME ()Lprotokt/v1/google/apps/card/v1/DateTimePicker$DateTimePickerType;
 	public final fun getDATE_ONLY ()Lprotokt/v1/google/apps/card/v1/DateTimePicker$DateTimePickerType;
 	public final fun getTIME_ONLY ()Lprotokt/v1/google/apps/card/v1/DateTimePicker$DateTimePickerType;
@@ -5617,16 +5591,15 @@ public final class protokt/v1/google/apps/card/v1/DecoratedText$SwitchControl$Bu
 }
 
 public final class protokt/v1/google/apps/card/v1/DecoratedText$SwitchControl$ControlType : protokt/v1/Enum {
-	public static final field Deserializer Lprotokt/v1/google/apps/card/v1/DecoratedText$SwitchControl$ControlType$Deserializer;
+	public static final field Companion Lprotokt/v1/google/apps/card/v1/DecoratedText$SwitchControl$ControlType$Companion;
 	public synthetic fun <init> (ILjava/lang/String;Lprotokt/v1/google/apps/card/v1/DecoratedText$SwitchControl$ControlType$Kind;Lkotlin/jvm/internal/DefaultConstructorMarker;)V
 	public final fun getKind ()Lprotokt/v1/google/apps/card/v1/DecoratedText$SwitchControl$ControlType$Kind;
 	public fun getName ()Ljava/lang/String;
 	public fun getValue ()I
 }
 
-public final class protokt/v1/google/apps/card/v1/DecoratedText$SwitchControl$ControlType$Deserializer : protokt/v1/EnumDeserializer {
-	public synthetic fun deserialize (I)Lprotokt/v1/Enum;
-	public fun deserialize (I)Lprotokt/v1/google/apps/card/v1/DecoratedText$SwitchControl$ControlType;
+public final class protokt/v1/google/apps/card/v1/DecoratedText$SwitchControl$ControlType$Companion {
+	public final fun deserialize (I)Lprotokt/v1/google/apps/card/v1/DecoratedText$SwitchControl$ControlType;
 	public final fun getCHECKBOX ()Lprotokt/v1/google/apps/card/v1/DecoratedText$SwitchControl$ControlType;
 	public final fun getCHECK_BOX ()Lprotokt/v1/google/apps/card/v1/DecoratedText$SwitchControl$ControlType;
 	public final fun getSWITCH ()Lprotokt/v1/google/apps/card/v1/DecoratedText$SwitchControl$ControlType;
@@ -5775,16 +5748,15 @@ public final class protokt/v1/google/apps/card/v1/Grid$GridItem$Deserializer : p
 }
 
 public final class protokt/v1/google/apps/card/v1/Grid$GridItem$GridItemLayout : protokt/v1/Enum {
-	public static final field Deserializer Lprotokt/v1/google/apps/card/v1/Grid$GridItem$GridItemLayout$Deserializer;
+	public static final field Companion Lprotokt/v1/google/apps/card/v1/Grid$GridItem$GridItemLayout$Companion;
 	public synthetic fun <init> (ILjava/lang/String;Lprotokt/v1/google/apps/card/v1/Grid$GridItem$GridItemLayout$Kind;Lkotlin/jvm/internal/DefaultConstructorMarker;)V
 	public final fun getKind ()Lprotokt/v1/google/apps/card/v1/Grid$GridItem$GridItemLayout$Kind;
 	public fun getName ()Ljava/lang/String;
 	public fun getValue ()I
 }
 
-public final class protokt/v1/google/apps/card/v1/Grid$GridItem$GridItemLayout$Deserializer : protokt/v1/EnumDeserializer {
-	public synthetic fun deserialize (I)Lprotokt/v1/Enum;
-	public fun deserialize (I)Lprotokt/v1/google/apps/card/v1/Grid$GridItem$GridItemLayout;
+public final class protokt/v1/google/apps/card/v1/Grid$GridItem$GridItemLayout$Companion {
+	public final fun deserialize (I)Lprotokt/v1/google/apps/card/v1/Grid$GridItem$GridItemLayout;
 	public final fun getGRID_ITEM_LAYOUT_UNSPECIFIED ()Lprotokt/v1/google/apps/card/v1/Grid$GridItem$GridItemLayout;
 	public final fun getTEXT_ABOVE ()Lprotokt/v1/google/apps/card/v1/Grid$GridItem$GridItemLayout;
 	public final fun getTEXT_BELOW ()Lprotokt/v1/google/apps/card/v1/Grid$GridItem$GridItemLayout;
@@ -6001,16 +5973,15 @@ public final class protokt/v1/google/apps/card/v1/ImageCropStyle$Deserializer : 
 }
 
 public final class protokt/v1/google/apps/card/v1/ImageCropStyle$ImageCropType : protokt/v1/Enum {
-	public static final field Deserializer Lprotokt/v1/google/apps/card/v1/ImageCropStyle$ImageCropType$Deserializer;
+	public static final field Companion Lprotokt/v1/google/apps/card/v1/ImageCropStyle$ImageCropType$Companion;
 	public synthetic fun <init> (ILjava/lang/String;Lprotokt/v1/google/apps/card/v1/ImageCropStyle$ImageCropType$Kind;Lkotlin/jvm/internal/DefaultConstructorMarker;)V
 	public final fun getKind ()Lprotokt/v1/google/apps/card/v1/ImageCropStyle$ImageCropType$Kind;
 	public fun getName ()Ljava/lang/String;
 	public fun getValue ()I
 }
 
-public final class protokt/v1/google/apps/card/v1/ImageCropStyle$ImageCropType$Deserializer : protokt/v1/EnumDeserializer {
-	public synthetic fun deserialize (I)Lprotokt/v1/Enum;
-	public fun deserialize (I)Lprotokt/v1/google/apps/card/v1/ImageCropStyle$ImageCropType;
+public final class protokt/v1/google/apps/card/v1/ImageCropStyle$ImageCropType$Companion {
+	public final fun deserialize (I)Lprotokt/v1/google/apps/card/v1/ImageCropStyle$ImageCropType;
 	public final fun getCIRCLE ()Lprotokt/v1/google/apps/card/v1/ImageCropStyle$ImageCropType;
 	public final fun getIMAGE_CROP_TYPE_UNSPECIFIED ()Lprotokt/v1/google/apps/card/v1/ImageCropStyle$ImageCropType;
 	public final fun getRECTANGLE_4_3 ()Lprotokt/v1/google/apps/card/v1/ImageCropStyle$ImageCropType;
@@ -6209,16 +6180,15 @@ public final class protokt/v1/google/apps/card/v1/OpenLink$Deserializer : protok
 }
 
 public final class protokt/v1/google/apps/card/v1/OpenLink$OnClose : protokt/v1/Enum {
-	public static final field Deserializer Lprotokt/v1/google/apps/card/v1/OpenLink$OnClose$Deserializer;
+	public static final field Companion Lprotokt/v1/google/apps/card/v1/OpenLink$OnClose$Companion;
 	public synthetic fun <init> (ILjava/lang/String;Lprotokt/v1/google/apps/card/v1/OpenLink$OnClose$Kind;Lkotlin/jvm/internal/DefaultConstructorMarker;)V
 	public final fun getKind ()Lprotokt/v1/google/apps/card/v1/OpenLink$OnClose$Kind;
 	public fun getName ()Ljava/lang/String;
 	public fun getValue ()I
 }
 
-public final class protokt/v1/google/apps/card/v1/OpenLink$OnClose$Deserializer : protokt/v1/EnumDeserializer {
-	public synthetic fun deserialize (I)Lprotokt/v1/Enum;
-	public fun deserialize (I)Lprotokt/v1/google/apps/card/v1/OpenLink$OnClose;
+public final class protokt/v1/google/apps/card/v1/OpenLink$OnClose$Companion {
+	public final fun deserialize (I)Lprotokt/v1/google/apps/card/v1/OpenLink$OnClose;
 	public final fun getNOTHING ()Lprotokt/v1/google/apps/card/v1/OpenLink$OnClose;
 	public final fun getRELOAD ()Lprotokt/v1/google/apps/card/v1/OpenLink$OnClose;
 }
@@ -6233,16 +6203,15 @@ public final class protokt/v1/google/apps/card/v1/OpenLink$OnClose$Kind : java/l
 }
 
 public final class protokt/v1/google/apps/card/v1/OpenLink$OpenAs : protokt/v1/Enum {
-	public static final field Deserializer Lprotokt/v1/google/apps/card/v1/OpenLink$OpenAs$Deserializer;
+	public static final field Companion Lprotokt/v1/google/apps/card/v1/OpenLink$OpenAs$Companion;
 	public synthetic fun <init> (ILjava/lang/String;Lprotokt/v1/google/apps/card/v1/OpenLink$OpenAs$Kind;Lkotlin/jvm/internal/DefaultConstructorMarker;)V
 	public final fun getKind ()Lprotokt/v1/google/apps/card/v1/OpenLink$OpenAs$Kind;
 	public fun getName ()Ljava/lang/String;
 	public fun getValue ()I
 }
 
-public final class protokt/v1/google/apps/card/v1/OpenLink$OpenAs$Deserializer : protokt/v1/EnumDeserializer {
-	public synthetic fun deserialize (I)Lprotokt/v1/Enum;
-	public fun deserialize (I)Lprotokt/v1/google/apps/card/v1/OpenLink$OpenAs;
+public final class protokt/v1/google/apps/card/v1/OpenLink$OpenAs$Companion {
+	public final fun deserialize (I)Lprotokt/v1/google/apps/card/v1/OpenLink$OpenAs;
 	public final fun getFULL_SIZE ()Lprotokt/v1/google/apps/card/v1/OpenLink$OpenAs;
 	public final fun getOVERLAY ()Lprotokt/v1/google/apps/card/v1/OpenLink$OpenAs;
 }
@@ -6446,16 +6415,15 @@ public final class protokt/v1/google/apps/card/v1/SelectionInput$PlatformDataSou
 }
 
 public final class protokt/v1/google/apps/card/v1/SelectionInput$PlatformDataSource$CommonDataSource : protokt/v1/Enum {
-	public static final field Deserializer Lprotokt/v1/google/apps/card/v1/SelectionInput$PlatformDataSource$CommonDataSource$Deserializer;
+	public static final field Companion Lprotokt/v1/google/apps/card/v1/SelectionInput$PlatformDataSource$CommonDataSource$Companion;
 	public synthetic fun <init> (ILjava/lang/String;Lprotokt/v1/google/apps/card/v1/SelectionInput$PlatformDataSource$CommonDataSource$Kind;Lkotlin/jvm/internal/DefaultConstructorMarker;)V
 	public final fun getKind ()Lprotokt/v1/google/apps/card/v1/SelectionInput$PlatformDataSource$CommonDataSource$Kind;
 	public fun getName ()Ljava/lang/String;
 	public fun getValue ()I
 }
 
-public final class protokt/v1/google/apps/card/v1/SelectionInput$PlatformDataSource$CommonDataSource$Deserializer : protokt/v1/EnumDeserializer {
-	public synthetic fun deserialize (I)Lprotokt/v1/Enum;
-	public fun deserialize (I)Lprotokt/v1/google/apps/card/v1/SelectionInput$PlatformDataSource$CommonDataSource;
+public final class protokt/v1/google/apps/card/v1/SelectionInput$PlatformDataSource$CommonDataSource$Companion {
+	public final fun deserialize (I)Lprotokt/v1/google/apps/card/v1/SelectionInput$PlatformDataSource$CommonDataSource;
 	public final fun getUNKNOWN ()Lprotokt/v1/google/apps/card/v1/SelectionInput$PlatformDataSource$CommonDataSource;
 	public final fun getUSER ()Lprotokt/v1/google/apps/card/v1/SelectionInput$PlatformDataSource$CommonDataSource;
 }
@@ -6551,16 +6519,15 @@ public final class protokt/v1/google/apps/card/v1/SelectionInput$SelectionItem$S
 }
 
 public final class protokt/v1/google/apps/card/v1/SelectionInput$SelectionType : protokt/v1/Enum {
-	public static final field Deserializer Lprotokt/v1/google/apps/card/v1/SelectionInput$SelectionType$Deserializer;
+	public static final field Companion Lprotokt/v1/google/apps/card/v1/SelectionInput$SelectionType$Companion;
 	public synthetic fun <init> (ILjava/lang/String;Lprotokt/v1/google/apps/card/v1/SelectionInput$SelectionType$Kind;Lkotlin/jvm/internal/DefaultConstructorMarker;)V
 	public final fun getKind ()Lprotokt/v1/google/apps/card/v1/SelectionInput$SelectionType$Kind;
 	public fun getName ()Ljava/lang/String;
 	public fun getValue ()I
 }
 
-public final class protokt/v1/google/apps/card/v1/SelectionInput$SelectionType$Deserializer : protokt/v1/EnumDeserializer {
-	public synthetic fun deserialize (I)Lprotokt/v1/Enum;
-	public fun deserialize (I)Lprotokt/v1/google/apps/card/v1/SelectionInput$SelectionType;
+public final class protokt/v1/google/apps/card/v1/SelectionInput$SelectionType$Companion {
+	public final fun deserialize (I)Lprotokt/v1/google/apps/card/v1/SelectionInput$SelectionType;
 	public final fun getCHECK_BOX ()Lprotokt/v1/google/apps/card/v1/SelectionInput$SelectionType;
 	public final fun getDROPDOWN ()Lprotokt/v1/google/apps/card/v1/SelectionInput$SelectionType;
 	public final fun getMULTI_SELECT ()Lprotokt/v1/google/apps/card/v1/SelectionInput$SelectionType;
@@ -6727,16 +6694,15 @@ public final class protokt/v1/google/apps/card/v1/TextInput$Deserializer : proto
 }
 
 public final class protokt/v1/google/apps/card/v1/TextInput$Type : protokt/v1/Enum {
-	public static final field Deserializer Lprotokt/v1/google/apps/card/v1/TextInput$Type$Deserializer;
+	public static final field Companion Lprotokt/v1/google/apps/card/v1/TextInput$Type$Companion;
 	public synthetic fun <init> (ILjava/lang/String;Lprotokt/v1/google/apps/card/v1/TextInput$Type$Kind;Lkotlin/jvm/internal/DefaultConstructorMarker;)V
 	public final fun getKind ()Lprotokt/v1/google/apps/card/v1/TextInput$Type$Kind;
 	public fun getName ()Ljava/lang/String;
 	public fun getValue ()I
 }
 
-public final class protokt/v1/google/apps/card/v1/TextInput$Type$Deserializer : protokt/v1/EnumDeserializer {
-	public synthetic fun deserialize (I)Lprotokt/v1/Enum;
-	public fun deserialize (I)Lprotokt/v1/google/apps/card/v1/TextInput$Type;
+public final class protokt/v1/google/apps/card/v1/TextInput$Type$Companion {
+	public final fun deserialize (I)Lprotokt/v1/google/apps/card/v1/TextInput$Type;
 	public final fun getMULTIPLE_LINE ()Lprotokt/v1/google/apps/card/v1/TextInput$Type;
 	public final fun getSINGLE_LINE ()Lprotokt/v1/google/apps/card/v1/TextInput$Type;
 }
@@ -6792,16 +6758,15 @@ public final class protokt/v1/google/apps/card/v1/TextParagraph$Deserializer : p
 }
 
 public final class protokt/v1/google/apps/card/v1/TextParagraph$TextSyntax : protokt/v1/Enum {
-	public static final field Deserializer Lprotokt/v1/google/apps/card/v1/TextParagraph$TextSyntax$Deserializer;
+	public static final field Companion Lprotokt/v1/google/apps/card/v1/TextParagraph$TextSyntax$Companion;
 	public synthetic fun <init> (ILjava/lang/String;Lprotokt/v1/google/apps/card/v1/TextParagraph$TextSyntax$Kind;Lkotlin/jvm/internal/DefaultConstructorMarker;)V
 	public final fun getKind ()Lprotokt/v1/google/apps/card/v1/TextParagraph$TextSyntax$Kind;
 	public fun getName ()Ljava/lang/String;
 	public fun getValue ()I
 }
 
-public final class protokt/v1/google/apps/card/v1/TextParagraph$TextSyntax$Deserializer : protokt/v1/EnumDeserializer {
-	public synthetic fun deserialize (I)Lprotokt/v1/Enum;
-	public fun deserialize (I)Lprotokt/v1/google/apps/card/v1/TextParagraph$TextSyntax;
+public final class protokt/v1/google/apps/card/v1/TextParagraph$TextSyntax$Companion {
+	public final fun deserialize (I)Lprotokt/v1/google/apps/card/v1/TextParagraph$TextSyntax;
 	public final fun getHTML ()Lprotokt/v1/google/apps/card/v1/TextParagraph$TextSyntax;
 	public final fun getMARKDOWN ()Lprotokt/v1/google/apps/card/v1/TextParagraph$TextSyntax;
 	public final fun getTEXT_SYNTAX_UNSPECIFIED ()Lprotokt/v1/google/apps/card/v1/TextParagraph$TextSyntax;
@@ -6856,16 +6821,15 @@ public final class protokt/v1/google/apps/card/v1/Validation$Deserializer : prot
 }
 
 public final class protokt/v1/google/apps/card/v1/Validation$InputType : protokt/v1/Enum {
-	public static final field Deserializer Lprotokt/v1/google/apps/card/v1/Validation$InputType$Deserializer;
+	public static final field Companion Lprotokt/v1/google/apps/card/v1/Validation$InputType$Companion;
 	public synthetic fun <init> (ILjava/lang/String;Lprotokt/v1/google/apps/card/v1/Validation$InputType$Kind;Lkotlin/jvm/internal/DefaultConstructorMarker;)V
 	public final fun getKind ()Lprotokt/v1/google/apps/card/v1/Validation$InputType$Kind;
 	public fun getName ()Ljava/lang/String;
 	public fun getValue ()I
 }
 
-public final class protokt/v1/google/apps/card/v1/Validation$InputType$Deserializer : protokt/v1/EnumDeserializer {
-	public synthetic fun deserialize (I)Lprotokt/v1/Enum;
-	public fun deserialize (I)Lprotokt/v1/google/apps/card/v1/Validation$InputType;
+public final class protokt/v1/google/apps/card/v1/Validation$InputType$Companion {
+	public final fun deserialize (I)Lprotokt/v1/google/apps/card/v1/Validation$InputType;
 	public final fun getEMAIL ()Lprotokt/v1/google/apps/card/v1/Validation$InputType;
 	public final fun getEMOJI_PICKER ()Lprotokt/v1/google/apps/card/v1/Validation$InputType;
 	public final fun getFLOAT ()Lprotokt/v1/google/apps/card/v1/Validation$InputType;
@@ -7061,16 +7025,15 @@ public final class protokt/v1/google/apps/card/v1/Widget$Deserializer : protokt/
 }
 
 public final class protokt/v1/google/apps/card/v1/Widget$HorizontalAlignment : protokt/v1/Enum {
-	public static final field Deserializer Lprotokt/v1/google/apps/card/v1/Widget$HorizontalAlignment$Deserializer;
+	public static final field Companion Lprotokt/v1/google/apps/card/v1/Widget$HorizontalAlignment$Companion;
 	public synthetic fun <init> (ILjava/lang/String;Lprotokt/v1/google/apps/card/v1/Widget$HorizontalAlignment$Kind;Lkotlin/jvm/internal/DefaultConstructorMarker;)V
 	public final fun getKind ()Lprotokt/v1/google/apps/card/v1/Widget$HorizontalAlignment$Kind;
 	public fun getName ()Ljava/lang/String;
 	public fun getValue ()I
 }
 
-public final class protokt/v1/google/apps/card/v1/Widget$HorizontalAlignment$Deserializer : protokt/v1/EnumDeserializer {
-	public synthetic fun deserialize (I)Lprotokt/v1/Enum;
-	public fun deserialize (I)Lprotokt/v1/google/apps/card/v1/Widget$HorizontalAlignment;
+public final class protokt/v1/google/apps/card/v1/Widget$HorizontalAlignment$Companion {
+	public final fun deserialize (I)Lprotokt/v1/google/apps/card/v1/Widget$HorizontalAlignment;
 	public final fun getCENTER ()Lprotokt/v1/google/apps/card/v1/Widget$HorizontalAlignment;
 	public final fun getEND ()Lprotokt/v1/google/apps/card/v1/Widget$HorizontalAlignment;
 	public final fun getHORIZONTAL_ALIGNMENT_UNSPECIFIED ()Lprotokt/v1/google/apps/card/v1/Widget$HorizontalAlignment;
@@ -7089,16 +7052,15 @@ public final class protokt/v1/google/apps/card/v1/Widget$HorizontalAlignment$Kin
 }
 
 public final class protokt/v1/google/apps/card/v1/Widget$ImageType : protokt/v1/Enum {
-	public static final field Deserializer Lprotokt/v1/google/apps/card/v1/Widget$ImageType$Deserializer;
+	public static final field Companion Lprotokt/v1/google/apps/card/v1/Widget$ImageType$Companion;
 	public synthetic fun <init> (ILjava/lang/String;Lprotokt/v1/google/apps/card/v1/Widget$ImageType$Kind;Lkotlin/jvm/internal/DefaultConstructorMarker;)V
 	public final fun getKind ()Lprotokt/v1/google/apps/card/v1/Widget$ImageType$Kind;
 	public fun getName ()Ljava/lang/String;
 	public fun getValue ()I
 }
 
-public final class protokt/v1/google/apps/card/v1/Widget$ImageType$Deserializer : protokt/v1/EnumDeserializer {
-	public synthetic fun deserialize (I)Lprotokt/v1/Enum;
-	public fun deserialize (I)Lprotokt/v1/google/apps/card/v1/Widget$ImageType;
+public final class protokt/v1/google/apps/card/v1/Widget$ImageType$Companion {
+	public final fun deserialize (I)Lprotokt/v1/google/apps/card/v1/Widget$ImageType;
 	public final fun getCIRCLE ()Lprotokt/v1/google/apps/card/v1/Widget$ImageType;
 	public final fun getSQUARE ()Lprotokt/v1/google/apps/card/v1/Widget$ImageType;
 }
@@ -7113,16 +7075,15 @@ public final class protokt/v1/google/apps/card/v1/Widget$ImageType$Kind : java/l
 }
 
 public final class protokt/v1/google/apps/card/v1/Widget$VerticalAlignment : protokt/v1/Enum {
-	public static final field Deserializer Lprotokt/v1/google/apps/card/v1/Widget$VerticalAlignment$Deserializer;
+	public static final field Companion Lprotokt/v1/google/apps/card/v1/Widget$VerticalAlignment$Companion;
 	public synthetic fun <init> (ILjava/lang/String;Lprotokt/v1/google/apps/card/v1/Widget$VerticalAlignment$Kind;Lkotlin/jvm/internal/DefaultConstructorMarker;)V
 	public final fun getKind ()Lprotokt/v1/google/apps/card/v1/Widget$VerticalAlignment$Kind;
 	public fun getName ()Ljava/lang/String;
 	public fun getValue ()I
 }
 
-public final class protokt/v1/google/apps/card/v1/Widget$VerticalAlignment$Deserializer : protokt/v1/EnumDeserializer {
-	public synthetic fun deserialize (I)Lprotokt/v1/Enum;
-	public fun deserialize (I)Lprotokt/v1/google/apps/card/v1/Widget$VerticalAlignment;
+public final class protokt/v1/google/apps/card/v1/Widget$VerticalAlignment$Companion {
+	public final fun deserialize (I)Lprotokt/v1/google/apps/card/v1/Widget$VerticalAlignment;
 	public final fun getBOTTOM ()Lprotokt/v1/google/apps/card/v1/Widget$VerticalAlignment;
 	public final fun getMIDDLE ()Lprotokt/v1/google/apps/card/v1/Widget$VerticalAlignment;
 	public final fun getTOP ()Lprotokt/v1/google/apps/card/v1/Widget$VerticalAlignment;
@@ -7149,16 +7110,15 @@ public final class protokt/v1/google/cloud/Extended_operationsKt {
 }
 
 public final class protokt/v1/google/cloud/OperationResponseMapping : protokt/v1/Enum {
-	public static final field Deserializer Lprotokt/v1/google/cloud/OperationResponseMapping$Deserializer;
+	public static final field Companion Lprotokt/v1/google/cloud/OperationResponseMapping$Companion;
 	public synthetic fun <init> (ILjava/lang/String;Lprotokt/v1/google/cloud/OperationResponseMapping$Kind;Lkotlin/jvm/internal/DefaultConstructorMarker;)V
 	public final fun getKind ()Lprotokt/v1/google/cloud/OperationResponseMapping$Kind;
 	public fun getName ()Ljava/lang/String;
 	public fun getValue ()I
 }
 
-public final class protokt/v1/google/cloud/OperationResponseMapping$Deserializer : protokt/v1/EnumDeserializer {
-	public synthetic fun deserialize (I)Lprotokt/v1/Enum;
-	public fun deserialize (I)Lprotokt/v1/google/cloud/OperationResponseMapping;
+public final class protokt/v1/google/cloud/OperationResponseMapping$Companion {
+	public final fun deserialize (I)Lprotokt/v1/google/cloud/OperationResponseMapping;
 	public final fun getERROR_CODE ()Lprotokt/v1/google/cloud/OperationResponseMapping;
 	public final fun getERROR_MESSAGE ()Lprotokt/v1/google/cloud/OperationResponseMapping;
 	public final fun getNAME ()Lprotokt/v1/google/cloud/OperationResponseMapping;
@@ -7353,16 +7313,15 @@ public final class protokt/v1/google/cloud/audit/AuthorizationInfo$Deserializer 
 }
 
 public final class protokt/v1/google/cloud/audit/AuthorizationInfo$PermissionType : protokt/v1/Enum {
-	public static final field Deserializer Lprotokt/v1/google/cloud/audit/AuthorizationInfo$PermissionType$Deserializer;
+	public static final field Companion Lprotokt/v1/google/cloud/audit/AuthorizationInfo$PermissionType$Companion;
 	public synthetic fun <init> (ILjava/lang/String;Lprotokt/v1/google/cloud/audit/AuthorizationInfo$PermissionType$Kind;Lkotlin/jvm/internal/DefaultConstructorMarker;)V
 	public final fun getKind ()Lprotokt/v1/google/cloud/audit/AuthorizationInfo$PermissionType$Kind;
 	public fun getName ()Ljava/lang/String;
 	public fun getValue ()I
 }
 
-public final class protokt/v1/google/cloud/audit/AuthorizationInfo$PermissionType$Deserializer : protokt/v1/EnumDeserializer {
-	public synthetic fun deserialize (I)Lprotokt/v1/Enum;
-	public fun deserialize (I)Lprotokt/v1/google/cloud/audit/AuthorizationInfo$PermissionType;
+public final class protokt/v1/google/cloud/audit/AuthorizationInfo$PermissionType$Companion {
+	public final fun deserialize (I)Lprotokt/v1/google/cloud/audit/AuthorizationInfo$PermissionType;
 	public final fun getADMIN_READ ()Lprotokt/v1/google/cloud/audit/AuthorizationInfo$PermissionType;
 	public final fun getADMIN_WRITE ()Lprotokt/v1/google/cloud/audit/AuthorizationInfo$PermissionType;
 	public final fun getDATA_READ ()Lprotokt/v1/google/cloud/audit/AuthorizationInfo$PermissionType;
@@ -7727,16 +7686,15 @@ public final class protokt/v1/google/cloud/audit/ViolationInfo$Deserializer : pr
 }
 
 public final class protokt/v1/google/cloud/audit/ViolationInfo$PolicyType : protokt/v1/Enum {
-	public static final field Deserializer Lprotokt/v1/google/cloud/audit/ViolationInfo$PolicyType$Deserializer;
+	public static final field Companion Lprotokt/v1/google/cloud/audit/ViolationInfo$PolicyType$Companion;
 	public synthetic fun <init> (ILjava/lang/String;Lprotokt/v1/google/cloud/audit/ViolationInfo$PolicyType$Kind;Lkotlin/jvm/internal/DefaultConstructorMarker;)V
 	public final fun getKind ()Lprotokt/v1/google/cloud/audit/ViolationInfo$PolicyType$Kind;
 	public fun getName ()Ljava/lang/String;
 	public fun getValue ()I
 }
 
-public final class protokt/v1/google/cloud/audit/ViolationInfo$PolicyType$Deserializer : protokt/v1/EnumDeserializer {
-	public synthetic fun deserialize (I)Lprotokt/v1/Enum;
-	public fun deserialize (I)Lprotokt/v1/google/cloud/audit/ViolationInfo$PolicyType;
+public final class protokt/v1/google/cloud/audit/ViolationInfo$PolicyType$Companion {
+	public final fun deserialize (I)Lprotokt/v1/google/cloud/audit/ViolationInfo$PolicyType;
 	public final fun getBOOLEAN_CONSTRAINT ()Lprotokt/v1/google/cloud/audit/ViolationInfo$PolicyType;
 	public final fun getCUSTOM_CONSTRAINT ()Lprotokt/v1/google/cloud/audit/ViolationInfo$PolicyType;
 	public final fun getLIST_CONSTRAINT ()Lprotokt/v1/google/cloud/audit/ViolationInfo$PolicyType;
@@ -8034,16 +7992,15 @@ public final class protokt/v1/google/logging/type/HttpRequest$Deserializer : pro
 }
 
 public final class protokt/v1/google/logging/type/LogSeverity : protokt/v1/Enum {
-	public static final field Deserializer Lprotokt/v1/google/logging/type/LogSeverity$Deserializer;
+	public static final field Companion Lprotokt/v1/google/logging/type/LogSeverity$Companion;
 	public synthetic fun <init> (ILjava/lang/String;Lprotokt/v1/google/logging/type/LogSeverity$Kind;Lkotlin/jvm/internal/DefaultConstructorMarker;)V
 	public final fun getKind ()Lprotokt/v1/google/logging/type/LogSeverity$Kind;
 	public fun getName ()Ljava/lang/String;
 	public fun getValue ()I
 }
 
-public final class protokt/v1/google/logging/type/LogSeverity$Deserializer : protokt/v1/EnumDeserializer {
-	public synthetic fun deserialize (I)Lprotokt/v1/Enum;
-	public fun deserialize (I)Lprotokt/v1/google/logging/type/LogSeverity;
+public final class protokt/v1/google/logging/type/LogSeverity$Companion {
+	public final fun deserialize (I)Lprotokt/v1/google/logging/type/LogSeverity;
 	public final fun getALERT ()Lprotokt/v1/google/logging/type/LogSeverity;
 	public final fun getCRITICAL ()Lprotokt/v1/google/logging/type/LogSeverity;
 	public final fun getDEBUG ()Lprotokt/v1/google/logging/type/LogSeverity;
@@ -8493,16 +8450,15 @@ public final class protokt/v1/google/rpc/BadRequest$FieldViolation$Deserializer 
 }
 
 public final class protokt/v1/google/rpc/Code : protokt/v1/Enum {
-	public static final field Deserializer Lprotokt/v1/google/rpc/Code$Deserializer;
+	public static final field Companion Lprotokt/v1/google/rpc/Code$Companion;
 	public synthetic fun <init> (ILjava/lang/String;Lprotokt/v1/google/rpc/Code$Kind;Lkotlin/jvm/internal/DefaultConstructorMarker;)V
 	public final fun getKind ()Lprotokt/v1/google/rpc/Code$Kind;
 	public fun getName ()Ljava/lang/String;
 	public fun getValue ()I
 }
 
-public final class protokt/v1/google/rpc/Code$Deserializer : protokt/v1/EnumDeserializer {
-	public synthetic fun deserialize (I)Lprotokt/v1/Enum;
-	public fun deserialize (I)Lprotokt/v1/google/rpc/Code;
+public final class protokt/v1/google/rpc/Code$Companion {
+	public final fun deserialize (I)Lprotokt/v1/google/rpc/Code;
 	public final fun getABORTED ()Lprotokt/v1/google/rpc/Code;
 	public final fun getALREADY_EXISTS ()Lprotokt/v1/google/rpc/Code;
 	public final fun getCANCELLED ()Lprotokt/v1/google/rpc/Code;
@@ -9641,16 +9597,15 @@ public final class protokt/v1/google/shopping/type/Channel$Builder$Factory {
 }
 
 public final class protokt/v1/google/shopping/type/Channel$ChannelEnum : protokt/v1/Enum {
-	public static final field Deserializer Lprotokt/v1/google/shopping/type/Channel$ChannelEnum$Deserializer;
+	public static final field Companion Lprotokt/v1/google/shopping/type/Channel$ChannelEnum$Companion;
 	public synthetic fun <init> (ILjava/lang/String;Lprotokt/v1/google/shopping/type/Channel$ChannelEnum$Kind;Lkotlin/jvm/internal/DefaultConstructorMarker;)V
 	public final fun getKind ()Lprotokt/v1/google/shopping/type/Channel$ChannelEnum$Kind;
 	public fun getName ()Ljava/lang/String;
 	public fun getValue ()I
 }
 
-public final class protokt/v1/google/shopping/type/Channel$ChannelEnum$Deserializer : protokt/v1/EnumDeserializer {
-	public synthetic fun deserialize (I)Lprotokt/v1/Enum;
-	public fun deserialize (I)Lprotokt/v1/google/shopping/type/Channel$ChannelEnum;
+public final class protokt/v1/google/shopping/type/Channel$ChannelEnum$Companion {
+	public final fun deserialize (I)Lprotokt/v1/google/shopping/type/Channel$ChannelEnum;
 	public final fun getCHANNEL_ENUM_UNSPECIFIED ()Lprotokt/v1/google/shopping/type/Channel$ChannelEnum;
 	public final fun getLOCAL ()Lprotokt/v1/google/shopping/type/Channel$ChannelEnum;
 	public final fun getONLINE ()Lprotokt/v1/google/shopping/type/Channel$ChannelEnum;
@@ -9746,16 +9701,15 @@ public final class protokt/v1/google/shopping/type/Destination$Deserializer : pr
 }
 
 public final class protokt/v1/google/shopping/type/Destination$DestinationEnum : protokt/v1/Enum {
-	public static final field Deserializer Lprotokt/v1/google/shopping/type/Destination$DestinationEnum$Deserializer;
+	public static final field Companion Lprotokt/v1/google/shopping/type/Destination$DestinationEnum$Companion;
 	public synthetic fun <init> (ILjava/lang/String;Lprotokt/v1/google/shopping/type/Destination$DestinationEnum$Kind;Lkotlin/jvm/internal/DefaultConstructorMarker;)V
 	public final fun getKind ()Lprotokt/v1/google/shopping/type/Destination$DestinationEnum$Kind;
 	public fun getName ()Ljava/lang/String;
 	public fun getValue ()I
 }
 
-public final class protokt/v1/google/shopping/type/Destination$DestinationEnum$Deserializer : protokt/v1/EnumDeserializer {
-	public synthetic fun deserialize (I)Lprotokt/v1/Enum;
-	public fun deserialize (I)Lprotokt/v1/google/shopping/type/Destination$DestinationEnum;
+public final class protokt/v1/google/shopping/type/Destination$DestinationEnum$Companion {
+	public final fun deserialize (I)Lprotokt/v1/google/shopping/type/Destination$DestinationEnum;
 	public final fun getCLOUD_RETAIL ()Lprotokt/v1/google/shopping/type/Destination$DestinationEnum;
 	public final fun getDESTINATION_ENUM_UNSPECIFIED ()Lprotokt/v1/google/shopping/type/Destination$DestinationEnum;
 	public final fun getDISPLAY_ADS ()Lprotokt/v1/google/shopping/type/Destination$DestinationEnum;
@@ -9862,16 +9816,15 @@ public final class protokt/v1/google/shopping/type/ReportingContext$Deserializer
 }
 
 public final class protokt/v1/google/shopping/type/ReportingContext$ReportingContextEnum : protokt/v1/Enum {
-	public static final field Deserializer Lprotokt/v1/google/shopping/type/ReportingContext$ReportingContextEnum$Deserializer;
+	public static final field Companion Lprotokt/v1/google/shopping/type/ReportingContext$ReportingContextEnum$Companion;
 	public synthetic fun <init> (ILjava/lang/String;Lprotokt/v1/google/shopping/type/ReportingContext$ReportingContextEnum$Kind;Lkotlin/jvm/internal/DefaultConstructorMarker;)V
 	public final fun getKind ()Lprotokt/v1/google/shopping/type/ReportingContext$ReportingContextEnum$Kind;
 	public fun getName ()Ljava/lang/String;
 	public fun getValue ()I
 }
 
-public final class protokt/v1/google/shopping/type/ReportingContext$ReportingContextEnum$Deserializer : protokt/v1/EnumDeserializer {
-	public synthetic fun deserialize (I)Lprotokt/v1/Enum;
-	public fun deserialize (I)Lprotokt/v1/google/shopping/type/ReportingContext$ReportingContextEnum;
+public final class protokt/v1/google/shopping/type/ReportingContext$ReportingContextEnum$Companion {
+	public final fun deserialize (I)Lprotokt/v1/google/shopping/type/ReportingContext$ReportingContextEnum;
 	public final fun getCLOUD_RETAIL ()Lprotokt/v1/google/shopping/type/ReportingContext$ReportingContextEnum;
 	public final fun getDEMAND_GEN_ADS ()Lprotokt/v1/google/shopping/type/ReportingContext$ReportingContextEnum;
 	public final fun getDEMAND_GEN_ADS_DISCOVER_SURFACE ()Lprotokt/v1/google/shopping/type/ReportingContext$ReportingContextEnum;
@@ -9960,16 +9913,15 @@ public final class protokt/v1/google/shopping/type/Weight$Deserializer : protokt
 }
 
 public final class protokt/v1/google/shopping/type/Weight$WeightUnit : protokt/v1/Enum {
-	public static final field Deserializer Lprotokt/v1/google/shopping/type/Weight$WeightUnit$Deserializer;
+	public static final field Companion Lprotokt/v1/google/shopping/type/Weight$WeightUnit$Companion;
 	public synthetic fun <init> (ILjava/lang/String;Lprotokt/v1/google/shopping/type/Weight$WeightUnit$Kind;Lkotlin/jvm/internal/DefaultConstructorMarker;)V
 	public final fun getKind ()Lprotokt/v1/google/shopping/type/Weight$WeightUnit$Kind;
 	public fun getName ()Ljava/lang/String;
 	public fun getValue ()I
 }
 
-public final class protokt/v1/google/shopping/type/Weight$WeightUnit$Deserializer : protokt/v1/EnumDeserializer {
-	public synthetic fun deserialize (I)Lprotokt/v1/Enum;
-	public fun deserialize (I)Lprotokt/v1/google/shopping/type/Weight$WeightUnit;
+public final class protokt/v1/google/shopping/type/Weight$WeightUnit$Companion {
+	public final fun deserialize (I)Lprotokt/v1/google/shopping/type/Weight$WeightUnit;
 	public final fun getKILOGRAM ()Lprotokt/v1/google/shopping/type/Weight$WeightUnit;
 	public final fun getPOUND ()Lprotokt/v1/google/shopping/type/Weight$WeightUnit;
 	public final fun getWEIGHT_UNIT_UNSPECIFIED ()Lprotokt/v1/google/shopping/type/Weight$WeightUnit;
@@ -9986,16 +9938,15 @@ public final class protokt/v1/google/shopping/type/Weight$WeightUnit$Kind : java
 }
 
 public final class protokt/v1/google/type/CalendarPeriod : protokt/v1/Enum {
-	public static final field Deserializer Lprotokt/v1/google/type/CalendarPeriod$Deserializer;
+	public static final field Companion Lprotokt/v1/google/type/CalendarPeriod$Companion;
 	public synthetic fun <init> (ILjava/lang/String;Lprotokt/v1/google/type/CalendarPeriod$Kind;Lkotlin/jvm/internal/DefaultConstructorMarker;)V
 	public final fun getKind ()Lprotokt/v1/google/type/CalendarPeriod$Kind;
 	public fun getName ()Ljava/lang/String;
 	public fun getValue ()I
 }
 
-public final class protokt/v1/google/type/CalendarPeriod$Deserializer : protokt/v1/EnumDeserializer {
-	public synthetic fun deserialize (I)Lprotokt/v1/Enum;
-	public fun deserialize (I)Lprotokt/v1/google/type/CalendarPeriod;
+public final class protokt/v1/google/type/CalendarPeriod$Companion {
+	public final fun deserialize (I)Lprotokt/v1/google/type/CalendarPeriod;
 	public final fun getCALENDAR_PERIOD_UNSPECIFIED ()Lprotokt/v1/google/type/CalendarPeriod;
 	public final fun getDAY ()Lprotokt/v1/google/type/CalendarPeriod;
 	public final fun getFORTNIGHT ()Lprotokt/v1/google/type/CalendarPeriod;
@@ -10188,16 +10139,15 @@ public final class protokt/v1/google/type/DateTime$TimeOffset$UtcOffset : protok
 }
 
 public final class protokt/v1/google/type/DayOfWeek : protokt/v1/Enum {
-	public static final field Deserializer Lprotokt/v1/google/type/DayOfWeek$Deserializer;
+	public static final field Companion Lprotokt/v1/google/type/DayOfWeek$Companion;
 	public synthetic fun <init> (ILjava/lang/String;Lprotokt/v1/google/type/DayOfWeek$Kind;Lkotlin/jvm/internal/DefaultConstructorMarker;)V
 	public final fun getKind ()Lprotokt/v1/google/type/DayOfWeek$Kind;
 	public fun getName ()Ljava/lang/String;
 	public fun getValue ()I
 }
 
-public final class protokt/v1/google/type/DayOfWeek$Deserializer : protokt/v1/EnumDeserializer {
-	public synthetic fun deserialize (I)Lprotokt/v1/Enum;
-	public fun deserialize (I)Lprotokt/v1/google/type/DayOfWeek;
+public final class protokt/v1/google/type/DayOfWeek$Companion {
+	public final fun deserialize (I)Lprotokt/v1/google/type/DayOfWeek;
 	public final fun getDAY_OF_WEEK_UNSPECIFIED ()Lprotokt/v1/google/type/DayOfWeek;
 	public final fun getFRIDAY ()Lprotokt/v1/google/type/DayOfWeek;
 	public final fun getMONDAY ()Lprotokt/v1/google/type/DayOfWeek;
@@ -10496,16 +10446,15 @@ public final class protokt/v1/google/type/Money$Deserializer : protokt/v1/Abstra
 }
 
 public final class protokt/v1/google/type/Month : protokt/v1/Enum {
-	public static final field Deserializer Lprotokt/v1/google/type/Month$Deserializer;
+	public static final field Companion Lprotokt/v1/google/type/Month$Companion;
 	public synthetic fun <init> (ILjava/lang/String;Lprotokt/v1/google/type/Month$Kind;Lkotlin/jvm/internal/DefaultConstructorMarker;)V
 	public final fun getKind ()Lprotokt/v1/google/type/Month$Kind;
 	public fun getName ()Ljava/lang/String;
 	public fun getValue ()I
 }
 
-public final class protokt/v1/google/type/Month$Deserializer : protokt/v1/EnumDeserializer {
-	public synthetic fun deserialize (I)Lprotokt/v1/Enum;
-	public fun deserialize (I)Lprotokt/v1/google/type/Month;
+public final class protokt/v1/google/type/Month$Companion {
+	public final fun deserialize (I)Lprotokt/v1/google/type/Month;
 	public final fun getAPRIL ()Lprotokt/v1/google/type/Month;
 	public final fun getAUGUST ()Lprotokt/v1/google/type/Month;
 	public final fun getDECEMBER ()Lprotokt/v1/google/type/Month;

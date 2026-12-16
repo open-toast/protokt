@@ -18,6 +18,7 @@ package protokt.v1.codegen.generate
 import com.squareup.kotlinpoet.CodeBlock
 import com.squareup.kotlinpoet.KModifier
 import com.squareup.kotlinpoet.LambdaTypeName
+import com.squareup.kotlinpoet.MemberName
 import com.squareup.kotlinpoet.ParameterizedTypeName
 import com.squareup.kotlinpoet.ParameterizedTypeName.Companion.parameterizedBy
 import com.squareup.kotlinpoet.TypeSpec
@@ -374,9 +375,11 @@ internal fun StandardField.readFn() =
         UInt64 -> CodeBlock.of("readUInt64()")
 
         // by default for DOUBLE we get readDouble, for BOOL we get readBool(), etc.
+        Enum -> CodeBlock.of("%M(%T::deserialize)", MemberName("protokt.v1", "readEnum", isExtension = true), className)
+
         else -> buildCodeBlock {
             add("read${type::class.simpleName}(")
-            if (type == Enum || type == FieldType.Message) {
+            if (type == FieldType.Message) {
                 add("%T", className)
             }
             add(")")

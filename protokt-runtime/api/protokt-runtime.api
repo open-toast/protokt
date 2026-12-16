@@ -120,10 +120,6 @@ public abstract class protokt/v1/Enum {
 	public final fun toString ()Ljava/lang/String;
 }
 
-public abstract interface class protokt/v1/EnumDeserializer {
-	public abstract fun deserialize (I)Lprotokt/v1/Enum;
-}
-
 public final class protokt/v1/Extension {
 	public synthetic fun <init> (ILprotokt/v1/ExtensionCodec;Lkotlin/jvm/internal/DefaultConstructorMarker;)V
 	public final fun getNumber-pVg5ArA ()I
@@ -137,7 +133,7 @@ public abstract interface class protokt/v1/ExtensionCodec {
 
 public final class protokt/v1/ExtensionCodecs {
 	public static final field INSTANCE Lprotokt/v1/ExtensionCodecs;
-	public final fun enum (Lprotokt/v1/EnumDeserializer;)Lprotokt/v1/ExtensionCodec;
+	public final fun enum (Lkotlin/jvm/functions/Function1;)Lprotokt/v1/ExtensionCodec;
 	public final fun getBool ()Lprotokt/v1/ExtensionCodec;
 	public final fun getBytes ()Lprotokt/v1/ExtensionCodec;
 	public final fun getDouble ()Lprotokt/v1/ExtensionCodec;
@@ -300,7 +296,6 @@ public abstract interface class protokt/v1/Reader {
 	public abstract fun readBytes ()Lprotokt/v1/Bytes;
 	public abstract fun readBytesSlice ()Lprotokt/v1/BytesSlice;
 	public fun readDouble ()D
-	public fun readEnum (Lprotokt/v1/EnumDeserializer;)Lprotokt/v1/Enum;
 	public abstract fun readFixed32-pVg5ArA ()I
 	public abstract fun readFixed64-s-VKNKU ()J
 	public fun readFloat ()F
@@ -317,6 +312,10 @@ public abstract interface class protokt/v1/Reader {
 	public fun readUInt32-pVg5ArA ()I
 	public abstract fun readUInt64-s-VKNKU ()J
 	public fun readUnknown ()Lprotokt/v1/UnknownField;
+}
+
+public final class protokt/v1/ReaderKt {
+	public static final fun readEnum (Lprotokt/v1/Reader;Lkotlin/jvm/functions/Function1;)Lprotokt/v1/Enum;
 }
 
 public final class protokt/v1/RepeatedExtension {

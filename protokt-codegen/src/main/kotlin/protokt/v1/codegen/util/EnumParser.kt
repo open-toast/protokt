@@ -56,7 +56,7 @@ internal class EnumParser(
                 desc.options?.`enum` ?: protokt.v1.EnumOptions {}
             ),
             className = ctx.className(simpleNames),
-            deserializerClassName = ctx.className(simpleNames + DESERIALIZER)
+            deserializerClassName = ctx.className(simpleNames + "Companion")
         )
     }
 }

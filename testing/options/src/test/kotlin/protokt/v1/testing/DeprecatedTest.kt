@@ -33,7 +33,7 @@ class DeprecatedTest {
     @Test
     fun `foreign enum with deprecation`() {
         assertFieldDeprecation(
-            ForeignEnumWithDeprecation.Deserializer::class,
+            ForeignEnumWithDeprecation.Companion::class,
             "OPTION_FOUR",
             "deprecated in proto"
         )
@@ -106,7 +106,7 @@ class DeprecatedTest {
     @Test
     fun `enum with deprecation`() {
         assertFieldDeprecation(
-            DeprecatedModel.EnumWithDeprecation.Deserializer::class,
+            DeprecatedModel.EnumWithDeprecation.Companion::class,
             "OPTION_TWO",
             "mildly deprecated"
         )

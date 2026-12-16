@@ -99,8 +99,8 @@ object ExtensionCodecs {
             { LengthDelimitedVal(Bytes(it.serialize())) }
         )
 
-    fun <T : Enum> enum(deserializer: EnumDeserializer<T>): ExtensionCodec<T> =
-        VarintCodec({ deserializer.deserialize(it.toInt()) }, { it.value.toULong() })
+    fun <T : Enum> enum(deserialize: (Int) -> T): ExtensionCodec<T> =
+        VarintCodec({ deserialize(it.toInt()) }, { it.value.toULong() })
 }
 
 private class VarintCodec<T>(

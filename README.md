@@ -471,14 +471,14 @@ public class PhoneType private constructor(
     UNRECOGNIZED
   }
 
-  public companion object Deserializer : EnumDeserializer<PhoneType> {
+  public companion object {
     public val MOBILE: PhoneType = PhoneType(0, "MOBILE", Kind.MOBILE)
 
     public val HOME: PhoneType = PhoneType(1, "HOME", Kind.HOME)
 
     public val WORK: PhoneType = PhoneType(2, "WORK", Kind.WORK)
 
-    override fun deserialize(`value`: Int): PhoneType =
+    public fun deserialize(`value`: Int): PhoneType =
       when (value) {
         0 -> MOBILE
         1 -> HOME

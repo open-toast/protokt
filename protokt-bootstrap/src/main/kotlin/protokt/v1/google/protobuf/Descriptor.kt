@@ -28,7 +28,6 @@ import protokt.v1.Bytes
 import protokt.v1.Collections.freezeList
 import protokt.v1.Collections.listBuilder
 import protokt.v1.Enum
-import protokt.v1.EnumDeserializer
 import protokt.v1.GeneratedMessage
 import protokt.v1.GeneratedProperty
 import protokt.v1.LazyConvertingList
@@ -36,6 +35,7 @@ import protokt.v1.LazyReference
 import protokt.v1.ListBuilder
 import protokt.v1.OnlyForUseByGeneratedProtoCode
 import protokt.v1.Reader
+import protokt.v1.readEnum
 import protokt.v1.Sizes.sizeOf
 import protokt.v1.StringConverter
 import protokt.v1.UnknownFieldSet
@@ -79,7 +79,7 @@ public class Edition private constructor(
     UNRECOGNIZED
   }
 
-  public companion object Deserializer : EnumDeserializer<Edition> {
+  public companion object {
     public val EDITION_UNKNOWN: Edition = Edition(0, "EDITION_UNKNOWN", Kind.EDITION_UNKNOWN)
 
     public val EDITION_LEGACY: Edition = Edition(900, "EDITION_LEGACY", Kind.EDITION_LEGACY)
@@ -109,7 +109,7 @@ public class Edition private constructor(
 
     public val EDITION_MAX: Edition = Edition(2_147_483_647, "EDITION_MAX", Kind.EDITION_MAX)
 
-    override fun deserialize(`value`: Int): Edition =
+    public fun deserialize(`value`: Int): Edition =
       when (value) {
         0 -> EDITION_UNKNOWN
         900 -> EDITION_LEGACY
@@ -721,7 +721,7 @@ public class FileDescriptorProto private constructor(
           }
 
           112u -> {
-            edition = reader.readEnum(Edition)
+            edition = reader.readEnum(Edition::deserialize)
           }
 
           else -> {
@@ -1577,7 +1577,7 @@ public class ExtensionRangeOptions private constructor(
           }
 
           24u -> {
-            verification = reader.readEnum(VerificationState)
+            verification = reader.readEnum(VerificationState::deserialize)
           }
 
           402u -> {
@@ -1622,7 +1622,7 @@ public class ExtensionRangeOptions private constructor(
       UNRECOGNIZED
     }
 
-    public companion object Deserializer : EnumDeserializer<VerificationState> {
+    public companion object {
       /**
        * All the extensions of the range must be declared.
        */
@@ -1631,7 +1631,7 @@ public class ExtensionRangeOptions private constructor(
 
       public val UNVERIFIED: VerificationState = VerificationState(1, "UNVERIFIED", Kind.UNVERIFIED)
 
-      override fun deserialize(`value`: Int): VerificationState =
+      public fun deserialize(`value`: Int): VerificationState =
         when (value) {
           0 -> DECLARATION
           1 -> UNVERIFIED
@@ -2222,11 +2222,11 @@ public class FieldDescriptorProto private constructor(
           }
 
           32u -> {
-            label = reader.readEnum(Label)
+            label = reader.readEnum(Label::deserialize)
           }
 
           40u -> {
-            type = reader.readEnum(Type)
+            type = reader.readEnum(Type::deserialize)
           }
 
           50u -> {
@@ -2295,7 +2295,7 @@ public class FieldDescriptorProto private constructor(
       UNRECOGNIZED
     }
 
-    public companion object Deserializer : EnumDeserializer<Type> {
+    public companion object {
       /**
        * 0 is reserved for errors. Order is weird for historical reasons.
        */
@@ -2347,7 +2347,7 @@ public class FieldDescriptorProto private constructor(
 
       public val SINT64: Type = Type(18, "SINT64", Kind.SINT64)
 
-      override fun deserialize(`value`: Int): Type =
+      public fun deserialize(`value`: Int): Type =
         when (value) {
           1 -> DOUBLE
           2 -> FLOAT
@@ -2384,7 +2384,7 @@ public class FieldDescriptorProto private constructor(
       UNRECOGNIZED
     }
 
-    public companion object Deserializer : EnumDeserializer<Label> {
+    public companion object {
       /**
        * 0 is reserved for errors
        */
@@ -2397,7 +2397,7 @@ public class FieldDescriptorProto private constructor(
        */
       public val REQUIRED: Label = Label(2, "REQUIRED", Kind.REQUIRED)
 
-      override fun deserialize(`value`: Int): Label =
+      public fun deserialize(`value`: Int): Label =
         when (value) {
           1 -> OPTIONAL
           3 -> REPEATED
@@ -4130,7 +4130,7 @@ public class FileOptions private constructor(
           }
 
           72u -> {
-            optimizeFor = reader.readEnum(OptimizeMode)
+            optimizeFor = reader.readEnum(OptimizeMode::deserialize)
           }
 
           80u -> {
@@ -4240,7 +4240,7 @@ public class FileOptions private constructor(
       UNRECOGNIZED
     }
 
-    public companion object Deserializer : EnumDeserializer<OptimizeMode> {
+    public companion object {
       public val SPEED: OptimizeMode = OptimizeMode(1, "SPEED", Kind.SPEED)
 
       /**
@@ -4250,7 +4250,7 @@ public class FileOptions private constructor(
 
       public val LITE_RUNTIME: OptimizeMode = OptimizeMode(3, "LITE_RUNTIME", Kind.LITE_RUNTIME)
 
-      override fun deserialize(`value`: Int): OptimizeMode =
+      public fun deserialize(`value`: Int): OptimizeMode =
         when (value) {
           1 -> SPEED
           2 -> CODE_SIZE
@@ -4901,7 +4901,7 @@ public class FieldOptions private constructor(
           }
 
           8u -> {
-            ctype = reader.readEnum(CType)
+            ctype = reader.readEnum(CType::deserialize)
           }
 
           16u -> {
@@ -4917,7 +4917,7 @@ public class FieldOptions private constructor(
           }
 
           48u -> {
-            jstype = reader.readEnum(JSType)
+            jstype = reader.readEnum(JSType::deserialize)
           }
 
           80u -> {
@@ -4933,14 +4933,14 @@ public class FieldOptions private constructor(
           }
 
           136u -> {
-            retention = reader.readEnum(OptionRetention)
+            retention = reader.readEnum(OptionRetention::deserialize)
           }
 
           152u -> {
             targets =
               (targets ?: listBuilder()).apply {
                 reader.readRepeated(false) {
-                  add(reader.readEnum(OptionTargetType))
+                  add(reader.readEnum(OptionTargetType::deserialize))
                 }
               }
           }
@@ -4949,7 +4949,7 @@ public class FieldOptions private constructor(
             targets =
               (targets ?: listBuilder()).apply {
                 reader.readRepeated(true) {
-                  add(reader.readEnum(OptionTargetType))
+                  add(reader.readEnum(OptionTargetType::deserialize))
                 }
               }
           }
@@ -5007,7 +5007,7 @@ public class FieldOptions private constructor(
       UNRECOGNIZED
     }
 
-    public companion object Deserializer : EnumDeserializer<CType> {
+    public companion object {
       /**
        * Default mode.
        */
@@ -5020,7 +5020,7 @@ public class FieldOptions private constructor(
 
       public val STRING_PIECE: CType = CType(2, "STRING_PIECE", Kind.STRING_PIECE)
 
-      override fun deserialize(`value`: Int): CType =
+      public fun deserialize(`value`: Int): CType =
         when (value) {
           0 -> STRING
           1 -> CORD
@@ -5042,7 +5042,7 @@ public class FieldOptions private constructor(
       UNRECOGNIZED
     }
 
-    public companion object Deserializer : EnumDeserializer<JSType> {
+    public companion object {
       /**
        * Use the default type.
        */
@@ -5058,7 +5058,7 @@ public class FieldOptions private constructor(
        */
       public val JS_NUMBER: JSType = JSType(2, "JS_NUMBER", Kind.JS_NUMBER)
 
-      override fun deserialize(`value`: Int): JSType =
+      public fun deserialize(`value`: Int): JSType =
         when (value) {
           0 -> JS_NORMAL
           1 -> JS_STRING
@@ -5083,7 +5083,7 @@ public class FieldOptions private constructor(
       UNRECOGNIZED
     }
 
-    public companion object Deserializer : EnumDeserializer<OptionRetention> {
+    public companion object {
       public val RETENTION_UNKNOWN: OptionRetention =
         OptionRetention(0, "RETENTION_UNKNOWN", Kind.RETENTION_UNKNOWN)
 
@@ -5093,7 +5093,7 @@ public class FieldOptions private constructor(
       public val RETENTION_SOURCE: OptionRetention =
         OptionRetention(2, "RETENTION_SOURCE", Kind.RETENTION_SOURCE)
 
-      override fun deserialize(`value`: Int): OptionRetention =
+      public fun deserialize(`value`: Int): OptionRetention =
         when (value) {
           0 -> RETENTION_UNKNOWN
           1 -> RETENTION_RUNTIME
@@ -5125,7 +5125,7 @@ public class FieldOptions private constructor(
       UNRECOGNIZED
     }
 
-    public companion object Deserializer : EnumDeserializer<OptionTargetType> {
+    public companion object {
       public val TARGET_TYPE_UNKNOWN: OptionTargetType =
         OptionTargetType(0, "TARGET_TYPE_UNKNOWN", Kind.TARGET_TYPE_UNKNOWN)
 
@@ -5156,7 +5156,7 @@ public class FieldOptions private constructor(
       public val TARGET_TYPE_METHOD: OptionTargetType =
         OptionTargetType(9, "TARGET_TYPE_METHOD", Kind.TARGET_TYPE_METHOD)
 
-      override fun deserialize(`value`: Int): OptionTargetType =
+      public fun deserialize(`value`: Int): OptionTargetType =
         when (value) {
           0 -> TARGET_TYPE_UNKNOWN
           1 -> TARGET_TYPE_FILE
@@ -5297,7 +5297,7 @@ public class FieldOptions private constructor(
             }
 
             24u -> {
-              edition = reader.readEnum(Edition)
+              edition = reader.readEnum(Edition::deserialize)
             }
 
             else -> {
@@ -5485,11 +5485,11 @@ public class FieldOptions private constructor(
             }
 
             8u -> {
-              editionIntroduced = reader.readEnum(Edition)
+              editionIntroduced = reader.readEnum(Edition::deserialize)
             }
 
             16u -> {
-              editionDeprecated = reader.readEnum(Edition)
+              editionDeprecated = reader.readEnum(Edition::deserialize)
             }
 
             26u -> {
@@ -5497,7 +5497,7 @@ public class FieldOptions private constructor(
             }
 
             32u -> {
-              editionRemoved = reader.readEnum(Edition)
+              editionRemoved = reader.readEnum(Edition::deserialize)
             }
 
             else -> {
@@ -6430,7 +6430,7 @@ public class MethodOptions private constructor(
           }
 
           272u -> {
-            idempotencyLevel = reader.readEnum(IdempotencyLevel)
+            idempotencyLevel = reader.readEnum(IdempotencyLevel::deserialize)
           }
 
           282u -> {
@@ -6476,7 +6476,7 @@ public class MethodOptions private constructor(
       UNRECOGNIZED
     }
 
-    public companion object Deserializer : EnumDeserializer<IdempotencyLevel> {
+    public companion object {
       public val IDEMPOTENCY_UNKNOWN: IdempotencyLevel =
         IdempotencyLevel(0, "IDEMPOTENCY_UNKNOWN", Kind.IDEMPOTENCY_UNKNOWN)
 
@@ -6485,7 +6485,7 @@ public class MethodOptions private constructor(
 
       public val IDEMPOTENT: IdempotencyLevel = IdempotencyLevel(2, "IDEMPOTENT", Kind.IDEMPOTENT)
 
-      override fun deserialize(`value`: Int): IdempotencyLevel =
+      public fun deserialize(`value`: Int): IdempotencyLevel =
         when (value) {
           0 -> IDEMPOTENCY_UNKNOWN
           1 -> NO_SIDE_EFFECTS
@@ -7110,31 +7110,31 @@ public class FeatureSet private constructor(
           }
 
           8u -> {
-            fieldPresence = reader.readEnum(FieldPresence)
+            fieldPresence = reader.readEnum(FieldPresence::deserialize)
           }
 
           16u -> {
-            enumType = reader.readEnum(EnumType)
+            enumType = reader.readEnum(EnumType::deserialize)
           }
 
           24u -> {
-            repeatedFieldEncoding = reader.readEnum(RepeatedFieldEncoding)
+            repeatedFieldEncoding = reader.readEnum(RepeatedFieldEncoding::deserialize)
           }
 
           32u -> {
-            utf8Validation = reader.readEnum(Utf8Validation)
+            utf8Validation = reader.readEnum(Utf8Validation::deserialize)
           }
 
           40u -> {
-            messageEncoding = reader.readEnum(MessageEncoding)
+            messageEncoding = reader.readEnum(MessageEncoding::deserialize)
           }
 
           48u -> {
-            jsonFormat = reader.readEnum(JsonFormat)
+            jsonFormat = reader.readEnum(JsonFormat::deserialize)
           }
 
           56u -> {
-            enforceNamingStyle = reader.readEnum(EnforceNamingStyle)
+            enforceNamingStyle = reader.readEnum(EnforceNamingStyle::deserialize)
           }
 
           else -> {
@@ -7165,7 +7165,7 @@ public class FeatureSet private constructor(
       UNRECOGNIZED
     }
 
-    public companion object Deserializer : EnumDeserializer<FieldPresence> {
+    public companion object {
       public val FIELD_PRESENCE_UNKNOWN: FieldPresence =
         FieldPresence(0, "FIELD_PRESENCE_UNKNOWN", Kind.FIELD_PRESENCE_UNKNOWN)
 
@@ -7176,7 +7176,7 @@ public class FeatureSet private constructor(
       public val LEGACY_REQUIRED: FieldPresence =
         FieldPresence(3, "LEGACY_REQUIRED", Kind.LEGACY_REQUIRED)
 
-      override fun deserialize(`value`: Int): FieldPresence =
+      public fun deserialize(`value`: Int): FieldPresence =
         when (value) {
           0 -> FIELD_PRESENCE_UNKNOWN
           1 -> EXPLICIT
@@ -7199,7 +7199,7 @@ public class FeatureSet private constructor(
       UNRECOGNIZED
     }
 
-    public companion object Deserializer : EnumDeserializer<EnumType> {
+    public companion object {
       public val ENUM_TYPE_UNKNOWN: EnumType =
         EnumType(0, "ENUM_TYPE_UNKNOWN", Kind.ENUM_TYPE_UNKNOWN)
 
@@ -7207,7 +7207,7 @@ public class FeatureSet private constructor(
 
       public val CLOSED: EnumType = EnumType(2, "CLOSED", Kind.CLOSED)
 
-      override fun deserialize(`value`: Int): EnumType =
+      public fun deserialize(`value`: Int): EnumType =
         when (value) {
           0 -> ENUM_TYPE_UNKNOWN
           1 -> OPEN
@@ -7229,7 +7229,7 @@ public class FeatureSet private constructor(
       UNRECOGNIZED
     }
 
-    public companion object Deserializer : EnumDeserializer<RepeatedFieldEncoding> {
+    public companion object {
       public val REPEATED_FIELD_ENCODING_UNKNOWN: RepeatedFieldEncoding =
         RepeatedFieldEncoding(0, "REPEATED_FIELD_ENCODING_UNKNOWN", Kind.REPEATED_FIELD_ENCODING_UNKNOWN)
 
@@ -7238,7 +7238,7 @@ public class FeatureSet private constructor(
       public val EXPANDED: RepeatedFieldEncoding =
         RepeatedFieldEncoding(2, "EXPANDED", Kind.EXPANDED)
 
-      override fun deserialize(`value`: Int): RepeatedFieldEncoding =
+      public fun deserialize(`value`: Int): RepeatedFieldEncoding =
         when (value) {
           0 -> REPEATED_FIELD_ENCODING_UNKNOWN
           1 -> PACKED
@@ -7260,7 +7260,7 @@ public class FeatureSet private constructor(
       UNRECOGNIZED
     }
 
-    public companion object Deserializer : EnumDeserializer<Utf8Validation> {
+    public companion object {
       public val UTF8_VALIDATION_UNKNOWN: Utf8Validation =
         Utf8Validation(0, "UTF8_VALIDATION_UNKNOWN", Kind.UTF8_VALIDATION_UNKNOWN)
 
@@ -7268,7 +7268,7 @@ public class FeatureSet private constructor(
 
       public val NONE: Utf8Validation = Utf8Validation(3, "NONE", Kind.NONE)
 
-      override fun deserialize(`value`: Int): Utf8Validation =
+      public fun deserialize(`value`: Int): Utf8Validation =
         when (value) {
           0 -> UTF8_VALIDATION_UNKNOWN
           2 -> VERIFY
@@ -7290,7 +7290,7 @@ public class FeatureSet private constructor(
       UNRECOGNIZED
     }
 
-    public companion object Deserializer : EnumDeserializer<MessageEncoding> {
+    public companion object {
       public val MESSAGE_ENCODING_UNKNOWN: MessageEncoding =
         MessageEncoding(0, "MESSAGE_ENCODING_UNKNOWN", Kind.MESSAGE_ENCODING_UNKNOWN)
 
@@ -7299,7 +7299,7 @@ public class FeatureSet private constructor(
 
       public val DELIMITED: MessageEncoding = MessageEncoding(2, "DELIMITED", Kind.DELIMITED)
 
-      override fun deserialize(`value`: Int): MessageEncoding =
+      public fun deserialize(`value`: Int): MessageEncoding =
         when (value) {
           0 -> MESSAGE_ENCODING_UNKNOWN
           1 -> LENGTH_PREFIXED
@@ -7321,7 +7321,7 @@ public class FeatureSet private constructor(
       UNRECOGNIZED
     }
 
-    public companion object Deserializer : EnumDeserializer<JsonFormat> {
+    public companion object {
       public val JSON_FORMAT_UNKNOWN: JsonFormat =
         JsonFormat(0, "JSON_FORMAT_UNKNOWN", Kind.JSON_FORMAT_UNKNOWN)
 
@@ -7330,7 +7330,7 @@ public class FeatureSet private constructor(
       public val LEGACY_BEST_EFFORT: JsonFormat =
         JsonFormat(2, "LEGACY_BEST_EFFORT", Kind.LEGACY_BEST_EFFORT)
 
-      override fun deserialize(`value`: Int): JsonFormat =
+      public fun deserialize(`value`: Int): JsonFormat =
         when (value) {
           0 -> JSON_FORMAT_UNKNOWN
           1 -> ALLOW
@@ -7352,7 +7352,7 @@ public class FeatureSet private constructor(
       UNRECOGNIZED
     }
 
-    public companion object Deserializer : EnumDeserializer<EnforceNamingStyle> {
+    public companion object {
       public val ENFORCE_NAMING_STYLE_UNKNOWN: EnforceNamingStyle =
         EnforceNamingStyle(0, "ENFORCE_NAMING_STYLE_UNKNOWN", Kind.ENFORCE_NAMING_STYLE_UNKNOWN)
 
@@ -7361,7 +7361,7 @@ public class FeatureSet private constructor(
       public val STYLE_LEGACY: EnforceNamingStyle =
         EnforceNamingStyle(2, "STYLE_LEGACY", Kind.STYLE_LEGACY)
 
-      override fun deserialize(`value`: Int): EnforceNamingStyle =
+      public fun deserialize(`value`: Int): EnforceNamingStyle =
         when (value) {
           0 -> ENFORCE_NAMING_STYLE_UNKNOWN
           1 -> STYLE2024
@@ -7519,11 +7519,11 @@ public class FeatureSetDefaults private constructor(
           }
 
           32u -> {
-            minimumEdition = reader.readEnum(Edition)
+            minimumEdition = reader.readEnum(Edition::deserialize)
           }
 
           40u -> {
-            maximumEdition = reader.readEnum(Edition)
+            maximumEdition = reader.readEnum(Edition::deserialize)
           }
 
           else -> {
@@ -7678,7 +7678,7 @@ public class FeatureSetDefaults private constructor(
             }
 
             24u -> {
-              edition = reader.readEnum(Edition)
+              edition = reader.readEnum(Edition::deserialize)
             }
 
             34u -> {
@@ -8480,7 +8480,7 @@ public class GeneratedCodeInfo private constructor(
             }
 
             40u -> {
-              semantic = reader.readEnum(Semantic)
+              semantic = reader.readEnum(Semantic::deserialize)
             }
 
             else -> {
@@ -8513,7 +8513,7 @@ public class GeneratedCodeInfo private constructor(
         UNRECOGNIZED
       }
 
-      public companion object Deserializer : EnumDeserializer<Semantic> {
+      public companion object {
         /**
          * There is no effect or the effect is indescribable.
          */
@@ -8529,7 +8529,7 @@ public class GeneratedCodeInfo private constructor(
          */
         public val ALIAS: Semantic = Semantic(2, "ALIAS", Kind.ALIAS)
 
-        override fun deserialize(`value`: Int): Semantic =
+        public fun deserialize(`value`: Int): Semantic =
           when (value) {
             0 -> NONE
             1 -> SET

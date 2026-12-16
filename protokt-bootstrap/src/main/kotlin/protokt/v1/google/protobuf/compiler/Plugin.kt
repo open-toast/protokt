@@ -28,7 +28,6 @@ import protokt.v1.Bytes
 import protokt.v1.Collections.freezeList
 import protokt.v1.Collections.listBuilder
 import protokt.v1.Enum
-import protokt.v1.EnumDeserializer
 import protokt.v1.GeneratedMessage
 import protokt.v1.GeneratedProperty
 import protokt.v1.LazyConvertingList
@@ -748,7 +747,7 @@ public class CodeGeneratorResponse private constructor(
       UNRECOGNIZED
     }
 
-    public companion object Deserializer : EnumDeserializer<Feature> {
+    public companion object {
       public val NONE: Feature = Feature(0, "NONE", Kind.NONE)
 
       public val PROTO3_OPTIONAL: Feature = Feature(1, "PROTO3_OPTIONAL", Kind.PROTO3_OPTIONAL)
@@ -756,7 +755,7 @@ public class CodeGeneratorResponse private constructor(
       public val SUPPORTS_EDITIONS: Feature =
         Feature(2, "SUPPORTS_EDITIONS", Kind.SUPPORTS_EDITIONS)
 
-      override fun deserialize(`value`: Int): Feature =
+      public fun deserialize(`value`: Int): Feature =
         when (value) {
           0 -> NONE
           1 -> PROTO3_OPTIONAL

@@ -18,12 +18,9 @@ package protokt.v1.codegen.generate
 import com.google.protobuf.DescriptorProtos
 import com.squareup.kotlinpoet.FunSpec
 import com.squareup.kotlinpoet.KModifier
-import com.squareup.kotlinpoet.ParameterizedTypeName.Companion.parameterizedBy
 import com.squareup.kotlinpoet.PropertySpec
 import com.squareup.kotlinpoet.TypeSpec
-import com.squareup.kotlinpoet.asTypeName
 import com.squareup.kotlinpoet.buildCodeBlock
-import protokt.v1.EnumDeserializer
 import protokt.v1.codegen.generate.CodeGenerator.Context
 import protokt.v1.codegen.generate.Deprecation.handleDeprecation
 import protokt.v1.codegen.util.Enum
@@ -109,12 +106,7 @@ private class EnumGenerator(
 
     private fun TypeSpec.Builder.addDeserializer() {
         addType(
-            TypeSpec.companionObjectBuilder(e.deserializerClassName.simpleName)
-                .addSuperinterface(
-                    EnumDeserializer::class
-                        .asTypeName()
-                        .parameterizedBy(e.className)
-                )
+            TypeSpec.companionObjectBuilder()
                 .addProperties(distinctValues.map(::valueProperty))
                 .addProperties(
                     e.values.groupBy { it.number }.values.flatMap { values ->
@@ -134,7 +126,6 @@ private class EnumGenerator(
                 )
                 .addFunction(
                     buildFunSpec("deserialize") {
-                        addModifiers(KModifier.OVERRIDE)
                         returns(e.className)
                         addParameter("value", Int::class)
                         addCode(

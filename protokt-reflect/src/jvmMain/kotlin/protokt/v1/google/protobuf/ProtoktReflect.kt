@@ -24,7 +24,6 @@ import com.google.protobuf.DynamicMessage
 import com.google.protobuf.InvalidProtocolBufferException
 import protokt.v1.Bytes
 import protokt.v1.Enum
-import protokt.v1.EnumDeserializer
 import protokt.v1.ExtensionCodec
 import protokt.v1.ExtensionCodecs
 import protokt.v1.GeneratedProperty
@@ -164,7 +163,7 @@ internal object ProtoktReflect {
         when (field.type) {
             Type.UINT32, Type.FIXED32 -> (value as Int).toUInt()
             Type.UINT64, Type.FIXED64 -> (value as Long).toULong()
-            Type.ENUM -> ReflectedUnknownEnum.deserializer(field).deserialize((value as EnumValueDescriptor).number)
+            Type.ENUM -> ReflectedUnknownEnum.deserializer(field)((value as EnumValueDescriptor).number)
             Type.BYTES -> Bytes.from((value as ByteString).toByteArray())
             else -> value
         }
@@ -181,10 +180,7 @@ private class ReflectedUnknownEnum(
     override val name: String
 ) : Enum() {
     companion object {
-        fun deserializer(field: FieldDescriptor) =
-            object : EnumDeserializer<ReflectedUnknownEnum> {
-                override fun deserialize(value: Int) =
-                    ReflectedUnknownEnum(value, field.enumType.findValueByNumber(value)?.name ?: "UNRECOGNIZED")
-            }
+        fun deserializer(field: FieldDescriptor): (Int) -> ReflectedUnknownEnum =
+            { ReflectedUnknownEnum(it, field.enumType.findValueByNumber(it)?.name ?: "UNRECOGNIZED") }
     }
 }
