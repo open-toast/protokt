@@ -37,6 +37,11 @@ private val BOOTSTRAP_FILES =
         "protokt/v1/protokt.kt" to "protokt/v1/Protokt.kt"
     )
 
+private val PREAMBLE_END = Regex("^(@file:|package )", RegexOption.MULTILINE)
+
+private fun String.preamble() =
+    substring(0, PREAMBLE_END.find(this)?.range?.first ?: 0)
+
 @CacheableTask
 abstract class DownloadWellKnownProtos : DefaultTask() {
     @get:Input
@@ -111,7 +116,9 @@ abstract class RegenerateBootstrap @Inject constructor(
         BOOTSTRAP_FILES.forEach { (src, dest) ->
             val destFile = bootstrap.resolve(dest)
             destFile.parentFile.mkdirs()
-            genDir.resolve(src).copyTo(destFile, overwrite = true)
+            val generated = genDir.resolve(src).readText()
+            val checkedInPreamble = if (destFile.exists()) destFile.readText().preamble() else generated.preamble()
+            destFile.writeText(checkedInPreamble + generated.removePrefix(generated.preamble()))
         }
     }
 }
