@@ -62,6 +62,10 @@ tasks.test {
     useJUnitPlatform()
 }
 
+tasks.validatePlugins {
+    enableStricterValidation = true
+}
+
 sourceSets {
     main {
         java {

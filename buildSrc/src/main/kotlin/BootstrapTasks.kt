@@ -28,6 +28,7 @@ import org.gradle.api.tasks.PathSensitive
 import org.gradle.api.tasks.PathSensitivity
 import org.gradle.api.tasks.TaskAction
 import org.gradle.process.ExecOperations
+import org.gradle.work.DisableCachingByDefault
 import java.net.URI
 import javax.inject.Inject
 
@@ -62,6 +63,7 @@ abstract class DownloadWellKnownProtos : DefaultTask() {
     }
 }
 
+@DisableCachingByDefault(because = "Overwrites checked-in bootstrap sources")
 abstract class RegenerateBootstrap @Inject constructor(
     private val execOperations: ExecOperations
 ) : DefaultTask() {
