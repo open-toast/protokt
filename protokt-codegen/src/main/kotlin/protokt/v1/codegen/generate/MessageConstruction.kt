@@ -19,6 +19,7 @@ import com.squareup.kotlinpoet.BOOLEAN
 import com.squareup.kotlinpoet.CodeBlock
 import com.squareup.kotlinpoet.DOUBLE
 import com.squareup.kotlinpoet.FLOAT
+import com.squareup.kotlinpoet.FunSpec
 import com.squareup.kotlinpoet.INT
 import com.squareup.kotlinpoet.KModifier
 import com.squareup.kotlinpoet.LONG
@@ -93,6 +94,29 @@ internal class MessageConstruction(
             .build()
 
     /**
+     * Returns the functions that the expression from [construct] calls. They belong in the type that evaluates the
+     * expression and read [values] from it.
+     */
+    fun constructFunctions(values: List<CodeBlock>): List<FunSpec> {
+        check(values.size == fields.size)
+        return if (usesHolder) {
+            fields.zip(values).chunked(MEMBER_CHUNK_SIZE).mapIndexed { index, chunk ->
+                FunSpec.builder("$FILL_CHUNK$index")
+                    .addModifiers(KModifier.PRIVATE)
+                    .addParameter(holderParameter())
+                    .addCode(
+                        buildCodeBlock {
+                            chunk.forEach { (field, value) -> add("%N.%N = %L\n", HOLDER_PARAMETER, field.name, value) }
+                        }
+                    )
+                    .build()
+            }
+        } else {
+            emptyList()
+        }
+    }
+
+    /**
      * Returns an expression constructing the message from one value per field, in field order, and [unknownFields].
      */
     fun construct(values: List<CodeBlock>, unknownFields: CodeBlock): CodeBlock {
@@ -103,8 +127,8 @@ internal class MessageConstruction(
                 withIndent {
                     add("%T().also { %N ->\n", holderClassName, HOLDER_PARAMETER)
                     withIndent {
-                        fields.zip(values).forEach { (field, value) ->
-                            add("%N.%N = %L\n", HOLDER_PARAMETER, field.name, value)
+                        fields.chunked(MEMBER_CHUNK_SIZE).indices.forEach {
+                            add("$FILL_CHUNK$it(%N)\n", HOLDER_PARAMETER)
                         }
                         add("%N.unknownFields = %L\n", HOLDER_PARAMETER, unknownFields)
                     }
@@ -161,9 +185,11 @@ internal fun constructorField(property: PropertyInfo): ConstructorField {
 }
 
 internal const val HOLDER_SLOT_THRESHOLD = 200
+internal const val MEMBER_CHUNK_SIZE = 100
 
 private const val HOLDER_CLASS = "__Fields"
 private const val HOLDER_PARAMETER = "__fields"
+private const val FILL_CHUNK = "__fill"
 
 private val TWO_SLOT_TYPES = setOf(LONG, DOUBLE, U_LONG)
 

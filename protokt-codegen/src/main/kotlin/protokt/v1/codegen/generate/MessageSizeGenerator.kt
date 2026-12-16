@@ -44,15 +44,17 @@ internal fun generateComputeSerializedSize(
     msg: Message,
     properties: List<PropertySpec>,
     ctx: Context,
-    propertyInfoList: List<PropertyInfo> = emptyList()
+    propertyInfoList: List<PropertyInfo> = emptyList(),
+    chunked: Boolean = false
 ) =
-    MessageSizeGenerator(msg, properties, ctx, propertyInfoList).generate()
+    MessageSizeGenerator(msg, properties, ctx, propertyInfoList, chunked).generate()
 
 private class MessageSizeGenerator(
     private val msg: Message,
     private val properties: List<PropertySpec>,
     private val ctx: Context,
-    private val propertyInfoList: List<PropertyInfo>
+    private val propertyInfoList: List<PropertyInfo>,
+    private val chunked: Boolean
 ) {
     private val resultVarName =
         run {
@@ -66,7 +68,7 @@ private class MessageSizeGenerator(
     private fun propertyInfoForField(f: StandardField): PropertyInfo? =
         propertyInfoList.firstOrNull { it.name == f.fieldName }
 
-    fun generate(): FunSpec {
+    fun generate(): List<FunSpec> {
         val fieldSizes =
             msg.mapFields(
                 ctx,
@@ -94,22 +96,41 @@ private class MessageSizeGenerator(
                 { oneof, std, _ -> sizeofOneof(oneof, std) }
             )
 
-        return FunSpec.builder(COMPUTE_SERIALIZED_SIZE)
-            .addModifiers(KModifier.PRIVATE)
-            .returns(Int::class)
-            .addCode(
-                if (fieldSizes.isEmpty()) {
-                    CodeBlock.of("return·unknownFields.size()")
-                } else {
+        val chunks = if (chunked) fieldSizes.chunked(MEMBER_CHUNK_SIZE) else emptyList()
+
+        return chunks.mapIndexed { index, chunk ->
+            FunSpec.builder("$COMPUTE_SERIALIZED_SIZE$index")
+                .addModifiers(KModifier.PRIVATE)
+                .returns(Int::class)
+                .addCode(
                     buildCodeBlock {
                         addStatement("var·$resultVarName·=·0")
-                        fieldSizes.forEach { fs -> add(fs) }
-                        addStatement("$resultVarName·+=·unknownFields.size()")
+                        chunk.forEach { fs -> add(fs) }
                         addStatement("return·$resultVarName")
                     }
-                }
-            )
-            .build()
+                )
+                .build()
+        } +
+            FunSpec.builder(COMPUTE_SERIALIZED_SIZE)
+                .addModifiers(KModifier.PRIVATE)
+                .returns(Int::class)
+                .addCode(
+                    if (fieldSizes.isEmpty()) {
+                        CodeBlock.of("return·unknownFields.size()")
+                    } else {
+                        buildCodeBlock {
+                            addStatement("var·$resultVarName·=·0")
+                            if (chunks.isEmpty()) {
+                                fieldSizes.forEach { fs -> add(fs) }
+                            } else {
+                                chunks.indices.forEach { addStatement("$resultVarName·+=·$COMPUTE_SERIALIZED_SIZE$it()") }
+                            }
+                            addStatement("$resultVarName·+=·unknownFields.size()")
+                            addStatement("return·$resultVarName")
+                        }
+                    }
+                )
+                .build()
     }
 
     private fun sizeofOneof(o: Oneof, f: StandardField) =

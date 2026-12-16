@@ -25,6 +25,7 @@ import com.squareup.kotlinpoet.PropertySpec
 import com.squareup.kotlinpoet.TypeSpec
 import com.squareup.kotlinpoet.asTypeName
 import com.squareup.kotlinpoet.buildCodeBlock
+import com.squareup.kotlinpoet.joinToCode
 import protokt.v1.AbstractMessage
 import protokt.v1.Bytes
 import protokt.v1.GeneratedMessage
@@ -62,7 +63,7 @@ private class MessageGenerator(
             addTypes(annotateOneofs(msg, ctx))
             handleMessageSize(msgProps.serializationProps, properties)
             addProperties(msgProps.delegateProps)
-            addFunction(generateSerializer(msg, msgProps.serializationProps, ctx, properties))
+            addFunctions(generateSerializer(msg, msgProps.serializationProps, ctx, properties, construction.usesHolder))
             handleEquals(properties)
             handleHashCode(properties)
             handleToString(properties)
@@ -290,7 +291,7 @@ private class MessageGenerator(
                 .initializer("-1")
                 .build()
         )
-        addFunction(generateComputeSerializedSize(msg, propertySpecs, ctx, propertyInfoList))
+        addFunctions(generateComputeSerializedSize(msg, propertySpecs, ctx, propertyInfoList, construction.usesHolder))
         addFunction(
             buildFunSpec("serializedSize") {
                 returns(Int::class)
@@ -308,37 +309,51 @@ private class MessageGenerator(
     private fun TypeSpec.Builder.handleEquals(
         properties: List<PropertyInfo>
     ) =
-        addFunction(
-            FunSpec.builder(Any::equals.name)
-                .returns(Boolean::class)
-                .addModifiers(KModifier.OVERRIDE)
-                .addParameter("other", Any::class.asTypeName().copy(nullable = true))
-                .addCode(
-                    if (properties.isEmpty()) {
-                        CodeBlock.of(
-                            "return other is %T && other.unknownFields == unknownFields".bindSpaces(),
-                            msg.className
-                        )
-                    } else {
-                        buildCodeBlock {
-                            add(
-                                "return \nother is %T &&\n".bindSpaces(),
+        apply {
+            val chunks = if (construction.usesHolder) properties.chunked(MEMBER_CHUNK_SIZE) else emptyList()
+            chunks.forEachIndexed { index, chunk ->
+                addFunction(
+                    FunSpec.builder("$EQUALS_CHUNK$index")
+                        .returns(Boolean::class)
+                        .addModifiers(KModifier.PRIVATE)
+                        .addParameter("other", msg.className)
+                        .addCode("return \n%L", equalsLines(chunk).joinToCode(" &&\n".bindSpaces()))
+                        .build()
+                )
+            }
+            addFunction(
+                FunSpec.builder(Any::equals.name)
+                    .returns(Boolean::class)
+                    .addModifiers(KModifier.OVERRIDE)
+                    .addParameter("other", Any::class.asTypeName().copy(nullable = true))
+                    .addCode(
+                        if (properties.isEmpty()) {
+                            CodeBlock.of(
+                                "return other is %T && other.unknownFields == unknownFields".bindSpaces(),
                                 msg.className
                             )
-                            equalsLines(properties).forEach(::add)
-                            add("other.unknownFields == unknownFields".bindSpaces())
+                        } else {
+                            buildCodeBlock {
+                                add(
+                                    "return \nother is %T &&\n".bindSpaces(),
+                                    msg.className
+                                )
+                                if (chunks.isEmpty()) {
+                                    equalsLines(properties).forEach { add("%L &&\n".bindSpaces(), it) }
+                                } else {
+                                    chunks.indices.forEach { add("$EQUALS_CHUNK$it(other) &&\n".bindSpaces()) }
+                                }
+                                add("other.unknownFields == unknownFields".bindSpaces())
+                            }
                         }
-                    }
-                )
-                .build()
-        )
+                    )
+                    .build()
+            )
+        }
 
     private fun equalsLines(properties: List<PropertyInfo>) =
         properties.map {
-            CodeBlock.of(
-                "%L &&\n".bindSpaces(),
-                it.propertyType.equalsExpression(CodeBlock.of("other.%N", it.name), CodeBlock.of("this.%N", it.name))
-            )
+            it.propertyType.equalsExpression(CodeBlock.of("other.%N", it.name), CodeBlock.of("this.%N", it.name))
         }
 
     private fun TypeSpec.Builder.handleHashCode(
@@ -406,6 +421,8 @@ private class MessageGenerator(
             )
         }
 }
+
+private const val EQUALS_CHUNK = "__equals"
 
 fun formatDoc(lines: List<String>) =
     CodeBlock.of(

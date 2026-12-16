@@ -101,6 +101,35 @@ class LargeMessageTest {
     }
 
     @Test
+    fun `message with 3000 string fields round trips`() {
+        val message =
+            HugeStrings {
+                field1 = "first"
+                field1500 = "middle"
+                field3000 = "last"
+            }
+
+        val deserialized = HugeStrings.deserialize(message.serialize())
+
+        assertThat(deserialized).isEqualTo(message)
+        assertThat(deserialized.hashCode()).isEqualTo(message.hashCode())
+        assertThat(deserialized.serializedSize()).isEqualTo(message.serialize().size)
+        assertThat(deserialized.field1500).isEqualTo("middle")
+        assertThat(deserialized.field3000).isEqualTo("last")
+        assertThat(deserialized.toString()).contains("field3000=last")
+    }
+
+    @Test
+    fun `message with 3000 string fields compares every field`() {
+        val message = HugeStrings { field1 = "first" }
+
+        assertThat(message.copy { field1 = "other" }).isNotEqualTo(message)
+        assertThat(message.copy { field1500 = "other" }).isNotEqualTo(message)
+        assertThat(message.copy { field3000 = "other" }).isNotEqualTo(message)
+        assertThat(message.copy { field3000 = "other" }.field1).isEqualTo("first")
+    }
+
+    @Test
     fun `message with 1000 mixed fields and a oneof round trips`() {
         val message =
             VeryLargeMixed {

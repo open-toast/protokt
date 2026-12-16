@@ -120,6 +120,7 @@ private class BuilderGenerator(
                         .initializer("%T.empty()", UnknownFieldSet::class)
                         .build()
                 )
+                .addFunctions(construction.constructFunctions(properties.map { wrapDeserializedValueForConstructor(it, fromBuilder = true) }))
                 .addFunction(
                     FunSpec.builder("build")
                         .returns(msg.className)

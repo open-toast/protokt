@@ -200,6 +200,7 @@ private class DeserializerGenerator(
                     addStatement("unknownFields =\n%L", unknownFieldBuilder())
                 }
             )
+            .addFunctions(construction.constructFunctions(properties.map(::wrapDeserializedBuilderValueForConstructor)))
             .addFunction(
                 buildFunSpec(DECODER_BUILD) {
                     returns(msg.className)
