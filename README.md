@@ -515,7 +515,7 @@ protokt {
 
 - `generate` (the default): embeds descriptors in the generated code.
 - `external`: embeds none; generated gRPC services reference the descriptors that a dependency generated for the same
-  protobuf files. See [gRPC](#grpc).
+  protobuf files. See [gRPC code generation](#grpc-code-generation).
 - `none`: embeds none.
 
 #### Interop with `protobuf-java`
