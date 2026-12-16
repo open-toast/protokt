@@ -25,7 +25,6 @@ import com.squareup.kotlinpoet.PropertySpec
 import com.squareup.kotlinpoet.TypeSpec
 import com.squareup.kotlinpoet.asTypeName
 import com.squareup.kotlinpoet.buildCodeBlock
-import com.squareup.kotlinpoet.joinToCode
 import protokt.v1.AbstractMessage
 import protokt.v1.Bytes
 import protokt.v1.GeneratedMessage
@@ -63,7 +62,7 @@ private class MessageGenerator(
             addTypes(annotateOneofs(msg, ctx))
             handleMessageSize(msgProps.serializationProps, properties)
             addProperties(msgProps.delegateProps)
-            addFunctions(generateSerializer(msg, msgProps.serializationProps, ctx, properties, construction.usesHolder))
+            addFunctions(generateSerializer(msg, msgProps.serializationProps, ctx, properties, construction))
             handleEquals(properties)
             handleHashCode(properties)
             handleToString(properties)
@@ -92,15 +91,14 @@ private class MessageGenerator(
     ) =
         apply {
             superclass(AbstractMessage::class)
-            addProperties(props.constructorPropertySpecs)
-            addProperty(
+            val unknownFields =
                 PropertySpec.builder("unknownFields", UnknownFieldSet::class)
                     .addModifiers(KModifier.OVERRIDE)
-                    .initializer(construction.unknownFieldsInitializer())
+                    .initializer(construction.initializer("unknownFields", UnknownFieldSet::class.asTypeName()))
                     .build()
-            )
+            addProperties(props.constructorPropertySpecs + unknownFields)
             if (construction.usesHolder) {
-                addType(construction.holderType())
+                addType(construction.holderType(props.constructorPropertySpecs + unknownFields))
                 primaryConstructor(
                     FunSpec.constructorBuilder()
                         .addModifiers(KModifier.PRIVATE)
@@ -172,7 +170,7 @@ private class MessageGenerator(
                         .build()
                 )
             }
-            initializer(construction.initializer(property))
+            initializer(construction.initializer(property.name, property.propertyType))
             if (property.overrides) {
                 addModifiers(KModifier.OVERRIDE)
             }
@@ -200,7 +198,7 @@ private class MessageGenerator(
             if (property.overrides) {
                 addModifiers(KModifier.OVERRIDE)
             }
-            initializer(construction.initializer(property))
+            initializer(construction.initializer(property.name, property.propertyType.copy(nullable = true)))
         }.build()
 
         val delegateProp = PropertySpec.builder(nonNullPropName(property.name), property.propertyType.copy(nullable = false)).apply {
@@ -233,7 +231,7 @@ private class MessageGenerator(
 
         val backingProp = PropertySpec.builder("_${property.name}", backingType)
             .addModifiers(KModifier.PRIVATE)
-            .initializer(construction.initializer(property))
+            .initializer(construction.initializer("_${property.name}", backingType))
             .build()
 
         val valueAccessCode = if (info.nullable) "_${property.name}?.value()" else "_${property.name}.value()"
@@ -291,7 +289,7 @@ private class MessageGenerator(
                 .initializer("-1")
                 .build()
         )
-        addFunctions(generateComputeSerializedSize(msg, propertySpecs, ctx, propertyInfoList, construction.usesHolder))
+        addFunctions(generateComputeSerializedSize(msg, propertySpecs, ctx, propertyInfoList, construction))
         addFunction(
             buildFunSpec("serializedSize") {
                 returns(Int::class)
@@ -310,17 +308,15 @@ private class MessageGenerator(
         properties: List<PropertyInfo>
     ) =
         apply {
-            val chunks = if (construction.usesHolder) properties.chunked(MEMBER_CHUNK_SIZE) else emptyList()
-            chunks.forEachIndexed { index, chunk ->
-                addFunction(
-                    FunSpec.builder("$EQUALS_CHUNK$index")
-                        .returns(Boolean::class)
-                        .addModifiers(KModifier.PRIVATE)
-                        .addParameter("other", msg.className)
-                        .addCode("return \n%L", equalsLines(chunk).joinToCode(" &&\n".bindSpaces()))
-                        .build()
-                )
-            }
+            val chunked =
+                construction.chunked("__equals", equalsLines(properties), { CodeBlock.of("%N(other) &&\n".bindSpaces(), it) }) { chunk ->
+                    returns(Boolean::class)
+                    addParameter("other", msg.className)
+                    addCode("return \n")
+                    chunk.forEach(::addCode)
+                    addCode("true")
+                }
+            addFunctions(chunked.functions)
             addFunction(
                 FunSpec.builder(Any::equals.name)
                     .returns(Boolean::class)
@@ -338,11 +334,7 @@ private class MessageGenerator(
                                     "return \nother is %T &&\n".bindSpaces(),
                                     msg.className
                                 )
-                                if (chunks.isEmpty()) {
-                                    equalsLines(properties).forEach { add("%L &&\n".bindSpaces(), it) }
-                                } else {
-                                    chunks.indices.forEach { add("$EQUALS_CHUNK$it(other) &&\n".bindSpaces()) }
-                                }
+                                chunked.body.forEach(::add)
                                 add("other.unknownFields == unknownFields".bindSpaces())
                             }
                         }
@@ -353,7 +345,10 @@ private class MessageGenerator(
 
     private fun equalsLines(properties: List<PropertyInfo>) =
         properties.map {
-            it.propertyType.equalsExpression(CodeBlock.of("other.%N", it.name), CodeBlock.of("this.%N", it.name))
+            CodeBlock.of(
+                "%L &&\n".bindSpaces(),
+                it.propertyType.equalsExpression(CodeBlock.of("other.%N", it.name), CodeBlock.of("this.%N", it.name))
+            )
         }
 
     private fun TypeSpec.Builder.handleHashCode(
@@ -421,8 +416,6 @@ private class MessageGenerator(
             )
         }
 }
-
-private const val EQUALS_CHUNK = "__equals"
 
 fun formatDoc(lines: List<String>) =
     CodeBlock.of(

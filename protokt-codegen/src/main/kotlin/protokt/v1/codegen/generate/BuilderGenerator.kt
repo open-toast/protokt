@@ -44,8 +44,11 @@ internal fun TypeSpec.Builder.handleBuilder(msg: Message, properties: List<Prope
 private class BuilderGenerator(
     private val msg: Message,
     private val properties: List<PropertyInfo>,
-    private val construction: MessageConstruction
+    construction: MessageConstruction
 ) {
+    private val construct =
+        construction.construct(properties.map { wrapDeserializedValueForConstructor(it, fromBuilder = true) } + CodeBlock.of("unknownFields"))
+
     fun addBuilder(builder: TypeSpec.Builder) {
         builder.addFunction(
             FunSpec.builder("toBuilder")
@@ -120,23 +123,11 @@ private class BuilderGenerator(
                         .initializer("%T.empty()", UnknownFieldSet::class)
                         .build()
                 )
-                .addFunctions(construction.constructFunctions(properties.map { wrapDeserializedValueForConstructor(it, fromBuilder = true) }))
+                .addFunctions(construct.functions)
                 .addFunction(
                     FunSpec.builder("build")
                         .returns(msg.className)
-                        .addCode(
-                            if (properties.isEmpty()) {
-                                CodeBlock.of("return %T(unknownFields)", msg.className)
-                            } else {
-                                CodeBlock.of(
-                                    "return %L",
-                                    construction.construct(
-                                        properties.map { wrapDeserializedValueForConstructor(it, fromBuilder = true) },
-                                        CodeBlock.of("unknownFields")
-                                    )
-                                )
-                            }
-                        )
+                        .addCode("return %L", construct.body.single())
                         .build()
                 )
                 .addType(

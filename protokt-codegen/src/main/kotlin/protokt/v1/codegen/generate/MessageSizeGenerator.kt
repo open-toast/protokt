@@ -44,17 +44,17 @@ internal fun generateComputeSerializedSize(
     msg: Message,
     properties: List<PropertySpec>,
     ctx: Context,
-    propertyInfoList: List<PropertyInfo> = emptyList(),
-    chunked: Boolean = false
+    propertyInfoList: List<PropertyInfo>,
+    construction: MessageConstruction
 ) =
-    MessageSizeGenerator(msg, properties, ctx, propertyInfoList, chunked).generate()
+    MessageSizeGenerator(msg, properties, ctx, propertyInfoList, construction).generate()
 
 private class MessageSizeGenerator(
     private val msg: Message,
     private val properties: List<PropertySpec>,
     private val ctx: Context,
     private val propertyInfoList: List<PropertyInfo>,
-    private val chunked: Boolean
+    private val construction: MessageConstruction
 ) {
     private val resultVarName =
         run {
@@ -96,21 +96,15 @@ private class MessageSizeGenerator(
                 { oneof, std, _ -> sizeofOneof(oneof, std) }
             )
 
-        val chunks = if (chunked) fieldSizes.chunked(MEMBER_CHUNK_SIZE) else emptyList()
+        val chunked =
+            construction.chunked(COMPUTE_SERIALIZED_SIZE, fieldSizes, { CodeBlock.of("$resultVarName·+=·%N()\n", it) }) { chunk ->
+                returns(Int::class)
+                addStatement("var·$resultVarName·=·0")
+                chunk.forEach(::addCode)
+                addStatement("return·$resultVarName")
+            }
 
-        return chunks.mapIndexed { index, chunk ->
-            FunSpec.builder("$COMPUTE_SERIALIZED_SIZE$index")
-                .addModifiers(KModifier.PRIVATE)
-                .returns(Int::class)
-                .addCode(
-                    buildCodeBlock {
-                        addStatement("var·$resultVarName·=·0")
-                        chunk.forEach { fs -> add(fs) }
-                        addStatement("return·$resultVarName")
-                    }
-                )
-                .build()
-        } +
+        return chunked.functions +
             FunSpec.builder(COMPUTE_SERIALIZED_SIZE)
                 .addModifiers(KModifier.PRIVATE)
                 .returns(Int::class)
@@ -120,11 +114,7 @@ private class MessageSizeGenerator(
                     } else {
                         buildCodeBlock {
                             addStatement("var·$resultVarName·=·0")
-                            if (chunks.isEmpty()) {
-                                fieldSizes.forEach { fs -> add(fs) }
-                            } else {
-                                chunks.indices.forEach { addStatement("$resultVarName·+=·$COMPUTE_SERIALIZED_SIZE$it()") }
-                            }
+                            chunked.body.forEach { fs -> add(fs) }
                             addStatement("$resultVarName·+=·unknownFields.size()")
                             addStatement("return·$resultVarName")
                         }

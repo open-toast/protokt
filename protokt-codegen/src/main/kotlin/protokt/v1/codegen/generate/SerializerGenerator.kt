@@ -36,23 +36,21 @@ import protokt.v1.reflect.FieldType
 
 internal val WRITER = Writer::class.simpleName!!.lowercase()
 
-private const val SERIALIZE_CHUNK = "__serialize"
-
 internal fun generateSerializer(
     msg: Message,
     properties: List<PropertySpec>,
     ctx: Context,
-    propertyInfoList: List<PropertyInfo> = emptyList(),
-    chunked: Boolean = false
+    propertyInfoList: List<PropertyInfo>,
+    construction: MessageConstruction
 ) =
-    SerializerGenerator(msg, properties, ctx, propertyInfoList, chunked).generate()
+    SerializerGenerator(msg, properties, ctx, propertyInfoList, construction).generate()
 
 private class SerializerGenerator(
     private val msg: Message,
     private val properties: List<PropertySpec>,
     private val ctx: Context,
     private val propertyInfoList: List<PropertyInfo>,
-    private val chunked: Boolean
+    private val construction: MessageConstruction
 ) {
     private fun propertyInfoForField(f: StandardField): PropertyInfo? =
         propertyInfoList.firstOrNull { it.name == f.fieldName }
@@ -78,23 +76,17 @@ private class SerializerGenerator(
                 { oneof, std, p -> serialize(std, ctx, p, oneof) }
             )
 
-        val chunks = if (chunked) fieldSerializations.chunked(MEMBER_CHUNK_SIZE) else emptyList()
-
-        return chunks.mapIndexed { index, chunk ->
-            buildFunSpec("$SERIALIZE_CHUNK$index") {
-                addModifiers(KModifier.PRIVATE)
+        val chunked =
+            construction.chunked("__serialize", fieldSerializations, { CodeBlock.of("%N($WRITER)\n", it) }) { chunk ->
                 addParameter(WRITER, Writer::class)
                 chunk.forEach(::addCode)
             }
-        } +
+
+        return chunked.functions +
             buildFunSpec("serialize") {
                 addModifiers(KModifier.OVERRIDE)
                 addParameter(WRITER, Writer::class)
-                if (chunks.isEmpty()) {
-                    fieldSerializations.forEach(::addCode)
-                } else {
-                    chunks.indices.forEach { addStatement("$SERIALIZE_CHUNK$it($WRITER)") }
-                }
+                chunked.body.forEach(::addCode)
                 addCode("$WRITER.writeUnknown(unknownFields)")
             }
     }
