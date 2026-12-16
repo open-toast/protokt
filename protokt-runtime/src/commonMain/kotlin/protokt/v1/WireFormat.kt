@@ -38,8 +38,6 @@ internal object WireFormat {
     const val TAG_TOO_LARGE =
         "Protocol message contained a tag that does not fit in 32 bits."
 
-    const val MAX_TAG_BYTES = 5
-
     const val MESSAGE_NOT_FULLY_CONSUMED =
         "Protocol message was not fully consumed."
 

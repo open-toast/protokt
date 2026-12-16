@@ -70,10 +70,7 @@ internal class ProtobufJavaReader(
                 } else {
                     val start = stream.totalBytesRead
                     val tag = stream.readRawVarint64()
-                    protoktCheck(stream.totalBytesRead - start <= WireFormat.MAX_TAG_BYTES) { WireFormat.MALFORMED_VARINT }
-                    protoktCheck(tag ushr 32 == 0L) { WireFormat.TAG_TOO_LARGE }
-                    protoktCheck(tag.toInt() ushr 3 != 0) { "Invalid tag: $tag" }
-                    tag.toUInt()
+                    checkedTag(tag, stream.totalBytesRead - start)
                 }
             }
         return _lastTag
