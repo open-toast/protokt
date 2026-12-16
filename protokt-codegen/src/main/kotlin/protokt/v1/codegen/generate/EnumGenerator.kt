@@ -41,14 +41,17 @@ private class EnumGenerator(
 ) {
     private val enumPath = listOf(DescriptorProtos.DescriptorProto.ENUM_TYPE_FIELD_NUMBER, e.index)
 
+    private val kindClassName = e.className.nestedClass("Kind")
+
+    private val distinctValues = e.values.distinctBy { it.number }
+
     fun generate() =
         TypeSpec.classBuilder(e.className).apply {
-            addModifiers(KModifier.SEALED)
             superclass(protokt.v1.Enum::class)
             addKDoc()
             handleDeprecation(e.options.default.deprecated == true, e.options.protokt.deprecationMessage)
             addConstructor()
-            addEnumValues()
+            addKind()
             addDeserializer()
         }.build()
 
@@ -58,50 +61,51 @@ private class EnumGenerator(
             ?.let { addKdoc(formatDoc(it)) }
     }
 
-    private fun TypeSpec.Builder.addKDoc(value: Enum.Value) =
-        apply {
-            baseLocation(ctx, enumPath + listOf(DescriptorProtos.EnumDescriptorProto.VALUE_FIELD_NUMBER, value.index))
-                ?.cleanDocumentation()
-                ?.let { addKdoc(formatDoc(it)) }
-        }
-
     private fun TypeSpec.Builder.addConstructor() {
         addProperty(constructorProperty("value", Int::class, true))
         addProperty(constructorProperty("name", String::class, true))
+        addProperty(constructorProperty("kind", kindClassName, false))
         primaryConstructor(
             FunSpec.constructorBuilder()
+                .addModifiers(KModifier.PRIVATE)
                 .addParameter("value", Int::class)
                 .addParameter("name", String::class)
+                .addParameter("kind", kindClassName)
                 .build()
         )
     }
 
-    private fun TypeSpec.Builder.addEnumValues() {
-        addTypes(
-            e.values.distinctBy { it.number }.map {
-                TypeSpec.objectBuilder(it.valueName).apply {
-                    superclass(e.className)
-                    addKDoc(it)
-                    addSuperclassConstructorParameter(it.number.toString())
-                    addSuperclassConstructorParameter("\"${it.valueName}\"")
-                    handleDeprecation(it.options.default.deprecated == true, it.options.protokt.deprecationMessage)
-                }.build()
-            }
-        )
+    private fun TypeSpec.Builder.addKind() {
         addType(
-            TypeSpec.classBuilder("UNRECOGNIZED")
-                .superclass(e.className)
-                .addSuperclassConstructorParameter("value")
-                .addSuperclassConstructorParameter("\"UNRECOGNIZED\"")
-                .primaryConstructor(
-                    FunSpec.constructorBuilder()
-                        .addModifiers(KModifier.INTERNAL)
-                        .addParameter("value", Int::class)
-                        .build()
-                )
-                .build()
+            TypeSpec.enumBuilder(kindClassName).apply {
+                distinctValues.forEach {
+                    addEnumConstant(
+                        it.valueName,
+                        TypeSpec.anonymousClassBuilder().apply {
+                            handleDeprecation(it.options.default.deprecated == true, it.options.protokt.deprecationMessage)
+                        }.build()
+                    )
+                }
+                addEnumConstant(UNRECOGNIZED)
+            }.build()
         )
     }
+
+    private fun valueProperty(value: Enum.Value) =
+        PropertySpec.builder(value.valueName, e.className)
+            .initializer("%T(%L, %S, %T.%N)", e.className, value.number, value.valueName, kindClassName, value.valueName)
+            .apply {
+                kdoc(value)?.let(::addKdoc)
+                if (value.options.default.deprecated == true) {
+                    handleDeprecation(Deprecation.renderOptions(value.options.protokt.deprecationMessage.ifEmpty { "deprecated in proto" }))
+                }
+            }
+            .build()
+
+    private fun kdoc(value: Enum.Value) =
+        baseLocation(ctx, enumPath + listOf(DescriptorProtos.EnumDescriptorProto.VALUE_FIELD_NUMBER, value.index))
+            ?.cleanDocumentation()
+            ?.let { formatDoc(it) }
 
     private fun TypeSpec.Builder.addDeserializer() {
         addType(
@@ -111,16 +115,15 @@ private class EnumGenerator(
                         .asTypeName()
                         .parameterizedBy(e.className)
                 )
+                .addProperties(distinctValues.map(::valueProperty))
                 .addProperties(
                     e.values.groupBy { it.number }.values.flatMap { values ->
                         val first = values.first()
                         values.drop(1).map { alias ->
-                            PropertySpec.builder(alias.valueName, e.className.nestedClass(first.valueName))
+                            PropertySpec.builder(alias.valueName, e.className)
                                 .getter(FunSpec.getterBuilder().addStatement("return %N", first.valueName).build())
                                 .apply {
-                                    baseLocation(ctx, enumPath + listOf(DescriptorProtos.EnumDescriptorProto.VALUE_FIELD_NUMBER, alias.index))
-                                        ?.cleanDocumentation()
-                                        ?.let { addKdoc(formatDoc(it)) }
+                                    kdoc(alias)?.let(::addKdoc)
                                     if (alias.options.default.deprecated == true) {
                                         handleDeprecation(Deprecation.renderOptions(alias.options.protokt.deprecationMessage.ifEmpty { "deprecated in proto" }))
                                     }
@@ -137,10 +140,10 @@ private class EnumGenerator(
                         addCode(
                             buildCodeBlock {
                                 beginControlFlow("return when (value)")
-                                e.values.distinctBy { it.number }.forEach {
+                                distinctValues.forEach {
                                     addStatement("%L -> %N", it.number, it.valueName)
                                 }
-                                addStatement("else -> UNRECOGNIZED(value)")
+                                addStatement("else -> %T(value, %S, %T.%L)", e.className, UNRECOGNIZED, kindClassName, UNRECOGNIZED)
                                 endControlFlowWithoutNewline()
                             }
                         )
@@ -150,3 +153,5 @@ private class EnumGenerator(
         )
     }
 }
+
+private const val UNRECOGNIZED = "UNRECOGNIZED"

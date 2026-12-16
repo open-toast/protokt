@@ -450,37 +450,53 @@ InputStream, or others.
 
 #### Representation
 
-Protokt represents enum fields as sealed classes with an integer value and name.
-Protobuf enums cannot be represented as Kotlin enum classes since Kotlin enum
-classes are closed and cannot represent unknown values. The Protocol Buffers
-specification requires that unknown enum values are preserved for
-reserialization, so this compromise enables exhaustive case switching while
-allowing representation of unknown values.
+Protokt represents each enum as one class that wraps the wire number, with a
+nested Kotlin `enum class Kind` listing the known values and `UNRECOGNIZED`.
+Protobuf enums cannot be represented as Kotlin enum classes alone since Kotlin
+enum classes are closed and cannot represent unknown values. The Protocol
+Buffers specification requires that unknown enum values are preserved for
+reserialization, so the wrapper keeps the number while `kind` enables
+exhaustive case switching.
 
 ```kotlin
-public sealed class PhoneType(
+public class PhoneType private constructor(
   override val `value`: Int,
-  override val name: String
+  override val name: String,
+  public val kind: Kind
 ) : Enum() {
-  public object MOBILE : PhoneType(0, "MOBILE")
+  public enum class Kind {
+    MOBILE,
+    HOME,
+    WORK,
+    UNRECOGNIZED
+  }
 
-  public object HOME : PhoneType(1, "HOME")
+  public companion object Deserializer : EnumDeserializer<PhoneType> {
+    public val MOBILE: PhoneType = PhoneType(0, "MOBILE", Kind.MOBILE)
 
-  public object WORK : PhoneType(2, "WORK")
+    public val HOME: PhoneType = PhoneType(1, "HOME", Kind.HOME)
 
-  public class UNRECOGNIZED(
-    `value`: Int
-  ) : PhoneType(value, "UNRECOGNIZED")
+    public val WORK: PhoneType = PhoneType(2, "WORK", Kind.WORK)
 
-  public companion object Deserializer : EnumReader<PhoneType> {
-    override fun from(`value`: Int): PhoneType =
+    override fun deserialize(`value`: Int): PhoneType =
       when (value) {
         0 -> MOBILE
         1 -> HOME
         2 -> WORK
-        else -> UNRECOGNIZED(value)
+        else -> PhoneType(value, "UNRECOGNIZED", Kind.UNRECOGNIZED)
       }
   }
+}
+```
+
+Branch on `kind` for an exhaustive match, and read `value` for the wire number:
+
+```kotlin
+when (phoneType.kind) {
+    PhoneType.Kind.MOBILE -> handleMobile()
+    PhoneType.Kind.HOME -> handleHome()
+    PhoneType.Kind.WORK -> handleWork()
+    PhoneType.Kind.UNRECOGNIZED -> handleUnrecognized(phoneType.value)
 }
 ```
 

@@ -30,14 +30,39 @@ class EnumTest {
     }
 
     @Test
-    fun `known and unrecognized values with the same wire value are unequal`() {
-        assertThat(SomeEnum.UNRECOGNIZED(0)).isNotEqualTo(SomeEnum.VALUE)
+    fun `known values expose their kind and wire value`() {
+        assertThat(SomeEnum.VALUE.kind).isEqualTo(SomeEnum.Kind.VALUE)
+        assertThat(SomeEnum.VALUE_ALIAS.kind).isEqualTo(SomeEnum.Kind.VALUE)
+        assertThat(SomeEnum.VALUE.value).isEqualTo(0)
+    }
+
+    @Test
+    fun `unrecognized values keep their wire value`() {
+        val unrecognized = SomeEnum.deserialize(10)
+
+        assertThat(unrecognized.kind).isEqualTo(SomeEnum.Kind.UNRECOGNIZED)
+        assertThat(unrecognized.value).isEqualTo(10)
+        assertThat(unrecognized.name).isEqualTo("UNRECOGNIZED")
+        assertThat(unrecognized).isNotEqualTo(SomeEnum.VALUE)
+    }
+
+    @Test
+    fun `kind supports exhaustive matching`() {
+        fun describe(value: SomeEnum) =
+            when (value.kind) {
+                SomeEnum.Kind.VALUE -> "value"
+                SomeEnum.Kind.VALUE_2 -> "value 2"
+                SomeEnum.Kind.UNRECOGNIZED -> "unrecognized ${value.value}"
+            }
+
+        assertThat(describe(SomeEnum.VALUE)).isEqualTo("value")
+        assertThat(describe(SomeEnum.deserialize(10))).isEqualTo("unrecognized 10")
     }
 
     @Test
     fun `unrecognized values from the same enum are equal`() {
-        val first = SomeEnum.UNRECOGNIZED(10)
-        val second = SomeEnum.UNRECOGNIZED(10)
+        val first = SomeEnum.deserialize(10)
+        val second = SomeEnum.deserialize(10)
 
         assertThat(first).isEqualTo(second)
         assertThat(first.hashCode()).isEqualTo(second.hashCode())
@@ -52,13 +77,13 @@ class EnumTest {
     fun `messages built with enum aliases are equal`() {
         val canonical = HasAnEnum { enum = SomeEnum.VALUE }
         val alias = HasAnEnum { enum = SomeEnum.VALUE_ALIAS }
-        val unknownNumber = HasAnEnum { enum = SomeEnum.UNRECOGNIZED(10) }
+        val unknownNumber = HasAnEnum { enum = SomeEnum.deserialize(10) }
 
         assertThat(alias.enum).isSameInstanceAs(SomeEnum.VALUE)
         assertThat(alias).isEqualTo(canonical)
         assertThat(alias.hashCode()).isEqualTo(canonical.hashCode())
         assertThat(HasAnEnum.deserialize(alias.serialize())).isEqualTo(alias)
-        assertThat(unknownNumber.enum).isEqualTo(SomeEnum.UNRECOGNIZED(10))
+        assertThat(unknownNumber.enum).isEqualTo(SomeEnum.deserialize(10))
     }
 
     @Test
