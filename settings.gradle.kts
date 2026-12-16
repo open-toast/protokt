@@ -25,6 +25,14 @@ buildscript {
 
 apply(plugin = "net.vivin.gradle-semantic-build-versioning")
 
+dependencyResolutionManagement {
+    repositories {
+        mavenCentral()
+        google()
+        maven("https://packages.jetbrains.team/maven/p/krpc/grpc")
+    }
+}
+
 rootProject.name = "protokt"
 
 include(
@@ -43,8 +51,6 @@ include(
     "protokt-runtime-grpc",
     "protokt-runtime-grpc-krpc",
     "protokt-runtime-grpc-lite",
-
-    "grpc-kotlin-shim",
 
     "examples",
     "examples:grpc-java",
