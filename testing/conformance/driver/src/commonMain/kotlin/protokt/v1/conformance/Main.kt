@@ -16,8 +16,12 @@
 package protokt.v1.conformance
 
 import protokt.v1.AbstractDeserializer
+import protokt.v1.Bytes
 import protokt.v1.Collections
 import protokt.v1.Deserializer
+import protokt.v1.Extension
+import protokt.v1.ExtensionCodecs
+import protokt.v1.KnownExtension
 import protokt.v1.Message
 import protokt.v1.OnlyForUseByGeneratedProtoCode
 import protokt.v1.Reader
@@ -26,6 +30,7 @@ import protokt.v1.conformance.ConformanceResponse.Result
 import protokt.v1.protobuf_test_messages.editions.TestAllTypesEdition2023
 import protokt.v1.protobuf_test_messages.proto2.TestAllTypesProto2
 import protokt.v1.protobuf_test_messages.proto3.TestAllTypesProto3
+import protokt.v1.validateExtensions
 import protokt.v1.protobuf_test_messages.editions.proto3.TestAllTypesProto3 as TestAllTypesEditionProto3
 
 @OptIn(OnlyForUseByGeneratedProtoCode::class)
@@ -70,13 +75,30 @@ private fun processRequest(request: ConformanceRequest): ConformanceStepResult<R
     return when (val payload = request.payload) {
         is ProtobufPayload -> Platform.deserializeProtobuf(payload.protobufPayload.bytes, deserializer)
         else -> ConformanceStepResult.skip()
-    }.flatMap {
+    }.flatMap(::validateKnownExtensions).flatMap {
         when (request.requestedOutputFormat) {
             WireFormat.PROTOBUF -> Platform.serializeProtobuf(it).map(Result::ProtobufPayload)
             else -> ConformanceStepResult.skip()
         }
     }
 }
+
+private val edition2023Extensions: List<KnownExtension<TestAllTypesEdition2023>> =
+    listOf(
+        Extension<TestAllTypesEdition2023, Int>(120u, ExtensionCodecs.int32),
+        Extension<TestAllTypesEdition2023, String>(133u, ExtensionCodecs.string),
+        Extension<TestAllTypesEdition2023, Bytes>(134u, ExtensionCodecs.bytes)
+    )
+
+private fun validateKnownExtensions(message: Message): ConformanceStepResult<Message> =
+    try {
+        if (message is TestAllTypesEdition2023) {
+            message.validateExtensions(edition2023Extensions)
+        }
+        Proceed(message)
+    } catch (t: Throwable) {
+        Stop(Result.ParseError(t.stackTraceToString()))
+    }
 
 private fun deserializerFor(messageType: String): Deserializer<out Message>? =
     when (messageType) {

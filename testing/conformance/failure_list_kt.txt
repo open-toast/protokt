@@ -16,6 +16,3 @@ Required.Editions.ProtobufInput.ValidDelimitedField.NotGroupLike.ProtobufOutput
 Recommended.Proto2.ProtobufInput.ValidDataOneofBinary.MESSAGE.Merge.ProtobufOutput
 Required.Proto2.ProtobufInput.RepeatedScalarMessageMerge.ProtobufOutput
 Required.Proto2.ProtobufInput.ValidDataOneof.MESSAGE.Merge.ProtobufOutput
-
-# editions: extensions are decoded on access, so invalid UTF-8 in a string extension is not rejected at parse time
-Recommended.Editions.ProtobufInput.RejectInvalidUtf8.String.Extension

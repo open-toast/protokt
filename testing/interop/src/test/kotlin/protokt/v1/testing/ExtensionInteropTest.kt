@@ -16,14 +16,19 @@
 package protokt.v1.testing
 
 import com.google.common.truth.Truth.assertThat
+import com.google.protobuf.ByteString
 import com.google.protobuf.DescriptorProtos
+import com.google.protobuf.UnknownFieldSet
 import com.toasttab.protokt.v1.ProtoktProtos
 import org.junit.jupiter.api.Test
+import org.junit.jupiter.api.assertThrows
 import protokt.v1.Extension
 import protokt.v1.ExtensionCodecs
+import protokt.v1.ProtoktDecodeException
 import protokt.v1.RepeatedExtension
 import protokt.v1.get
 import protokt.v1.google.protobuf.FieldOptions
+import protokt.v1.validateExtensions
 import com.toasttab.protokt.v1.testing.PackedExtensions as JavaPackedExtensions
 
 class ExtensionInteropTest {
@@ -130,6 +135,36 @@ class ExtensionInteropTest {
             FieldOptions.deserialize(javaFieldOptions.toByteArray())
 
         assertThat(protoktFieldOptions[ext]).isEmpty()
+    }
+
+    @Test
+    fun `validating a string extension rejects invalid UTF-8 that parsing accepts`() {
+        val ext = Extension<FieldOptions, String>(99999u, ExtensionCodecs.string)
+        val invalidUtf8 = byteArrayOf(0xA0.toByte(), 0xB0.toByte())
+        val unknown =
+            UnknownFieldSet.newBuilder()
+                .addField(99999, UnknownFieldSet.Field.newBuilder().addLengthDelimited(ByteString.copyFrom(invalidUtf8)).build())
+                .build()
+
+        val parsed = FieldOptions.deserialize(unknown.toByteArray())
+
+        assertThrows<ProtoktDecodeException> {
+            parsed.validateExtensions(listOf(ext))
+        }
+    }
+
+    @Test
+    fun `validating extensions returns the message when values are well formed`() {
+        val string = Extension<FieldOptions, String>(99999u, ExtensionCodecs.string)
+        val repeated = RepeatedExtension<FieldOptions, Int>(99998u, ExtensionCodecs.int32)
+        val unknown =
+            UnknownFieldSet.newBuilder()
+                .addField(99999, UnknownFieldSet.Field.newBuilder().addLengthDelimited(ByteString.copyFromUtf8("ok")).build())
+                .build()
+
+        val parsed = FieldOptions.deserialize(unknown.toByteArray())
+
+        assertThat(parsed.validateExtensions(listOf(string, repeated))).isSameInstanceAs(parsed)
     }
 
     @Test
