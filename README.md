@@ -511,6 +511,12 @@ protokt {
 }
 ```
 
+| Value | Effect |
+|---|---|
+| `generate` (default) | Embeds descriptors. |
+| `external` | Embeds none; gRPC services reference the descriptors a dependency generated for the same files. |
+| `none` | Embeds none. |
+
 #### Interop with `protobuf-java`
 
 Protokt includes [utilities](protokt-reflect/src/jvmMain/kotlin/protokt/v1/google/protobuf/Messages.kt) to reflectively
