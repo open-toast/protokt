@@ -32,7 +32,7 @@ import protokt.v1.Enum
 import protokt.v1.GeneratedMessage
 import protokt.v1.Message
 import protokt.v1.ProtoktDecodeException
-import protokt.v1.java.ProtoktProtos
+import protokt.v1.property
 import protokt.v1.reflect.ClassLookup
 import protokt.v1.reflect.FieldType
 import protokt.v1.reflect.WellKnownTypes
@@ -41,6 +41,7 @@ import protokt.v1.reflect.resolvePackage
 import protokt.v1.reflect.typeName
 import kotlin.Any
 import kotlin.reflect.full.findAnnotation
+import protokt.v1.FieldOptions as ProtoktFieldOptions
 
 @Beta
 class RuntimeContext internal constructor(
@@ -163,23 +164,10 @@ private fun DynamicMessage.Builder.mergeUnknownFields(message: Message) =
         throw ProtoktDecodeException(e.message ?: "Malformed protobuf input", e)
     }
 
-internal fun fieldOptions(field: FieldDescriptor): ProtoktProtos.FieldOptions {
-    val options = field.toProto().options
+internal fun fieldOptions(field: FieldDescriptor) =
+    FieldOptions.deserialize(field.options.toByteArray()).property ?: ProtoktFieldOptions {}
 
-    return if (options.hasField(ProtoktProtos.property.descriptor)) {
-        options.getField(ProtoktProtos.property.descriptor) as ProtoktProtos.FieldOptions
-    } else if (options.unknownFields.hasField(ProtoktProtos.property.number)) {
-        ProtoktProtos.FieldOptions.parseFrom(
-            options.unknownFields.getField(ProtoktProtos.property.number)
-                .lengthDelimitedList
-                .last()
-        )
-    } else {
-        ProtoktProtos.FieldOptions.getDefaultInstance()
-    }
-}
-
-internal fun wrap(field: FieldDescriptor, fieldOptions: ProtoktProtos.FieldOptions) =
+internal fun wrap(field: FieldDescriptor, fieldOptions: ProtoktFieldOptions) =
     getClassName(fieldOptions.wrap, field)
 
 private fun getClassName(wrap: String, field: FieldDescriptor): String? =
@@ -190,7 +178,7 @@ private fun getClassName(wrap: String, field: FieldDescriptor): String? =
 private fun convertList(
     value: List<*>,
     field: FieldDescriptor,
-    fieldOptions: ProtoktProtos.FieldOptions,
+    fieldOptions: ProtoktFieldOptions,
     context: RuntimeContext
 ): List<*> {
     val wrap = wrap(field, fieldOptions)
@@ -206,7 +194,7 @@ private fun convertList(
 private fun convertMap(
     value: Any,
     field: FieldDescriptor,
-    fieldOptions: ProtoktProtos.FieldOptions,
+    fieldOptions: ProtoktFieldOptions,
     context: RuntimeContext
 ): List<MapEntry<*, *>> {
     val keyDesc = field.messageType.findFieldByNumber(1)
