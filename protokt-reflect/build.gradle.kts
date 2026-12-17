@@ -20,7 +20,7 @@ plugins {
     id("protokt.multiplatform-published-conventions")
 }
 
-publishedLocalProtokt(false)
+publishedLocalProtokt()
 
 kotlin {
     sourceSets {
