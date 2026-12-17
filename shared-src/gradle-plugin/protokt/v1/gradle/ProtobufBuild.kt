@@ -81,7 +81,9 @@ internal fun configureProtobufPlugin(
                 task.plugins {
                     id(target.protocPluginName) {
                         option("$GENERATE_TYPES=${ext.generate.types.get()}")
-                        option("$GENERATE_DESCRIPTORS=${ext.generate.descriptors.get()}")
+                        val descriptors = ext.generate.descriptors.get()
+                        option("$GENERATE_DESCRIPTORS=${descriptors == ProtoktExtension.DescriptorsSelection.GENERATE}")
+                        option("$EXTERNAL_DESCRIPTORS=${descriptors == ProtoktExtension.DescriptorsSelection.EXTERNAL}")
                         option("$GENERATE_GRPC_DESCRIPTORS=${ext.generate.grpcDescriptors.get()}")
                         option("$GENERATE_GRPC_KOTLIN_STUBS=${ext.generate.grpcKotlinStubs.get()}")
                         option("$GENERATE_GRPC_KRPC=${ext.generate.grpcKrpc.get()}")

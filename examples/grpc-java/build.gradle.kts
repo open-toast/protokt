@@ -25,6 +25,7 @@ pureKotlin()
 
 protokt {
     generate {
+        types = false
         grpcDescriptors = true
     }
 }
