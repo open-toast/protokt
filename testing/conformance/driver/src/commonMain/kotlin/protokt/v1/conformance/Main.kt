@@ -20,6 +20,8 @@ import protokt.v1.Collections
 import protokt.v1.Deserializer
 import protokt.v1.Message
 import protokt.v1.OnlyForUseByGeneratedProtoCode
+import protokt.v1.PersistentCollectionFactory
+import protokt.v1.ProtoktRuntime
 import protokt.v1.Reader
 import protokt.v1.conformance.ConformanceRequest.Payload.ProtobufPayload
 import protokt.v1.conformance.ConformanceResponse.Result
@@ -31,7 +33,10 @@ import protokt.v1.protobuf_test_messages.editions.proto3.TestAllTypesProto3 as T
 @OptIn(OnlyForUseByGeneratedProtoCode::class)
 fun main() =
     Platform.runBlockingMain {
-        Platform.configureRuntime()
+        Platform.codec?.let { ProtoktRuntime.configure(it) }
+        if (Platform.persistentCollections) {
+            ProtoktRuntime.configure(PersistentCollectionFactory)
+        }
         val builderResult = Collections.listBuilder<Any>().build()
         Platform.printErr("protoktCollectionFactory=${Platform.className(builderResult)}")
         lateinit var codecReader: Any

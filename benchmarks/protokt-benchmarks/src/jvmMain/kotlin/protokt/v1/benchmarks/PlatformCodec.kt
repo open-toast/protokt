@@ -1,5 +1,5 @@
 /*
- * Copyright (c) 2022 Toast, Inc.
+ * Copyright (c) 2026 Toast, Inc.
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
  * you may not use this file except in compliance with the License.
@@ -13,13 +13,10 @@
  * limitations under the License.
  */
 
-package protokt.v1.testing
+package protokt.v1.benchmarks
 
-import protokt.v1.ProtobufJsCodec
-import protokt.v1.ProtoktRuntime
+import protokt.v1.Codec
+import protokt.v1.ProtobufJavaCodec
 
-private val configuredRuntime = lazy { ProtoktRuntime.configure(ProtobufJsCodec) }
-
-internal fun configureRuntime() {
-    configuredRuntime.value
-}
+internal actual fun platformCodec(name: String): Codec? =
+    if (name == "protokt.v1.ProtobufJavaCodec") ProtobufJavaCodec else null

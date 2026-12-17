@@ -13,13 +13,9 @@
  * limitations under the License.
  */
 
-package protokt.v1.testing.android
+package protokt.v1.benchmarks
 
-import protokt.v1.OptimalJvmCodec
-import protokt.v1.ProtoktRuntime
+import protokt.v1.Codec
 
-private val configuredRuntime = lazy { ProtoktRuntime.configure(OptimalJvmCodec) }
-
-internal fun configureRuntime() {
-    configuredRuntime.value
-}
+internal actual fun platformCodec(name: String): Codec? =
+    null

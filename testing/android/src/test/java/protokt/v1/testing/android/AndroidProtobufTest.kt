@@ -19,11 +19,13 @@ import com.google.common.truth.Truth.assertThat
 import org.junit.jupiter.api.BeforeEach
 import org.junit.jupiter.api.Test
 import org.junit.jupiter.api.assertThrows
+import protokt.v1.OptimalJvmCodec
+import protokt.v1.ProtoktRuntime
 
 class AndroidProtobufTest {
     @BeforeEach
     fun configureProtoktRuntime() {
-        configureRuntime()
+        ProtoktRuntime.configure(OptimalJvmCodec)
     }
 
     @Test

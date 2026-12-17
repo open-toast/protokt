@@ -28,13 +28,15 @@ import okio.Path.Companion.toPath
 import okio.fakefilesystem.FakeFileSystem
 import org.junit.jupiter.api.BeforeEach
 import org.junit.jupiter.api.Test
+import protokt.v1.OptimalJvmCodec
+import protokt.v1.ProtoktRuntime
 import java.io.InputStream
 import java.io.OutputStream
 
 class DataStoreHashCodeTest {
     @BeforeEach
     fun configureProtoktRuntime() {
-        configureRuntime()
+        ProtoktRuntime.configure(OptimalJvmCodec)
     }
 
     object MapMessageSerializer : Serializer<MapMessage> {

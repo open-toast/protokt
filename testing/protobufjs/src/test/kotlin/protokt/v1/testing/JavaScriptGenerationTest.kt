@@ -15,6 +15,8 @@
 
 package protokt.v1.testing
 
+import protokt.v1.ProtobufJsCodec
+import protokt.v1.ProtoktRuntime
 import protokt.v1.configureLong
 import kotlin.test.BeforeTest
 import kotlin.test.Test
@@ -24,7 +26,7 @@ class JavaScriptGenerationTest {
     @BeforeTest
     fun before() {
         configureLong()
-        configureRuntime()
+        ProtoktRuntime.configure(ProtobufJsCodec)
     }
 
     @Test
