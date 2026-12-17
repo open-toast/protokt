@@ -19,22 +19,25 @@ import com.google.common.truth.Truth.assertThat
 import org.junit.jupiter.api.AfterEach
 import org.junit.jupiter.api.BeforeEach
 import org.junit.jupiter.api.Test
-import org.junit.jupiter.api.assertThrows
 import java.io.ByteArrayInputStream
 import java.io.ByteArrayOutputStream
 import java.nio.ByteBuffer
-import java.util.Collections.synchronizedList
-import java.util.concurrent.CountDownLatch
 
 class ProtoktRuntimeTest {
     @BeforeEach
     fun resetBeforeTest() {
-        RuntimeConfiguration.resetForTest()
+        ProtoktRuntime.configure(ProtoktCodec, DefaultCollectionFactory)
     }
 
     @AfterEach
     fun resetAfterTest() {
-        RuntimeConfiguration.resetForTest()
+        ProtoktRuntime.configure(ProtoktCodec, DefaultCollectionFactory)
+    }
+
+    @Test
+    fun `optional runtime modules do not change defaults`() {
+        assertThat(codec).isSameInstanceAs(ProtoktCodec)
+        assertThat(collectionFactory).isSameInstanceAs(DefaultCollectionFactory)
     }
 
     @Test
@@ -46,29 +49,16 @@ class ProtoktRuntimeTest {
     }
 
     @Test
-    fun `optional runtime modules do not change defaults`() {
-        assertThat(codec).isSameInstanceAs(ProtoktCodec)
-        assertThat(collectionFactory).isSameInstanceAs(DefaultCollectionFactory)
-    }
-
-    @Test
-    fun `codec-only configuration retains default collections`() {
+    fun `codec-only configuration leaves collections unchanged`() {
+        ProtoktRuntime.configure(TestCollectionFactory)
         ProtoktRuntime.configure(TestCodec)
 
         assertThat(codec).isSameInstanceAs(TestCodec)
-        assertThat(collectionFactory).isSameInstanceAs(DefaultCollectionFactory)
-    }
-
-    @Test
-    fun `collection-only configuration retains default codec`() {
-        ProtoktRuntime.configure(TestCollectionFactory)
-
-        assertThat(codec).isSameInstanceAs(ProtoktCodec)
         assertThat(collectionFactory).isSameInstanceAs(TestCollectionFactory)
     }
 
     @Test
-    fun `settings can be configured in separate calls`() {
+    fun `collection-only configuration leaves the codec unchanged`() {
         ProtoktRuntime.configure(TestCodec)
         ProtoktRuntime.configure(TestCollectionFactory)
 
@@ -77,88 +67,22 @@ class ProtoktRuntimeTest {
     }
 
     @Test
-    fun `configuring the same value again does nothing`() {
+    fun `a later configuration replaces an earlier one`() {
         ProtoktRuntime.configure(TestCodec)
-        ProtoktRuntime.configure(TestCodec)
+        ProtoktRuntime.configure(OtherCodec)
+
+        assertThat(codec).isSameInstanceAs(OtherCodec)
+    }
+
+    @Test
+    fun `configuration after use applies to later operations`() {
         TestMessage.serialize()
-        ProtoktRuntime.configure(TestCodec)
-
-        assertThat(codec).isSameInstanceAs(TestCodec)
-    }
-
-    @Test
-    fun `configuring a different value fails`() {
-        ProtoktRuntime.configure(TestCodec)
-
-        val failure = assertThrows<IllegalStateException> { ProtoktRuntime.configure(OtherCodec) }
-
-        assertThat(failure).hasMessageThat().isEqualTo("Protokt codec is already configured as TestCodec; cannot configure OtherCodec")
-    }
-
-    @Test
-    fun `configuring a different codec after serialization fails`() {
-        TestMessage.serialize()
-
-        val failure = assertThrows<IllegalStateException> { ProtoktRuntime.configure(TestCodec) }
-
-        assertThat(failure).hasMessageThat().isEqualTo("Protokt codec ProtoktCodec is already in use; cannot configure TestCodec")
-    }
-
-    @Test
-    fun `configuring a different codec after deserialization fails`() {
-        TestDeserializer.deserialize(byteArrayOf())
-
-        assertThrows<IllegalStateException> { ProtoktRuntime.configure(TestCodec) }
-    }
-
-    @Test
-    fun `using the codec does not lock the collection factory`() {
-        TestMessage.serialize()
-
-        ProtoktRuntime.configure(TestCollectionFactory)
-
-        assertThat(collectionFactory).isSameInstanceAs(TestCollectionFactory)
-    }
-
-    @Test
-    fun `configuring a different collection factory after collection construction fails`() {
         Collections.listBuilder<Int>()
 
-        val failure = assertThrows<IllegalStateException> { ProtoktRuntime.configure(TestCollectionFactory) }
+        ProtoktRuntime.configure(TestCodec, TestCollectionFactory)
 
-        assertThat(failure).hasMessageThat()
-            .isEqualTo("Protokt collection factory DefaultCollectionFactory is already in use; cannot configure TestCollectionFactory")
-    }
-
-    @Test
-    fun `a rejected combined configuration changes neither setting`() {
-        Collections.listBuilder<Int>()
-
-        assertThrows<IllegalStateException> { ProtoktRuntime.configure(TestCodec, TestCollectionFactory) }
-
-        assertThat(codec).isSameInstanceAs(ProtoktCodec)
-    }
-
-    @Test
-    fun `concurrent configuration selects exactly one codec`() {
-        val start = CountDownLatch(1)
-        val winners = synchronizedList(mutableListOf<Codec>())
-        val threads =
-            List(16) { index ->
-                val requested = if (index % 2 == 0) TestCodec else OtherCodec
-                Thread {
-                    start.await()
-                    if (runCatching { ProtoktRuntime.configure(requested) }.isSuccess) {
-                        winners += requested
-                    }
-                }.apply { start() }
-            }
-
-        start.countDown()
-        threads.forEach { it.join() }
-
-        assertThat(winners).isNotEmpty()
-        assertThat(winners.toSet()).containsExactly(codec)
+        assertThat(codec).isSameInstanceAs(TestCodec)
+        assertThat(collectionFactory).isSameInstanceAs(TestCollectionFactory)
     }
 
     @Test
@@ -182,11 +106,6 @@ private object TestCodec : Codec by ProtoktCodec
 private object OtherCodec : Codec by ProtoktCodec
 
 private object TestCollectionFactory : CollectionFactory by DefaultCollectionFactory
-
-private object TestDeserializer : AbstractDeserializer<TestMessage>() {
-    override fun deserialize(reader: Reader) =
-        TestMessage
-}
 
 private object TestMessage : AbstractMessage() {
     override val unknownFields = UnknownFieldSet.empty()

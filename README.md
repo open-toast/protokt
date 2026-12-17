@@ -77,7 +77,7 @@ plugin, and configure all the necessary boilerplate. By default it will also add
 
 By default the plugin selects the codec dependency for your project type and adds
 `protokt-runtime-persistent-collections` automatically. Applications select the
-runtime implementations before first use. You can customize the available modules with the
+runtime implementations with `ProtoktRuntime.configure`. You can customize the available modules with the
 [`codec`](#codec-dsl) and [`collections`](#collections-dsl) DSLs described below.
 
 If your project has no Java code you may run into the following error:
@@ -391,18 +391,16 @@ choice so that consumers can select their own codec without extra dependencies.
 
 ### Codec selection
 
-The built-in `ProtoktCodec` is used unless the application selects another codec before
-the first serialization or deserialization:
+The built-in `ProtoktCodec` is used unless the application selects another codec:
 
 ```kotlin
 ProtoktRuntime.configure(OptimalJvmCodec)
 ```
 
-The codec is process-wide and can be selected once. Selecting the codec that is already
-active does nothing. Selecting a different codec after one has been selected or used throws
-`IllegalStateException`. Configure from the application entry point; libraries should leave
-configuration to the application. An unconfigured application works on every API and uses
-`ProtoktCodec`.
+The codec is process-wide. A selection applies to every serialization and deserialization
+that starts after it and can be changed at any time. Every codec supports every API and
+produces the same bytes, so the choice affects speed only. Configure from the application
+entry point; libraries should leave configuration to the application.
 
 Available codecs:
 
@@ -595,15 +593,15 @@ uses `PersistentList` and `PersistentMap` from
 These use tree-based structural sharing so that `+` inside a `copy {}` block
 runs in O(log n) instead of O(n).
 
-`DefaultCollectionFactory` is used unless the application selects persistent collections
-before the first message collection is built:
+`DefaultCollectionFactory` is used unless the application selects persistent collections:
 
 ```kotlin
 ProtoktRuntime.configure(PersistentCollectionFactory)
 ```
 
-The codec and the collection implementation are independent settings with the same
-select-once rule. Configure them in separate calls or together:
+The selection applies to collections built after it. Messages built earlier keep the
+collections they have. The codec and the collection implementation are independent
+settings; configure them in separate calls or together:
 
 ```kotlin
 ProtoktRuntime.configure(OptimalJvmCodec, PersistentCollectionFactory)

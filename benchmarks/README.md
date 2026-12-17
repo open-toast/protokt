@@ -13,10 +13,9 @@ which delegates to JMH on JVM and uses its own runtime on Kotlin/Native.
 ./gradlew :benchmarks:protokt-benchmarks:macosArm64Benchmark
 ```
 
-protokt JVM benchmarks must be run as **separate Gradle invocations per
-codec/factory combination**. The codec and collection factory are resolved
-once per JVM via `by lazy`, so running multiple `@Param` combos in a single
-JMH session causes all but the first to silently use the wrong configuration.
+Each protokt benchmark trial configures the codec and collection factory from
+its `@Param` values. Select one combination per invocation with
+`-PbenchmarkParam`:
 
 ```
 ./gradlew :benchmarks:protokt-benchmarks:jvmBenchmark \

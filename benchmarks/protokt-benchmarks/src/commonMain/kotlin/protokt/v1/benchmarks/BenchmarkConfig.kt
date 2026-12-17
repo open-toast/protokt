@@ -16,24 +16,17 @@
 package protokt.v1.benchmarks
 
 import protokt.v1.Codec
+import protokt.v1.DefaultCollectionFactory
 import protokt.v1.KotlinxIoCodec
 import protokt.v1.PersistentCollectionFactory
+import protokt.v1.ProtoktCodec
 import protokt.v1.ProtoktRuntime
 
 fun applyBenchmarkConfig(collectionFactory: String, codec: String) {
-    val requested = collectionFactory to codec
-    check(appliedConfiguration == null || appliedConfiguration == requested) {
-        "Benchmark runtime is already configured as $appliedConfiguration"
-    }
-    appliedConfiguration = requested
-
-    val selectedCodec = if (codec == "protokt.v1.KotlinxIoCodec") KotlinxIoCodec else platformCodec(codec)
-    selectedCodec?.let { ProtoktRuntime.configure(it) }
-    if (collectionFactory == "protokt.v1.PersistentCollectionFactory") {
-        ProtoktRuntime.configure(PersistentCollectionFactory)
-    }
+    ProtoktRuntime.configure(
+        if (codec == "protokt.v1.KotlinxIoCodec") KotlinxIoCodec else platformCodec(codec) ?: ProtoktCodec,
+        if (collectionFactory == "protokt.v1.PersistentCollectionFactory") PersistentCollectionFactory else DefaultCollectionFactory
+    )
 }
 
 internal expect fun platformCodec(name: String): Codec?
-
-private var appliedConfiguration: Pair<String, String>? = null

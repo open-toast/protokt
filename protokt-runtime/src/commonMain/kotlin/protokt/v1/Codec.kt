@@ -25,4 +25,4 @@ interface Codec {
 }
 
 internal val codec: Codec
-    get() = RuntimeConfiguration.codec.active()
+    get() = ProtoktRuntime.codec
