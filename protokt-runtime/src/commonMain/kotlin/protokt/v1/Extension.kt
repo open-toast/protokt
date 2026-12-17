@@ -15,25 +15,25 @@
 
 package protokt.v1
 
-@Beta
+@OnlyForUseByGeneratedProtoCode
 class Extension<in E : Message, out T>(
     val number: UInt,
     internal val codec: ExtensionCodec<@UnsafeVariance T>
 )
 
-@Beta
+@OnlyForUseByGeneratedProtoCode
 class RepeatedExtension<in E : Message, out T>(
     val number: UInt,
     internal val codec: ExtensionCodec<@UnsafeVariance T>
 )
 
-@Beta
+@OnlyForUseByGeneratedProtoCode
 operator fun <E : Message, T> E.get(ext: Extension<E, T>): T? {
     val field = unknownFields[ext.number] ?: return null
     return ext.codec.decodeSingular(field)
 }
 
-@Beta
+@OnlyForUseByGeneratedProtoCode
 operator fun <E : Message, T> E.get(ext: RepeatedExtension<E, T>): List<T> {
     val field = unknownFields[ext.number] ?: return emptyList()
     return ext.codec.decodeRepeated(field)

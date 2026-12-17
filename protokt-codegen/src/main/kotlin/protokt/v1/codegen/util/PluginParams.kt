@@ -15,12 +15,14 @@
 
 package protokt.v1.codegen.util
 
+import protokt.v1.gradle.DEFAULT_EXTERNAL_DESCRIPTORS
 import protokt.v1.gradle.DEFAULT_FORMAT_OUTPUT
 import protokt.v1.gradle.DEFAULT_GENERATE_DESCRIPTORS
 import protokt.v1.gradle.DEFAULT_GENERATE_GRPC_DESCRIPTORS
 import protokt.v1.gradle.DEFAULT_GENERATE_GRPC_KOTLIN_STUBS
 import protokt.v1.gradle.DEFAULT_GENERATE_GRPC_KRPC
 import protokt.v1.gradle.DEFAULT_GENERATE_TYPES
+import protokt.v1.gradle.EXTERNAL_DESCRIPTORS
 import protokt.v1.gradle.FORMAT_OUTPUT
 import protokt.v1.gradle.GENERATE_DESCRIPTORS
 import protokt.v1.gradle.GENERATE_GRPC_DESCRIPTORS
@@ -51,6 +53,7 @@ internal class PluginParams(
 
     val generateTypes = params.boolean(GENERATE_TYPES, DEFAULT_GENERATE_TYPES)
     val generateDescriptors = params.boolean(GENERATE_DESCRIPTORS, DEFAULT_GENERATE_DESCRIPTORS)
+    val externalDescriptors = params.boolean(EXTERNAL_DESCRIPTORS, DEFAULT_EXTERNAL_DESCRIPTORS)
     val generateGrpcDescriptors = params.boolean(GENERATE_GRPC_DESCRIPTORS, DEFAULT_GENERATE_GRPC_DESCRIPTORS)
     val generateGrpcKotlinStubs = params.boolean(GENERATE_GRPC_KOTLIN_STUBS, DEFAULT_GENERATE_GRPC_KOTLIN_STUBS)
     val generateGrpcKrpc = params.boolean(GENERATE_GRPC_KRPC, DEFAULT_GENERATE_GRPC_KRPC)
