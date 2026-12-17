@@ -7466,7 +7466,9 @@ public class FeatureSet private constructor(
       public var unknownFields: UnknownFieldSet = UnknownFieldSet.empty()
 
       public fun build(): VisibilityFeature =
-        VisibilityFeature(unknownFields)
+        VisibilityFeature(
+          unknownFields
+        )
 
       public companion object Factory {
         @OnlyForUseByGeneratedProtoCode
