@@ -13,7 +13,6 @@
  * limitations under the License.
  */
 
-import com.google.protobuf.gradle.GenerateProtoTask
 import com.google.protobuf.gradle.proto
 import org.gradle.api.distribution.plugins.DistributionPlugin.TASK_INSTALL_NAME
 import protokt.v1.gradle.protokt
@@ -40,67 +39,44 @@ dependencies {
     testImplementation(libs.truth)
 }
 
+val protovalidateVersion = libs.versions.protovalidate.get()
+val gobin = layout.buildDirectory.dir("gobin")
+
+val installBuf by tasks.registering(GoInstall::class) {
+    module = "github.com/bufbuild/buf/cmd/buf@v${libs.versions.buf.get()}"
+    executable = gobin.map { it.file("buf") }
+}
+
+val downloadConformanceProtos by tasks.registering(BufExport::class) {
+    dependsOn(installBuf)
+    buf = installBuf.flatMap { it.executable }
+    module = "buf.build/bufbuild/protovalidate-testing:v$protovalidateVersion"
+    outputDir = layout.buildDirectory.dir("protovalidate/export")
+}
+
 sourceSets.main {
     proto {
-        srcDir(project.layout.buildDirectory.file("protovalidate/export"))
+        srcDir(downloadConformanceProtos.flatMap { it.outputDir })
     }
 }
 
-val protovalidateVersion = libs.versions.protovalidate.get()
-val gobin = project.layout.buildDirectory.file("gobin").get().asFile.absolutePath
-val bufExecutable = project.layout.buildDirectory.file("gobin/buf").get().asFile
-val conformanceExecutable = project.layout.buildDirectory.file("gobin/protovalidate-conformance").get().asFile
-
-val installBuf =
-    tasks.register<Exec>("installBuf") {
-        environment("GOBIN", gobin)
-        outputs.file(bufExecutable)
-        commandLine("go", "install", "github.com/bufbuild/buf/cmd/buf@v${libs.versions.buf.get()}")
-    }
-
-val downloadConformanceProtos =
-    tasks.register<Exec>("downloadConformanceProtos") {
-        dependsOn(installBuf)
-        commandLine(
-            bufExecutable,
-            "export",
-            "buf.build/bufbuild/protovalidate-testing:v$protovalidateVersion",
-            "--output=build/protovalidate/export"
-        )
-    }
-
-tasks.withType<GenerateProtoTask> {
-    dependsOn(downloadConformanceProtos)
+val installProtovalidateConformance by tasks.registering(GoInstall::class) {
+    module = "github.com/bufbuild/protovalidate/tools/protovalidate-conformance@v$protovalidateVersion"
+    executable = gobin.map { it.file("protovalidate-conformance") }
 }
 
-val installConformance =
-    tasks.register<Exec>("installProtovalidateConformance") {
-        environment("GOBIN", gobin)
-        outputs.file(conformanceExecutable)
-        commandLine(
-            "go",
-            "install",
-            "github.com/bufbuild/protovalidate/tools/protovalidate-conformance@v$protovalidateVersion"
-        )
-    }
+val conformance by tasks.registering(ProtovalidateConformance::class) {
+    description = "Runs protovalidate conformance tests."
+    val distribution = tasks.named<Sync>(TASK_INSTALL_NAME).map { it.destinationDir }
 
-val conformance =
-    tasks.register<Exec>("conformance") {
-        dependsOn(TASK_INSTALL_NAME, installConformance)
-        description = "Runs protovalidate conformance tests."
-        environment(
-            "JAVA_OPTS" to "-Xmx64M",
-            "GOMEMLIMIT" to "40MiB"
-        )
-        commandLine(
-            conformanceExecutable.absolutePath,
-            "--strict_message",
-            "--strict_error",
-            "--expected_failures",
-            "expected_failures.yaml",
-            project.layout.buildDirectory.dir("install/${project.name}/bin/${project.name}").get().asFile.absolutePath
-        )
-    }
+    harness = installProtovalidateConformance.flatMap { it.executable }
+    runnerDistribution.from(distribution)
+    runner = layout.file(distribution.map { it.resolve("bin/${project.name}") })
+    expectedFailures = layout.projectDirectory.file("expected_failures.yaml")
+    enableNativeRules = providers.environmentVariable("ENABLE_NATIVE_RULES")
+    suiteTimeout = "60s"
+    report = layout.buildDirectory.file("reports/conformance/conformance.txt")
+}
 
 tasks.test { dependsOn(conformance) }
 
