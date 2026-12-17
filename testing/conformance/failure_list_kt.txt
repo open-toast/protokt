@@ -17,8 +17,5 @@ Recommended.Proto2.ProtobufInput.ValidDataOneofBinary.MESSAGE.Merge.ProtobufOutp
 Required.Proto2.ProtobufInput.RepeatedScalarMessageMerge.ProtobufOutput
 Required.Proto2.ProtobufInput.ValidDataOneof.MESSAGE.Merge.ProtobufOutput
 
-# protobuf-java and protobuf-javalite do not reject these either
-Required.*.ProtobufInput.BadTag_FieldNumberTooHigh
-Required.*.ProtobufInput.BadTag_FieldNumberSlightlyTooHigh
-Required.*.ProtobufInput.BadTag_OverlongVarint
+# editions: extensions are decoded on access, so invalid UTF-8 in a string extension is not rejected at parse time
 Recommended.Editions.ProtobufInput.RejectInvalidUtf8.String.Extension

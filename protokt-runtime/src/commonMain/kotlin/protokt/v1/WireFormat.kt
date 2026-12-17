@@ -35,6 +35,9 @@ internal object WireFormat {
     const val MALFORMED_VARINT =
         "Protocol message contained a malformed varint."
 
+    const val TAG_TOO_LARGE =
+        "Protocol message contained a tag that does not fit in 32 bits."
+
     const val MESSAGE_NOT_FULLY_CONSUMED =
         "Protocol message was not fully consumed."
 

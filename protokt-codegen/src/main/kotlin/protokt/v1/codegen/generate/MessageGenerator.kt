@@ -49,8 +49,10 @@ private class MessageGenerator(
     private val msg: Message,
     private val ctx: Context
 ) {
+    private val properties = annotateProperties(msg, ctx)
+    private val construction = MessageConstruction(msg, properties)
+
     fun generate(): TypeSpec {
-        val properties = annotateProperties(msg, ctx)
         val msgProps = properties(properties)
 
         return TypeSpec.classBuilder(msg.className).apply {
@@ -60,12 +62,12 @@ private class MessageGenerator(
             addTypes(annotateOneofs(msg, ctx))
             handleMessageSize(msgProps.serializationProps, properties)
             addProperties(msgProps.delegateProps)
-            addFunction(generateSerializer(msg, msgProps.serializationProps, ctx, properties))
+            addFunctions(generateSerializer(msg, msgProps.serializationProps, ctx, properties, construction))
             handleEquals(properties)
             handleHashCode(properties)
             handleToString(properties)
-            handleBuilder(msg, properties)
-            addType(generateDeserializer(msg, ctx, properties))
+            handleBuilder(msg, properties, construction)
+            addType(generateDeserializer(msg, ctx, properties, construction))
             addTypes(properties.filter { it.isMap }.map { generateMapEntry(it.mapEntry!!, ctx, it.mapCachingInfo) })
             addTypes(msg.nestedTypes.filterNot { it is Message && it.mapEntry }.flatMap { generate(it, ctx) })
         }.build()
@@ -89,32 +91,41 @@ private class MessageGenerator(
     ) =
         apply {
             superclass(AbstractMessage::class)
-            addProperties(props.constructorPropertySpecs)
-            addProperty(
+            val unknownFields =
                 PropertySpec.builder("unknownFields", UnknownFieldSet::class)
                     .addModifiers(KModifier.OVERRIDE)
-                    .initializer("unknownFields")
+                    .initializer(construction.initializer("unknownFields", UnknownFieldSet::class.asTypeName()))
                     .build()
-            )
-            primaryConstructor(
-                FunSpec.constructorBuilder()
-                    .addModifiers(KModifier.PRIVATE)
-                    .addParameters(
-                        props.constructorEntries.map { entry ->
-                            when (entry) {
-                                is ConstructorEntry.ValProp -> ParameterSpec(entry.spec.name, entry.spec.type)
-                                is ConstructorEntry.PlainParam -> entry.spec
+            addProperties(props.constructorPropertySpecs + unknownFields)
+            if (construction.usesHolder) {
+                addType(construction.holderType(props.constructorPropertySpecs + unknownFields))
+                primaryConstructor(
+                    FunSpec.constructorBuilder()
+                        .addModifiers(KModifier.PRIVATE)
+                        .addParameter(construction.holderParameter())
+                        .build()
+                )
+            } else {
+                primaryConstructor(
+                    FunSpec.constructorBuilder()
+                        .addModifiers(KModifier.PRIVATE)
+                        .addParameters(
+                            props.constructorEntries.map { entry ->
+                                when (entry) {
+                                    is ConstructorEntry.ValProp -> ParameterSpec(entry.spec.name, entry.spec.type)
+                                    is ConstructorEntry.PlainParam -> entry.spec
+                                }
                             }
-                        }
-                    )
-                    .addParameter(
-                        ParameterSpec.builder("unknownFields", UnknownFieldSet::class)
-                            .defaultValue("%T.empty()", UnknownFieldSet::class)
-                            .build()
-                    )
-                    .addParameters(props.trailingParams)
-                    .build()
-            )
+                        )
+                        .addParameter(
+                            ParameterSpec.builder("unknownFields", UnknownFieldSet::class)
+                                .defaultValue("%T.empty()", UnknownFieldSet::class)
+                                .build()
+                        )
+                        .addParameters(props.trailingParams)
+                        .build()
+                )
+            }
             handleSuperInterface(msg, ctx)
         }
 
@@ -159,7 +170,7 @@ private class MessageGenerator(
                         .build()
                 )
             }
-            initializer(property.name)
+            initializer(construction.initializer(property.name, property.propertyType))
             if (property.overrides) {
                 addModifiers(KModifier.OVERRIDE)
             }
@@ -187,7 +198,7 @@ private class MessageGenerator(
             if (property.overrides) {
                 addModifiers(KModifier.OVERRIDE)
             }
-            initializer(property.name)
+            initializer(construction.initializer(property.name, property.propertyType.copy(nullable = true)))
         }.build()
 
         val delegateProp = PropertySpec.builder(nonNullPropName(property.name), property.propertyType.copy(nullable = false)).apply {
@@ -220,7 +231,7 @@ private class MessageGenerator(
 
         val backingProp = PropertySpec.builder("_${property.name}", backingType)
             .addModifiers(KModifier.PRIVATE)
-            .initializer("_${property.name}")
+            .initializer(construction.initializer("_${property.name}", backingType))
             .build()
 
         val valueAccessCode = if (info.nullable) "_${property.name}?.value()" else "_${property.name}.value()"
@@ -278,7 +289,7 @@ private class MessageGenerator(
                 .initializer("-1")
                 .build()
         )
-        addFunction(generateComputeSerializedSize(msg, propertySpecs, ctx, propertyInfoList))
+        addFunctions(generateComputeSerializedSize(msg, propertySpecs, ctx, propertyInfoList, construction))
         addFunction(
             buildFunSpec("serializedSize") {
                 returns(Int::class)
@@ -296,30 +307,41 @@ private class MessageGenerator(
     private fun TypeSpec.Builder.handleEquals(
         properties: List<PropertyInfo>
     ) =
-        addFunction(
-            FunSpec.builder(Any::equals.name)
-                .returns(Boolean::class)
-                .addModifiers(KModifier.OVERRIDE)
-                .addParameter("other", Any::class.asTypeName().copy(nullable = true))
-                .addCode(
-                    if (properties.isEmpty()) {
-                        CodeBlock.of(
-                            "return other is %T && other.unknownFields == unknownFields".bindSpaces(),
-                            msg.className
-                        )
-                    } else {
-                        buildCodeBlock {
-                            add(
-                                "return \nother is %T &&\n".bindSpaces(),
+        apply {
+            val chunked =
+                construction.chunked("__equals", equalsLines(properties), { CodeBlock.of("%N(other) &&\n".bindSpaces(), it) }) { chunk ->
+                    returns(Boolean::class)
+                    addParameter("other", msg.className)
+                    addCode("return \n")
+                    chunk.forEach(::addCode)
+                    addCode("true")
+                }
+            addFunctions(chunked.functions)
+            addFunction(
+                FunSpec.builder(Any::equals.name)
+                    .returns(Boolean::class)
+                    .addModifiers(KModifier.OVERRIDE)
+                    .addParameter("other", Any::class.asTypeName().copy(nullable = true))
+                    .addCode(
+                        if (properties.isEmpty()) {
+                            CodeBlock.of(
+                                "return other is %T && other.unknownFields == unknownFields".bindSpaces(),
                                 msg.className
                             )
-                            equalsLines(properties).forEach(::add)
-                            add("other.unknownFields == unknownFields".bindSpaces())
+                        } else {
+                            buildCodeBlock {
+                                add(
+                                    "return \nother is %T &&\n".bindSpaces(),
+                                    msg.className
+                                )
+                                chunked.body.forEach(::add)
+                                add("other.unknownFields == unknownFields".bindSpaces())
+                            }
                         }
-                    }
-                )
-                .build()
-        )
+                    )
+                    .build()
+            )
+        }
 
     private fun equalsLines(properties: List<PropertyInfo>) =
         properties.map {

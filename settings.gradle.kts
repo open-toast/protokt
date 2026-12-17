@@ -72,6 +72,7 @@ include(
     "testing:conformance:jvm",
     "testing:conformance:runner",
     "testing:interop",
+    "testing:large-messages",
     "testing:persistent-collections-testing",
     "testing:multiplatform-testing",
     "testing:options",

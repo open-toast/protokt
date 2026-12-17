@@ -82,9 +82,9 @@ internal class ProtobufJsReader(
                 0u
             } else {
                 protoktCheck(reader.pos <= endPosition) { WireFormat.TRUNCATED_MESSAGE }
-                val tag = readInt32()
-                protoktCheck(tag ushr 3 != 0) { "Invalid tag: $tag" }
-                tag.toUInt()
+                val start = reader.pos
+                val tag = decode { Long.fromProtobufJsLong(reader.uint64()) }
+                checkedTag(tag, reader.pos - start)
             }
         return _lastTag
     }
