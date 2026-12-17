@@ -159,9 +159,7 @@ val downloadWellKnownProtos by tasks.registering(DownloadWellKnownProtos::class)
     outputDir = layout.buildDirectory.dir("well-known-protos")
 }
 
-val regenerateBootstrap by tasks.registering(RegenerateBootstrap::class) {
-    description = "Regenerates checked-in bootstrap types from descriptor.proto, plugin.proto, and protokt.proto"
-    group = "protokt"
+val generateBootstrap by tasks.registering(GenerateBootstrap::class) {
     dependsOn("installDist", downloadWellKnownProtos)
 
     protoc = configurations.named("protobufToolsLocator_protoc").map { layout.projectDirectory.file(it.singleFile.absolutePath) }
@@ -169,15 +167,21 @@ val regenerateBootstrap by tasks.registering(RegenerateBootstrap::class) {
     extensionsProtoDir = rootProject.layout.projectDirectory.dir("extensions/protokt-extensions-lite/src/extensions-proto")
     wellKnownProtosDir = downloadWellKnownProtos.flatMap { it.outputDir }
     generatedDir = layout.buildDirectory.dir("regenerate-bootstrap")
+}
+
+val regenerateBootstrap by tasks.registering(RegenerateBootstrap::class) {
+    description = "Regenerates checked-in bootstrap types from descriptor.proto, plugin.proto, and protokt.proto"
+    group = "protokt"
+
+    generatedDir = generateBootstrap.flatMap { it.generatedDir }
     bootstrapDir = layout.projectDirectory.dir(bootstrapDirPath)
 }
 
 val verifyBootstrap by tasks.registering(VerifyBootstrap::class) {
     description = "Verifies checked-in bootstrap types match what the current codegen would generate"
     group = "protokt"
-    dependsOn(regenerateBootstrap)
 
-    generatedDir = regenerateBootstrap.flatMap { it.generatedDir }
+    generatedDir = generateBootstrap.flatMap { it.generatedDir }
     bootstrapDir = layout.projectDirectory.dir(bootstrapDirPath)
     report = layout.buildDirectory.file("reports/bootstrap/verified-files.txt")
 }

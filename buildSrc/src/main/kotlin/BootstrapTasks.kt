@@ -44,6 +44,9 @@ private val PREAMBLE_END = Regex("^(@file:|package )", RegexOption.MULTILINE)
 private fun String.preamble() =
     substring(0, PREAMBLE_END.find(this)?.range?.first ?: 0)
 
+private fun String.withoutPreamble() =
+    removePrefix(preamble())
+
 @CacheableTask
 abstract class DownloadWellKnownProtos : DefaultTask() {
     @get:Input
@@ -69,8 +72,8 @@ abstract class DownloadWellKnownProtos : DefaultTask() {
     }
 }
 
-@DisableCachingByDefault(because = "Overwrites checked-in bootstrap sources")
-abstract class RegenerateBootstrap @Inject constructor(
+@CacheableTask
+abstract class GenerateBootstrap @Inject constructor(
     private val execOperations: ExecOperations
 ) : DefaultTask() {
     @get:InputFile
@@ -92,11 +95,8 @@ abstract class RegenerateBootstrap @Inject constructor(
     @get:OutputDirectory
     abstract val generatedDir: DirectoryProperty
 
-    @get:Internal
-    abstract val bootstrapDir: DirectoryProperty
-
     @TaskAction
-    fun regenerate() {
+    fun generate() {
         val genDir = generatedDir.get().asFile
         genDir.deleteRecursively()
         genDir.mkdirs()
@@ -114,14 +114,32 @@ abstract class RegenerateBootstrap @Inject constructor(
                 "protokt/v1/protokt.proto"
             )
         }
+    }
+}
 
+@DisableCachingByDefault(because = "Overwrites checked-in bootstrap sources")
+abstract class RegenerateBootstrap : DefaultTask() {
+    @get:InputDirectory
+    @get:PathSensitive(PathSensitivity.RELATIVE)
+    abstract val generatedDir: DirectoryProperty
+
+    @get:Internal
+    abstract val bootstrapDir: DirectoryProperty
+
+    init {
+        outputs.upToDateWhen { false }
+    }
+
+    @TaskAction
+    fun regenerate() {
+        val genDir = generatedDir.get().asFile
         val bootstrap = bootstrapDir.get().asFile
         BOOTSTRAP_FILES.forEach { (src, dest) ->
             val destFile = bootstrap.resolve(dest)
             destFile.parentFile.mkdirs()
             val generated = genDir.resolve(src).readText()
             val checkedInPreamble = if (destFile.exists()) destFile.readText().preamble() else generated.preamble()
-            destFile.writeText(checkedInPreamble + generated.removePrefix(generated.preamble()))
+            destFile.writeText(checkedInPreamble + generated.withoutPreamble())
         }
     }
 }
@@ -144,7 +162,7 @@ abstract class VerifyBootstrap : DefaultTask() {
         val genDir = generatedDir.get().asFile
         val bootstrap = bootstrapDir.get().asFile
         BOOTSTRAP_FILES.forEach { (generated, checkedIn) ->
-            check(genDir.resolve(generated).readText() == bootstrap.resolve(checkedIn).readText()) {
+            check(genDir.resolve(generated).readText().withoutPreamble() == bootstrap.resolve(checkedIn).readText().withoutPreamble()) {
                 "Bootstrap file ${checkedIn.substringAfterLast('/')} is out of date. " +
                     "Run: ./gradlew :protokt-codegen:regenerateBootstrap"
             }
