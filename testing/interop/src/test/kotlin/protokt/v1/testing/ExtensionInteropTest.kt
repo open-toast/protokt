@@ -20,12 +20,14 @@ import com.google.protobuf.DescriptorProtos
 import org.junit.jupiter.api.Test
 import protokt.v1.Extension
 import protokt.v1.ExtensionCodecs
+import protokt.v1.OnlyForUseByGeneratedProtoCode
 import protokt.v1.RepeatedExtension
 import protokt.v1.get
 import protokt.v1.google.protobuf.FieldOptions
 import protokt.v1.java.ProtoktProtos
 import com.toasttab.protokt.v1.testing.PackedExtensions as JavaPackedExtensions
 
+@OptIn(OnlyForUseByGeneratedProtoCode::class)
 class ExtensionInteropTest {
     private val propertyExt =
         Extension<FieldOptions, protokt.v1.FieldOptions>(
