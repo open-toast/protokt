@@ -42,6 +42,18 @@ private class EnumGenerator(
 
     private val distinctValues = e.values.distinctBy { it.number }
 
+    private val identifiers =
+        e.values.associate { value ->
+            var identifier = value.valueName
+            while (identifier in RESERVED_IDENTIFIERS || (identifier != value.valueName && e.values.any { it.valueName == identifier })) {
+                identifier += "_"
+            }
+            value.valueName to identifier
+        }
+
+    private fun identifier(value: Enum.Value) =
+        identifiers.getValue(value.valueName)
+
     fun generate() =
         TypeSpec.classBuilder(e.className).apply {
             superclass(protokt.v1.Enum::class)
@@ -77,7 +89,7 @@ private class EnumGenerator(
             TypeSpec.enumBuilder(kindClassName).apply {
                 distinctValues.forEach {
                     addEnumConstant(
-                        it.valueName,
+                        identifier(it),
                         TypeSpec.anonymousClassBuilder().apply {
                             handleDeprecation(it.options.default.deprecated == true, it.options.protokt.deprecationMessage)
                         }.build()
@@ -89,8 +101,8 @@ private class EnumGenerator(
     }
 
     private fun valueProperty(value: Enum.Value) =
-        PropertySpec.builder(value.valueName, e.className)
-            .initializer("%T(%L, %S, %T.%N)", e.className, value.number, value.valueName, kindClassName, value.valueName)
+        PropertySpec.builder(identifier(value), e.className)
+            .initializer("%T(%L, %S, %T.%N)", e.className, value.number, value.valueName, kindClassName, identifier(value))
             .apply {
                 kdoc(value)?.let(::addKdoc)
                 if (value.options.default.deprecated == true) {
@@ -112,8 +124,8 @@ private class EnumGenerator(
                     e.values.groupBy { it.number }.values.flatMap { values ->
                         val first = values.first()
                         values.drop(1).map { alias ->
-                            PropertySpec.builder(alias.valueName, e.className)
-                                .getter(FunSpec.getterBuilder().addStatement("return %N", first.valueName).build())
+                            PropertySpec.builder(identifier(alias), e.className)
+                                .getter(FunSpec.getterBuilder().addStatement("return %N", identifier(first)).build())
                                 .apply {
                                     kdoc(alias)?.let(::addKdoc)
                                     if (alias.options.default.deprecated == true) {
@@ -132,7 +144,7 @@ private class EnumGenerator(
                             buildCodeBlock {
                                 beginControlFlow("return when (value)")
                                 distinctValues.forEach {
-                                    addStatement("%L -> %N", it.number, it.valueName)
+                                    addStatement("%L -> %N", it.number, identifier(it))
                                 }
                                 addStatement("else -> %T(value, %S, %T.%L)", e.className, UNRECOGNIZED, kindClassName, UNRECOGNIZED)
                                 endControlFlowWithoutNewline()
@@ -146,3 +158,5 @@ private class EnumGenerator(
 }
 
 private const val UNRECOGNIZED = "UNRECOGNIZED"
+
+private val RESERVED_IDENTIFIERS = setOf("Kind", UNRECOGNIZED, "name", "ordinal", "entries", "value")

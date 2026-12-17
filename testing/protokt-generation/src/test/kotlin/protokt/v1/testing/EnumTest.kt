@@ -133,4 +133,27 @@ class EnumTest {
 
         assertThat(as3From2.enum).isEqualTo(MoreEnum.MORE_VALUE_3)
     }
+
+    @Test
+    fun `values named like generated members are suffixed and keep their proto names`() {
+        assertThat(ReservedNames.Kind_.value).isEqualTo(1)
+        assertThat(ReservedNames.Kind_.name).isEqualTo("Kind")
+        assertThat(ReservedNames.name_.name).isEqualTo("name")
+        assertThat(ReservedNames.ordinal_.value).isEqualTo(4)
+        assertThat(ReservedNames.entries_.value).isEqualTo(5)
+        assertThat(ReservedNames.value_.value).isEqualTo(6)
+        assertThat(ReservedNames.deserialize(1)).isSameInstanceAs(ReservedNames.Kind_)
+        assertThat(ReservedNames.Kind_.kind).isEqualTo(ReservedNames.Kind.Kind_)
+    }
+
+    @Test
+    fun `a value named UNRECOGNIZED has its own kind`() {
+        val named = ReservedNames.UNRECOGNIZED_
+        val unknown = ReservedNames.deserialize(99)
+
+        assertThat(named.kind).isEqualTo(ReservedNames.Kind.UNRECOGNIZED_)
+        assertThat(unknown.kind).isEqualTo(ReservedNames.Kind.UNRECOGNIZED)
+        assertThat(named.name).isEqualTo("UNRECOGNIZED")
+        assertThat(ReservedNames.deserialize(2)).isSameInstanceAs(named)
+    }
 }

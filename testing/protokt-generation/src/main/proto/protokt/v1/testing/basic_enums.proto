@@ -49,3 +49,13 @@ enum MoreEnum {
   MORE_VALUE_2 = 1;
   MORE_VALUE_3 = 2;
 }
+
+enum ReservedNames {
+  ZERO = 0;
+  Kind = 1;
+  UNRECOGNIZED = 2;
+  name = 3;
+  ordinal = 4;
+  entries = 5;
+  value = 6;
+}
