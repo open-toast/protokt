@@ -87,6 +87,31 @@ class TaskCacheabilityTest {
     }
 
     @Test
+    fun `verifyBootstrap ignores the preamble and compares the rest`() {
+        val project =
+            fixture("preamble") {
+                bootstrapFiles.forEach { (generated, checkedIn) ->
+                    write("generated/$generated", "// Generated banner\npackage a\n\nclass A")
+                    write("bootstrap/$checkedIn", "/* license */\n\npackage a\n\nclass A")
+                }
+                buildScript(
+                    """
+                    tasks.register<VerifyBootstrap>("verifyBootstrap") {
+                        generatedDir = layout.projectDirectory.dir("generated")
+                        bootstrapDir = layout.projectDirectory.dir("bootstrap")
+                        report = layout.buildDirectory.file("report.txt")
+                    }
+                    """.trimIndent()
+                )
+            }
+
+        assertThat(project.run("verifyBootstrap")).isEqualTo(SUCCESS)
+
+        project.write("bootstrap/${bootstrapFiles.first().second}", "/* license */\n\npackage a\n\nclass Stale")
+        assertThat(project.runAndFail("verifyBootstrap").output).contains("Bootstrap file Descriptor.kt is out of date")
+    }
+
+    @Test
     fun `buf export is cached by module and relocatable`() {
         val buf =
             tools.resolve("buf").script(

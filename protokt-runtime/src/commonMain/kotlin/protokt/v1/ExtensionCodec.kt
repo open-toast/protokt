@@ -15,14 +15,14 @@
 
 package protokt.v1
 
-@Beta
+@OnlyForUseByGeneratedProtoCode
 sealed interface ExtensionCodec<T> {
     fun decodeSingular(field: UnknownFieldSet.Field): T?
     fun decodeRepeated(field: UnknownFieldSet.Field): List<T>
     fun encode(fieldNumber: UInt, value: T): UnknownField
 }
 
-@Beta
+@OnlyForUseByGeneratedProtoCode
 object ExtensionCodecs {
     val int32: ExtensionCodec<Int> =
         VarintCodec({ it.toLong().toInt() }, { it.toLong().toULong() })
