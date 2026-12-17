@@ -33,6 +33,14 @@ kotlin {
             }
         }
 
+        val jvmTest by getting {
+            dependencies {
+                implementation(project(":protokt-runtime-protobuf-java"))
+                implementation(libs.grpc.stub)
+                implementation(libs.protobuf.java)
+            }
+        }
+
         val jsMain by getting {
             dependencies {
                 implementation(npm("@grpc/grpc-js", libs.versions.grpc.js.get()))
