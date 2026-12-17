@@ -19,7 +19,6 @@ import com.google.common.truth.Truth.assertThat
 import com.google.protobuf.ByteString
 import com.google.protobuf.DescriptorProtos
 import com.google.protobuf.UnknownFieldSet
-import com.toasttab.protokt.v1.ProtoktProtos
 import org.junit.jupiter.api.Test
 import org.junit.jupiter.api.assertThrows
 import protokt.v1.Extension
@@ -28,6 +27,7 @@ import protokt.v1.ProtoktDecodeException
 import protokt.v1.RepeatedExtension
 import protokt.v1.get
 import protokt.v1.google.protobuf.FieldOptions
+import protokt.v1.java.ProtoktProtos
 import protokt.v1.validateExtensions
 import com.toasttab.protokt.v1.testing.PackedExtensions as JavaPackedExtensions
 

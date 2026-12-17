@@ -335,7 +335,7 @@ class ValidatorTest {
 
     @OptIn(OnlyForUseByGeneratedProtoCode::class)
     abstract class AbstractDynamicMessage : AbstractMessage() {
-        abstract val unknownFields: UnknownFieldSet
+        abstract override val unknownFields: UnknownFieldSet
 
         override fun serializedSize() =
             unknownFields.size()
