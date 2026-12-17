@@ -37,9 +37,13 @@ internal class KotlinxIoSourceReader(
             _lastTag = 0
             return 0u
         }
-        _lastTag = readRawVarint32()
-        protoktCheck(_lastTag != 0 && WireFormat.getTagFieldNumber(_lastTag) != 0) { "Invalid tag: $_lastTag" }
-        return _lastTag.toUInt()
+        val tag =
+            readTag {
+                checkAvailable(1)
+                readSourceByte().toInt()
+            }
+        _lastTag = tag.toInt()
+        return tag
     }
 
     override fun readFixed32(): UInt =

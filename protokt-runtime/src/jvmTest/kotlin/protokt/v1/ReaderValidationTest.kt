@@ -280,6 +280,38 @@ class ReaderValidationTest {
 
         @ParameterizedTest
         @MethodSource("protokt.v1.ReaderValidationTest#codecs")
+        fun `largest tag is accepted`(codec: Codec) {
+            val largest = byteArrayOf(0xF8.toByte(), 0xFF.toByte(), 0xFF.toByte(), 0xFF.toByte(), 0x0F)
+
+            assertThat(codec.reader(largest).readTag()).isEqualTo(0xFFFFFFF8u)
+        }
+
+        @ParameterizedTest
+        @MethodSource("protokt.v1.ReaderValidationTest#codecs")
+        fun `tag with a field number above 29 bits is rejected`(codec: Codec) {
+            val slightlyTooHigh = byteArrayOf(0x88.toByte(), 0x80.toByte(), 0x80.toByte(), 0x80.toByte(), 0x40)
+
+            val exception =
+                assertThrows<ProtoktDecodeException> {
+                    codec.reader(slightlyTooHigh).readTag()
+                }
+            assertThat(exception).hasMessageThat().isEqualTo(WireFormat.TAG_TOO_LARGE)
+        }
+
+        @ParameterizedTest
+        @MethodSource("protokt.v1.ReaderValidationTest#codecs")
+        fun `tag padded past five bytes is rejected`(codec: Codec) {
+            val padded = byteArrayOf(0x88.toByte()) + ByteArray(7) { 0x80.toByte() } + byteArrayOf(0x00)
+
+            val exception =
+                assertThrows<ProtoktDecodeException> {
+                    codec.reader(padded).readTag()
+                }
+            assertThat(exception).hasMessageThat().isEqualTo(WireFormat.MALFORMED_VARINT)
+        }
+
+        @ParameterizedTest
+        @MethodSource("protokt.v1.ReaderValidationTest#codecs")
         fun `overlong tag varint`(codec: Codec) {
             val exception =
                 assertThrows<ProtoktDecodeException> {
