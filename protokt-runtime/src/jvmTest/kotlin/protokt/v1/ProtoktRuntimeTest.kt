@@ -20,6 +20,9 @@ import org.junit.jupiter.api.AfterEach
 import org.junit.jupiter.api.BeforeEach
 import org.junit.jupiter.api.Test
 import org.junit.jupiter.api.assertThrows
+import java.io.ByteArrayInputStream
+import java.io.ByteArrayOutputStream
+import java.nio.ByteBuffer
 import java.util.Collections.synchronizedList
 import java.util.concurrent.CountDownLatch
 
@@ -65,72 +68,118 @@ class ProtoktRuntimeTest {
     }
 
     @Test
-    fun `second configuration fails`() {
+    fun `settings can be configured in separate calls`() {
         ProtoktRuntime.configure(TestCodec)
+        ProtoktRuntime.configure(TestCollectionFactory)
 
-        val failure = assertThrows<IllegalStateException> { ProtoktRuntime.configure(TestCodec) }
-
-        assertThat(failure).hasMessageThat().isEqualTo("Protokt runtime is already configured")
+        assertThat(codec).isSameInstanceAs(TestCodec)
+        assertThat(collectionFactory).isSameInstanceAs(TestCollectionFactory)
     }
 
     @Test
-    fun `configuration after serialization fails`() {
+    fun `configuring the same value again does nothing`() {
+        ProtoktRuntime.configure(TestCodec)
+        ProtoktRuntime.configure(TestCodec)
+        TestMessage.serialize()
+        ProtoktRuntime.configure(TestCodec)
+
+        assertThat(codec).isSameInstanceAs(TestCodec)
+    }
+
+    @Test
+    fun `configuring a different value fails`() {
+        ProtoktRuntime.configure(TestCodec)
+
+        val failure = assertThrows<IllegalStateException> { ProtoktRuntime.configure(OtherCodec) }
+
+        assertThat(failure).hasMessageThat().isEqualTo("Protokt codec is already configured as TestCodec; cannot configure OtherCodec")
+    }
+
+    @Test
+    fun `configuring a different codec after serialization fails`() {
         TestMessage.serialize()
 
         val failure = assertThrows<IllegalStateException> { ProtoktRuntime.configure(TestCodec) }
 
-        assertThat(failure).hasMessageThat().isEqualTo("Protokt runtime cannot be configured after first use")
+        assertThat(failure).hasMessageThat().isEqualTo("Protokt codec ProtoktCodec is already in use; cannot configure TestCodec")
     }
 
     @Test
-    fun `configuration after deserialization fails`() {
+    fun `configuring a different codec after deserialization fails`() {
         TestDeserializer.deserialize(byteArrayOf())
 
-        val failure = assertThrows<IllegalStateException> { ProtoktRuntime.configure(TestCodec) }
-
-        assertThat(failure).hasMessageThat().isEqualTo("Protokt runtime cannot be configured after first use")
+        assertThrows<IllegalStateException> { ProtoktRuntime.configure(TestCodec) }
     }
 
     @Test
-    fun `configuration after configured runtime use fails as first use`() {
-        ProtoktRuntime.configure(TestCodec)
+    fun `using the codec does not lock the collection factory`() {
         TestMessage.serialize()
 
-        val failure = assertThrows<IllegalStateException> { ProtoktRuntime.configure(TestCodec) }
+        ProtoktRuntime.configure(TestCollectionFactory)
 
-        assertThat(failure).hasMessageThat().isEqualTo("Protokt runtime cannot be configured after first use")
+        assertThat(collectionFactory).isSameInstanceAs(TestCollectionFactory)
     }
 
     @Test
-    fun `configuration after generated collection construction fails`() {
+    fun `configuring a different collection factory after collection construction fails`() {
         Collections.listBuilder<Int>()
 
         val failure = assertThrows<IllegalStateException> { ProtoktRuntime.configure(TestCollectionFactory) }
 
-        assertThat(failure).hasMessageThat().isEqualTo("Protokt runtime cannot be configured after first use")
+        assertThat(failure).hasMessageThat()
+            .isEqualTo("Protokt collection factory DefaultCollectionFactory is already in use; cannot configure TestCollectionFactory")
     }
 
     @Test
-    fun `only one concurrent configuration succeeds`() {
+    fun `a rejected combined configuration changes neither setting`() {
+        Collections.listBuilder<Int>()
+
+        assertThrows<IllegalStateException> { ProtoktRuntime.configure(TestCodec, TestCollectionFactory) }
+
+        assertThat(codec).isSameInstanceAs(ProtoktCodec)
+    }
+
+    @Test
+    fun `concurrent configuration selects exactly one codec`() {
         val start = CountDownLatch(1)
-        val outcomes = synchronizedList(mutableListOf<Boolean>())
+        val winners = synchronizedList(mutableListOf<Codec>())
         val threads =
-            List(16) {
+            List(16) { index ->
+                val requested = if (index % 2 == 0) TestCodec else OtherCodec
                 Thread {
                     start.await()
-                    outcomes += runCatching { ProtoktRuntime.configure(TestCodec) }.isSuccess
+                    if (runCatching { ProtoktRuntime.configure(requested) }.isSuccess) {
+                        winners += requested
+                    }
                 }.apply { start() }
             }
 
         start.countDown()
         threads.forEach { it.join() }
 
-        assertThat(outcomes.count { it }).isEqualTo(1)
-        assertThat(codec).isSameInstanceAs(TestCodec)
+        assertThat(winners).isNotEmpty()
+        assertThat(winners.toSet()).containsExactly(codec)
+    }
+
+    @Test
+    fun `stream and buffer APIs work with the default codec`() {
+        val bytes = byteArrayOf(8, 1)
+        val message = UnknownOnlyDeserializer.deserialize(bytes)
+        val out = ByteArrayOutputStream()
+        val buffer = ByteBuffer.wrap(bytes)
+
+        message.serialize(out)
+
+        assertThat(out.toByteArray()).isEqualTo(bytes)
+        assertThat(UnknownOnlyDeserializer.deserialize(ByteArrayInputStream(bytes)).serialize()).isEqualTo(bytes)
+        assertThat(UnknownOnlyDeserializer.deserialize(buffer).serialize()).isEqualTo(bytes)
+        assertThat(buffer.remaining()).isEqualTo(bytes.size)
     }
 }
 
 private object TestCodec : Codec by ProtoktCodec
+
+private object OtherCodec : Codec by ProtoktCodec
 
 private object TestCollectionFactory : CollectionFactory by DefaultCollectionFactory
 
@@ -147,4 +196,25 @@ private object TestMessage : AbstractMessage() {
 
     override fun serialize(writer: Writer) =
         Unit
+}
+
+private class UnknownOnly(
+    override val unknownFields: UnknownFieldSet
+) : AbstractMessage() {
+    override fun serializedSize() =
+        unknownFields.size()
+
+    override fun serialize(writer: Writer) {
+        writer.writeUnknown(unknownFields)
+    }
+}
+
+private object UnknownOnlyDeserializer : AbstractDeserializer<UnknownOnly>() {
+    override fun deserialize(reader: Reader): UnknownOnly {
+        val unknownFields = UnknownFieldSet.Builder()
+        while (reader.readTag() != 0u) {
+            unknownFields.add(reader.readUnknown())
+        }
+        return UnknownOnly(unknownFields.build())
+    }
 }

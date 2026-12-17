@@ -30,4 +30,4 @@ interface CollectionFactory {
 }
 
 internal val collectionFactory: CollectionFactory
-    get() = RuntimeConfiguration.active().collectionFactory
+    get() = RuntimeConfiguration.collectionFactory.active()

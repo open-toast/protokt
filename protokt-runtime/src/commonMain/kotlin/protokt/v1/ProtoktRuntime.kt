@@ -19,98 +19,112 @@ import kotlin.concurrent.atomics.AtomicReference
 import kotlin.concurrent.atomics.ExperimentalAtomicApi
 
 /**
- * Selects runtime implementations once, before serialization, deserialization, or message collection construction.
- * Applications own configuration; libraries leave it to their caller.
+ * Selects the process-wide codec and collection implementation.
+ *
+ * Each setting can be selected once, before its first use: the codec before the first serialization or
+ * deserialization, and the collection implementation before the first message collection is built. Selecting the
+ * value that is already active does nothing. Selecting a different value throws [IllegalStateException].
  */
 object ProtoktRuntime {
     /**
-     * Selects [codec] and retains the default collection implementation.
+     * Selects [codec] and leaves the collection implementation unchanged.
      */
     fun configure(codec: Codec) {
-        RuntimeConfiguration.configure(codec, DefaultCollectionFactory)
+        RuntimeConfiguration.codec.configure(codec)
     }
 
     /**
-     * Selects [collectionFactory] and retains the default codec.
+     * Selects [collectionFactory] and leaves the codec unchanged.
      */
     fun configure(collectionFactory: CollectionFactory) {
-        RuntimeConfiguration.configure(ProtoktCodec, collectionFactory)
+        RuntimeConfiguration.collectionFactory.configure(collectionFactory)
     }
 
     /**
-     * Selects [codec] and [collectionFactory] together.
+     * Selects [codec] and [collectionFactory]. Neither is changed if either selection is rejected.
      */
     fun configure(
         codec: Codec,
         collectionFactory: CollectionFactory,
     ) {
-        RuntimeConfiguration.configure(codec, collectionFactory)
+        RuntimeConfiguration.codec.requireConfigurable(codec)
+        RuntimeConfiguration.collectionFactory.requireConfigurable(collectionFactory)
+        RuntimeConfiguration.codec.configure(codec)
+        RuntimeConfiguration.collectionFactory.configure(collectionFactory)
     }
 }
 
-internal class ActiveRuntimeConfiguration(
-    val codec: Codec,
-    val collectionFactory: CollectionFactory,
-)
+internal object RuntimeConfiguration {
+    val codec = RuntimeSetting<Codec>("codec", ProtoktCodec)
+    val collectionFactory = RuntimeSetting<CollectionFactory>("collection factory", DefaultCollectionFactory)
+
+    internal fun resetForTest() {
+        codec.resetForTest()
+        collectionFactory.resetForTest()
+    }
+}
 
 @OptIn(ExperimentalAtomicApi::class)
-internal object RuntimeConfiguration {
-    private val state = AtomicReference<State>(State.Unconfigured)
+internal class RuntimeSetting<T : Any>(
+    private val name: String,
+    private val default: T,
+) {
+    private val state = AtomicReference<State<T>>(State.Unconfigured())
 
-    fun configure(
-        codec: Codec,
-        collectionFactory: CollectionFactory,
-    ) {
+    fun requireConfigurable(value: T) {
+        when (val current = state.load()) {
+            is State.Unconfigured -> Unit
+            is State.Configured -> check(current.value === value) { "Protokt $name is already configured as ${describe(current.value)}; cannot configure ${describe(value)}" }
+            is State.Active -> check(current.value === value) { "Protokt $name ${describe(current.value)} is already in use; cannot configure ${describe(value)}" }
+        }
+    }
+
+    fun configure(value: T) {
         while (true) {
-            when (val current = state.load()) {
-                State.Unconfigured -> {
-                    if (state.compareAndSet(current, State.Configured(ActiveRuntimeConfiguration(codec, collectionFactory)))) {
-                        return
-                    }
-                }
-
-                is State.Configured -> error("Protokt runtime is already configured")
-
-                is State.Active -> error("Protokt runtime cannot be configured after first use")
+            val current = state.load()
+            requireConfigurable(value)
+            if (current !is State.Unconfigured || state.compareAndSet(current, State.Configured(value))) {
+                return
             }
         }
     }
 
-    fun active(): ActiveRuntimeConfiguration {
+    fun active(): T {
         while (true) {
             when (val current = state.load()) {
-                State.Unconfigured -> {
-                    val active = State.Active(ActiveRuntimeConfiguration(ProtoktCodec, DefaultCollectionFactory))
-                    if (state.compareAndSet(current, active)) {
-                        return active.configuration
+                is State.Unconfigured -> {
+                    if (state.compareAndSet(current, State.Active(default))) {
+                        return default
                     }
                 }
 
                 is State.Configured -> {
-                    val active = State.Active(current.configuration)
-                    if (state.compareAndSet(current, active)) {
-                        return active.configuration
+                    if (state.compareAndSet(current, State.Active(current.value))) {
+                        return current.value
                     }
                 }
 
-                is State.Active -> return current.configuration
+                is State.Active -> return current.value
             }
         }
     }
 
-    internal fun resetForTest() {
-        state.store(State.Unconfigured)
+    fun resetForTest() {
+        state.store(State.Unconfigured())
     }
 
-    private sealed interface State {
-        data object Unconfigured : State
+    private fun describe(value: T) =
+        value::class.simpleName
 
-        class Configured(
-            val configuration: ActiveRuntimeConfiguration,
-        ) : State
+    private sealed interface State<T> {
+        class Unconfigured<T> : State<T>
 
-        class Active(
-            val configuration: ActiveRuntimeConfiguration,
-        ) : State
+        class Configured<T>(
+            val value: T,
+        ) : State<T>
+
+        class Active<T>(
+            val value: T,
+        ) : State<T>
     }
 }

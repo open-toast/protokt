@@ -392,16 +392,17 @@ choice so that consumers can select their own codec without extra dependencies.
 ### Codec selection
 
 The built-in `ProtoktCodec` is used unless the application selects another codec before
-its first protobuf runtime use, including constructing messages with collection fields:
+the first serialization or deserialization:
 
 ```kotlin
 ProtoktRuntime.configure(OptimalJvmCodec)
 ```
 
-Runtime configuration is process-wide and may be performed once. Configuration fails if
-another call or protobuf runtime use has already selected the active configuration.
-Configure from the application entry point before initializing libraries that construct
-messages. Libraries should leave configuration to the application.
+The codec is process-wide and can be selected once. Selecting the codec that is already
+active does nothing. Selecting a different codec after one has been selected or used throws
+`IllegalStateException`. Configure from the application entry point; libraries should leave
+configuration to the application. An unconfigured application works on every API and uses
+`ProtoktCodec`.
 
 Available codecs:
 
@@ -418,10 +419,11 @@ comparisons across codecs, protobuf-java, and Wire.
 
 ### InputStream / OutputStream support
 
-`Message.serialize(OutputStream)` and `Deserializer.deserialize(InputStream)` are available
-on JVM but require a codec that implements `JvmCodec`. `ProtoktCodec` (the default) does
-not implement `JvmCodec` - configure `ProtobufJavaCodec`, `KotlinxIoCodec`,
-`OptimalJvmCodec`, or `OptimalKmpCodec` to use these methods.
+`Message.serialize(OutputStream)`, `Deserializer.deserialize(InputStream)` and
+`Deserializer.deserialize(ByteBuffer)` are available on JVM with any codec. A codec that
+implements `JvmCodec` reads and writes the stream directly: `ProtobufJavaCodec`,
+`KotlinxIoCodec`, `OptimalJvmCodec` and `OptimalKmpCodec`. `ProtoktCodec` (the default)
+does not, so these methods copy through an intermediate byte array.
 
 ## Runtime Notes
 
@@ -594,13 +596,14 @@ These use tree-based structural sharing so that `+` inside a `copy {}` block
 runs in O(log n) instead of O(n).
 
 `DefaultCollectionFactory` is used unless the application selects persistent collections
-before its first protobuf runtime use:
+before the first message collection is built:
 
 ```kotlin
 ProtoktRuntime.configure(PersistentCollectionFactory)
 ```
 
-To select a codec and collection implementation together, use one configuration call:
+The codec and the collection implementation are independent settings with the same
+select-once rule. Configure them in separate calls or together:
 
 ```kotlin
 ProtoktRuntime.configure(OptimalJvmCodec, PersistentCollectionFactory)

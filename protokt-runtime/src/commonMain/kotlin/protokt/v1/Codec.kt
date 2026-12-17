@@ -25,4 +25,4 @@ interface Codec {
 }
 
 internal val codec: Codec
-    get() = RuntimeConfiguration.active().codec
+    get() = RuntimeConfiguration.codec.active()
