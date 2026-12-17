@@ -40,20 +40,22 @@ internal fun generateSerializer(
     msg: Message,
     properties: List<PropertySpec>,
     ctx: Context,
-    propertyInfoList: List<PropertyInfo> = emptyList()
+    propertyInfoList: List<PropertyInfo>,
+    construction: MessageConstruction
 ) =
-    SerializerGenerator(msg, properties, ctx, propertyInfoList).generate()
+    SerializerGenerator(msg, properties, ctx, propertyInfoList, construction).generate()
 
 private class SerializerGenerator(
     private val msg: Message,
     private val properties: List<PropertySpec>,
     private val ctx: Context,
-    private val propertyInfoList: List<PropertyInfo>
+    private val propertyInfoList: List<PropertyInfo>,
+    private val construction: MessageConstruction
 ) {
     private fun propertyInfoForField(f: StandardField): PropertyInfo? =
         propertyInfoList.firstOrNull { it.name == f.fieldName }
 
-    fun generate(): FunSpec {
+    fun generate(): List<FunSpec> {
         val fieldSerializations =
             msg.mapFields(
                 ctx,
@@ -74,12 +76,19 @@ private class SerializerGenerator(
                 { oneof, std, p -> serialize(std, ctx, p, oneof) }
             )
 
-        return buildFunSpec("serialize") {
-            addModifiers(KModifier.OVERRIDE)
-            addParameter(WRITER, Writer::class)
-            fieldSerializations.forEach(::addCode)
-            addCode("$WRITER.writeUnknown(unknownFields)")
-        }
+        val chunked =
+            construction.chunked("__serialize", fieldSerializations, { CodeBlock.of("%N($WRITER)\n", it) }) { chunk ->
+                addParameter(WRITER, Writer::class)
+                chunk.forEach(::addCode)
+            }
+
+        return chunked.functions +
+            buildFunSpec("serialize") {
+                addModifiers(KModifier.OVERRIDE)
+                addParameter(WRITER, Writer::class)
+                chunked.body.forEach(::addCode)
+                addCode("$WRITER.writeUnknown(unknownFields)")
+            }
     }
 
     private fun repeatedWireTypeName(info: RepeatedCachingInfo) =
