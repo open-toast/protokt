@@ -35,10 +35,7 @@ internal class ProtoktReader(
             return 0u
         }
         val tag =
-            readTag {
-                checkAvailable(1)
-                buf[pos++].toInt()
-            }
+            readTag(::nextByte)
         _lastTag = tag.toInt()
         return tag
     }
@@ -124,43 +121,16 @@ internal class ProtoktReader(
         protoktCheck(limit - pos >= size) { WireFormat.TRUNCATED_MESSAGE }
     }
 
-    private fun readRawVarint32(): Int {
-        var result = 0
-        var shift = 0
-        while (shift < 32) {
-            checkAvailable(1)
-            val b = buf[pos++].toInt()
-            result = result or ((b and 0x7f) shl shift)
-            if (b and 0x80 == 0) {
-                return result
-            }
-            shift += 7
-        }
-        // discard upper bits for oversized varints
-        repeat(5) {
-            checkAvailable(1)
-            val b = buf[pos++].toInt()
-            if (b and 0x80 == 0) {
-                return result
-            }
-        }
-        throw ProtoktDecodeException(WireFormat.MALFORMED_VARINT)
+    private fun nextByte(): Int {
+        checkAvailable(1)
+        return buf[pos++].toInt()
     }
 
-    private fun readRawVarint64(): ULong {
-        var result = 0UL
-        var shift = 0
-        while (shift < 64) {
-            checkAvailable(1)
-            val b = buf[pos++].toInt()
-            result = result or ((b.toLong() and 0x7f).toULong() shl shift)
-            if (b and 0x80 == 0) {
-                return result
-            }
-            shift += 7
-        }
-        throw ProtoktDecodeException(WireFormat.MALFORMED_VARINT)
-    }
+    private fun readRawVarint32() =
+        readVarint32(::nextByte)
+
+    private fun readRawVarint64() =
+        readVarint64(::nextByte)
 
     private fun readFixed32Bits(): UInt {
         checkAvailable(4)
