@@ -16,14 +16,16 @@
 package protokt.v1.codegen.generate
 
 import com.squareup.kotlinpoet.CodeBlock
+import com.squareup.kotlinpoet.FunSpec
 import com.squareup.kotlinpoet.KModifier
 import com.squareup.kotlinpoet.LambdaTypeName
 import com.squareup.kotlinpoet.ParameterizedTypeName
 import com.squareup.kotlinpoet.ParameterizedTypeName.Companion.parameterizedBy
+import com.squareup.kotlinpoet.PropertySpec
 import com.squareup.kotlinpoet.TypeSpec
 import com.squareup.kotlinpoet.asTypeName
 import com.squareup.kotlinpoet.buildCodeBlock
-import com.squareup.kotlinpoet.withIndent
+import com.squareup.kotlinpoet.joinToCode
 import protokt.v1.AbstractDeserializer
 import protokt.v1.LazyReference
 import protokt.v1.Reader
@@ -48,14 +50,22 @@ import protokt.v1.reflect.FieldType.UInt64
 
 internal val READER = Reader::class.simpleName!!.lowercase()
 
-internal fun generateDeserializer(msg: Message, ctx: Context, properties: List<PropertyInfo>) =
-    DeserializerGenerator(msg, ctx, properties).generate()
+internal fun generateDeserializer(msg: Message, ctx: Context, properties: List<PropertyInfo>, construction: MessageConstruction) =
+    DeserializerGenerator(msg, ctx, properties, construction).generate()
 
 private class DeserializerGenerator(
     private val msg: Message,
     private val ctx: Context,
-    private val properties: List<PropertyInfo>
+    private val properties: List<PropertyInfo>,
+    private val construction: MessageConstruction
 ) {
+    private val decoderClassName = msg.deserializerClassName.nestedClass("__Decoder")
+
+    private val construct =
+        construction.construct(
+            properties.map(::wrapDeserializedBuilderValueForConstructor) + CodeBlock.of("%T.from(unknownFields)", UnknownFieldSet::class)
+        )
+
     fun generate(): TypeSpec {
         val deserializerInfo = deserializerInfo()
 
@@ -65,49 +75,14 @@ private class DeserializerGenerator(
                     .asTypeName()
                     .parameterizedBy(msg.className)
             )
-            .addFunction(
-                buildFunSpec("deserialize") {
-                    addModifiers(KModifier.OVERRIDE)
-                    addAnnotation(JvmStatic::class)
-                    addParameter(READER, Reader::class)
-                    returns(msg.className)
-                    if (properties.isNotEmpty()) {
-                        properties.forEach {
-                            addStatement("var %L", declareDeserializeVar(it))
-                        }
-                    }
-                    addStatement("var·unknownFields:·%T?·=·null\n", UnknownFieldSet.Builder::class)
-                    beginControlFlow("while (true)")
-                    beginControlFlow("when ($READER.readTag())")
-                    val constructor =
-                        buildCodeBlock {
-                            add("0u·->·return·%T(\n", msg.className)
-                            withIndent {
-                                constructorLines(properties).forEach(::add)
-                            }
-                            add("\n)")
-                        }
-                    addStatement("%L", constructor)
-                    deserializerInfo.forEach {
-                        addStatement(
-                            "%Lu -> %N = %L",
-                            it.tag,
-                            it.fieldName,
-                            it.value
-                        )
-                    }
-                    val unknownFieldBuilder =
-                        buildCodeBlock {
-                            add("(unknownFields ?: %T.Builder())", UnknownFieldSet::class)
-                            beginControlFlow(".also")
-                            add("it.add($READER.readUnknown())\n")
-                            endControlFlowWithoutNewline()
-                        }
-                    addStatement("else -> unknownFields =\n%L", unknownFieldBuilder)
-                    endControlFlow()
-                    endControlFlow()
+            .apply {
+                if (construction.usesHolder) {
+                    addType(decoder(deserializerInfo))
+                    addFunction(deserialize { addStatement("return %T().$DECODE($READER)", decoderClassName) })
+                } else {
+                    addFunction(deserialize { addDecodeLoop(deserializerInfo) })
                 }
-            )
+            }
             .addFunction(
                 buildFunSpec("invoke") {
                     addAnnotation(JvmStatic::class)
@@ -123,6 +98,88 @@ private class DeserializerGenerator(
                     )
                     addStatement("return %T().apply(dsl).build()", msg.builderClassName)
                     build()
+                }
+            )
+            .build()
+    }
+
+    private fun deserialize(body: FunSpec.Builder.() -> Unit) =
+        buildFunSpec("deserialize") {
+            addModifiers(KModifier.OVERRIDE)
+            addAnnotation(JvmStatic::class)
+            addParameter(READER, Reader::class)
+            returns(msg.className)
+            body()
+        }
+
+    private fun FunSpec.Builder.addDecodeLoop(deserializerInfo: List<DeserializerInfo>) {
+        properties.forEach {
+            addStatement("var %L", declareDeserializeVar(it))
+        }
+        addStatement("var·unknownFields:·%T?·=·null\n", UnknownFieldSet.Builder::class)
+        beginControlFlow("while (true)")
+        beginControlFlow("when ($READER.readTag())")
+        addStatement("0u·->·return·%L", construct.body.single())
+        deserializerInfo.forEach {
+            addStatement("%Lu -> %N = %L", it.tag, it.fieldName, it.value)
+        }
+        addStatement("else -> unknownFields =\n%L", unknownFieldBuilder())
+        endControlFlow()
+        endControlFlow()
+    }
+
+    private fun unknownFieldBuilder() =
+        buildCodeBlock {
+            add("(unknownFields ?: %T.Builder())", UnknownFieldSet::class)
+            beginControlFlow(".also")
+            add("it.add($READER.readUnknown())\n")
+            endControlFlowWithoutNewline()
+        }
+
+    private fun decoder(deserializerInfo: List<DeserializerInfo>): TypeSpec {
+        val read =
+            construction.chunked(
+                "__read",
+                deserializerInfo.map { CodeBlock.of("%Lu -> %N = %L\n", it.tag, it.fieldName, it.value) },
+                { CodeBlock.of("%N($READER, $TAG)", it) }
+            ) { chunk ->
+                addParameter(READER, Reader::class)
+                addParameter(TAG, UInt::class)
+                returns(Boolean::class)
+                beginControlFlow("when ($TAG)")
+                chunk.forEach(::addCode)
+                addStatement("else -> return false")
+                endControlFlow()
+                addStatement("return true")
+            }
+
+        return TypeSpec.classBuilder(decoderClassName)
+            .addModifiers(KModifier.PRIVATE)
+            .addProperties(
+                properties.map {
+                    PropertySpec.builder(it.name, deserializeType(it)).mutable(true).initializer(deserializeVarInitialState(it)).build()
+                }
+            )
+            .addProperty(
+                PropertySpec.builder("unknownFields", UnknownFieldSet.Builder::class.asTypeName().copy(nullable = true))
+                    .mutable(true)
+                    .initializer("null")
+                    .build()
+            )
+            .addFunctions(read.functions + construct.functions)
+            .addFunction(
+                buildFunSpec(DECODE) {
+                    addParameter(READER, Reader::class)
+                    returns(msg.className)
+                    beginControlFlow("while (true)")
+                    addStatement("val $TAG = $READER.readTag()")
+                    beginControlFlow("if ($TAG == 0u)")
+                    addStatement("return %L", construct.body.single())
+                    endControlFlow()
+                    beginControlFlow("if (!(%L))", read.body.joinToCode(" || "))
+                    addStatement("unknownFields =\n%L", unknownFieldBuilder())
+                    endControlFlow()
+                    endControlFlow()
                 }
             )
             .build()
@@ -171,10 +228,6 @@ private class DeserializerGenerator(
 
             else -> p.deserializeType
         }
-
-    private fun constructorLines(properties: List<PropertyInfo>) =
-        properties.map { CodeBlock.of("%L,\n", wrapDeserializedBuilderValueForConstructor(it)) } +
-            CodeBlock.of("%T.from(unknownFields)", UnknownFieldSet::class)
 
     private class DeserializerInfo(
         val tag: UInt,
@@ -389,3 +442,6 @@ private fun StandardField.readFn() =
             add(")")
         }
     }
+
+private const val DECODE = "__decode"
+private const val TAG = "__tag"
