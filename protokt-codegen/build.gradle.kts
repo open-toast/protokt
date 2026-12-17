@@ -164,6 +164,7 @@ val generateBootstrap by tasks.registering(GenerateBootstrap::class) {
 
     protoc = configurations.named("protobufToolsLocator_protoc").map { layout.projectDirectory.file(it.singleFile.absolutePath) }
     codegen = layout.buildDirectory.file("install/$CODEGEN_NAME/bin/$CODEGEN_NAME")
+    codegenClasspath.from(tasks.named<Sync>("installDist").map { fileTree(it.destinationDir.resolve("lib")) { include("*.jar") } })
     extensionsProtoDir = rootProject.layout.projectDirectory.dir("extensions/protokt-extensions-lite/src/extensions-proto")
     wellKnownProtosDir = downloadWellKnownProtos.flatMap { it.outputDir }
     generatedDir = layout.buildDirectory.dir("regenerate-bootstrap")

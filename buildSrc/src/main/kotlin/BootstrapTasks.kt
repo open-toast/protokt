@@ -14,10 +14,12 @@
  */
 
 import org.gradle.api.DefaultTask
+import org.gradle.api.file.ConfigurableFileCollection
 import org.gradle.api.file.DirectoryProperty
 import org.gradle.api.file.RegularFileProperty
 import org.gradle.api.provider.Property
 import org.gradle.api.tasks.CacheableTask
+import org.gradle.api.tasks.Classpath
 import org.gradle.api.tasks.Input
 import org.gradle.api.tasks.InputDirectory
 import org.gradle.api.tasks.InputFile
@@ -83,6 +85,9 @@ abstract class GenerateBootstrap @Inject constructor(
     @get:InputFile
     @get:PathSensitive(PathSensitivity.NONE)
     abstract val codegen: RegularFileProperty
+
+    @get:Classpath
+    abstract val codegenClasspath: ConfigurableFileCollection
 
     @get:InputDirectory
     @get:PathSensitive(PathSensitivity.RELATIVE)

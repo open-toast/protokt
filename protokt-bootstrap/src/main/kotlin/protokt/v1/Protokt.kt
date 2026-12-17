@@ -1104,7 +1104,9 @@ public class ServiceOptions private constructor(
     public var unknownFields: UnknownFieldSet = UnknownFieldSet.empty()
 
     public fun build(): ServiceOptions =
-      ServiceOptions(unknownFields)
+      ServiceOptions(
+        unknownFields
+      )
 
     public companion object Factory {
       @OnlyForUseByGeneratedProtoCode
