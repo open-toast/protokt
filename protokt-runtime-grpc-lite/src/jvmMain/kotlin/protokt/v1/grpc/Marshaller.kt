@@ -24,7 +24,7 @@ class Marshaller<T : Message>(
     private val deserializer: Deserializer<T>
 ) : MethodDescriptor.Marshaller<T> {
     override fun stream(value: T): InputStream =
-        value.serialize().inputStream()
+        MessageInputStream(value)
 
     override fun parse(stream: InputStream) =
         deserializer.deserialize(stream)
