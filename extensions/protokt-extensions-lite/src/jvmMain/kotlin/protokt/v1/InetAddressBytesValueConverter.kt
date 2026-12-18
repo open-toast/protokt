@@ -18,6 +18,7 @@ package protokt.v1
 import protokt.v1.google.protobuf.BytesValue
 import java.net.InetAddress
 
+@OnlyForUseByGeneratedProtoCode
 object InetAddressBytesValueConverter : Converter<BytesValue, InetAddress> {
     override val wireType = BytesValue::class
 

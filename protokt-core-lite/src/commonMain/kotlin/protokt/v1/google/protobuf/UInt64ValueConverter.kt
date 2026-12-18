@@ -16,7 +16,9 @@
 package protokt.v1.google.protobuf
 
 import protokt.v1.Converter
+import protokt.v1.OnlyForUseByGeneratedProtoCode
 
+@OnlyForUseByGeneratedProtoCode
 object UInt64ValueConverter : Converter<UInt64Value, ULong> {
     override val valueType = ULong::class
 

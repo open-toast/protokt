@@ -45,7 +45,9 @@ class ProtoktCodegenTest : AbstractProtoktCodegenTest() {
                 .joinToString("\n") { it.content }
 
         assertThat(generated).contains("public class UNRECOGNIZED internal constructor(")
-        assertThat(generated).contains("@file:OptIn(protokt.v1.OnlyForUseByGeneratedProtoCode::class)")
+        assertThat(generated).contains("protokt.v1.OnlyForUseByGeneratedProtoCode::class,")
+        assertThat(generated).contains("protokt.v1.ProtoktExtensionApi::class,")
+        assertThat(generated).contains("protokt.v1.Beta::class")
     }
 }
 

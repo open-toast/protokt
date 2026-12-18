@@ -17,7 +17,9 @@ package protokt.v1.google.protobuf
 
 import protokt.v1.Bytes
 import protokt.v1.Converter
+import protokt.v1.OnlyForUseByGeneratedProtoCode
 
+@OnlyForUseByGeneratedProtoCode
 object BytesValueConverter : Converter<BytesValue, Bytes> {
     override val valueType = Bytes::class
 

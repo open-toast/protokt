@@ -17,6 +17,7 @@ package protokt.v1
 
 import java.net.InetAddress
 
+@OnlyForUseByGeneratedProtoCode
 object InetAddressBytesConverter : Converter<Bytes, InetAddress> {
     override val wireType = Bytes::class
 

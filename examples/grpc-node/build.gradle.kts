@@ -23,6 +23,10 @@ plugins {
 }
 
 kotlin {
+    compilerOptions {
+        optIn.add("protokt.v1.Beta")
+    }
+
     js(IR) {
         nodejs {
             testTask {

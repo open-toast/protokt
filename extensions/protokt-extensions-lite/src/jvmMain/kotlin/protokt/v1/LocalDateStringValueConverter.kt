@@ -18,6 +18,7 @@ package protokt.v1
 import protokt.v1.google.protobuf.StringValue
 import java.time.LocalDate
 
+@OnlyForUseByGeneratedProtoCode
 object LocalDateStringValueConverter : Converter<StringValue, LocalDate> {
     override val wireType = StringValue::class
 

@@ -17,10 +17,12 @@ package protokt.v1.google.type
 
 import com.google.auto.service.AutoService
 import protokt.v1.Converter
+import protokt.v1.OnlyForUseByGeneratedProtoCode
 import java.time.LocalDate
 
 @SuppressWarnings("rawtypes")
 @AutoService(Converter::class)
+@OnlyForUseByGeneratedProtoCode
 object LocalDateConverter : Converter<Date, LocalDate> {
     override val wireType = Date::class
 

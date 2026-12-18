@@ -15,6 +15,7 @@
 
 package protokt.v1
 
+@OnlyForUseByGeneratedProtoCode
 object DurationConverter : Converter<protokt.v1.google.protobuf.Duration, java.time.Duration> {
     override val wireType = protokt.v1.google.protobuf.Duration::class
 
