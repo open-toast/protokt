@@ -23,8 +23,10 @@ object LocalDateStringValueConverter : Converter<StringValue, LocalDate> {
 
     override val valueType = LocalDate::class
 
-    override fun wrap(unwrapped: StringValue) =
-        LocalDateStringConverter.wrap(unwrapped.value)
+    override fun wrap(unwrapped: StringValue): LocalDate {
+        require(unwrapped.unknownFields.isEmpty()) { "cannot wrap a StringValue with unknown fields" }
+        return LocalDateStringConverter.wrap(unwrapped.value)
+    }
 
     override fun unwrap(wrapped: LocalDate) =
         StringValue { value = LocalDateStringConverter.unwrap(wrapped) }

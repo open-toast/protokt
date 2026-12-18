@@ -23,8 +23,10 @@ object InetAddressBytesValueConverter : Converter<BytesValue, InetAddress> {
 
     override val valueType = InetAddress::class
 
-    override fun wrap(unwrapped: BytesValue) =
-        InetAddressBytesConverter.wrap(unwrapped.value)
+    override fun wrap(unwrapped: BytesValue): InetAddress {
+        require(unwrapped.unknownFields.isEmpty()) { "cannot wrap a BytesValue with unknown fields" }
+        return InetAddressBytesConverter.wrap(unwrapped.value)
+    }
 
     override fun unwrap(wrapped: InetAddress) =
         BytesValue { value = InetAddressBytesConverter.unwrap(wrapped) }

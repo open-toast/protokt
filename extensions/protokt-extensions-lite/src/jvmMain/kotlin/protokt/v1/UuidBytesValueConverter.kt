@@ -23,8 +23,10 @@ object UuidBytesValueConverter : Converter<BytesValue, UUID> {
 
     override val valueType = UUID::class
 
-    override fun wrap(unwrapped: BytesValue) =
-        UuidBytesConverter.wrap(unwrapped.value)
+    override fun wrap(unwrapped: BytesValue): UUID {
+        require(unwrapped.unknownFields.isEmpty()) { "cannot wrap a BytesValue with unknown fields" }
+        return UuidBytesConverter.wrap(unwrapped.value)
+    }
 
     override fun unwrap(wrapped: UUID) =
         BytesValue { value = UuidBytesConverter.unwrap(wrapped) }

@@ -19,6 +19,12 @@ import kotlin.reflect.KClass
 
 /**
  * Converts between a protobuf wire value and its user-facing value.
+ *
+ * [wrap] and [unwrap] must be exact inverses: `unwrap(wrap(wire)) == wire` for every wire value [wrap] accepts, and
+ * `wrap(unwrap(value)) == value` for every value [unwrap] accepts. A message holds only one of the two forms at a time
+ * and caches its serialized size, so a conversion that changes the wire value produces a corrupt or failed
+ * serialization. [wrap] must throw for a wire value it cannot reproduce, including a message that carries unknown
+ * fields the user-facing type cannot hold.
  */
 interface Converter<WireT : Any, ValueT : Any> {
     /**

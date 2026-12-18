@@ -22,8 +22,10 @@ object BoolValueConverter : Converter<BoolValue, Boolean> {
 
     override val wireType = BoolValue::class
 
-    override fun wrap(unwrapped: BoolValue) =
-        unwrapped.value
+    override fun wrap(unwrapped: BoolValue): Boolean {
+        require(unwrapped.unknownFields.isEmpty()) { "cannot wrap a BoolValue with unknown fields" }
+        return unwrapped.value
+    }
 
     override fun unwrap(wrapped: Boolean) =
         BoolValue { value = wrapped }

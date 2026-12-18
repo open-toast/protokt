@@ -772,6 +772,14 @@ public class WrapperMessage private constructor(
 }
 ```
 
+A converter's `wrap` and `unwrap` must be exact inverses. A message holds only
+the wire value or the converted value at any time and caches its serialized
+size, so a conversion that does not reproduce the original wire value corrupts
+serialization. `wrap` must throw for a wire value it cannot reproduce, such as a
+message carrying unknown fields that the wrapper type cannot hold. The converters
+in `extensions` follow this rule: for example, `InstantConverter` rejects a
+`Timestamp` whose nanos are out of range.
+
 Each converter must be registered in a
 `META-INF/services/protokt.v1.Converter`
 classpath resource following the standard `ServiceLoader` convention. For

@@ -22,8 +22,10 @@ object Int64ValueConverter : Converter<Int64Value, Long> {
 
     override val wireType = Int64Value::class
 
-    override fun wrap(unwrapped: Int64Value) =
-        unwrapped.value
+    override fun wrap(unwrapped: Int64Value): Long {
+        require(unwrapped.unknownFields.isEmpty()) { "cannot wrap a Int64Value with unknown fields" }
+        return unwrapped.value
+    }
 
     override fun unwrap(wrapped: Long) =
         Int64Value { value = wrapped }

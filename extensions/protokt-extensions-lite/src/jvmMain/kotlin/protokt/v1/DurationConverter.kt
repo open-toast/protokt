@@ -20,12 +20,25 @@ object DurationConverter : Converter<protokt.v1.google.protobuf.Duration, java.t
 
     override val valueType = java.time.Duration::class
 
-    override fun wrap(unwrapped: protokt.v1.google.protobuf.Duration): java.time.Duration =
-        java.time.Duration.ofSeconds(unwrapped.seconds, unwrapped.nanos.toLong())
-
-    override fun unwrap(wrapped: java.time.Duration) =
-        protokt.v1.google.protobuf.Duration {
-            seconds = wrapped.seconds
-            nanos = wrapped.nano
+    override fun wrap(unwrapped: protokt.v1.google.protobuf.Duration): java.time.Duration {
+        val seconds = unwrapped.seconds
+        val nanos = unwrapped.nanos
+        require(nanos in -MAX_NANOS..MAX_NANOS) { "Duration nanos out of range: $nanos" }
+        require(seconds == 0L || nanos == 0 || (seconds < 0) == (nanos < 0)) {
+            "Duration seconds and nanos have different signs: $seconds, $nanos"
         }
+        require(unwrapped.unknownFields.isEmpty()) { "cannot wrap a Duration with unknown fields" }
+        return java.time.Duration.ofSeconds(seconds, nanos.toLong())
+    }
+
+    override fun unwrap(wrapped: java.time.Duration): protokt.v1.google.protobuf.Duration {
+        val borrow = wrapped.seconds < 0 && wrapped.nano > 0
+        return protokt.v1.google.protobuf.Duration {
+            seconds = if (borrow) wrapped.seconds + 1 else wrapped.seconds
+            nanos = if (borrow) wrapped.nano - NANOS_PER_SECOND else wrapped.nano
+        }
+    }
 }
+
+private const val MAX_NANOS = 999_999_999
+private const val NANOS_PER_SECOND = 1_000_000_000

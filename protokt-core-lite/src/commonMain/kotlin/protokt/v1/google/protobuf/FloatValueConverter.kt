@@ -22,8 +22,10 @@ object FloatValueConverter : Converter<FloatValue, Float> {
 
     override val wireType = FloatValue::class
 
-    override fun wrap(unwrapped: FloatValue) =
-        unwrapped.value
+    override fun wrap(unwrapped: FloatValue): Float {
+        require(unwrapped.unknownFields.isEmpty()) { "cannot wrap a FloatValue with unknown fields" }
+        return unwrapped.value
+    }
 
     override fun unwrap(wrapped: Float) =
         FloatValue { value = wrapped }

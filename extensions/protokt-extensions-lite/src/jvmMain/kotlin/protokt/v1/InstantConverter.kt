@@ -23,8 +23,11 @@ object InstantConverter : Converter<Timestamp, Instant> {
 
     override val valueType = Instant::class
 
-    override fun wrap(unwrapped: Timestamp): Instant =
-        Instant.ofEpochSecond(unwrapped.seconds, unwrapped.nanos.toLong())
+    override fun wrap(unwrapped: Timestamp): Instant {
+        require(unwrapped.nanos in 0..MAX_NANOS) { "Timestamp nanos out of range: ${unwrapped.nanos}" }
+        require(unwrapped.unknownFields.isEmpty()) { "cannot wrap a Timestamp with unknown fields" }
+        return Instant.ofEpochSecond(unwrapped.seconds, unwrapped.nanos.toLong())
+    }
 
     override fun unwrap(wrapped: Instant) =
         Timestamp {
@@ -32,3 +35,5 @@ object InstantConverter : Converter<Timestamp, Instant> {
             nanos = wrapped.nano
         }
 }
+
+private const val MAX_NANOS = 999_999_999

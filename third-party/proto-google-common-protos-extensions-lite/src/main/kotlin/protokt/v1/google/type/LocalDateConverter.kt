@@ -26,8 +26,10 @@ object LocalDateConverter : Converter<Date, LocalDate> {
 
     override val valueType = LocalDate::class
 
-    override fun wrap(unwrapped: Date): LocalDate =
-        LocalDate.of(unwrapped.year, unwrapped.month, unwrapped.day)
+    override fun wrap(unwrapped: Date): LocalDate {
+        require(unwrapped.unknownFields.isEmpty()) { "cannot wrap a Date with unknown fields" }
+        return LocalDate.of(unwrapped.year, unwrapped.month, unwrapped.day)
+    }
 
     override fun unwrap(wrapped: LocalDate) =
         Date {

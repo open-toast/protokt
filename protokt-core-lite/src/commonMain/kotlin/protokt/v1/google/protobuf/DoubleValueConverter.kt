@@ -22,8 +22,10 @@ object DoubleValueConverter : Converter<DoubleValue, Double> {
 
     override val wireType = DoubleValue::class
 
-    override fun wrap(unwrapped: DoubleValue) =
-        unwrapped.value
+    override fun wrap(unwrapped: DoubleValue): Double {
+        require(unwrapped.unknownFields.isEmpty()) { "cannot wrap a DoubleValue with unknown fields" }
+        return unwrapped.value
+    }
 
     override fun unwrap(wrapped: Double) =
         DoubleValue { value = wrapped }
