@@ -22,6 +22,7 @@ import org.junit.jupiter.api.Test
 import org.junit.jupiter.api.assertThrows
 import org.junit.jupiter.params.ParameterizedTest
 import org.junit.jupiter.params.provider.MethodSource
+import java.io.OutputStream
 
 @OptIn(OnlyForUseByGeneratedProtoCode::class)
 class ReaderValidationTest {
@@ -400,6 +401,11 @@ private object ThrowingDeserializer : AbstractDeserializer<EmptyMessage>() {
 @OptIn(OnlyForUseByGeneratedProtoCode::class)
 private object EmptyMessage : AbstractDeserializer<EmptyMessage>(), Message {
     override val unknownFields = UnknownFieldSet.empty()
+
+    override fun serialize(outputStream: OutputStream) {
+        outputStream.write(serialize())
+    }
+
     override fun serializedSize() =
         0
     override fun serialize(writer: Writer) {}
@@ -419,6 +425,11 @@ private object EmptyMessage : AbstractDeserializer<EmptyMessage>(), Message {
 @OptIn(OnlyForUseByGeneratedProtoCode::class)
 private object Fixed32FieldMessage : AbstractDeserializer<Fixed32FieldMessage>(), Message {
     override val unknownFields = UnknownFieldSet.empty()
+
+    override fun serialize(outputStream: OutputStream) {
+        outputStream.write(serialize())
+    }
+
     override fun serializedSize() =
         0
     override fun serialize(writer: Writer) {}
@@ -442,6 +453,11 @@ private object Fixed32FieldMessage : AbstractDeserializer<Fixed32FieldMessage>()
 @OptIn(OnlyForUseByGeneratedProtoCode::class)
 private object Fixed64FieldMessage : AbstractDeserializer<Fixed64FieldMessage>(), Message {
     override val unknownFields = UnknownFieldSet.empty()
+
+    override fun serialize(outputStream: OutputStream) {
+        outputStream.write(serialize())
+    }
+
     override fun serializedSize() =
         0
     override fun serialize(writer: Writer) {}
@@ -465,6 +481,11 @@ private object Fixed64FieldMessage : AbstractDeserializer<Fixed64FieldMessage>()
 @OptIn(OnlyForUseByGeneratedProtoCode::class)
 private object VarintFieldMessage : AbstractDeserializer<VarintFieldMessage>(), Message {
     override val unknownFields = UnknownFieldSet.empty()
+
+    override fun serialize(outputStream: OutputStream) {
+        outputStream.write(serialize())
+    }
+
     override fun serializedSize() =
         0
     override fun serialize(writer: Writer) {}
@@ -484,6 +505,11 @@ private object VarintFieldMessage : AbstractDeserializer<VarintFieldMessage>(), 
 @OptIn(OnlyForUseByGeneratedProtoCode::class)
 private object NestedLenDelimitedMessage : AbstractDeserializer<NestedLenDelimitedMessage>(), Message {
     override val unknownFields = UnknownFieldSet.empty()
+
+    override fun serialize(outputStream: OutputStream) {
+        outputStream.write(serialize())
+    }
+
     override fun serializedSize() =
         0
     override fun serialize(writer: Writer) {}
@@ -507,6 +533,11 @@ private object NestedLenDelimitedMessage : AbstractDeserializer<NestedLenDelimit
 @OptIn(OnlyForUseByGeneratedProtoCode::class)
 private object RecursiveMessage : AbstractDeserializer<RecursiveMessage>(), Message {
     override val unknownFields = UnknownFieldSet.empty()
+
+    override fun serialize(outputStream: OutputStream) {
+        outputStream.write(serialize())
+    }
+
     override fun serializedSize() =
         0
     override fun serialize(writer: Writer) {}
