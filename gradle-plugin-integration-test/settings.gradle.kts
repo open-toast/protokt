@@ -24,11 +24,17 @@ listOf(
     "jvm-lite",
     "multiplatform",
     "proto-dep",
-    "wrapper-types",
-    "android-test-fixtures"
+    "wrapper-types"
 ).forEach { include(it) }
 
+val androidGradlePluginMajorVersion = System.getProperty("android-integration.version", "8").substringBefore(".").toInt()
+
+// AGP 8 cannot build its JDK image with the jlink from JDK 27
+if (androidGradlePluginMajorVersion >= 9 || Runtime.version().feature() < 27) {
+    include("android-test-fixtures")
+}
+
 // uses AGP 9's `kotlin.android` KMP target DSL
-if (System.getProperty("android-integration.version", "8").substringBefore(".").toInt() >= 9) {
+if (androidGradlePluginMajorVersion >= 9) {
     include("multiplatform-android")
 }
