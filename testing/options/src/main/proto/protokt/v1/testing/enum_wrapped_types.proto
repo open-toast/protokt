@@ -1,0 +1,59 @@
+/*
+ * Copyright (c) 2020 Toast, Inc.
+ *
+ * Licensed under the Apache License, Version 2.0 (the "License");
+ * you may not use this file except in compliance with the License.
+ * You may obtain a copy of the License at
+ * http://www.apache.org/licenses/LICENSE-2.0
+ *
+ * Unless required by applicable law or agreed to in writing, software
+ * distributed under the License is distributed on an "AS IS" BASIS,
+ * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+ * See the License for the specific language governing permissions and
+ * limitations under the License.
+ */
+
+syntax = "proto3";
+
+package protokt.v1.testing;
+
+import "google/protobuf/type.proto";
+import "protokt/v1/protokt.proto";
+
+message EnumWrappedTypes {
+  google.protobuf.Syntax syntax = 1 [
+    (.protokt.v1.property).wrap = "SyntaxBox"
+  ];
+
+  optional google.protobuf.Syntax optional_syntax = 2 [
+    (.protokt.v1.property).wrap = "SyntaxBox"
+  ];
+
+  repeated google.protobuf.Syntax repeated_syntax = 3 [
+    (.protokt.v1.property).wrap = "SyntaxBox"
+  ];
+
+  oneof choice {
+    google.protobuf.Syntax oneof_syntax = 4 [
+      (.protokt.v1.property).wrap = "SyntaxBox"
+    ];
+  }
+
+  map<int32, google.protobuf.Syntax> map_syntax = 5 [
+    (.protokt.v1.property).value_wrap = "SyntaxBox"
+  ];
+}
+
+message EnumTypes {
+  google.protobuf.Syntax syntax = 1;
+
+  optional google.protobuf.Syntax optional_syntax = 2;
+
+  repeated google.protobuf.Syntax repeated_syntax = 3;
+
+  oneof choice {
+    google.protobuf.Syntax oneof_syntax = 4;
+  }
+
+  map<int32, google.protobuf.Syntax> map_syntax = 5;
+}

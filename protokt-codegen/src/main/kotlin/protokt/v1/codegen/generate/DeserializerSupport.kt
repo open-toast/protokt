@@ -156,5 +156,9 @@ private fun wireDefault(info: CachingFieldInfo, forBuilder: Boolean): CodeBlock 
             if (forBuilder) CodeBlock.of("\"\"") else CodeBlock.of("%T.empty()", Bytes::class)
 
         is CachingFieldInfo.Converted ->
-            info.fieldType.defaultValue
+            if (info.fieldType == FieldType.Enum) {
+                CodeBlock.of("%T.deserialize(0)", info.wireTypeName)
+            } else {
+                info.fieldType.defaultValue
+            }
     }
