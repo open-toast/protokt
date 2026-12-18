@@ -23,8 +23,11 @@ object KotlinInstantConverter : Converter<Timestamp, Instant> {
 
     override val valueType = Instant::class
 
-    override fun wrap(unwrapped: Timestamp): Instant =
-        Instant.fromEpochSeconds(unwrapped.seconds, unwrapped.nanos)
+    override fun wrap(unwrapped: Timestamp): Instant {
+        val instant = Instant.fromEpochSeconds(unwrapped.seconds, unwrapped.nanos)
+        require(unwrap(instant) == unwrapped) { "Timestamp cannot be represented exactly as an Instant: $unwrapped" }
+        return instant
+    }
 
     override fun unwrap(wrapped: Instant) =
         Timestamp {

@@ -25,8 +25,11 @@ object KotlinDurationConverter : Converter<ProtobufDuration, Duration> {
 
     override val valueType = Duration::class
 
-    override fun wrap(unwrapped: ProtobufDuration): Duration =
-        unwrapped.seconds.seconds + unwrapped.nanos.nanoseconds
+    override fun wrap(unwrapped: ProtobufDuration): Duration {
+        val duration = unwrapped.seconds.seconds + unwrapped.nanos.nanoseconds
+        require(unwrap(duration) == unwrapped) { "Duration cannot be represented exactly as a kotlin.time.Duration: $unwrapped" }
+        return duration
+    }
 
     override fun unwrap(wrapped: Duration) =
         wrapped.toComponents { seconds, nanoseconds ->

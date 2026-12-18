@@ -95,4 +95,49 @@ class KotlinConvertersTest {
         assertThat(protobuf.nanos).isEqualTo(-500_000_000)
         assertThat(KotlinDurationConverter.wrap(protobuf)).isEqualTo((-500).milliseconds)
     }
+
+    @Test
+    fun `a wire value that cannot be reproduced is rejected`() {
+        val unknown = UnknownFieldSet.Builder().apply { add(UnknownField.varint(100u, 1)) }.build()
+
+        assertThrows<IllegalArgumentException> { KotlinInstantConverter.wrap(Timestamp { nanos = -1 }) }
+        assertThrows<IllegalArgumentException> { KotlinInstantConverter.wrap(Timestamp { seconds = Long.MAX_VALUE }) }
+        assertThrows<IllegalArgumentException> { KotlinInstantConverter.wrap(Timestamp { unknownFields = unknown }) }
+        assertThrows<IllegalArgumentException> {
+            KotlinDurationConverter.wrap(
+                ProtobufDuration {
+                    seconds = -1
+                    nanos = 500_000_000
+                }
+            )
+        }
+        assertThrows<IllegalArgumentException> {
+            KotlinDurationConverter.wrap(
+                ProtobufDuration {
+                    seconds = Long.MAX_VALUE / 2
+                    nanos = 1
+                }
+            )
+        }
+        assertThrows<IllegalArgumentException> { KotlinDurationConverter.wrap(ProtobufDuration { unknownFields = unknown }) }
+        assertThrows<IllegalArgumentException> {
+            KotlinUuidBytesValueConverter.wrap(
+                BytesValue {
+                    value = KotlinUuidBytesConverter.unwrap(Uuid.parse("123e4567-e89b-12d3-a456-426614174000"))
+                    unknownFields = unknown
+                }
+            )
+        }
+    }
+
+    @Test
+    fun `negative fractional durations round trip from the wire`() {
+        val wire =
+            ProtobufDuration {
+                seconds = -1
+                nanos = -500_000_000
+            }
+
+        assertThat(KotlinDurationConverter.unwrap(KotlinDurationConverter.wrap(wire))).isEqualTo(wire)
+    }
 }
