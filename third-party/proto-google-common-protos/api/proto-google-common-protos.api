@@ -10,7 +10,7 @@ public final class protokt/v1/google/api/Auth_descriptorsKt {
 public final class protokt/v1/google/api/Backend_descriptorsKt {
 	public static final fun getDescriptor (Lprotokt/v1/google/api/Backend$Deserializer;)Lprotokt/v1/google/protobuf/Descriptor;
 	public static final fun getDescriptor (Lprotokt/v1/google/api/BackendRule$Deserializer;)Lprotokt/v1/google/protobuf/Descriptor;
-	public static final fun getDescriptor (Lprotokt/v1/google/api/BackendRule$PathTranslation$Deserializer;)Lprotokt/v1/google/protobuf/EnumDescriptor;
+	public static final fun getDescriptor (Lprotokt/v1/google/api/BackendRule$PathTranslation$Companion;)Lprotokt/v1/google/protobuf/EnumDescriptor;
 }
 
 public final class protokt/v1/google/api/Billing_descriptorsKt {
@@ -22,13 +22,13 @@ public final class protokt/v1/google/api/Client_descriptorsKt {
 	public static final fun getDescriptor (Lprotokt/v1/google/api/BatchingConfigProto$Deserializer;)Lprotokt/v1/google/protobuf/Descriptor;
 	public static final fun getDescriptor (Lprotokt/v1/google/api/BatchingDescriptorProto$Deserializer;)Lprotokt/v1/google/protobuf/Descriptor;
 	public static final fun getDescriptor (Lprotokt/v1/google/api/BatchingSettingsProto$Deserializer;)Lprotokt/v1/google/protobuf/Descriptor;
-	public static final fun getDescriptor (Lprotokt/v1/google/api/ClientLibraryDestination$Deserializer;)Lprotokt/v1/google/protobuf/EnumDescriptor;
-	public static final fun getDescriptor (Lprotokt/v1/google/api/ClientLibraryOrganization$Deserializer;)Lprotokt/v1/google/protobuf/EnumDescriptor;
+	public static final fun getDescriptor (Lprotokt/v1/google/api/ClientLibraryDestination$Companion;)Lprotokt/v1/google/protobuf/EnumDescriptor;
+	public static final fun getDescriptor (Lprotokt/v1/google/api/ClientLibraryOrganization$Companion;)Lprotokt/v1/google/protobuf/EnumDescriptor;
 	public static final fun getDescriptor (Lprotokt/v1/google/api/ClientLibrarySettings$Deserializer;)Lprotokt/v1/google/protobuf/Descriptor;
 	public static final fun getDescriptor (Lprotokt/v1/google/api/CommonLanguageSettings$Deserializer;)Lprotokt/v1/google/protobuf/Descriptor;
 	public static final fun getDescriptor (Lprotokt/v1/google/api/CppSettings$Deserializer;)Lprotokt/v1/google/protobuf/Descriptor;
 	public static final fun getDescriptor (Lprotokt/v1/google/api/DotnetSettings$Deserializer;)Lprotokt/v1/google/protobuf/Descriptor;
-	public static final fun getDescriptor (Lprotokt/v1/google/api/FlowControlLimitExceededBehaviorProto$Deserializer;)Lprotokt/v1/google/protobuf/EnumDescriptor;
+	public static final fun getDescriptor (Lprotokt/v1/google/api/FlowControlLimitExceededBehaviorProto$Companion;)Lprotokt/v1/google/protobuf/EnumDescriptor;
 	public static final fun getDescriptor (Lprotokt/v1/google/api/GoSettings$Deserializer;)Lprotokt/v1/google/protobuf/Descriptor;
 	public static final fun getDescriptor (Lprotokt/v1/google/api/JavaSettings$Deserializer;)Lprotokt/v1/google/protobuf/Descriptor;
 	public static final fun getDescriptor (Lprotokt/v1/google/api/MethodSettings$Deserializer;)Lprotokt/v1/google/protobuf/Descriptor;
@@ -44,14 +44,14 @@ public final class protokt/v1/google/api/Client_descriptorsKt {
 
 public final class protokt/v1/google/api/Config_change_descriptorsKt {
 	public static final fun getDescriptor (Lprotokt/v1/google/api/Advice$Deserializer;)Lprotokt/v1/google/protobuf/Descriptor;
-	public static final fun getDescriptor (Lprotokt/v1/google/api/ChangeType$Deserializer;)Lprotokt/v1/google/protobuf/EnumDescriptor;
+	public static final fun getDescriptor (Lprotokt/v1/google/api/ChangeType$Companion;)Lprotokt/v1/google/protobuf/EnumDescriptor;
 	public static final fun getDescriptor (Lprotokt/v1/google/api/ConfigChange$Deserializer;)Lprotokt/v1/google/protobuf/Descriptor;
 }
 
 public final class protokt/v1/google/api/Consumer_descriptorsKt {
 	public static final fun getDescriptor (Lprotokt/v1/google/api/ProjectProperties$Deserializer;)Lprotokt/v1/google/protobuf/Descriptor;
 	public static final fun getDescriptor (Lprotokt/v1/google/api/Property$Deserializer;)Lprotokt/v1/google/protobuf/Descriptor;
-	public static final fun getDescriptor (Lprotokt/v1/google/api/Property$PropertyType$Deserializer;)Lprotokt/v1/google/protobuf/EnumDescriptor;
+	public static final fun getDescriptor (Lprotokt/v1/google/api/Property$PropertyType$Companion;)Lprotokt/v1/google/protobuf/EnumDescriptor;
 }
 
 public final class protokt/v1/google/api/Context_descriptorsKt {
@@ -84,16 +84,16 @@ public final class protokt/v1/google/api/Endpoint_descriptorsKt {
 }
 
 public final class protokt/v1/google/api/Error_reason_descriptorsKt {
-	public static final fun getDescriptor (Lprotokt/v1/google/api/ErrorReason$Deserializer;)Lprotokt/v1/google/protobuf/EnumDescriptor;
+	public static final fun getDescriptor (Lprotokt/v1/google/api/ErrorReason$Companion;)Lprotokt/v1/google/protobuf/EnumDescriptor;
 }
 
 public final class protokt/v1/google/api/Field_behavior_descriptorsKt {
-	public static final fun getDescriptor (Lprotokt/v1/google/api/FieldBehavior$Deserializer;)Lprotokt/v1/google/protobuf/EnumDescriptor;
+	public static final fun getDescriptor (Lprotokt/v1/google/api/FieldBehavior$Companion;)Lprotokt/v1/google/protobuf/EnumDescriptor;
 }
 
 public final class protokt/v1/google/api/Field_info_descriptorsKt {
 	public static final fun getDescriptor (Lprotokt/v1/google/api/FieldInfo$Deserializer;)Lprotokt/v1/google/protobuf/Descriptor;
-	public static final fun getDescriptor (Lprotokt/v1/google/api/FieldInfo$Format$Deserializer;)Lprotokt/v1/google/protobuf/EnumDescriptor;
+	public static final fun getDescriptor (Lprotokt/v1/google/api/FieldInfo$Format$Companion;)Lprotokt/v1/google/protobuf/EnumDescriptor;
 	public static final fun getDescriptor (Lprotokt/v1/google/api/TypeReference$Deserializer;)Lprotokt/v1/google/protobuf/Descriptor;
 }
 
@@ -109,11 +109,11 @@ public final class protokt/v1/google/api/Httpbody_descriptorsKt {
 
 public final class protokt/v1/google/api/Label_descriptorsKt {
 	public static final fun getDescriptor (Lprotokt/v1/google/api/LabelDescriptor$Deserializer;)Lprotokt/v1/google/protobuf/Descriptor;
-	public static final fun getDescriptor (Lprotokt/v1/google/api/LabelDescriptor$ValueType$Deserializer;)Lprotokt/v1/google/protobuf/EnumDescriptor;
+	public static final fun getDescriptor (Lprotokt/v1/google/api/LabelDescriptor$ValueType$Companion;)Lprotokt/v1/google/protobuf/EnumDescriptor;
 }
 
 public final class protokt/v1/google/api/Launch_stage_descriptorsKt {
-	public static final fun getDescriptor (Lprotokt/v1/google/api/LaunchStage$Deserializer;)Lprotokt/v1/google/protobuf/EnumDescriptor;
+	public static final fun getDescriptor (Lprotokt/v1/google/api/LaunchStage$Companion;)Lprotokt/v1/google/protobuf/EnumDescriptor;
 }
 
 public final class protokt/v1/google/api/Log_descriptorsKt {
@@ -129,9 +129,9 @@ public final class protokt/v1/google/api/Metric_descriptorsKt {
 	public static final fun getDescriptor (Lprotokt/v1/google/api/Metric$Deserializer;)Lprotokt/v1/google/protobuf/Descriptor;
 	public static final fun getDescriptor (Lprotokt/v1/google/api/MetricDescriptor$Deserializer;)Lprotokt/v1/google/protobuf/Descriptor;
 	public static final fun getDescriptor (Lprotokt/v1/google/api/MetricDescriptor$MetricDescriptorMetadata$Deserializer;)Lprotokt/v1/google/protobuf/Descriptor;
-	public static final fun getDescriptor (Lprotokt/v1/google/api/MetricDescriptor$MetricDescriptorMetadata$TimeSeriesResourceHierarchyLevel$Deserializer;)Lprotokt/v1/google/protobuf/EnumDescriptor;
-	public static final fun getDescriptor (Lprotokt/v1/google/api/MetricDescriptor$MetricKind$Deserializer;)Lprotokt/v1/google/protobuf/EnumDescriptor;
-	public static final fun getDescriptor (Lprotokt/v1/google/api/MetricDescriptor$ValueType$Deserializer;)Lprotokt/v1/google/protobuf/EnumDescriptor;
+	public static final fun getDescriptor (Lprotokt/v1/google/api/MetricDescriptor$MetricDescriptorMetadata$TimeSeriesResourceHierarchyLevel$Companion;)Lprotokt/v1/google/protobuf/EnumDescriptor;
+	public static final fun getDescriptor (Lprotokt/v1/google/api/MetricDescriptor$MetricKind$Companion;)Lprotokt/v1/google/protobuf/EnumDescriptor;
+	public static final fun getDescriptor (Lprotokt/v1/google/api/MetricDescriptor$ValueType$Companion;)Lprotokt/v1/google/protobuf/EnumDescriptor;
 }
 
 public final class protokt/v1/google/api/Monitored_resource_descriptorsKt {
@@ -158,8 +158,8 @@ public final class protokt/v1/google/api/Quota_descriptorsKt {
 
 public final class protokt/v1/google/api/Resource_descriptorsKt {
 	public static final fun getDescriptor (Lprotokt/v1/google/api/ResourceDescriptor$Deserializer;)Lprotokt/v1/google/protobuf/Descriptor;
-	public static final fun getDescriptor (Lprotokt/v1/google/api/ResourceDescriptor$History$Deserializer;)Lprotokt/v1/google/protobuf/EnumDescriptor;
-	public static final fun getDescriptor (Lprotokt/v1/google/api/ResourceDescriptor$Style$Deserializer;)Lprotokt/v1/google/protobuf/EnumDescriptor;
+	public static final fun getDescriptor (Lprotokt/v1/google/api/ResourceDescriptor$History$Companion;)Lprotokt/v1/google/protobuf/EnumDescriptor;
+	public static final fun getDescriptor (Lprotokt/v1/google/api/ResourceDescriptor$Style$Companion;)Lprotokt/v1/google/protobuf/EnumDescriptor;
 	public static final fun getDescriptor (Lprotokt/v1/google/api/ResourceReference$Deserializer;)Lprotokt/v1/google/protobuf/Descriptor;
 }
 
@@ -355,70 +355,70 @@ public final class protokt/v1/google/api/visibility_file_descriptor {
 public final class protokt/v1/google/apps/card/v1/Card_descriptorsKt {
 	public static final fun getDescriptor (Lprotokt/v1/google/apps/card/v1/Action$ActionParameter$Deserializer;)Lprotokt/v1/google/protobuf/Descriptor;
 	public static final fun getDescriptor (Lprotokt/v1/google/apps/card/v1/Action$Deserializer;)Lprotokt/v1/google/protobuf/Descriptor;
-	public static final fun getDescriptor (Lprotokt/v1/google/apps/card/v1/Action$Interaction$Deserializer;)Lprotokt/v1/google/protobuf/EnumDescriptor;
-	public static final fun getDescriptor (Lprotokt/v1/google/apps/card/v1/Action$LoadIndicator$Deserializer;)Lprotokt/v1/google/protobuf/EnumDescriptor;
-	public static final fun getDescriptor (Lprotokt/v1/google/apps/card/v1/BorderStyle$BorderType$Deserializer;)Lprotokt/v1/google/protobuf/EnumDescriptor;
+	public static final fun getDescriptor (Lprotokt/v1/google/apps/card/v1/Action$Interaction$Companion;)Lprotokt/v1/google/protobuf/EnumDescriptor;
+	public static final fun getDescriptor (Lprotokt/v1/google/apps/card/v1/Action$LoadIndicator$Companion;)Lprotokt/v1/google/protobuf/EnumDescriptor;
+	public static final fun getDescriptor (Lprotokt/v1/google/apps/card/v1/BorderStyle$BorderType$Companion;)Lprotokt/v1/google/protobuf/EnumDescriptor;
 	public static final fun getDescriptor (Lprotokt/v1/google/apps/card/v1/BorderStyle$Deserializer;)Lprotokt/v1/google/protobuf/Descriptor;
 	public static final fun getDescriptor (Lprotokt/v1/google/apps/card/v1/Button$Deserializer;)Lprotokt/v1/google/protobuf/Descriptor;
-	public static final fun getDescriptor (Lprotokt/v1/google/apps/card/v1/Button$Type$Deserializer;)Lprotokt/v1/google/protobuf/EnumDescriptor;
+	public static final fun getDescriptor (Lprotokt/v1/google/apps/card/v1/Button$Type$Companion;)Lprotokt/v1/google/protobuf/EnumDescriptor;
 	public static final fun getDescriptor (Lprotokt/v1/google/apps/card/v1/ButtonList$Deserializer;)Lprotokt/v1/google/protobuf/Descriptor;
 	public static final fun getDescriptor (Lprotokt/v1/google/apps/card/v1/Card$CardAction$Deserializer;)Lprotokt/v1/google/protobuf/Descriptor;
 	public static final fun getDescriptor (Lprotokt/v1/google/apps/card/v1/Card$CardFixedFooter$Deserializer;)Lprotokt/v1/google/protobuf/Descriptor;
 	public static final fun getDescriptor (Lprotokt/v1/google/apps/card/v1/Card$CardHeader$Deserializer;)Lprotokt/v1/google/protobuf/Descriptor;
 	public static final fun getDescriptor (Lprotokt/v1/google/apps/card/v1/Card$Deserializer;)Lprotokt/v1/google/protobuf/Descriptor;
-	public static final fun getDescriptor (Lprotokt/v1/google/apps/card/v1/Card$DisplayStyle$Deserializer;)Lprotokt/v1/google/protobuf/EnumDescriptor;
-	public static final fun getDescriptor (Lprotokt/v1/google/apps/card/v1/Card$DividerStyle$Deserializer;)Lprotokt/v1/google/protobuf/EnumDescriptor;
+	public static final fun getDescriptor (Lprotokt/v1/google/apps/card/v1/Card$DisplayStyle$Companion;)Lprotokt/v1/google/protobuf/EnumDescriptor;
+	public static final fun getDescriptor (Lprotokt/v1/google/apps/card/v1/Card$DividerStyle$Companion;)Lprotokt/v1/google/protobuf/EnumDescriptor;
 	public static final fun getDescriptor (Lprotokt/v1/google/apps/card/v1/Card$NestedWidget$Deserializer;)Lprotokt/v1/google/protobuf/Descriptor;
 	public static final fun getDescriptor (Lprotokt/v1/google/apps/card/v1/Card$Section$Deserializer;)Lprotokt/v1/google/protobuf/Descriptor;
 	public static final fun getDescriptor (Lprotokt/v1/google/apps/card/v1/Carousel$CarouselCard$Deserializer;)Lprotokt/v1/google/protobuf/Descriptor;
 	public static final fun getDescriptor (Lprotokt/v1/google/apps/card/v1/Carousel$Deserializer;)Lprotokt/v1/google/protobuf/Descriptor;
 	public static final fun getDescriptor (Lprotokt/v1/google/apps/card/v1/Chip$Deserializer;)Lprotokt/v1/google/protobuf/Descriptor;
 	public static final fun getDescriptor (Lprotokt/v1/google/apps/card/v1/ChipList$Deserializer;)Lprotokt/v1/google/protobuf/Descriptor;
-	public static final fun getDescriptor (Lprotokt/v1/google/apps/card/v1/ChipList$Layout$Deserializer;)Lprotokt/v1/google/protobuf/EnumDescriptor;
+	public static final fun getDescriptor (Lprotokt/v1/google/apps/card/v1/ChipList$Layout$Companion;)Lprotokt/v1/google/protobuf/EnumDescriptor;
 	public static final fun getDescriptor (Lprotokt/v1/google/apps/card/v1/CollapseControl$Deserializer;)Lprotokt/v1/google/protobuf/Descriptor;
 	public static final fun getDescriptor (Lprotokt/v1/google/apps/card/v1/Columns$Column$Deserializer;)Lprotokt/v1/google/protobuf/Descriptor;
-	public static final fun getDescriptor (Lprotokt/v1/google/apps/card/v1/Columns$Column$HorizontalSizeStyle$Deserializer;)Lprotokt/v1/google/protobuf/EnumDescriptor;
-	public static final fun getDescriptor (Lprotokt/v1/google/apps/card/v1/Columns$Column$VerticalAlignment$Deserializer;)Lprotokt/v1/google/protobuf/EnumDescriptor;
+	public static final fun getDescriptor (Lprotokt/v1/google/apps/card/v1/Columns$Column$HorizontalSizeStyle$Companion;)Lprotokt/v1/google/protobuf/EnumDescriptor;
+	public static final fun getDescriptor (Lprotokt/v1/google/apps/card/v1/Columns$Column$VerticalAlignment$Companion;)Lprotokt/v1/google/protobuf/EnumDescriptor;
 	public static final fun getDescriptor (Lprotokt/v1/google/apps/card/v1/Columns$Column$Widgets$Deserializer;)Lprotokt/v1/google/protobuf/Descriptor;
 	public static final fun getDescriptor (Lprotokt/v1/google/apps/card/v1/Columns$Deserializer;)Lprotokt/v1/google/protobuf/Descriptor;
-	public static final fun getDescriptor (Lprotokt/v1/google/apps/card/v1/DateTimePicker$DateTimePickerType$Deserializer;)Lprotokt/v1/google/protobuf/EnumDescriptor;
+	public static final fun getDescriptor (Lprotokt/v1/google/apps/card/v1/DateTimePicker$DateTimePickerType$Companion;)Lprotokt/v1/google/protobuf/EnumDescriptor;
 	public static final fun getDescriptor (Lprotokt/v1/google/apps/card/v1/DateTimePicker$Deserializer;)Lprotokt/v1/google/protobuf/Descriptor;
 	public static final fun getDescriptor (Lprotokt/v1/google/apps/card/v1/DecoratedText$Deserializer;)Lprotokt/v1/google/protobuf/Descriptor;
-	public static final fun getDescriptor (Lprotokt/v1/google/apps/card/v1/DecoratedText$SwitchControl$ControlType$Deserializer;)Lprotokt/v1/google/protobuf/EnumDescriptor;
+	public static final fun getDescriptor (Lprotokt/v1/google/apps/card/v1/DecoratedText$SwitchControl$ControlType$Companion;)Lprotokt/v1/google/protobuf/EnumDescriptor;
 	public static final fun getDescriptor (Lprotokt/v1/google/apps/card/v1/DecoratedText$SwitchControl$Deserializer;)Lprotokt/v1/google/protobuf/Descriptor;
 	public static final fun getDescriptor (Lprotokt/v1/google/apps/card/v1/Divider$Deserializer;)Lprotokt/v1/google/protobuf/Descriptor;
 	public static final fun getDescriptor (Lprotokt/v1/google/apps/card/v1/Grid$Deserializer;)Lprotokt/v1/google/protobuf/Descriptor;
 	public static final fun getDescriptor (Lprotokt/v1/google/apps/card/v1/Grid$GridItem$Deserializer;)Lprotokt/v1/google/protobuf/Descriptor;
-	public static final fun getDescriptor (Lprotokt/v1/google/apps/card/v1/Grid$GridItem$GridItemLayout$Deserializer;)Lprotokt/v1/google/protobuf/EnumDescriptor;
+	public static final fun getDescriptor (Lprotokt/v1/google/apps/card/v1/Grid$GridItem$GridItemLayout$Companion;)Lprotokt/v1/google/protobuf/EnumDescriptor;
 	public static final fun getDescriptor (Lprotokt/v1/google/apps/card/v1/Icon$Deserializer;)Lprotokt/v1/google/protobuf/Descriptor;
 	public static final fun getDescriptor (Lprotokt/v1/google/apps/card/v1/Image$Deserializer;)Lprotokt/v1/google/protobuf/Descriptor;
 	public static final fun getDescriptor (Lprotokt/v1/google/apps/card/v1/ImageComponent$Deserializer;)Lprotokt/v1/google/protobuf/Descriptor;
 	public static final fun getDescriptor (Lprotokt/v1/google/apps/card/v1/ImageCropStyle$Deserializer;)Lprotokt/v1/google/protobuf/Descriptor;
-	public static final fun getDescriptor (Lprotokt/v1/google/apps/card/v1/ImageCropStyle$ImageCropType$Deserializer;)Lprotokt/v1/google/protobuf/EnumDescriptor;
+	public static final fun getDescriptor (Lprotokt/v1/google/apps/card/v1/ImageCropStyle$ImageCropType$Companion;)Lprotokt/v1/google/protobuf/EnumDescriptor;
 	public static final fun getDescriptor (Lprotokt/v1/google/apps/card/v1/MaterialIcon$Deserializer;)Lprotokt/v1/google/protobuf/Descriptor;
 	public static final fun getDescriptor (Lprotokt/v1/google/apps/card/v1/OnClick$Deserializer;)Lprotokt/v1/google/protobuf/Descriptor;
 	public static final fun getDescriptor (Lprotokt/v1/google/apps/card/v1/OpenLink$Deserializer;)Lprotokt/v1/google/protobuf/Descriptor;
-	public static final fun getDescriptor (Lprotokt/v1/google/apps/card/v1/OpenLink$OnClose$Deserializer;)Lprotokt/v1/google/protobuf/EnumDescriptor;
-	public static final fun getDescriptor (Lprotokt/v1/google/apps/card/v1/OpenLink$OpenAs$Deserializer;)Lprotokt/v1/google/protobuf/EnumDescriptor;
+	public static final fun getDescriptor (Lprotokt/v1/google/apps/card/v1/OpenLink$OnClose$Companion;)Lprotokt/v1/google/protobuf/EnumDescriptor;
+	public static final fun getDescriptor (Lprotokt/v1/google/apps/card/v1/OpenLink$OpenAs$Companion;)Lprotokt/v1/google/protobuf/EnumDescriptor;
 	public static final fun getDescriptor (Lprotokt/v1/google/apps/card/v1/OverflowMenu$Deserializer;)Lprotokt/v1/google/protobuf/Descriptor;
 	public static final fun getDescriptor (Lprotokt/v1/google/apps/card/v1/OverflowMenu$OverflowMenuItem$Deserializer;)Lprotokt/v1/google/protobuf/Descriptor;
 	public static final fun getDescriptor (Lprotokt/v1/google/apps/card/v1/SelectionInput$Deserializer;)Lprotokt/v1/google/protobuf/Descriptor;
-	public static final fun getDescriptor (Lprotokt/v1/google/apps/card/v1/SelectionInput$PlatformDataSource$CommonDataSource$Deserializer;)Lprotokt/v1/google/protobuf/EnumDescriptor;
+	public static final fun getDescriptor (Lprotokt/v1/google/apps/card/v1/SelectionInput$PlatformDataSource$CommonDataSource$Companion;)Lprotokt/v1/google/protobuf/EnumDescriptor;
 	public static final fun getDescriptor (Lprotokt/v1/google/apps/card/v1/SelectionInput$PlatformDataSource$Deserializer;)Lprotokt/v1/google/protobuf/Descriptor;
 	public static final fun getDescriptor (Lprotokt/v1/google/apps/card/v1/SelectionInput$SelectionItem$Deserializer;)Lprotokt/v1/google/protobuf/Descriptor;
-	public static final fun getDescriptor (Lprotokt/v1/google/apps/card/v1/SelectionInput$SelectionType$Deserializer;)Lprotokt/v1/google/protobuf/EnumDescriptor;
+	public static final fun getDescriptor (Lprotokt/v1/google/apps/card/v1/SelectionInput$SelectionType$Companion;)Lprotokt/v1/google/protobuf/EnumDescriptor;
 	public static final fun getDescriptor (Lprotokt/v1/google/apps/card/v1/Suggestions$Deserializer;)Lprotokt/v1/google/protobuf/Descriptor;
 	public static final fun getDescriptor (Lprotokt/v1/google/apps/card/v1/Suggestions$SuggestionItem$Deserializer;)Lprotokt/v1/google/protobuf/Descriptor;
 	public static final fun getDescriptor (Lprotokt/v1/google/apps/card/v1/TextInput$Deserializer;)Lprotokt/v1/google/protobuf/Descriptor;
-	public static final fun getDescriptor (Lprotokt/v1/google/apps/card/v1/TextInput$Type$Deserializer;)Lprotokt/v1/google/protobuf/EnumDescriptor;
+	public static final fun getDescriptor (Lprotokt/v1/google/apps/card/v1/TextInput$Type$Companion;)Lprotokt/v1/google/protobuf/EnumDescriptor;
 	public static final fun getDescriptor (Lprotokt/v1/google/apps/card/v1/TextParagraph$Deserializer;)Lprotokt/v1/google/protobuf/Descriptor;
-	public static final fun getDescriptor (Lprotokt/v1/google/apps/card/v1/TextParagraph$TextSyntax$Deserializer;)Lprotokt/v1/google/protobuf/EnumDescriptor;
+	public static final fun getDescriptor (Lprotokt/v1/google/apps/card/v1/TextParagraph$TextSyntax$Companion;)Lprotokt/v1/google/protobuf/EnumDescriptor;
 	public static final fun getDescriptor (Lprotokt/v1/google/apps/card/v1/Validation$Deserializer;)Lprotokt/v1/google/protobuf/Descriptor;
-	public static final fun getDescriptor (Lprotokt/v1/google/apps/card/v1/Validation$InputType$Deserializer;)Lprotokt/v1/google/protobuf/EnumDescriptor;
+	public static final fun getDescriptor (Lprotokt/v1/google/apps/card/v1/Validation$InputType$Companion;)Lprotokt/v1/google/protobuf/EnumDescriptor;
 	public static final fun getDescriptor (Lprotokt/v1/google/apps/card/v1/Widget$Deserializer;)Lprotokt/v1/google/protobuf/Descriptor;
-	public static final fun getDescriptor (Lprotokt/v1/google/apps/card/v1/Widget$HorizontalAlignment$Deserializer;)Lprotokt/v1/google/protobuf/EnumDescriptor;
-	public static final fun getDescriptor (Lprotokt/v1/google/apps/card/v1/Widget$ImageType$Deserializer;)Lprotokt/v1/google/protobuf/EnumDescriptor;
-	public static final fun getDescriptor (Lprotokt/v1/google/apps/card/v1/Widget$VerticalAlignment$Deserializer;)Lprotokt/v1/google/protobuf/EnumDescriptor;
+	public static final fun getDescriptor (Lprotokt/v1/google/apps/card/v1/Widget$HorizontalAlignment$Companion;)Lprotokt/v1/google/protobuf/EnumDescriptor;
+	public static final fun getDescriptor (Lprotokt/v1/google/apps/card/v1/Widget$ImageType$Companion;)Lprotokt/v1/google/protobuf/EnumDescriptor;
+	public static final fun getDescriptor (Lprotokt/v1/google/apps/card/v1/Widget$VerticalAlignment$Companion;)Lprotokt/v1/google/protobuf/EnumDescriptor;
 }
 
 public final class protokt/v1/google/apps/card/v1/card_file_descriptor {
@@ -427,14 +427,14 @@ public final class protokt/v1/google/apps/card/v1/card_file_descriptor {
 }
 
 public final class protokt/v1/google/cloud/Extended_operations_descriptorsKt {
-	public static final fun getDescriptor (Lprotokt/v1/google/cloud/OperationResponseMapping$Deserializer;)Lprotokt/v1/google/protobuf/EnumDescriptor;
+	public static final fun getDescriptor (Lprotokt/v1/google/cloud/OperationResponseMapping$Companion;)Lprotokt/v1/google/protobuf/EnumDescriptor;
 }
 
 public final class protokt/v1/google/cloud/audit/Audit_log_descriptorsKt {
 	public static final fun getDescriptor (Lprotokt/v1/google/cloud/audit/AuditLog$Deserializer;)Lprotokt/v1/google/protobuf/Descriptor;
 	public static final fun getDescriptor (Lprotokt/v1/google/cloud/audit/AuthenticationInfo$Deserializer;)Lprotokt/v1/google/protobuf/Descriptor;
 	public static final fun getDescriptor (Lprotokt/v1/google/cloud/audit/AuthorizationInfo$Deserializer;)Lprotokt/v1/google/protobuf/Descriptor;
-	public static final fun getDescriptor (Lprotokt/v1/google/cloud/audit/AuthorizationInfo$PermissionType$Deserializer;)Lprotokt/v1/google/protobuf/EnumDescriptor;
+	public static final fun getDescriptor (Lprotokt/v1/google/cloud/audit/AuthorizationInfo$PermissionType$Companion;)Lprotokt/v1/google/protobuf/EnumDescriptor;
 	public static final fun getDescriptor (Lprotokt/v1/google/cloud/audit/OrgPolicyViolationInfo$Deserializer;)Lprotokt/v1/google/protobuf/Descriptor;
 	public static final fun getDescriptor (Lprotokt/v1/google/cloud/audit/PolicyViolationInfo$Deserializer;)Lprotokt/v1/google/protobuf/Descriptor;
 	public static final fun getDescriptor (Lprotokt/v1/google/cloud/audit/RequestMetadata$Deserializer;)Lprotokt/v1/google/protobuf/Descriptor;
@@ -443,7 +443,7 @@ public final class protokt/v1/google/cloud/audit/Audit_log_descriptorsKt {
 	public static final fun getDescriptor (Lprotokt/v1/google/cloud/audit/ServiceAccountDelegationInfo$FirstPartyPrincipal$Deserializer;)Lprotokt/v1/google/protobuf/Descriptor;
 	public static final fun getDescriptor (Lprotokt/v1/google/cloud/audit/ServiceAccountDelegationInfo$ThirdPartyPrincipal$Deserializer;)Lprotokt/v1/google/protobuf/Descriptor;
 	public static final fun getDescriptor (Lprotokt/v1/google/cloud/audit/ViolationInfo$Deserializer;)Lprotokt/v1/google/protobuf/Descriptor;
-	public static final fun getDescriptor (Lprotokt/v1/google/cloud/audit/ViolationInfo$PolicyType$Deserializer;)Lprotokt/v1/google/protobuf/EnumDescriptor;
+	public static final fun getDescriptor (Lprotokt/v1/google/cloud/audit/ViolationInfo$PolicyType$Companion;)Lprotokt/v1/google/protobuf/EnumDescriptor;
 }
 
 public final class protokt/v1/google/cloud/audit/audit_log_file_descriptor {
@@ -487,7 +487,7 @@ public final class protokt/v1/google/logging/type/Http_request_descriptorsKt {
 }
 
 public final class protokt/v1/google/logging/type/Log_severity_descriptorsKt {
-	public static final fun getDescriptor (Lprotokt/v1/google/logging/type/LogSeverity$Deserializer;)Lprotokt/v1/google/protobuf/EnumDescriptor;
+	public static final fun getDescriptor (Lprotokt/v1/google/logging/type/LogSeverity$Companion;)Lprotokt/v1/google/protobuf/EnumDescriptor;
 }
 
 public final class protokt/v1/google/logging/type/http_request_file_descriptor {
@@ -522,7 +522,7 @@ public final class protokt/v1/google/longrunning/operations_file_descriptor {
 }
 
 public final class protokt/v1/google/rpc/Code_descriptorsKt {
-	public static final fun getDescriptor (Lprotokt/v1/google/rpc/Code$Deserializer;)Lprotokt/v1/google/protobuf/EnumDescriptor;
+	public static final fun getDescriptor (Lprotokt/v1/google/rpc/Code$Companion;)Lprotokt/v1/google/protobuf/EnumDescriptor;
 }
 
 public final class protokt/v1/google/rpc/Error_details_descriptorsKt {
@@ -597,16 +597,16 @@ public final class protokt/v1/google/rpc/status_file_descriptor {
 }
 
 public final class protokt/v1/google/shopping/type/Types_descriptorsKt {
-	public static final fun getDescriptor (Lprotokt/v1/google/shopping/type/Channel$ChannelEnum$Deserializer;)Lprotokt/v1/google/protobuf/EnumDescriptor;
+	public static final fun getDescriptor (Lprotokt/v1/google/shopping/type/Channel$ChannelEnum$Companion;)Lprotokt/v1/google/protobuf/EnumDescriptor;
 	public static final fun getDescriptor (Lprotokt/v1/google/shopping/type/Channel$Deserializer;)Lprotokt/v1/google/protobuf/Descriptor;
 	public static final fun getDescriptor (Lprotokt/v1/google/shopping/type/CustomAttribute$Deserializer;)Lprotokt/v1/google/protobuf/Descriptor;
 	public static final fun getDescriptor (Lprotokt/v1/google/shopping/type/Destination$Deserializer;)Lprotokt/v1/google/protobuf/Descriptor;
-	public static final fun getDescriptor (Lprotokt/v1/google/shopping/type/Destination$DestinationEnum$Deserializer;)Lprotokt/v1/google/protobuf/EnumDescriptor;
+	public static final fun getDescriptor (Lprotokt/v1/google/shopping/type/Destination$DestinationEnum$Companion;)Lprotokt/v1/google/protobuf/EnumDescriptor;
 	public static final fun getDescriptor (Lprotokt/v1/google/shopping/type/Price$Deserializer;)Lprotokt/v1/google/protobuf/Descriptor;
 	public static final fun getDescriptor (Lprotokt/v1/google/shopping/type/ReportingContext$Deserializer;)Lprotokt/v1/google/protobuf/Descriptor;
-	public static final fun getDescriptor (Lprotokt/v1/google/shopping/type/ReportingContext$ReportingContextEnum$Deserializer;)Lprotokt/v1/google/protobuf/EnumDescriptor;
+	public static final fun getDescriptor (Lprotokt/v1/google/shopping/type/ReportingContext$ReportingContextEnum$Companion;)Lprotokt/v1/google/protobuf/EnumDescriptor;
 	public static final fun getDescriptor (Lprotokt/v1/google/shopping/type/Weight$Deserializer;)Lprotokt/v1/google/protobuf/Descriptor;
-	public static final fun getDescriptor (Lprotokt/v1/google/shopping/type/Weight$WeightUnit$Deserializer;)Lprotokt/v1/google/protobuf/EnumDescriptor;
+	public static final fun getDescriptor (Lprotokt/v1/google/shopping/type/Weight$WeightUnit$Companion;)Lprotokt/v1/google/protobuf/EnumDescriptor;
 }
 
 public final class protokt/v1/google/shopping/type/types_file_descriptor {
@@ -615,7 +615,7 @@ public final class protokt/v1/google/shopping/type/types_file_descriptor {
 }
 
 public final class protokt/v1/google/type/Calendar_period_descriptorsKt {
-	public static final fun getDescriptor (Lprotokt/v1/google/type/CalendarPeriod$Deserializer;)Lprotokt/v1/google/protobuf/EnumDescriptor;
+	public static final fun getDescriptor (Lprotokt/v1/google/type/CalendarPeriod$Companion;)Lprotokt/v1/google/protobuf/EnumDescriptor;
 }
 
 public final class protokt/v1/google/type/Color_descriptorsKt {
@@ -632,7 +632,7 @@ public final class protokt/v1/google/type/Datetime_descriptorsKt {
 }
 
 public final class protokt/v1/google/type/Dayofweek_descriptorsKt {
-	public static final fun getDescriptor (Lprotokt/v1/google/type/DayOfWeek$Deserializer;)Lprotokt/v1/google/protobuf/EnumDescriptor;
+	public static final fun getDescriptor (Lprotokt/v1/google/type/DayOfWeek$Companion;)Lprotokt/v1/google/protobuf/EnumDescriptor;
 }
 
 public final class protokt/v1/google/type/Decimal_descriptorsKt {
@@ -664,7 +664,7 @@ public final class protokt/v1/google/type/Money_descriptorsKt {
 }
 
 public final class protokt/v1/google/type/Month_descriptorsKt {
-	public static final fun getDescriptor (Lprotokt/v1/google/type/Month$Deserializer;)Lprotokt/v1/google/protobuf/EnumDescriptor;
+	public static final fun getDescriptor (Lprotokt/v1/google/type/Month$Companion;)Lprotokt/v1/google/protobuf/EnumDescriptor;
 }
 
 public final class protokt/v1/google/type/Phone_number_descriptorsKt {

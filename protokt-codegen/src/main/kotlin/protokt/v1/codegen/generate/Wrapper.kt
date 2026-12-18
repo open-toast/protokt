@@ -101,11 +101,11 @@ internal object Wrapper {
     fun wrapper(f: StandardField, ctx: Context) =
         f.withWrapper(ctx.info.context, ::converterClassName)
 
-    fun interceptRead(f: StandardField, readFunction: CodeBlock) =
+    fun interceptRead(f: StandardField, read: CodeBlock) =
         if (f.bytesSlice) {
-            CodeBlock.of("readBytesSlice()")
+            CodeBlock.of("$READER.readBytesSlice()")
         } else {
-            readFunction
+            read
         }
 
     fun interceptDefaultValue(f: StandardField, defaultValue: CodeBlock, ctx: Context) =

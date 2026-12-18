@@ -174,7 +174,7 @@ class ExtensionTest {
         assertThat(ExtensionCodecs.sint32.decodeRepeated(zigzag)).containsExactly(-1, 1).inOrder()
         assertThat(ExtensionCodecs.sint64.decodeRepeated(zigzag)).containsExactly(-1L, 1L).inOrder()
         assertThat(ExtensionCodecs.bool.decodeRepeated(bool)).containsExactly(false, true).inOrder()
-        assertThat(ExtensionCodecs.enum(TestEnumDeserializer).decodeRepeated(unsigned))
+        assertThat(ExtensionCodecs.enum(::TestEnum).decodeRepeated(unsigned))
             .containsExactly(TestEnum(1), TestEnum(150))
             .inOrder()
     }
@@ -398,9 +398,4 @@ private class TestEnum(
     override val value: Int
 ) : Enum() {
     override val name = "VALUE_$value"
-}
-
-private object TestEnumDeserializer : EnumDeserializer<TestEnum> {
-    override fun deserialize(value: Int) =
-        TestEnum(value)
 }

@@ -27,8 +27,8 @@ import protokt.v1.google.protobuf.FeatureSet
 import protokt.v1.google.protobuf.FeatureSet.FieldPresence
 import protokt.v1.google.protobuf.FeatureSet.RepeatedFieldEncoding
 import protokt.v1.google.protobuf.FieldDescriptorProto
-import protokt.v1.google.protobuf.FieldDescriptorProto.Label.OPTIONAL
-import protokt.v1.google.protobuf.FieldDescriptorProto.Label.REPEATED
+import protokt.v1.google.protobuf.FieldDescriptorProto.Label.Companion.OPTIONAL
+import protokt.v1.google.protobuf.FieldDescriptorProto.Label.Companion.REPEATED
 import protokt.v1.google.protobuf.FileDescriptorProto
 import protokt.v1.google.protobuf.OneofDescriptorProto
 import protokt.v1.oneof
