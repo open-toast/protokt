@@ -22,10 +22,8 @@ object StringValueConverter : Converter<StringValue, String> {
 
     override val wireType = StringValue::class
 
-    override fun wrap(unwrapped: StringValue): String {
-        require(unwrapped.unknownFields.isEmpty()) { "cannot wrap a StringValue with unknown fields" }
-        return unwrapped.value
-    }
+    override fun wrap(unwrapped: StringValue) =
+        unwrapped.value
 
     override fun unwrap(wrapped: String) =
         StringValue { value = wrapped }

@@ -774,11 +774,17 @@ public class WrapperMessage private constructor(
 
 A converter's `wrap` and `unwrap` must be exact inverses. A message holds only
 the wire value or the converted value at any time and caches its serialized
-size, so a conversion that does not reproduce the original wire value corrupts
-serialization. `wrap` must throw for a wire value it cannot reproduce, such as a
-message carrying unknown fields that the wrapper type cannot hold. The converters
-in `extensions` follow this rule: for example, `InstantConverter` rejects a
-`Timestamp` whose nanos are out of range.
+size, so behavior is undefined for a wire value the converter does not
+reproduce: the value may change, and the message may serialize with an
+incorrect length. In particular:
+
+- Unknown fields on a wrapped message are not preserved once the field is read.
+- `Timestamp` and `Duration` values outside the ranges protobuf defines as
+  valid are undefined.
+
+The converters in `extensions` reject values that are not normalized: for
+example, `InstantConverter` throws for a `Timestamp` whose nanos are out of
+range.
 
 Each converter must be registered in a
 `META-INF/services/protokt.v1.Converter`

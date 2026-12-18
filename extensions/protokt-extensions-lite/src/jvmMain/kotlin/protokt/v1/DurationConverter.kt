@@ -27,7 +27,6 @@ object DurationConverter : Converter<protokt.v1.google.protobuf.Duration, java.t
         require(seconds == 0L || nanos == 0 || (seconds < 0) == (nanos < 0)) {
             "Duration seconds and nanos have different signs: $seconds, $nanos"
         }
-        require(unwrapped.unknownFields.isEmpty()) { "cannot wrap a Duration with unknown fields" }
         return java.time.Duration.ofSeconds(seconds, nanos.toLong())
     }
 

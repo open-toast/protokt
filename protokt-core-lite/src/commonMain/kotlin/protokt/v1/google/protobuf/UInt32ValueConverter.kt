@@ -22,10 +22,8 @@ object UInt32ValueConverter : Converter<UInt32Value, UInt> {
 
     override val wireType = UInt32Value::class
 
-    override fun wrap(unwrapped: UInt32Value): UInt {
-        require(unwrapped.unknownFields.isEmpty()) { "cannot wrap a UInt32Value with unknown fields" }
-        return unwrapped.value
-    }
+    override fun wrap(unwrapped: UInt32Value) =
+        unwrapped.value
 
     override fun unwrap(wrapped: UInt) =
         UInt32Value { value = wrapped }

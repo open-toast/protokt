@@ -22,10 +22,8 @@ object Int32ValueConverter : Converter<Int32Value, Int> {
 
     override val wireType = Int32Value::class
 
-    override fun wrap(unwrapped: Int32Value): Int {
-        require(unwrapped.unknownFields.isEmpty()) { "cannot wrap a Int32Value with unknown fields" }
-        return unwrapped.value
-    }
+    override fun wrap(unwrapped: Int32Value) =
+        unwrapped.value
 
     override fun unwrap(wrapped: Int) =
         Int32Value { value = wrapped }

@@ -23,10 +23,8 @@ object BytesValueConverter : Converter<BytesValue, Bytes> {
 
     override val wireType = BytesValue::class
 
-    override fun wrap(unwrapped: BytesValue): Bytes {
-        require(unwrapped.unknownFields.isEmpty()) { "cannot wrap a BytesValue with unknown fields" }
-        return unwrapped.value
-    }
+    override fun wrap(unwrapped: BytesValue) =
+        unwrapped.value
 
     override fun unwrap(wrapped: Bytes) =
         BytesValue { value = wrapped }

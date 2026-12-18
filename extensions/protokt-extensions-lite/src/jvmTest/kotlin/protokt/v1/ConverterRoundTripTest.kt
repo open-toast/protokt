@@ -19,7 +19,6 @@ import com.google.common.truth.Truth.assertThat
 import org.junit.jupiter.api.Test
 import org.junit.jupiter.api.assertThrows
 import protokt.v1.google.protobuf.BytesValue
-import protokt.v1.google.protobuf.StringValue
 import protokt.v1.google.protobuf.Timestamp
 import java.net.InetAddress
 import java.time.Duration
@@ -28,8 +27,6 @@ import java.time.LocalDate
 import java.util.UUID
 import protokt.v1.InetSocketAddress as ProtobufInetSocketAddress
 import protokt.v1.google.protobuf.Duration as ProtobufDuration
-
-private val unknown = UnknownFieldSet.Builder().apply { add(UnknownField.varint(100u, 1)) }.build()
 
 private val uuidBytes = UuidBytesConverter.unwrap(UUID.fromString("00112233-4455-6677-8899-aabbccddeeff"))
 
@@ -103,45 +100,7 @@ class ConverterRoundTripTest {
     }
 
     @Test
-    fun `a message with unknown fields is rejected`() {
-        assertThrows<IllegalArgumentException> { InstantConverter.wrap(Timestamp { unknownFields = unknown }) }
-        assertThrows<IllegalArgumentException> { DurationConverter.wrap(ProtobufDuration { unknownFields = unknown }) }
-        assertThrows<IllegalArgumentException> {
-            InetSocketAddressConverter.wrap(
-                ProtobufInetSocketAddress {
-                    address = Bytes.from(byteArrayOf(10, 0, 0, 1))
-                    unknownFields = unknown
-                }
-            )
-        }
-        assertThrows<IllegalArgumentException> {
-            InetAddressBytesValueConverter.wrap(
-                BytesValue {
-                    value = Bytes.from(byteArrayOf(10, 0, 0, 1))
-                    unknownFields = unknown
-                }
-            )
-        }
-        assertThrows<IllegalArgumentException> {
-            UuidBytesValueConverter.wrap(
-                BytesValue {
-                    value = uuidBytes
-                    unknownFields = unknown
-                }
-            )
-        }
-        assertThrows<IllegalArgumentException> {
-            LocalDateStringValueConverter.wrap(
-                StringValue {
-                    value = "2020-01-01"
-                    unknownFields = unknown
-                }
-            )
-        }
-    }
-
-    @Test
-    fun `messages without unknown fields still convert`() {
+    fun `message wire types convert`() {
         assertThat(InstantConverter.wrap(timestamp(1, 2))).isEqualTo(Instant.ofEpochSecond(1, 2))
         assertThat(UuidBytesValueConverter.wrap(BytesValue { value = uuidBytes })).isEqualTo(UuidBytesConverter.wrap(uuidBytes))
         assertThat(InetAddressBytesValueConverter.wrap(BytesValue { value = Bytes.from(byteArrayOf(10, 0, 0, 1)) }))

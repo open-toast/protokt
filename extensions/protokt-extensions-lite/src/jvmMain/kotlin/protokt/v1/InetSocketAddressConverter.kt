@@ -20,10 +20,11 @@ object InetSocketAddressConverter : Converter<InetSocketAddress, java.net.InetSo
 
     override val valueType = java.net.InetSocketAddress::class
 
-    override fun wrap(unwrapped: InetSocketAddress): java.net.InetSocketAddress {
-        require(unwrapped.unknownFields.isEmpty()) { "cannot wrap an InetSocketAddress with unknown fields" }
-        return java.net.InetSocketAddress(InetAddressBytesConverter.wrap(unwrapped.address), unwrapped.port)
-    }
+    override fun wrap(unwrapped: InetSocketAddress) =
+        java.net.InetSocketAddress(
+            InetAddressBytesConverter.wrap(unwrapped.address),
+            unwrapped.port
+        )
 
     override fun unwrap(wrapped: java.net.InetSocketAddress) =
         InetSocketAddress {

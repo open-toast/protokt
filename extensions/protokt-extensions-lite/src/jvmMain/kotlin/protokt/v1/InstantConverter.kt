@@ -25,7 +25,6 @@ object InstantConverter : Converter<Timestamp, Instant> {
 
     override fun wrap(unwrapped: Timestamp): Instant {
         require(unwrapped.nanos in 0..MAX_NANOS) { "Timestamp nanos out of range: ${unwrapped.nanos}" }
-        require(unwrapped.unknownFields.isEmpty()) { "cannot wrap a Timestamp with unknown fields" }
         return Instant.ofEpochSecond(unwrapped.seconds, unwrapped.nanos.toLong())
     }
 

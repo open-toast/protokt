@@ -22,10 +22,8 @@ object UInt64ValueConverter : Converter<UInt64Value, ULong> {
 
     override val wireType = UInt64Value::class
 
-    override fun wrap(unwrapped: UInt64Value): ULong {
-        require(unwrapped.unknownFields.isEmpty()) { "cannot wrap a UInt64Value with unknown fields" }
-        return unwrapped.value
-    }
+    override fun wrap(unwrapped: UInt64Value) =
+        unwrapped.value
 
     override fun unwrap(wrapped: ULong) =
         UInt64Value { value = wrapped }
