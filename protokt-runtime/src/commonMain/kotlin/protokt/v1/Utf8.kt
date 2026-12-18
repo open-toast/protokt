@@ -161,10 +161,11 @@ private fun utf8LengthGeneral(s: String, start: Int): Int {
         } else {
             // 3-byte BMP char: 2 extra bytes beyond the 1 already counted
             extra += 2
-            if (c.isHighSurrogate()) {
+            if (c.isHighSurrogate() && i + 1 < utf16Length && s[i + 1].isLowSurrogate()) {
                 // Surrogate pair: 4 UTF-8 bytes. Base already counts 1 per
                 // char (2 total); we added 2 extra above (= 4). Skip the
                 // low surrogate so it doesn't get a spurious +2.
+                // An unpaired surrogate is written as U+FFFD, which is 3 bytes.
                 i++
             }
         }
@@ -207,7 +208,7 @@ internal fun encodeUtf8Into(s: String, dest: ByteArray, offset: Int): Int {
                 dest[j++] = (0x80 or (c.code and 0x3F)).toByte()
             }
 
-            c.isHighSurrogate() -> {
+            c.isHighSurrogate() && i + 1 < utf16Length && s[i + 1].isLowSurrogate() -> {
                 val low = s[i + 1]
                 val cp = 0x10000 + (c.code - 0xD800) * 0x400 + (low.code - 0xDC00)
                 dest[j++] = (0xF0 or (cp shr 18)).toByte()
@@ -215,6 +216,12 @@ internal fun encodeUtf8Into(s: String, dest: ByteArray, offset: Int): Int {
                 dest[j++] = (0x80 or ((cp shr 6) and 0x3F)).toByte()
                 dest[j++] = (0x80 or (cp and 0x3F)).toByte()
                 i++
+            }
+
+            c.isSurrogate() -> {
+                dest[j++] = 0xEF.toByte()
+                dest[j++] = 0xBF.toByte()
+                dest[j++] = 0xBD.toByte()
             }
 
             else -> {
@@ -226,4 +233,14 @@ internal fun encodeUtf8Into(s: String, dest: ByteArray, offset: Int): Int {
         i++
     }
     return j - offset
+}
+
+/**
+ * Encodes [s] as UTF-8, writing U+FFFD for each unpaired surrogate. The result is [utf8Length] bytes long on every
+ * platform and codec.
+ */
+internal fun encodeUtf8(s: String): ByteArray {
+    val bytes = ByteArray(utf8Length(s))
+    encodeUtf8Into(s, bytes, 0)
+    return bytes
 }

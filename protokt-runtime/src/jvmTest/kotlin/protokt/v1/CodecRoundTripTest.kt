@@ -164,6 +164,28 @@ class CodecRoundTripTest {
 
     @ParameterizedTest
     @MethodSource("codecs")
+    fun `unpaired surrogates are written as the replacement character at the computed size`(codec: Codec) {
+        mapOf(
+            "\uD800" to "\uFFFD",
+            "a\uD800" to "a\uFFFD",
+            "\uD800b" to "\uFFFDb",
+            "\uDC00" to "\uFFFD",
+            "a\uDC00b" to "a\uFFFDb",
+            "\uD83D\uDE00\uD800" to "\uD83D\uDE00\uFFFD"
+        ).forEach { (string, expected) ->
+            val size = Sizes.sizeOf(string)
+            val writer = codec.writer(size)
+
+            writer.write(string)
+            val bytes = writer.toByteArray()
+
+            assertThat(bytes).hasLength(size)
+            assertThat(codec.reader(bytes).readString()).isEqualTo(expected)
+        }
+    }
+
+    @ParameterizedTest
+    @MethodSource("codecs")
     fun `reader with offset and length`(codec: Codec) {
         val padding = byteArrayOf(0x00, 0x00)
         val writer = codec.writer(16)
