@@ -13,6 +13,8 @@
  * limitations under the License.
  */
 
+@file:OptIn(OnlyForUseByGeneratedProtoCode::class)
+
 package protokt.v1.testing
 
 import com.google.common.truth.Truth.assertThat
@@ -22,6 +24,7 @@ import protokt.v1.Bytes
 import protokt.v1.Fixed32Val
 import protokt.v1.Fixed64Val
 import protokt.v1.LengthDelimitedVal
+import protokt.v1.OnlyForUseByGeneratedProtoCode
 import protokt.v1.UnknownField
 import protokt.v1.UnknownFieldSet
 import protokt.v1.VarintVal

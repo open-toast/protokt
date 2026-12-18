@@ -19,8 +19,10 @@ package protokt.v1
  * Thrown when protobuf input is malformed or cannot be fully decoded.
  */
 class ProtoktDecodeException : RuntimeException {
+    @OnlyForUseByGeneratedProtoCode
     constructor(message: String) : super(message)
 
+    @OnlyForUseByGeneratedProtoCode
     constructor(message: String, cause: Throwable) : super(message, cause)
 }
 

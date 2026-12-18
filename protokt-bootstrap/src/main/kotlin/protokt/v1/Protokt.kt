@@ -14,7 +14,10 @@
  */
 
 @file:Suppress("DEPRECATION")
-@file:OptIn(protokt.v1.OnlyForUseByGeneratedProtoCode::class)
+@file:OptIn(
+  protokt.v1.OnlyForUseByGeneratedProtoCode::class,
+  protokt.v1.ProtoktExtensionApi::class
+)
 
 package protokt.v1
 

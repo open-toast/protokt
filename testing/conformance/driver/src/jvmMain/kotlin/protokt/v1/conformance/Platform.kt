@@ -13,12 +13,15 @@
  * limitations under the License.
  */
 
+@file:OptIn(Beta::class)
+
 package protokt.v1.conformance
 
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.runBlocking
 import kotlinx.io.Buffer
 import kotlinx.io.readByteArray
+import protokt.v1.Beta
 import protokt.v1.Bytes
 import protokt.v1.Deserializer
 import protokt.v1.Message

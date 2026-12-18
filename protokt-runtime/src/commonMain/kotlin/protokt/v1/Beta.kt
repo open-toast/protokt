@@ -20,4 +20,9 @@ package protokt.v1
  * An API bearing this annotation is exempt from any compatibility guarantees and additionally may not
  * be suitable for production use.
  */
+@RequiresOptIn(
+    message = "This protokt API is in beta. It may change incompatibly or be removed in a future release.",
+    level = RequiresOptIn.Level.WARNING,
+)
+@Retention(AnnotationRetention.BINARY)
 annotation class Beta

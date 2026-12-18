@@ -15,4 +15,5 @@
 
 package protokt.v1
 
+@OnlyForUseByGeneratedProtoCode
 annotation class GeneratedFileDescriptor

@@ -13,6 +13,8 @@
  * limitations under the License.
  */
 
+@file:OptIn(Beta::class)
+
 package protokt.v1.buf.validate
 
 import build.buf.protovalidate.ValidateMessage
@@ -20,6 +22,7 @@ import com.google.common.truth.Truth.assertThat
 import com.google.protobuf.ByteString
 import com.google.protobuf.Descriptors.Descriptor
 import org.junit.jupiter.api.Test
+import protokt.v1.Beta
 import protokt.v1.Bytes
 import protokt.v1.Message
 import protokt.v1.google.protobuf.BytesValue

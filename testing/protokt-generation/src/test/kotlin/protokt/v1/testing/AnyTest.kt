@@ -13,11 +13,14 @@
  * limitations under the License.
  */
 
+@file:OptIn(OnlyForUseByGeneratedProtoCode::class)
+
 package protokt.v1.testing
 
 import com.google.common.truth.Truth.assertThat
 import org.junit.jupiter.api.Test
 import protokt.v1.GeneratedMessage
+import protokt.v1.OnlyForUseByGeneratedProtoCode
 import protokt.v1.google.protobuf.Timestamp
 import protokt.v1.google.protobuf.pack
 import protokt.v1.google.protobuf.unpack

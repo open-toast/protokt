@@ -13,6 +13,8 @@
  * limitations under the License.
  */
 
+@file:OptIn(Beta::class)
+
 package protokt.v1.buf.validate.conformance
 
 import buf.validate.conformance.harness.Harness.TestConformanceRequest
@@ -25,6 +27,7 @@ import build.buf.validate.ValidateProto
 import build.buf.validate.Violations
 import com.google.protobuf.Descriptors
 import com.google.protobuf.ExtensionRegistry
+import protokt.v1.Beta
 import protokt.v1.Message
 import protokt.v1.buf.validate.Validator
 

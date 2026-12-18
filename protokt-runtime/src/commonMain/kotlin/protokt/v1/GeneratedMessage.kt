@@ -15,6 +15,7 @@
 
 package protokt.v1
 
+@OnlyForUseByGeneratedProtoCode
 @Target(AnnotationTarget.CLASS)
 annotation class GeneratedMessage(
     /**

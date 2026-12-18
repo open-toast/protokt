@@ -45,6 +45,7 @@ private class FileGenerator(
                 addAnnotation(
                     AnnotationSpec.builder(ClassName.bestGuess("kotlin.OptIn"))
                         .addMember("$PROTOKT_V1.OnlyForUseByGeneratedProtoCode::class")
+                        .addMember("$PROTOKT_V1.ProtoktExtensionApi::class")
                         .build()
                 )
 

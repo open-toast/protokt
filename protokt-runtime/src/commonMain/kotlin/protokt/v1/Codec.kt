@@ -15,6 +15,7 @@
 
 package protokt.v1
 
+@SubclassOptInRequired(ProtoktExtensionApi::class)
 interface Codec {
     fun writer(size: Int): Writer
     fun reader(bytes: ByteArray): Reader

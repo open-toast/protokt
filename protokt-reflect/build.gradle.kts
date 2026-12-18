@@ -38,6 +38,8 @@ kotlin {
 
     compilerOptions {
         freeCompilerArgs.add("-opt-in=protokt.v1.OnlyForUseByGeneratedProtoCode")
+        freeCompilerArgs.add("-opt-in=protokt.v1.ProtoktExtensionApi")
+        freeCompilerArgs.add("-opt-in=protokt.v1.Beta")
     }
 }
 

@@ -13,6 +13,8 @@
  * limitations under the License.
  */
 
+@file:OptIn(ProtoktExtensionApi::class)
+
 package protokt.v1.conformance
 
 import protokt.v1.AbstractDeserializer
@@ -20,6 +22,7 @@ import protokt.v1.Collections
 import protokt.v1.Deserializer
 import protokt.v1.Message
 import protokt.v1.OnlyForUseByGeneratedProtoCode
+import protokt.v1.ProtoktExtensionApi
 import protokt.v1.Reader
 import protokt.v1.conformance.ConformanceRequest.Payload.ProtobufPayload
 import protokt.v1.conformance.ConformanceResponse.Result

@@ -13,6 +13,8 @@
  * limitations under the License.
  */
 
+@file:OptIn(OnlyForUseByGeneratedProtoCode::class)
+
 package protokt.v1.buf.validate.conformance
 
 import com.google.protobuf.ByteString
@@ -20,6 +22,7 @@ import io.github.classgraph.ClassGraph
 import protokt.v1.Deserializer
 import protokt.v1.GeneratedMessage
 import protokt.v1.Message
+import protokt.v1.OnlyForUseByGeneratedProtoCode
 import protokt.v1.google.protobuf.Empty
 
 object DynamicConcreteMessageDeserializer {

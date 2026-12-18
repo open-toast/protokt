@@ -17,7 +17,7 @@ package protokt.v1
 
 import kotlin.jvm.JvmStatic
 
-@OnlyForUseByGeneratedProtoCode
+@ProtoktExtensionApi
 interface ListBuilder<T> {
     fun add(element: T)
 
@@ -26,7 +26,7 @@ interface ListBuilder<T> {
     fun build(): List<T>
 }
 
-@OnlyForUseByGeneratedProtoCode
+@ProtoktExtensionApi
 interface MapBuilder<K, V> {
     fun put(key: K, value: V)
 

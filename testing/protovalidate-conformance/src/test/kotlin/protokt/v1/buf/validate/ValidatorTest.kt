@@ -13,6 +13,8 @@
  * limitations under the License.
  */
 
+@file:OptIn(Beta::class, ProtoktExtensionApi::class)
+
 package protokt.v1.buf.validate
 
 import buf.validate.conformance.cases.Bytes
@@ -26,9 +28,11 @@ import com.google.protobuf.Descriptors
 import org.junit.jupiter.api.Test
 import protokt.v1.AbstractDeserializer
 import protokt.v1.AbstractMessage
+import protokt.v1.Beta
 import protokt.v1.GeneratedMessage
 import protokt.v1.Message
 import protokt.v1.OnlyForUseByGeneratedProtoCode
+import protokt.v1.ProtoktExtensionApi
 import protokt.v1.Reader
 import protokt.v1.UnknownFieldSet
 import protokt.v1.Writer
