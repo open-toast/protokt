@@ -1345,8 +1345,8 @@ To enable rapid development of the code generator, the protobuf conformance
 tests have been compiled and included in the `testing` project. They run on
 macOS and Linux as part of normal Gradle builds.
 
-Integration tests run on Linux, macOS, and Windows across Kotlin 2.2-2.4 and
-JDK 17, 21, and 25.
+Integration tests run on Linux, macOS, and Windows across Kotlin 2.2-2.5 and
+JDK 17, 21, 25, and 27.
 
 When integration testing the Gradle plugin, note that after changing the plugin
 and republishing it to the integration repository, `./gradlew clean` is needed
