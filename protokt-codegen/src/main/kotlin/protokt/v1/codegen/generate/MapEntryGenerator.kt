@@ -246,10 +246,8 @@ private class MapEntryGenerator(
         } else {
             if (varName == "key") keyTypeName else valueTypeName
         }
-        val needsTypeAnnotation = field.type == FieldType.Message || isWrapped ||
-            (field.type == FieldType.String && (if (varName == "key") mapCachingInfo!!.keyIsString else mapCachingInfo!!.valueIsString))
         return when {
-            needsTypeAnnotation ->
+            wireVarIsNullable(field, varName, isWrapped) ->
                 CodeBlock.of("var %L: %T = %L", varName, wireType.copy(nullable = true), "null")
 
             field.type == FieldType.Enum ->
@@ -259,6 +257,11 @@ private class MapEntryGenerator(
                 CodeBlock.of("var %L = %L", varName, field.type.defaultValue)
         }
     }
+
+    private fun wireVarIsNullable(field: StandardField, varName: String, isWrapped: Boolean) =
+        field.type == FieldType.Message ||
+            isWrapped ||
+            (field.type == FieldType.String && (if (varName == "key") mapCachingInfo!!.keyIsString else mapCachingInfo!!.valueIsString))
 
     // Wire-type helper: deserialize a field value (no wrapping)
     private fun wireDeserialize(field: StandardField, isWrapped: Boolean, isString: Boolean): CodeBlock {
@@ -275,42 +278,37 @@ private class MapEntryGenerator(
         buildCodeBlock {
             add("0u -> return %T(key", msg.className)
             val keyIsConverted = mapCachingInfo!!.keyWrapped
-            if (keyIsConverted) {
-                // Wire default for key
-                val wireDefault = wireDefaultForField(key, mapCachingInfo.keyIsString)
-                add(" ?: %L", wireDefault)
-            } else if (keyPropInfo.nullable || keyPropInfo.wrapped) {
-                add(" ?: %L", keyPropInfo.defaultValue)
+            if (wireVarIsNullable(key, "key", keyIsConverted)) {
+                if (keyIsConverted) {
+                    add(" ?: %L", wireDefaultForField(key, mapCachingInfo.keyIsString))
+                } else if (keyPropInfo.nullable || keyPropInfo.wrapped) {
+                    add(" ?: %L", keyPropInfo.defaultValue)
+                }
             }
             add(", value")
             val valueIsConverted = mapCachingInfo.valueWrapped
-            if (valueIsConverted) {
-                val wireDefault = wireDefaultForField(value, mapCachingInfo.valueIsString)
-                if (value.type == FieldType.Message) {
-                    // Message-typed wrapped values are nullable
-                    add(" ?: %L", wireDefault)
-                } else {
-                    add(" ?: %L", wireDefault)
-                }
-            } else if (valPropInfo.nullable) {
-                if (valPropInfo.wrapped) {
-                    if (value.type == FieldType.Message) {
-                        add(" ?: %L", wrapField(value, ctx, CodeBlock.of("%T {}", value.className)))
+            if (wireVarIsNullable(value, "value", valueIsConverted)) {
+                if (valueIsConverted) {
+                    add(" ?: %L", wireDefaultForField(value, mapCachingInfo.valueIsString))
+                } else if (valPropInfo.nullable) {
+                    if (valPropInfo.wrapped) {
+                        if (value.type == FieldType.Message) {
+                            add(" ?: %L", wrapField(value, ctx, CodeBlock.of("%T {}", value.className)))
+                        } else {
+                            add(" ?: %L", valPropInfo.defaultValue)
+                        }
                     } else {
-                        add(" ?: %L", valPropInfo.defaultValue)
+                        if (value.type == FieldType.Message) {
+                            add(" ?: %T {}", value.className)
+                        } else {
+                            add(" ?: %L", interceptDefaultValue(value, valPropInfo.defaultValue, ctx))
+                        }
                     }
-                } else {
-                    if (value.type == FieldType.Message) {
-                        add(" ?: %T {}", value.className)
-                    } else {
-                        add(" ?: %L", interceptDefaultValue(value, valPropInfo.defaultValue, ctx))
-                    }
+                } else if (value.type == FieldType.Message) {
+                    add(" ?: %T {}", value.className)
+                } else if (valPropInfo.wrapped) {
+                    add(" ?: %L", valPropInfo.defaultValue)
                 }
-            } else if (value.type == FieldType.Message) {
-                // Message-typed non-wrapped values: wireDeserializeVar makes them nullable
-                add(" ?: %T {}", value.className)
-            } else if (valPropInfo.wrapped) {
-                add(" ?: %L", valPropInfo.defaultValue)
             }
             add(")")
         }
