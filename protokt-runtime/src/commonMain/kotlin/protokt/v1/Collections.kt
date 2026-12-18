@@ -204,7 +204,7 @@ internal class UnmodifiableList<T>(
         UnmodifiableList(delegate.subList(fromIndex, toIndex))
 
     override fun equals(other: Any?) =
-        other == delegate
+        delegate == other
 
     override fun hashCode() =
         delegate.hashCode()
@@ -226,7 +226,7 @@ internal class UnmodifiableMap<K, V>(
         get() = UnmodifiableCollection(delegate.values)
 
     override fun equals(other: Any?) =
-        other == delegate
+        delegate == other
 
     override fun hashCode() =
         delegate.hashCode()
