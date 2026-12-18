@@ -21,7 +21,7 @@ import kotlin.test.assertFailsWith
 
 class LazyReferenceTest {
     @Test
-    fun retainsOneRepresentation() {
+    fun wireOriginStaysAuthoritativeAndTheValueIsCached() {
         val converter = CountingConverter()
         val reference = LazyReference(WireValue("value"), converter)
 
@@ -30,11 +30,29 @@ class LazyReferenceTest {
         assertEquals(1, converter.wrapCount)
 
         assertEquals(WireValue("value"), reference.wireValue())
+        assertEquals(0, converter.unwrapCount)
+    }
+
+    @Test
+    fun valueOriginStaysAuthoritativeAndTheWireFormIsCached() {
+        val converter = CountingConverter()
+        val reference = LazyReference(Value("value"), converter)
+
+        assertEquals(WireValue("value"), reference.wireValue())
         assertEquals(WireValue("value"), reference.wireValue())
         assertEquals(1, converter.unwrapCount)
 
         assertEquals(Value("value"), reference.value())
-        assertEquals(2, converter.wrapCount)
+        assertEquals(0, converter.wrapCount)
+    }
+
+    @Test
+    fun readingTheValueDoesNotChangeTheWireFormOfALossyConverter() {
+        val reference = LazyReference(WireValue("Value"), LowercasingConverter)
+
+        assertEquals(Value("value"), reference.value())
+
+        assertEquals(WireValue("Value"), reference.wireValue())
     }
 
     @Test
@@ -115,4 +133,15 @@ private class CountingConverter : Converter<WireValue, Value> {
         unwrapCount++
         return WireValue(wrapped.value)
     }
+}
+
+private object LowercasingConverter : Converter<WireValue, Value> {
+    override val wireType = WireValue::class
+    override val valueType = Value::class
+
+    override fun wrap(unwrapped: WireValue) =
+        Value(unwrapped.value.lowercase())
+
+    override fun unwrap(wrapped: Value) =
+        WireValue(wrapped.value)
 }
