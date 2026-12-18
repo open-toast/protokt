@@ -101,33 +101,57 @@ internal object DefaultCollectionFactory : CollectionFactory {
 }
 
 private class MutableListBuilderImpl<T> : ListBuilder<T> {
-    private val list = mutableListOf<T>()
+    private var list = mutableListOf<T>()
+    private var built = false
 
     override fun add(element: T) {
+        detach()
         list.add(element)
     }
 
     override fun addAll(elements: Iterable<T>) {
+        detach()
         list.addAll(elements)
     }
 
-    override fun build(): List<T> =
-        UnmodifiableList(list)
+    override fun build(): List<T> {
+        built = true
+        return UnmodifiableList(list)
+    }
+
+    private fun detach() {
+        if (built) {
+            list = ArrayList(list)
+            built = false
+        }
+    }
 }
 
 private class MutableMapBuilderImpl<K, V> : MapBuilder<K, V> {
-    private val map = mutableMapOf<K, V>()
+    private var map = mutableMapOf<K, V>()
+    private var built = false
 
     override fun put(key: K, value: V) {
+        detach()
         map[key] = value
     }
 
     override fun putAll(from: Map<K, V>) {
+        detach()
         map.putAll(from)
     }
 
-    override fun build(): Map<K, V> =
-        UnmodifiableMap(map)
+    override fun build(): Map<K, V> {
+        built = true
+        return UnmodifiableMap(map)
+    }
+
+    private fun detach() {
+        if (built) {
+            map = LinkedHashMap(map)
+            built = false
+        }
+    }
 }
 
 internal class UnmodifiableIterator<E>(delegate: Iterator<E>) : Iterator<E> by delegate
