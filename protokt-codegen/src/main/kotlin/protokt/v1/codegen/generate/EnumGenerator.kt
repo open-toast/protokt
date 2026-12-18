@@ -102,6 +102,7 @@ private class EnumGenerator(
 
     private fun valueProperty(value: Enum.Value) =
         PropertySpec.builder(identifier(value), e.className)
+            .addAnnotation(JvmField::class)
             .initializer("%T(%L, %S, %T.%N)", e.className, value.number, value.valueName, kindClassName, identifier(value))
             .apply {
                 kdoc(value)?.let(::addKdoc)
@@ -125,7 +126,8 @@ private class EnumGenerator(
                         val first = values.first()
                         values.drop(1).map { alias ->
                             PropertySpec.builder(identifier(alias), e.className)
-                                .getter(FunSpec.getterBuilder().addStatement("return %N", identifier(first)).build())
+                                .addAnnotation(JvmField::class)
+                                .initializer("%N", identifier(first))
                                 .apply {
                                     kdoc(alias)?.let(::addKdoc)
                                     if (alias.options.default.deprecated == true) {
@@ -138,6 +140,7 @@ private class EnumGenerator(
                 )
                 .addFunction(
                     buildFunSpec("deserialize") {
+                        addAnnotation(JvmStatic::class)
                         returns(e.className)
                         addParameter("value", Int::class)
                         addCode(

@@ -48,6 +48,7 @@ import kotlin.Suppress
 import kotlin.ULong
 import kotlin.Unit
 import kotlin.collections.List
+import kotlin.jvm.JvmField
 import kotlin.jvm.JvmStatic
 import kotlin.jvm.Transient
 
@@ -746,13 +747,17 @@ public class CodeGeneratorResponse private constructor(
     }
 
     public companion object {
+      @JvmField
       public val NONE: Feature = Feature(0, "NONE", Kind.NONE)
 
+      @JvmField
       public val PROTO3_OPTIONAL: Feature = Feature(1, "PROTO3_OPTIONAL", Kind.PROTO3_OPTIONAL)
 
+      @JvmField
       public val SUPPORTS_EDITIONS: Feature =
         Feature(2, "SUPPORTS_EDITIONS", Kind.SUPPORTS_EDITIONS)
 
+      @JvmStatic
       public fun deserialize(`value`: Int): Feature =
         when (value) {
           0 -> NONE

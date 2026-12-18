@@ -411,7 +411,22 @@ public final class protokt/v1/google/protobuf/Duration$Deserializer : protokt/v1
 
 public final class protokt/v1/google/protobuf/Edition : protokt/v1/Enum {
 	public static final field Companion Lprotokt/v1/google/protobuf/Edition$Companion;
+	public static final field EDITION_1_TEST_ONLY Lprotokt/v1/google/protobuf/Edition;
+	public static final field EDITION_2023 Lprotokt/v1/google/protobuf/Edition;
+	public static final field EDITION_2024 Lprotokt/v1/google/protobuf/Edition;
+	public static final field EDITION_2026 Lprotokt/v1/google/protobuf/Edition;
+	public static final field EDITION_2_TEST_ONLY Lprotokt/v1/google/protobuf/Edition;
+	public static final field EDITION_99997_TEST_ONLY Lprotokt/v1/google/protobuf/Edition;
+	public static final field EDITION_99998_TEST_ONLY Lprotokt/v1/google/protobuf/Edition;
+	public static final field EDITION_99999_TEST_ONLY Lprotokt/v1/google/protobuf/Edition;
+	public static final field EDITION_LEGACY Lprotokt/v1/google/protobuf/Edition;
+	public static final field EDITION_MAX Lprotokt/v1/google/protobuf/Edition;
+	public static final field EDITION_PROTO2 Lprotokt/v1/google/protobuf/Edition;
+	public static final field EDITION_PROTO3 Lprotokt/v1/google/protobuf/Edition;
+	public static final field EDITION_UNKNOWN Lprotokt/v1/google/protobuf/Edition;
+	public static final field EDITION_UNSTABLE Lprotokt/v1/google/protobuf/Edition;
 	public synthetic fun <init> (ILjava/lang/String;Lprotokt/v1/google/protobuf/Edition$Kind;Lkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public static final fun deserialize (I)Lprotokt/v1/google/protobuf/Edition;
 	public final fun getKind ()Lprotokt/v1/google/protobuf/Edition$Kind;
 	public fun getName ()Ljava/lang/String;
 	public fun getValue ()I
@@ -419,20 +434,6 @@ public final class protokt/v1/google/protobuf/Edition : protokt/v1/Enum {
 
 public final class protokt/v1/google/protobuf/Edition$Companion {
 	public final fun deserialize (I)Lprotokt/v1/google/protobuf/Edition;
-	public final fun getEDITION_1_TEST_ONLY ()Lprotokt/v1/google/protobuf/Edition;
-	public final fun getEDITION_2023 ()Lprotokt/v1/google/protobuf/Edition;
-	public final fun getEDITION_2024 ()Lprotokt/v1/google/protobuf/Edition;
-	public final fun getEDITION_2026 ()Lprotokt/v1/google/protobuf/Edition;
-	public final fun getEDITION_2_TEST_ONLY ()Lprotokt/v1/google/protobuf/Edition;
-	public final fun getEDITION_99997_TEST_ONLY ()Lprotokt/v1/google/protobuf/Edition;
-	public final fun getEDITION_99998_TEST_ONLY ()Lprotokt/v1/google/protobuf/Edition;
-	public final fun getEDITION_99999_TEST_ONLY ()Lprotokt/v1/google/protobuf/Edition;
-	public final fun getEDITION_LEGACY ()Lprotokt/v1/google/protobuf/Edition;
-	public final fun getEDITION_MAX ()Lprotokt/v1/google/protobuf/Edition;
-	public final fun getEDITION_PROTO2 ()Lprotokt/v1/google/protobuf/Edition;
-	public final fun getEDITION_PROTO3 ()Lprotokt/v1/google/protobuf/Edition;
-	public final fun getEDITION_UNKNOWN ()Lprotokt/v1/google/protobuf/Edition;
-	public final fun getEDITION_UNSTABLE ()Lprotokt/v1/google/protobuf/Edition;
 }
 
 public final class protokt/v1/google/protobuf/Edition$Kind : java/lang/Enum {
@@ -895,7 +896,10 @@ public final class protokt/v1/google/protobuf/ExtensionRangeOptions$Deserializer
 
 public final class protokt/v1/google/protobuf/ExtensionRangeOptions$VerificationState : protokt/v1/Enum {
 	public static final field Companion Lprotokt/v1/google/protobuf/ExtensionRangeOptions$VerificationState$Companion;
+	public static final field DECLARATION Lprotokt/v1/google/protobuf/ExtensionRangeOptions$VerificationState;
+	public static final field UNVERIFIED Lprotokt/v1/google/protobuf/ExtensionRangeOptions$VerificationState;
 	public synthetic fun <init> (ILjava/lang/String;Lprotokt/v1/google/protobuf/ExtensionRangeOptions$VerificationState$Kind;Lkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public static final fun deserialize (I)Lprotokt/v1/google/protobuf/ExtensionRangeOptions$VerificationState;
 	public final fun getKind ()Lprotokt/v1/google/protobuf/ExtensionRangeOptions$VerificationState$Kind;
 	public fun getName ()Ljava/lang/String;
 	public fun getValue ()I
@@ -903,8 +907,6 @@ public final class protokt/v1/google/protobuf/ExtensionRangeOptions$Verification
 
 public final class protokt/v1/google/protobuf/ExtensionRangeOptions$VerificationState$Companion {
 	public final fun deserialize (I)Lprotokt/v1/google/protobuf/ExtensionRangeOptions$VerificationState;
-	public final fun getDECLARATION ()Lprotokt/v1/google/protobuf/ExtensionRangeOptions$VerificationState;
-	public final fun getUNVERIFIED ()Lprotokt/v1/google/protobuf/ExtensionRangeOptions$VerificationState;
 }
 
 public final class protokt/v1/google/protobuf/ExtensionRangeOptions$VerificationState$Kind : java/lang/Enum {
@@ -974,7 +976,12 @@ public final class protokt/v1/google/protobuf/FeatureSet$Deserializer : protokt/
 
 public final class protokt/v1/google/protobuf/FeatureSet$EnforceNamingStyle : protokt/v1/Enum {
 	public static final field Companion Lprotokt/v1/google/protobuf/FeatureSet$EnforceNamingStyle$Companion;
+	public static final field ENFORCE_NAMING_STYLE_UNKNOWN Lprotokt/v1/google/protobuf/FeatureSet$EnforceNamingStyle;
+	public static final field STYLE2024 Lprotokt/v1/google/protobuf/FeatureSet$EnforceNamingStyle;
+	public static final field STYLE2026 Lprotokt/v1/google/protobuf/FeatureSet$EnforceNamingStyle;
+	public static final field STYLE_LEGACY Lprotokt/v1/google/protobuf/FeatureSet$EnforceNamingStyle;
 	public synthetic fun <init> (ILjava/lang/String;Lprotokt/v1/google/protobuf/FeatureSet$EnforceNamingStyle$Kind;Lkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public static final fun deserialize (I)Lprotokt/v1/google/protobuf/FeatureSet$EnforceNamingStyle;
 	public final fun getKind ()Lprotokt/v1/google/protobuf/FeatureSet$EnforceNamingStyle$Kind;
 	public fun getName ()Ljava/lang/String;
 	public fun getValue ()I
@@ -982,10 +989,6 @@ public final class protokt/v1/google/protobuf/FeatureSet$EnforceNamingStyle : pr
 
 public final class protokt/v1/google/protobuf/FeatureSet$EnforceNamingStyle$Companion {
 	public final fun deserialize (I)Lprotokt/v1/google/protobuf/FeatureSet$EnforceNamingStyle;
-	public final fun getENFORCE_NAMING_STYLE_UNKNOWN ()Lprotokt/v1/google/protobuf/FeatureSet$EnforceNamingStyle;
-	public final fun getSTYLE2024 ()Lprotokt/v1/google/protobuf/FeatureSet$EnforceNamingStyle;
-	public final fun getSTYLE2026 ()Lprotokt/v1/google/protobuf/FeatureSet$EnforceNamingStyle;
-	public final fun getSTYLE_LEGACY ()Lprotokt/v1/google/protobuf/FeatureSet$EnforceNamingStyle;
 }
 
 public final class protokt/v1/google/protobuf/FeatureSet$EnforceNamingStyle$Kind : java/lang/Enum {
@@ -1000,8 +1003,12 @@ public final class protokt/v1/google/protobuf/FeatureSet$EnforceNamingStyle$Kind
 }
 
 public final class protokt/v1/google/protobuf/FeatureSet$EnumType : protokt/v1/Enum {
+	public static final field CLOSED Lprotokt/v1/google/protobuf/FeatureSet$EnumType;
 	public static final field Companion Lprotokt/v1/google/protobuf/FeatureSet$EnumType$Companion;
+	public static final field ENUM_TYPE_UNKNOWN Lprotokt/v1/google/protobuf/FeatureSet$EnumType;
+	public static final field OPEN Lprotokt/v1/google/protobuf/FeatureSet$EnumType;
 	public synthetic fun <init> (ILjava/lang/String;Lprotokt/v1/google/protobuf/FeatureSet$EnumType$Kind;Lkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public static final fun deserialize (I)Lprotokt/v1/google/protobuf/FeatureSet$EnumType;
 	public final fun getKind ()Lprotokt/v1/google/protobuf/FeatureSet$EnumType$Kind;
 	public fun getName ()Ljava/lang/String;
 	public fun getValue ()I
@@ -1009,9 +1016,6 @@ public final class protokt/v1/google/protobuf/FeatureSet$EnumType : protokt/v1/E
 
 public final class protokt/v1/google/protobuf/FeatureSet$EnumType$Companion {
 	public final fun deserialize (I)Lprotokt/v1/google/protobuf/FeatureSet$EnumType;
-	public final fun getCLOSED ()Lprotokt/v1/google/protobuf/FeatureSet$EnumType;
-	public final fun getENUM_TYPE_UNKNOWN ()Lprotokt/v1/google/protobuf/FeatureSet$EnumType;
-	public final fun getOPEN ()Lprotokt/v1/google/protobuf/FeatureSet$EnumType;
 }
 
 public final class protokt/v1/google/protobuf/FeatureSet$EnumType$Kind : java/lang/Enum {
@@ -1026,7 +1030,12 @@ public final class protokt/v1/google/protobuf/FeatureSet$EnumType$Kind : java/la
 
 public final class protokt/v1/google/protobuf/FeatureSet$FieldPresence : protokt/v1/Enum {
 	public static final field Companion Lprotokt/v1/google/protobuf/FeatureSet$FieldPresence$Companion;
+	public static final field EXPLICIT Lprotokt/v1/google/protobuf/FeatureSet$FieldPresence;
+	public static final field FIELD_PRESENCE_UNKNOWN Lprotokt/v1/google/protobuf/FeatureSet$FieldPresence;
+	public static final field IMPLICIT Lprotokt/v1/google/protobuf/FeatureSet$FieldPresence;
+	public static final field LEGACY_REQUIRED Lprotokt/v1/google/protobuf/FeatureSet$FieldPresence;
 	public synthetic fun <init> (ILjava/lang/String;Lprotokt/v1/google/protobuf/FeatureSet$FieldPresence$Kind;Lkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public static final fun deserialize (I)Lprotokt/v1/google/protobuf/FeatureSet$FieldPresence;
 	public final fun getKind ()Lprotokt/v1/google/protobuf/FeatureSet$FieldPresence$Kind;
 	public fun getName ()Ljava/lang/String;
 	public fun getValue ()I
@@ -1034,10 +1043,6 @@ public final class protokt/v1/google/protobuf/FeatureSet$FieldPresence : protokt
 
 public final class protokt/v1/google/protobuf/FeatureSet$FieldPresence$Companion {
 	public final fun deserialize (I)Lprotokt/v1/google/protobuf/FeatureSet$FieldPresence;
-	public final fun getEXPLICIT ()Lprotokt/v1/google/protobuf/FeatureSet$FieldPresence;
-	public final fun getFIELD_PRESENCE_UNKNOWN ()Lprotokt/v1/google/protobuf/FeatureSet$FieldPresence;
-	public final fun getIMPLICIT ()Lprotokt/v1/google/protobuf/FeatureSet$FieldPresence;
-	public final fun getLEGACY_REQUIRED ()Lprotokt/v1/google/protobuf/FeatureSet$FieldPresence;
 }
 
 public final class protokt/v1/google/protobuf/FeatureSet$FieldPresence$Kind : java/lang/Enum {
@@ -1052,8 +1057,12 @@ public final class protokt/v1/google/protobuf/FeatureSet$FieldPresence$Kind : ja
 }
 
 public final class protokt/v1/google/protobuf/FeatureSet$JsonFormat : protokt/v1/Enum {
+	public static final field ALLOW Lprotokt/v1/google/protobuf/FeatureSet$JsonFormat;
 	public static final field Companion Lprotokt/v1/google/protobuf/FeatureSet$JsonFormat$Companion;
+	public static final field JSON_FORMAT_UNKNOWN Lprotokt/v1/google/protobuf/FeatureSet$JsonFormat;
+	public static final field LEGACY_BEST_EFFORT Lprotokt/v1/google/protobuf/FeatureSet$JsonFormat;
 	public synthetic fun <init> (ILjava/lang/String;Lprotokt/v1/google/protobuf/FeatureSet$JsonFormat$Kind;Lkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public static final fun deserialize (I)Lprotokt/v1/google/protobuf/FeatureSet$JsonFormat;
 	public final fun getKind ()Lprotokt/v1/google/protobuf/FeatureSet$JsonFormat$Kind;
 	public fun getName ()Ljava/lang/String;
 	public fun getValue ()I
@@ -1061,9 +1070,6 @@ public final class protokt/v1/google/protobuf/FeatureSet$JsonFormat : protokt/v1
 
 public final class protokt/v1/google/protobuf/FeatureSet$JsonFormat$Companion {
 	public final fun deserialize (I)Lprotokt/v1/google/protobuf/FeatureSet$JsonFormat;
-	public final fun getALLOW ()Lprotokt/v1/google/protobuf/FeatureSet$JsonFormat;
-	public final fun getJSON_FORMAT_UNKNOWN ()Lprotokt/v1/google/protobuf/FeatureSet$JsonFormat;
-	public final fun getLEGACY_BEST_EFFORT ()Lprotokt/v1/google/protobuf/FeatureSet$JsonFormat;
 }
 
 public final class protokt/v1/google/protobuf/FeatureSet$JsonFormat$Kind : java/lang/Enum {
@@ -1078,7 +1084,11 @@ public final class protokt/v1/google/protobuf/FeatureSet$JsonFormat$Kind : java/
 
 public final class protokt/v1/google/protobuf/FeatureSet$MessageEncoding : protokt/v1/Enum {
 	public static final field Companion Lprotokt/v1/google/protobuf/FeatureSet$MessageEncoding$Companion;
+	public static final field DELIMITED Lprotokt/v1/google/protobuf/FeatureSet$MessageEncoding;
+	public static final field LENGTH_PREFIXED Lprotokt/v1/google/protobuf/FeatureSet$MessageEncoding;
+	public static final field MESSAGE_ENCODING_UNKNOWN Lprotokt/v1/google/protobuf/FeatureSet$MessageEncoding;
 	public synthetic fun <init> (ILjava/lang/String;Lprotokt/v1/google/protobuf/FeatureSet$MessageEncoding$Kind;Lkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public static final fun deserialize (I)Lprotokt/v1/google/protobuf/FeatureSet$MessageEncoding;
 	public final fun getKind ()Lprotokt/v1/google/protobuf/FeatureSet$MessageEncoding$Kind;
 	public fun getName ()Ljava/lang/String;
 	public fun getValue ()I
@@ -1086,9 +1096,6 @@ public final class protokt/v1/google/protobuf/FeatureSet$MessageEncoding : proto
 
 public final class protokt/v1/google/protobuf/FeatureSet$MessageEncoding$Companion {
 	public final fun deserialize (I)Lprotokt/v1/google/protobuf/FeatureSet$MessageEncoding;
-	public final fun getDELIMITED ()Lprotokt/v1/google/protobuf/FeatureSet$MessageEncoding;
-	public final fun getLENGTH_PREFIXED ()Lprotokt/v1/google/protobuf/FeatureSet$MessageEncoding;
-	public final fun getMESSAGE_ENCODING_UNKNOWN ()Lprotokt/v1/google/protobuf/FeatureSet$MessageEncoding;
 }
 
 public final class protokt/v1/google/protobuf/FeatureSet$MessageEncoding$Kind : java/lang/Enum {
@@ -1103,7 +1110,11 @@ public final class protokt/v1/google/protobuf/FeatureSet$MessageEncoding$Kind : 
 
 public final class protokt/v1/google/protobuf/FeatureSet$RepeatedFieldEncoding : protokt/v1/Enum {
 	public static final field Companion Lprotokt/v1/google/protobuf/FeatureSet$RepeatedFieldEncoding$Companion;
+	public static final field EXPANDED Lprotokt/v1/google/protobuf/FeatureSet$RepeatedFieldEncoding;
+	public static final field PACKED Lprotokt/v1/google/protobuf/FeatureSet$RepeatedFieldEncoding;
+	public static final field REPEATED_FIELD_ENCODING_UNKNOWN Lprotokt/v1/google/protobuf/FeatureSet$RepeatedFieldEncoding;
 	public synthetic fun <init> (ILjava/lang/String;Lprotokt/v1/google/protobuf/FeatureSet$RepeatedFieldEncoding$Kind;Lkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public static final fun deserialize (I)Lprotokt/v1/google/protobuf/FeatureSet$RepeatedFieldEncoding;
 	public final fun getKind ()Lprotokt/v1/google/protobuf/FeatureSet$RepeatedFieldEncoding$Kind;
 	public fun getName ()Ljava/lang/String;
 	public fun getValue ()I
@@ -1111,9 +1122,6 @@ public final class protokt/v1/google/protobuf/FeatureSet$RepeatedFieldEncoding :
 
 public final class protokt/v1/google/protobuf/FeatureSet$RepeatedFieldEncoding$Companion {
 	public final fun deserialize (I)Lprotokt/v1/google/protobuf/FeatureSet$RepeatedFieldEncoding;
-	public final fun getEXPANDED ()Lprotokt/v1/google/protobuf/FeatureSet$RepeatedFieldEncoding;
-	public final fun getPACKED ()Lprotokt/v1/google/protobuf/FeatureSet$RepeatedFieldEncoding;
-	public final fun getREPEATED_FIELD_ENCODING_UNKNOWN ()Lprotokt/v1/google/protobuf/FeatureSet$RepeatedFieldEncoding;
 }
 
 public final class protokt/v1/google/protobuf/FeatureSet$RepeatedFieldEncoding$Kind : java/lang/Enum {
@@ -1128,7 +1136,11 @@ public final class protokt/v1/google/protobuf/FeatureSet$RepeatedFieldEncoding$K
 
 public final class protokt/v1/google/protobuf/FeatureSet$Utf8Validation : protokt/v1/Enum {
 	public static final field Companion Lprotokt/v1/google/protobuf/FeatureSet$Utf8Validation$Companion;
+	public static final field NONE Lprotokt/v1/google/protobuf/FeatureSet$Utf8Validation;
+	public static final field UTF8_VALIDATION_UNKNOWN Lprotokt/v1/google/protobuf/FeatureSet$Utf8Validation;
+	public static final field VERIFY Lprotokt/v1/google/protobuf/FeatureSet$Utf8Validation;
 	public synthetic fun <init> (ILjava/lang/String;Lprotokt/v1/google/protobuf/FeatureSet$Utf8Validation$Kind;Lkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public static final fun deserialize (I)Lprotokt/v1/google/protobuf/FeatureSet$Utf8Validation;
 	public final fun getKind ()Lprotokt/v1/google/protobuf/FeatureSet$Utf8Validation$Kind;
 	public fun getName ()Ljava/lang/String;
 	public fun getValue ()I
@@ -1136,9 +1148,6 @@ public final class protokt/v1/google/protobuf/FeatureSet$Utf8Validation : protok
 
 public final class protokt/v1/google/protobuf/FeatureSet$Utf8Validation$Companion {
 	public final fun deserialize (I)Lprotokt/v1/google/protobuf/FeatureSet$Utf8Validation;
-	public final fun getNONE ()Lprotokt/v1/google/protobuf/FeatureSet$Utf8Validation;
-	public final fun getUTF8_VALIDATION_UNKNOWN ()Lprotokt/v1/google/protobuf/FeatureSet$Utf8Validation;
-	public final fun getVERIFY ()Lprotokt/v1/google/protobuf/FeatureSet$Utf8Validation;
 }
 
 public final class protokt/v1/google/protobuf/FeatureSet$Utf8Validation$Kind : java/lang/Enum {
@@ -1179,7 +1188,13 @@ public final class protokt/v1/google/protobuf/FeatureSet$VisibilityFeature$Build
 
 public final class protokt/v1/google/protobuf/FeatureSet$VisibilityFeature$DefaultSymbolVisibility : protokt/v1/Enum {
 	public static final field Companion Lprotokt/v1/google/protobuf/FeatureSet$VisibilityFeature$DefaultSymbolVisibility$Companion;
+	public static final field DEFAULT_SYMBOL_VISIBILITY_UNKNOWN Lprotokt/v1/google/protobuf/FeatureSet$VisibilityFeature$DefaultSymbolVisibility;
+	public static final field EXPORT_ALL Lprotokt/v1/google/protobuf/FeatureSet$VisibilityFeature$DefaultSymbolVisibility;
+	public static final field EXPORT_TOP_LEVEL Lprotokt/v1/google/protobuf/FeatureSet$VisibilityFeature$DefaultSymbolVisibility;
+	public static final field LOCAL_ALL Lprotokt/v1/google/protobuf/FeatureSet$VisibilityFeature$DefaultSymbolVisibility;
+	public static final field STRICT Lprotokt/v1/google/protobuf/FeatureSet$VisibilityFeature$DefaultSymbolVisibility;
 	public synthetic fun <init> (ILjava/lang/String;Lprotokt/v1/google/protobuf/FeatureSet$VisibilityFeature$DefaultSymbolVisibility$Kind;Lkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public static final fun deserialize (I)Lprotokt/v1/google/protobuf/FeatureSet$VisibilityFeature$DefaultSymbolVisibility;
 	public final fun getKind ()Lprotokt/v1/google/protobuf/FeatureSet$VisibilityFeature$DefaultSymbolVisibility$Kind;
 	public fun getName ()Ljava/lang/String;
 	public fun getValue ()I
@@ -1187,11 +1202,6 @@ public final class protokt/v1/google/protobuf/FeatureSet$VisibilityFeature$Defau
 
 public final class protokt/v1/google/protobuf/FeatureSet$VisibilityFeature$DefaultSymbolVisibility$Companion {
 	public final fun deserialize (I)Lprotokt/v1/google/protobuf/FeatureSet$VisibilityFeature$DefaultSymbolVisibility;
-	public final fun getDEFAULT_SYMBOL_VISIBILITY_UNKNOWN ()Lprotokt/v1/google/protobuf/FeatureSet$VisibilityFeature$DefaultSymbolVisibility;
-	public final fun getEXPORT_ALL ()Lprotokt/v1/google/protobuf/FeatureSet$VisibilityFeature$DefaultSymbolVisibility;
-	public final fun getEXPORT_TOP_LEVEL ()Lprotokt/v1/google/protobuf/FeatureSet$VisibilityFeature$DefaultSymbolVisibility;
-	public final fun getLOCAL_ALL ()Lprotokt/v1/google/protobuf/FeatureSet$VisibilityFeature$DefaultSymbolVisibility;
-	public final fun getSTRICT ()Lprotokt/v1/google/protobuf/FeatureSet$VisibilityFeature$DefaultSymbolVisibility;
 }
 
 public final class protokt/v1/google/protobuf/FeatureSet$VisibilityFeature$DefaultSymbolVisibility$Kind : java/lang/Enum {
@@ -1352,7 +1362,12 @@ public final class protokt/v1/google/protobuf/Field$Builder$Factory {
 
 public final class protokt/v1/google/protobuf/Field$Cardinality : protokt/v1/Enum {
 	public static final field Companion Lprotokt/v1/google/protobuf/Field$Cardinality$Companion;
+	public static final field OPTIONAL Lprotokt/v1/google/protobuf/Field$Cardinality;
+	public static final field REPEATED Lprotokt/v1/google/protobuf/Field$Cardinality;
+	public static final field REQUIRED Lprotokt/v1/google/protobuf/Field$Cardinality;
+	public static final field UNKNOWN Lprotokt/v1/google/protobuf/Field$Cardinality;
 	public synthetic fun <init> (ILjava/lang/String;Lprotokt/v1/google/protobuf/Field$Cardinality$Kind;Lkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public static final fun deserialize (I)Lprotokt/v1/google/protobuf/Field$Cardinality;
 	public final fun getKind ()Lprotokt/v1/google/protobuf/Field$Cardinality$Kind;
 	public fun getName ()Ljava/lang/String;
 	public fun getValue ()I
@@ -1360,10 +1375,6 @@ public final class protokt/v1/google/protobuf/Field$Cardinality : protokt/v1/Enu
 
 public final class protokt/v1/google/protobuf/Field$Cardinality$Companion {
 	public final fun deserialize (I)Lprotokt/v1/google/protobuf/Field$Cardinality;
-	public final fun getOPTIONAL ()Lprotokt/v1/google/protobuf/Field$Cardinality;
-	public final fun getREPEATED ()Lprotokt/v1/google/protobuf/Field$Cardinality;
-	public final fun getREQUIRED ()Lprotokt/v1/google/protobuf/Field$Cardinality;
-	public final fun getUNKNOWN ()Lprotokt/v1/google/protobuf/Field$Cardinality;
 }
 
 public final class protokt/v1/google/protobuf/Field$Cardinality$Kind : java/lang/Enum {
@@ -1385,7 +1396,27 @@ public final class protokt/v1/google/protobuf/Field$Deserializer : protokt/v1/Ab
 
 public final class protokt/v1/google/protobuf/Field$Kind : protokt/v1/Enum {
 	public static final field Companion Lprotokt/v1/google/protobuf/Field$Kind$Companion;
+	public static final field TYPE_BOOL Lprotokt/v1/google/protobuf/Field$Kind;
+	public static final field TYPE_BYTES Lprotokt/v1/google/protobuf/Field$Kind;
+	public static final field TYPE_DOUBLE Lprotokt/v1/google/protobuf/Field$Kind;
+	public static final field TYPE_ENUM Lprotokt/v1/google/protobuf/Field$Kind;
+	public static final field TYPE_FIXED32 Lprotokt/v1/google/protobuf/Field$Kind;
+	public static final field TYPE_FIXED64 Lprotokt/v1/google/protobuf/Field$Kind;
+	public static final field TYPE_FLOAT Lprotokt/v1/google/protobuf/Field$Kind;
+	public static final field TYPE_GROUP Lprotokt/v1/google/protobuf/Field$Kind;
+	public static final field TYPE_INT32 Lprotokt/v1/google/protobuf/Field$Kind;
+	public static final field TYPE_INT64 Lprotokt/v1/google/protobuf/Field$Kind;
+	public static final field TYPE_MESSAGE Lprotokt/v1/google/protobuf/Field$Kind;
+	public static final field TYPE_SFIXED32 Lprotokt/v1/google/protobuf/Field$Kind;
+	public static final field TYPE_SFIXED64 Lprotokt/v1/google/protobuf/Field$Kind;
+	public static final field TYPE_SINT32 Lprotokt/v1/google/protobuf/Field$Kind;
+	public static final field TYPE_SINT64 Lprotokt/v1/google/protobuf/Field$Kind;
+	public static final field TYPE_STRING Lprotokt/v1/google/protobuf/Field$Kind;
+	public static final field TYPE_UINT32 Lprotokt/v1/google/protobuf/Field$Kind;
+	public static final field TYPE_UINT64 Lprotokt/v1/google/protobuf/Field$Kind;
+	public static final field TYPE_UNKNOWN Lprotokt/v1/google/protobuf/Field$Kind;
 	public synthetic fun <init> (ILjava/lang/String;Lprotokt/v1/google/protobuf/Field$Kind$Kind;Lkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public static final fun deserialize (I)Lprotokt/v1/google/protobuf/Field$Kind;
 	public final fun getKind ()Lprotokt/v1/google/protobuf/Field$Kind$Kind;
 	public fun getName ()Ljava/lang/String;
 	public fun getValue ()I
@@ -1393,25 +1424,6 @@ public final class protokt/v1/google/protobuf/Field$Kind : protokt/v1/Enum {
 
 public final class protokt/v1/google/protobuf/Field$Kind$Companion {
 	public final fun deserialize (I)Lprotokt/v1/google/protobuf/Field$Kind;
-	public final fun getTYPE_BOOL ()Lprotokt/v1/google/protobuf/Field$Kind;
-	public final fun getTYPE_BYTES ()Lprotokt/v1/google/protobuf/Field$Kind;
-	public final fun getTYPE_DOUBLE ()Lprotokt/v1/google/protobuf/Field$Kind;
-	public final fun getTYPE_ENUM ()Lprotokt/v1/google/protobuf/Field$Kind;
-	public final fun getTYPE_FIXED32 ()Lprotokt/v1/google/protobuf/Field$Kind;
-	public final fun getTYPE_FIXED64 ()Lprotokt/v1/google/protobuf/Field$Kind;
-	public final fun getTYPE_FLOAT ()Lprotokt/v1/google/protobuf/Field$Kind;
-	public final fun getTYPE_GROUP ()Lprotokt/v1/google/protobuf/Field$Kind;
-	public final fun getTYPE_INT32 ()Lprotokt/v1/google/protobuf/Field$Kind;
-	public final fun getTYPE_INT64 ()Lprotokt/v1/google/protobuf/Field$Kind;
-	public final fun getTYPE_MESSAGE ()Lprotokt/v1/google/protobuf/Field$Kind;
-	public final fun getTYPE_SFIXED32 ()Lprotokt/v1/google/protobuf/Field$Kind;
-	public final fun getTYPE_SFIXED64 ()Lprotokt/v1/google/protobuf/Field$Kind;
-	public final fun getTYPE_SINT32 ()Lprotokt/v1/google/protobuf/Field$Kind;
-	public final fun getTYPE_SINT64 ()Lprotokt/v1/google/protobuf/Field$Kind;
-	public final fun getTYPE_STRING ()Lprotokt/v1/google/protobuf/Field$Kind;
-	public final fun getTYPE_UINT32 ()Lprotokt/v1/google/protobuf/Field$Kind;
-	public final fun getTYPE_UINT64 ()Lprotokt/v1/google/protobuf/Field$Kind;
-	public final fun getTYPE_UNKNOWN ()Lprotokt/v1/google/protobuf/Field$Kind;
 }
 
 public final class protokt/v1/google/protobuf/Field$Kind$Kind : java/lang/Enum {
@@ -1507,7 +1519,11 @@ public final class protokt/v1/google/protobuf/FieldDescriptorProto$Deserializer 
 
 public final class protokt/v1/google/protobuf/FieldDescriptorProto$Label : protokt/v1/Enum {
 	public static final field Companion Lprotokt/v1/google/protobuf/FieldDescriptorProto$Label$Companion;
+	public static final field OPTIONAL Lprotokt/v1/google/protobuf/FieldDescriptorProto$Label;
+	public static final field REPEATED Lprotokt/v1/google/protobuf/FieldDescriptorProto$Label;
+	public static final field REQUIRED Lprotokt/v1/google/protobuf/FieldDescriptorProto$Label;
 	public synthetic fun <init> (ILjava/lang/String;Lprotokt/v1/google/protobuf/FieldDescriptorProto$Label$Kind;Lkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public static final fun deserialize (I)Lprotokt/v1/google/protobuf/FieldDescriptorProto$Label;
 	public final fun getKind ()Lprotokt/v1/google/protobuf/FieldDescriptorProto$Label$Kind;
 	public fun getName ()Ljava/lang/String;
 	public fun getValue ()I
@@ -1515,9 +1531,6 @@ public final class protokt/v1/google/protobuf/FieldDescriptorProto$Label : proto
 
 public final class protokt/v1/google/protobuf/FieldDescriptorProto$Label$Companion {
 	public final fun deserialize (I)Lprotokt/v1/google/protobuf/FieldDescriptorProto$Label;
-	public final fun getOPTIONAL ()Lprotokt/v1/google/protobuf/FieldDescriptorProto$Label;
-	public final fun getREPEATED ()Lprotokt/v1/google/protobuf/FieldDescriptorProto$Label;
-	public final fun getREQUIRED ()Lprotokt/v1/google/protobuf/FieldDescriptorProto$Label;
 }
 
 public final class protokt/v1/google/protobuf/FieldDescriptorProto$Label$Kind : java/lang/Enum {
@@ -1531,8 +1544,27 @@ public final class protokt/v1/google/protobuf/FieldDescriptorProto$Label$Kind : 
 }
 
 public final class protokt/v1/google/protobuf/FieldDescriptorProto$Type : protokt/v1/Enum {
+	public static final field BOOL Lprotokt/v1/google/protobuf/FieldDescriptorProto$Type;
+	public static final field BYTES Lprotokt/v1/google/protobuf/FieldDescriptorProto$Type;
 	public static final field Companion Lprotokt/v1/google/protobuf/FieldDescriptorProto$Type$Companion;
+	public static final field DOUBLE Lprotokt/v1/google/protobuf/FieldDescriptorProto$Type;
+	public static final field ENUM Lprotokt/v1/google/protobuf/FieldDescriptorProto$Type;
+	public static final field FIXED32 Lprotokt/v1/google/protobuf/FieldDescriptorProto$Type;
+	public static final field FIXED64 Lprotokt/v1/google/protobuf/FieldDescriptorProto$Type;
+	public static final field FLOAT Lprotokt/v1/google/protobuf/FieldDescriptorProto$Type;
+	public static final field GROUP Lprotokt/v1/google/protobuf/FieldDescriptorProto$Type;
+	public static final field INT32 Lprotokt/v1/google/protobuf/FieldDescriptorProto$Type;
+	public static final field INT64 Lprotokt/v1/google/protobuf/FieldDescriptorProto$Type;
+	public static final field MESSAGE Lprotokt/v1/google/protobuf/FieldDescriptorProto$Type;
+	public static final field SFIXED32 Lprotokt/v1/google/protobuf/FieldDescriptorProto$Type;
+	public static final field SFIXED64 Lprotokt/v1/google/protobuf/FieldDescriptorProto$Type;
+	public static final field SINT32 Lprotokt/v1/google/protobuf/FieldDescriptorProto$Type;
+	public static final field SINT64 Lprotokt/v1/google/protobuf/FieldDescriptorProto$Type;
+	public static final field STRING Lprotokt/v1/google/protobuf/FieldDescriptorProto$Type;
+	public static final field UINT32 Lprotokt/v1/google/protobuf/FieldDescriptorProto$Type;
+	public static final field UINT64 Lprotokt/v1/google/protobuf/FieldDescriptorProto$Type;
 	public synthetic fun <init> (ILjava/lang/String;Lprotokt/v1/google/protobuf/FieldDescriptorProto$Type$Kind;Lkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public static final fun deserialize (I)Lprotokt/v1/google/protobuf/FieldDescriptorProto$Type;
 	public final fun getKind ()Lprotokt/v1/google/protobuf/FieldDescriptorProto$Type$Kind;
 	public fun getName ()Ljava/lang/String;
 	public fun getValue ()I
@@ -1540,24 +1572,6 @@ public final class protokt/v1/google/protobuf/FieldDescriptorProto$Type : protok
 
 public final class protokt/v1/google/protobuf/FieldDescriptorProto$Type$Companion {
 	public final fun deserialize (I)Lprotokt/v1/google/protobuf/FieldDescriptorProto$Type;
-	public final fun getBOOL ()Lprotokt/v1/google/protobuf/FieldDescriptorProto$Type;
-	public final fun getBYTES ()Lprotokt/v1/google/protobuf/FieldDescriptorProto$Type;
-	public final fun getDOUBLE ()Lprotokt/v1/google/protobuf/FieldDescriptorProto$Type;
-	public final fun getENUM ()Lprotokt/v1/google/protobuf/FieldDescriptorProto$Type;
-	public final fun getFIXED32 ()Lprotokt/v1/google/protobuf/FieldDescriptorProto$Type;
-	public final fun getFIXED64 ()Lprotokt/v1/google/protobuf/FieldDescriptorProto$Type;
-	public final fun getFLOAT ()Lprotokt/v1/google/protobuf/FieldDescriptorProto$Type;
-	public final fun getGROUP ()Lprotokt/v1/google/protobuf/FieldDescriptorProto$Type;
-	public final fun getINT32 ()Lprotokt/v1/google/protobuf/FieldDescriptorProto$Type;
-	public final fun getINT64 ()Lprotokt/v1/google/protobuf/FieldDescriptorProto$Type;
-	public final fun getMESSAGE ()Lprotokt/v1/google/protobuf/FieldDescriptorProto$Type;
-	public final fun getSFIXED32 ()Lprotokt/v1/google/protobuf/FieldDescriptorProto$Type;
-	public final fun getSFIXED64 ()Lprotokt/v1/google/protobuf/FieldDescriptorProto$Type;
-	public final fun getSINT32 ()Lprotokt/v1/google/protobuf/FieldDescriptorProto$Type;
-	public final fun getSINT64 ()Lprotokt/v1/google/protobuf/FieldDescriptorProto$Type;
-	public final fun getSTRING ()Lprotokt/v1/google/protobuf/FieldDescriptorProto$Type;
-	public final fun getUINT32 ()Lprotokt/v1/google/protobuf/FieldDescriptorProto$Type;
-	public final fun getUINT64 ()Lprotokt/v1/google/protobuf/FieldDescriptorProto$Type;
 }
 
 public final class protokt/v1/google/protobuf/FieldDescriptorProto$Type$Kind : java/lang/Enum {
@@ -1689,8 +1703,12 @@ public final class protokt/v1/google/protobuf/FieldOptions$Builder$Factory {
 }
 
 public final class protokt/v1/google/protobuf/FieldOptions$CType : protokt/v1/Enum {
+	public static final field CORD Lprotokt/v1/google/protobuf/FieldOptions$CType;
 	public static final field Companion Lprotokt/v1/google/protobuf/FieldOptions$CType$Companion;
+	public static final field STRING Lprotokt/v1/google/protobuf/FieldOptions$CType;
+	public static final field STRING_PIECE Lprotokt/v1/google/protobuf/FieldOptions$CType;
 	public synthetic fun <init> (ILjava/lang/String;Lprotokt/v1/google/protobuf/FieldOptions$CType$Kind;Lkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public static final fun deserialize (I)Lprotokt/v1/google/protobuf/FieldOptions$CType;
 	public final fun getKind ()Lprotokt/v1/google/protobuf/FieldOptions$CType$Kind;
 	public fun getName ()Ljava/lang/String;
 	public fun getValue ()I
@@ -1698,9 +1716,6 @@ public final class protokt/v1/google/protobuf/FieldOptions$CType : protokt/v1/En
 
 public final class protokt/v1/google/protobuf/FieldOptions$CType$Companion {
 	public final fun deserialize (I)Lprotokt/v1/google/protobuf/FieldOptions$CType;
-	public final fun getCORD ()Lprotokt/v1/google/protobuf/FieldOptions$CType;
-	public final fun getSTRING ()Lprotokt/v1/google/protobuf/FieldOptions$CType;
-	public final fun getSTRING_PIECE ()Lprotokt/v1/google/protobuf/FieldOptions$CType;
 }
 
 public final class protokt/v1/google/protobuf/FieldOptions$CType$Kind : java/lang/Enum {
@@ -1806,7 +1821,11 @@ public final class protokt/v1/google/protobuf/FieldOptions$FeatureSupport$Deseri
 
 public final class protokt/v1/google/protobuf/FieldOptions$JSType : protokt/v1/Enum {
 	public static final field Companion Lprotokt/v1/google/protobuf/FieldOptions$JSType$Companion;
+	public static final field JS_NORMAL Lprotokt/v1/google/protobuf/FieldOptions$JSType;
+	public static final field JS_NUMBER Lprotokt/v1/google/protobuf/FieldOptions$JSType;
+	public static final field JS_STRING Lprotokt/v1/google/protobuf/FieldOptions$JSType;
 	public synthetic fun <init> (ILjava/lang/String;Lprotokt/v1/google/protobuf/FieldOptions$JSType$Kind;Lkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public static final fun deserialize (I)Lprotokt/v1/google/protobuf/FieldOptions$JSType;
 	public final fun getKind ()Lprotokt/v1/google/protobuf/FieldOptions$JSType$Kind;
 	public fun getName ()Ljava/lang/String;
 	public fun getValue ()I
@@ -1814,9 +1833,6 @@ public final class protokt/v1/google/protobuf/FieldOptions$JSType : protokt/v1/E
 
 public final class protokt/v1/google/protobuf/FieldOptions$JSType$Companion {
 	public final fun deserialize (I)Lprotokt/v1/google/protobuf/FieldOptions$JSType;
-	public final fun getJS_NORMAL ()Lprotokt/v1/google/protobuf/FieldOptions$JSType;
-	public final fun getJS_NUMBER ()Lprotokt/v1/google/protobuf/FieldOptions$JSType;
-	public final fun getJS_STRING ()Lprotokt/v1/google/protobuf/FieldOptions$JSType;
 }
 
 public final class protokt/v1/google/protobuf/FieldOptions$JSType$Kind : java/lang/Enum {
@@ -1831,7 +1847,11 @@ public final class protokt/v1/google/protobuf/FieldOptions$JSType$Kind : java/la
 
 public final class protokt/v1/google/protobuf/FieldOptions$OptionRetention : protokt/v1/Enum {
 	public static final field Companion Lprotokt/v1/google/protobuf/FieldOptions$OptionRetention$Companion;
+	public static final field RETENTION_RUNTIME Lprotokt/v1/google/protobuf/FieldOptions$OptionRetention;
+	public static final field RETENTION_SOURCE Lprotokt/v1/google/protobuf/FieldOptions$OptionRetention;
+	public static final field RETENTION_UNKNOWN Lprotokt/v1/google/protobuf/FieldOptions$OptionRetention;
 	public synthetic fun <init> (ILjava/lang/String;Lprotokt/v1/google/protobuf/FieldOptions$OptionRetention$Kind;Lkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public static final fun deserialize (I)Lprotokt/v1/google/protobuf/FieldOptions$OptionRetention;
 	public final fun getKind ()Lprotokt/v1/google/protobuf/FieldOptions$OptionRetention$Kind;
 	public fun getName ()Ljava/lang/String;
 	public fun getValue ()I
@@ -1839,9 +1859,6 @@ public final class protokt/v1/google/protobuf/FieldOptions$OptionRetention : pro
 
 public final class protokt/v1/google/protobuf/FieldOptions$OptionRetention$Companion {
 	public final fun deserialize (I)Lprotokt/v1/google/protobuf/FieldOptions$OptionRetention;
-	public final fun getRETENTION_RUNTIME ()Lprotokt/v1/google/protobuf/FieldOptions$OptionRetention;
-	public final fun getRETENTION_SOURCE ()Lprotokt/v1/google/protobuf/FieldOptions$OptionRetention;
-	public final fun getRETENTION_UNKNOWN ()Lprotokt/v1/google/protobuf/FieldOptions$OptionRetention;
 }
 
 public final class protokt/v1/google/protobuf/FieldOptions$OptionRetention$Kind : java/lang/Enum {
@@ -1856,7 +1873,18 @@ public final class protokt/v1/google/protobuf/FieldOptions$OptionRetention$Kind 
 
 public final class protokt/v1/google/protobuf/FieldOptions$OptionTargetType : protokt/v1/Enum {
 	public static final field Companion Lprotokt/v1/google/protobuf/FieldOptions$OptionTargetType$Companion;
+	public static final field TARGET_TYPE_ENUM Lprotokt/v1/google/protobuf/FieldOptions$OptionTargetType;
+	public static final field TARGET_TYPE_ENUM_ENTRY Lprotokt/v1/google/protobuf/FieldOptions$OptionTargetType;
+	public static final field TARGET_TYPE_EXTENSION_RANGE Lprotokt/v1/google/protobuf/FieldOptions$OptionTargetType;
+	public static final field TARGET_TYPE_FIELD Lprotokt/v1/google/protobuf/FieldOptions$OptionTargetType;
+	public static final field TARGET_TYPE_FILE Lprotokt/v1/google/protobuf/FieldOptions$OptionTargetType;
+	public static final field TARGET_TYPE_MESSAGE Lprotokt/v1/google/protobuf/FieldOptions$OptionTargetType;
+	public static final field TARGET_TYPE_METHOD Lprotokt/v1/google/protobuf/FieldOptions$OptionTargetType;
+	public static final field TARGET_TYPE_ONEOF Lprotokt/v1/google/protobuf/FieldOptions$OptionTargetType;
+	public static final field TARGET_TYPE_SERVICE Lprotokt/v1/google/protobuf/FieldOptions$OptionTargetType;
+	public static final field TARGET_TYPE_UNKNOWN Lprotokt/v1/google/protobuf/FieldOptions$OptionTargetType;
 	public synthetic fun <init> (ILjava/lang/String;Lprotokt/v1/google/protobuf/FieldOptions$OptionTargetType$Kind;Lkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public static final fun deserialize (I)Lprotokt/v1/google/protobuf/FieldOptions$OptionTargetType;
 	public final fun getKind ()Lprotokt/v1/google/protobuf/FieldOptions$OptionTargetType$Kind;
 	public fun getName ()Ljava/lang/String;
 	public fun getValue ()I
@@ -1864,16 +1892,6 @@ public final class protokt/v1/google/protobuf/FieldOptions$OptionTargetType : pr
 
 public final class protokt/v1/google/protobuf/FieldOptions$OptionTargetType$Companion {
 	public final fun deserialize (I)Lprotokt/v1/google/protobuf/FieldOptions$OptionTargetType;
-	public final fun getTARGET_TYPE_ENUM ()Lprotokt/v1/google/protobuf/FieldOptions$OptionTargetType;
-	public final fun getTARGET_TYPE_ENUM_ENTRY ()Lprotokt/v1/google/protobuf/FieldOptions$OptionTargetType;
-	public final fun getTARGET_TYPE_EXTENSION_RANGE ()Lprotokt/v1/google/protobuf/FieldOptions$OptionTargetType;
-	public final fun getTARGET_TYPE_FIELD ()Lprotokt/v1/google/protobuf/FieldOptions$OptionTargetType;
-	public final fun getTARGET_TYPE_FILE ()Lprotokt/v1/google/protobuf/FieldOptions$OptionTargetType;
-	public final fun getTARGET_TYPE_MESSAGE ()Lprotokt/v1/google/protobuf/FieldOptions$OptionTargetType;
-	public final fun getTARGET_TYPE_METHOD ()Lprotokt/v1/google/protobuf/FieldOptions$OptionTargetType;
-	public final fun getTARGET_TYPE_ONEOF ()Lprotokt/v1/google/protobuf/FieldOptions$OptionTargetType;
-	public final fun getTARGET_TYPE_SERVICE ()Lprotokt/v1/google/protobuf/FieldOptions$OptionTargetType;
-	public final fun getTARGET_TYPE_UNKNOWN ()Lprotokt/v1/google/protobuf/FieldOptions$OptionTargetType;
 }
 
 public final class protokt/v1/google/protobuf/FieldOptions$OptionTargetType$Kind : java/lang/Enum {
@@ -2098,8 +2116,12 @@ public final class protokt/v1/google/protobuf/FileOptions$Deserializer : protokt
 }
 
 public final class protokt/v1/google/protobuf/FileOptions$OptimizeMode : protokt/v1/Enum {
+	public static final field CODE_SIZE Lprotokt/v1/google/protobuf/FileOptions$OptimizeMode;
 	public static final field Companion Lprotokt/v1/google/protobuf/FileOptions$OptimizeMode$Companion;
+	public static final field LITE_RUNTIME Lprotokt/v1/google/protobuf/FileOptions$OptimizeMode;
+	public static final field SPEED Lprotokt/v1/google/protobuf/FileOptions$OptimizeMode;
 	public synthetic fun <init> (ILjava/lang/String;Lprotokt/v1/google/protobuf/FileOptions$OptimizeMode$Kind;Lkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public static final fun deserialize (I)Lprotokt/v1/google/protobuf/FileOptions$OptimizeMode;
 	public final fun getKind ()Lprotokt/v1/google/protobuf/FileOptions$OptimizeMode$Kind;
 	public fun getName ()Ljava/lang/String;
 	public fun getValue ()I
@@ -2107,9 +2129,6 @@ public final class protokt/v1/google/protobuf/FileOptions$OptimizeMode : protokt
 
 public final class protokt/v1/google/protobuf/FileOptions$OptimizeMode$Companion {
 	public final fun deserialize (I)Lprotokt/v1/google/protobuf/FileOptions$OptimizeMode;
-	public final fun getCODE_SIZE ()Lprotokt/v1/google/protobuf/FileOptions$OptimizeMode;
-	public final fun getLITE_RUNTIME ()Lprotokt/v1/google/protobuf/FileOptions$OptimizeMode;
-	public final fun getSPEED ()Lprotokt/v1/google/protobuf/FileOptions$OptimizeMode;
 }
 
 public final class protokt/v1/google/protobuf/FileOptions$OptimizeMode$Kind : java/lang/Enum {
@@ -2231,8 +2250,12 @@ public final class protokt/v1/google/protobuf/GeneratedCodeInfo$Annotation$Deser
 }
 
 public final class protokt/v1/google/protobuf/GeneratedCodeInfo$Annotation$Semantic : protokt/v1/Enum {
+	public static final field ALIAS Lprotokt/v1/google/protobuf/GeneratedCodeInfo$Annotation$Semantic;
 	public static final field Companion Lprotokt/v1/google/protobuf/GeneratedCodeInfo$Annotation$Semantic$Companion;
+	public static final field NONE Lprotokt/v1/google/protobuf/GeneratedCodeInfo$Annotation$Semantic;
+	public static final field SET Lprotokt/v1/google/protobuf/GeneratedCodeInfo$Annotation$Semantic;
 	public synthetic fun <init> (ILjava/lang/String;Lprotokt/v1/google/protobuf/GeneratedCodeInfo$Annotation$Semantic$Kind;Lkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public static final fun deserialize (I)Lprotokt/v1/google/protobuf/GeneratedCodeInfo$Annotation$Semantic;
 	public final fun getKind ()Lprotokt/v1/google/protobuf/GeneratedCodeInfo$Annotation$Semantic$Kind;
 	public fun getName ()Ljava/lang/String;
 	public fun getValue ()I
@@ -2240,9 +2263,6 @@ public final class protokt/v1/google/protobuf/GeneratedCodeInfo$Annotation$Seman
 
 public final class protokt/v1/google/protobuf/GeneratedCodeInfo$Annotation$Semantic$Companion {
 	public final fun deserialize (I)Lprotokt/v1/google/protobuf/GeneratedCodeInfo$Annotation$Semantic;
-	public final fun getALIAS ()Lprotokt/v1/google/protobuf/GeneratedCodeInfo$Annotation$Semantic;
-	public final fun getNONE ()Lprotokt/v1/google/protobuf/GeneratedCodeInfo$Annotation$Semantic;
-	public final fun getSET ()Lprotokt/v1/google/protobuf/GeneratedCodeInfo$Annotation$Semantic;
 }
 
 public final class protokt/v1/google/protobuf/GeneratedCodeInfo$Annotation$Semantic$Kind : java/lang/Enum {
@@ -2604,7 +2624,11 @@ public final class protokt/v1/google/protobuf/MethodOptions$Deserializer : proto
 
 public final class protokt/v1/google/protobuf/MethodOptions$IdempotencyLevel : protokt/v1/Enum {
 	public static final field Companion Lprotokt/v1/google/protobuf/MethodOptions$IdempotencyLevel$Companion;
+	public static final field IDEMPOTENCY_UNKNOWN Lprotokt/v1/google/protobuf/MethodOptions$IdempotencyLevel;
+	public static final field IDEMPOTENT Lprotokt/v1/google/protobuf/MethodOptions$IdempotencyLevel;
+	public static final field NO_SIDE_EFFECTS Lprotokt/v1/google/protobuf/MethodOptions$IdempotencyLevel;
 	public synthetic fun <init> (ILjava/lang/String;Lprotokt/v1/google/protobuf/MethodOptions$IdempotencyLevel$Kind;Lkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public static final fun deserialize (I)Lprotokt/v1/google/protobuf/MethodOptions$IdempotencyLevel;
 	public final fun getKind ()Lprotokt/v1/google/protobuf/MethodOptions$IdempotencyLevel$Kind;
 	public fun getName ()Ljava/lang/String;
 	public fun getValue ()I
@@ -2612,9 +2636,6 @@ public final class protokt/v1/google/protobuf/MethodOptions$IdempotencyLevel : p
 
 public final class protokt/v1/google/protobuf/MethodOptions$IdempotencyLevel$Companion {
 	public final fun deserialize (I)Lprotokt/v1/google/protobuf/MethodOptions$IdempotencyLevel;
-	public final fun getIDEMPOTENCY_UNKNOWN ()Lprotokt/v1/google/protobuf/MethodOptions$IdempotencyLevel;
-	public final fun getIDEMPOTENT ()Lprotokt/v1/google/protobuf/MethodOptions$IdempotencyLevel;
-	public final fun getNO_SIDE_EFFECTS ()Lprotokt/v1/google/protobuf/MethodOptions$IdempotencyLevel;
 }
 
 public final class protokt/v1/google/protobuf/MethodOptions$IdempotencyLevel$Kind : java/lang/Enum {
@@ -2667,7 +2688,9 @@ public final class protokt/v1/google/protobuf/Mixin$Deserializer : protokt/v1/Ab
 
 public final class protokt/v1/google/protobuf/NullValue : protokt/v1/Enum {
 	public static final field Companion Lprotokt/v1/google/protobuf/NullValue$Companion;
+	public static final field NULL_VALUE Lprotokt/v1/google/protobuf/NullValue;
 	public synthetic fun <init> (ILjava/lang/String;Lprotokt/v1/google/protobuf/NullValue$Kind;Lkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public static final fun deserialize (I)Lprotokt/v1/google/protobuf/NullValue;
 	public final fun getKind ()Lprotokt/v1/google/protobuf/NullValue$Kind;
 	public fun getName ()Ljava/lang/String;
 	public fun getValue ()I
@@ -2675,7 +2698,6 @@ public final class protokt/v1/google/protobuf/NullValue : protokt/v1/Enum {
 
 public final class protokt/v1/google/protobuf/NullValue$Companion {
 	public final fun deserialize (I)Lprotokt/v1/google/protobuf/NullValue;
-	public final fun getNULL_VALUE ()Lprotokt/v1/google/protobuf/NullValue;
 }
 
 public final class protokt/v1/google/protobuf/NullValue$Kind : java/lang/Enum {
@@ -3081,7 +3103,11 @@ public final class protokt/v1/google/protobuf/Struct$Deserializer : protokt/v1/A
 
 public final class protokt/v1/google/protobuf/SymbolVisibility : protokt/v1/Enum {
 	public static final field Companion Lprotokt/v1/google/protobuf/SymbolVisibility$Companion;
+	public static final field VISIBILITY_EXPORT Lprotokt/v1/google/protobuf/SymbolVisibility;
+	public static final field VISIBILITY_LOCAL Lprotokt/v1/google/protobuf/SymbolVisibility;
+	public static final field VISIBILITY_UNSET Lprotokt/v1/google/protobuf/SymbolVisibility;
 	public synthetic fun <init> (ILjava/lang/String;Lprotokt/v1/google/protobuf/SymbolVisibility$Kind;Lkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public static final fun deserialize (I)Lprotokt/v1/google/protobuf/SymbolVisibility;
 	public final fun getKind ()Lprotokt/v1/google/protobuf/SymbolVisibility$Kind;
 	public fun getName ()Ljava/lang/String;
 	public fun getValue ()I
@@ -3089,9 +3115,6 @@ public final class protokt/v1/google/protobuf/SymbolVisibility : protokt/v1/Enum
 
 public final class protokt/v1/google/protobuf/SymbolVisibility$Companion {
 	public final fun deserialize (I)Lprotokt/v1/google/protobuf/SymbolVisibility;
-	public final fun getVISIBILITY_EXPORT ()Lprotokt/v1/google/protobuf/SymbolVisibility;
-	public final fun getVISIBILITY_LOCAL ()Lprotokt/v1/google/protobuf/SymbolVisibility;
-	public final fun getVISIBILITY_UNSET ()Lprotokt/v1/google/protobuf/SymbolVisibility;
 }
 
 public final class protokt/v1/google/protobuf/SymbolVisibility$Kind : java/lang/Enum {
@@ -3106,7 +3129,11 @@ public final class protokt/v1/google/protobuf/SymbolVisibility$Kind : java/lang/
 
 public final class protokt/v1/google/protobuf/Syntax : protokt/v1/Enum {
 	public static final field Companion Lprotokt/v1/google/protobuf/Syntax$Companion;
+	public static final field EDITIONS Lprotokt/v1/google/protobuf/Syntax;
+	public static final field PROTO2 Lprotokt/v1/google/protobuf/Syntax;
+	public static final field PROTO3 Lprotokt/v1/google/protobuf/Syntax;
 	public synthetic fun <init> (ILjava/lang/String;Lprotokt/v1/google/protobuf/Syntax$Kind;Lkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public static final fun deserialize (I)Lprotokt/v1/google/protobuf/Syntax;
 	public final fun getKind ()Lprotokt/v1/google/protobuf/Syntax$Kind;
 	public fun getName ()Ljava/lang/String;
 	public fun getValue ()I
@@ -3114,9 +3141,6 @@ public final class protokt/v1/google/protobuf/Syntax : protokt/v1/Enum {
 
 public final class protokt/v1/google/protobuf/Syntax$Companion {
 	public final fun deserialize (I)Lprotokt/v1/google/protobuf/Syntax;
-	public final fun getEDITIONS ()Lprotokt/v1/google/protobuf/Syntax;
-	public final fun getPROTO2 ()Lprotokt/v1/google/protobuf/Syntax;
-	public final fun getPROTO3 ()Lprotokt/v1/google/protobuf/Syntax;
 }
 
 public final class protokt/v1/google/protobuf/Syntax$Kind : java/lang/Enum {
@@ -3586,7 +3610,12 @@ public final class protokt/v1/pb/JavaFeatures$NestInFileClassFeature$Deserialize
 
 public final class protokt/v1/pb/JavaFeatures$NestInFileClassFeature$NestInFileClass : protokt/v1/Enum {
 	public static final field Companion Lprotokt/v1/pb/JavaFeatures$NestInFileClassFeature$NestInFileClass$Companion;
+	public static final field LEGACY Lprotokt/v1/pb/JavaFeatures$NestInFileClassFeature$NestInFileClass;
+	public static final field NEST_IN_FILE_CLASS_UNKNOWN Lprotokt/v1/pb/JavaFeatures$NestInFileClassFeature$NestInFileClass;
+	public static final field NO Lprotokt/v1/pb/JavaFeatures$NestInFileClassFeature$NestInFileClass;
+	public static final field YES Lprotokt/v1/pb/JavaFeatures$NestInFileClassFeature$NestInFileClass;
 	public synthetic fun <init> (ILjava/lang/String;Lprotokt/v1/pb/JavaFeatures$NestInFileClassFeature$NestInFileClass$Kind;Lkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public static final fun deserialize (I)Lprotokt/v1/pb/JavaFeatures$NestInFileClassFeature$NestInFileClass;
 	public final fun getKind ()Lprotokt/v1/pb/JavaFeatures$NestInFileClassFeature$NestInFileClass$Kind;
 	public fun getName ()Ljava/lang/String;
 	public fun getValue ()I
@@ -3594,10 +3623,6 @@ public final class protokt/v1/pb/JavaFeatures$NestInFileClassFeature$NestInFileC
 
 public final class protokt/v1/pb/JavaFeatures$NestInFileClassFeature$NestInFileClass$Companion {
 	public final fun deserialize (I)Lprotokt/v1/pb/JavaFeatures$NestInFileClassFeature$NestInFileClass;
-	public final fun getLEGACY ()Lprotokt/v1/pb/JavaFeatures$NestInFileClassFeature$NestInFileClass;
-	public final fun getNEST_IN_FILE_CLASS_UNKNOWN ()Lprotokt/v1/pb/JavaFeatures$NestInFileClassFeature$NestInFileClass;
-	public final fun getNO ()Lprotokt/v1/pb/JavaFeatures$NestInFileClassFeature$NestInFileClass;
-	public final fun getYES ()Lprotokt/v1/pb/JavaFeatures$NestInFileClassFeature$NestInFileClass;
 }
 
 public final class protokt/v1/pb/JavaFeatures$NestInFileClassFeature$NestInFileClass$Kind : java/lang/Enum {
@@ -3613,7 +3638,11 @@ public final class protokt/v1/pb/JavaFeatures$NestInFileClassFeature$NestInFileC
 
 public final class protokt/v1/pb/JavaFeatures$Utf8Validation : protokt/v1/Enum {
 	public static final field Companion Lprotokt/v1/pb/JavaFeatures$Utf8Validation$Companion;
+	public static final field DEFAULT Lprotokt/v1/pb/JavaFeatures$Utf8Validation;
+	public static final field UTF8_VALIDATION_UNKNOWN Lprotokt/v1/pb/JavaFeatures$Utf8Validation;
+	public static final field VERIFY Lprotokt/v1/pb/JavaFeatures$Utf8Validation;
 	public synthetic fun <init> (ILjava/lang/String;Lprotokt/v1/pb/JavaFeatures$Utf8Validation$Kind;Lkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public static final fun deserialize (I)Lprotokt/v1/pb/JavaFeatures$Utf8Validation;
 	public final fun getKind ()Lprotokt/v1/pb/JavaFeatures$Utf8Validation$Kind;
 	public fun getName ()Ljava/lang/String;
 	public fun getValue ()I
@@ -3621,9 +3650,6 @@ public final class protokt/v1/pb/JavaFeatures$Utf8Validation : protokt/v1/Enum {
 
 public final class protokt/v1/pb/JavaFeatures$Utf8Validation$Companion {
 	public final fun deserialize (I)Lprotokt/v1/pb/JavaFeatures$Utf8Validation;
-	public final fun getDEFAULT ()Lprotokt/v1/pb/JavaFeatures$Utf8Validation;
-	public final fun getUTF8_VALIDATION_UNKNOWN ()Lprotokt/v1/pb/JavaFeatures$Utf8Validation;
-	public final fun getVERIFY ()Lprotokt/v1/pb/JavaFeatures$Utf8Validation;
 }
 
 public final class protokt/v1/pb/JavaFeatures$Utf8Validation$Kind : java/lang/Enum {

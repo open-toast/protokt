@@ -49,6 +49,7 @@ import kotlin.Suppress
 import kotlin.ULong
 import kotlin.Unit
 import kotlin.collections.List
+import kotlin.jvm.JvmField
 import kotlin.jvm.JvmStatic
 import kotlin.jvm.Transient
 
@@ -79,39 +80,54 @@ public class Edition private constructor(
   }
 
   public companion object {
+    @JvmField
     public val EDITION_UNKNOWN: Edition = Edition(0, "EDITION_UNKNOWN", Kind.EDITION_UNKNOWN)
 
+    @JvmField
     public val EDITION_LEGACY: Edition = Edition(900, "EDITION_LEGACY", Kind.EDITION_LEGACY)
 
+    @JvmField
     public val EDITION_PROTO2: Edition = Edition(998, "EDITION_PROTO2", Kind.EDITION_PROTO2)
 
+    @JvmField
     public val EDITION_PROTO3: Edition = Edition(999, "EDITION_PROTO3", Kind.EDITION_PROTO3)
 
+    @JvmField
     public val EDITION_2023: Edition = Edition(1_000, "EDITION_2023", Kind.EDITION_2023)
 
+    @JvmField
     public val EDITION_2024: Edition = Edition(1_001, "EDITION_2024", Kind.EDITION_2024)
 
+    @JvmField
     public val EDITION_2026: Edition = Edition(1_002, "EDITION_2026", Kind.EDITION_2026)
 
+    @JvmField
     public val EDITION_UNSTABLE: Edition = Edition(9_999, "EDITION_UNSTABLE", Kind.EDITION_UNSTABLE)
 
+    @JvmField
     public val EDITION_1_TEST_ONLY: Edition =
       Edition(1, "EDITION_1_TEST_ONLY", Kind.EDITION_1_TEST_ONLY)
 
+    @JvmField
     public val EDITION_2_TEST_ONLY: Edition =
       Edition(2, "EDITION_2_TEST_ONLY", Kind.EDITION_2_TEST_ONLY)
 
+    @JvmField
     public val EDITION_99997_TEST_ONLY: Edition =
       Edition(99_997, "EDITION_99997_TEST_ONLY", Kind.EDITION_99997_TEST_ONLY)
 
+    @JvmField
     public val EDITION_99998_TEST_ONLY: Edition =
       Edition(99_998, "EDITION_99998_TEST_ONLY", Kind.EDITION_99998_TEST_ONLY)
 
+    @JvmField
     public val EDITION_99999_TEST_ONLY: Edition =
       Edition(99_999, "EDITION_99999_TEST_ONLY", Kind.EDITION_99999_TEST_ONLY)
 
+    @JvmField
     public val EDITION_MAX: Edition = Edition(2_147_483_647, "EDITION_MAX", Kind.EDITION_MAX)
 
+    @JvmStatic
     public fun deserialize(`value`: Int): Edition =
       when (value) {
         0 -> EDITION_UNKNOWN
@@ -149,18 +165,22 @@ public class SymbolVisibility private constructor(
   }
 
   public companion object {
+    @JvmField
     public val VISIBILITY_UNSET: SymbolVisibility =
       SymbolVisibility(0, "VISIBILITY_UNSET", Kind.VISIBILITY_UNSET)
 
+    @JvmField
     public val VISIBILITY_LOCAL: SymbolVisibility =
       SymbolVisibility(1, "VISIBILITY_LOCAL", Kind.VISIBILITY_LOCAL)
 
     /**
      * Names of files imported by this file.
      */
+    @JvmField
     public val VISIBILITY_EXPORT: SymbolVisibility =
       SymbolVisibility(2, "VISIBILITY_EXPORT", Kind.VISIBILITY_EXPORT)
 
+    @JvmStatic
     public fun deserialize(`value`: Int): SymbolVisibility =
       when (value) {
         0 -> VISIBILITY_UNSET
@@ -1735,11 +1755,14 @@ public class ExtensionRangeOptions private constructor(
       /**
        * All the extensions of the range must be declared.
        */
+      @JvmField
       public val DECLARATION: VerificationState =
         VerificationState(0, "DECLARATION", Kind.DECLARATION)
 
+      @JvmField
       public val UNVERIFIED: VerificationState = VerificationState(1, "UNVERIFIED", Kind.UNVERIFIED)
 
+      @JvmStatic
       public fun deserialize(`value`: Int): VerificationState =
         when (value) {
           0 -> DECLARATION
@@ -2408,54 +2431,73 @@ public class FieldDescriptorProto private constructor(
       /**
        * 0 is reserved for errors. Order is weird for historical reasons.
        */
+      @JvmField
       public val DOUBLE: Type = Type(1, "DOUBLE", Kind.DOUBLE)
 
+      @JvmField
       public val FLOAT: Type = Type(2, "FLOAT", Kind.FLOAT)
 
       /**
        * Not ZigZag encoded.  Negative numbers take 10 bytes.  Use TYPE_SINT64 if negative values are likely.
        */
+      @JvmField
       public val INT64: Type = Type(3, "INT64", Kind.INT64)
 
+      @JvmField
       public val UINT64: Type = Type(4, "UINT64", Kind.UINT64)
 
       /**
        * Not ZigZag encoded.  Negative numbers take 10 bytes.  Use TYPE_SINT32 if negative values are likely.
        */
+      @JvmField
       public val INT32: Type = Type(5, "INT32", Kind.INT32)
 
+      @JvmField
       public val FIXED64: Type = Type(6, "FIXED64", Kind.FIXED64)
 
+      @JvmField
       public val FIXED32: Type = Type(7, "FIXED32", Kind.FIXED32)
 
+      @JvmField
       public val BOOL: Type = Type(8, "BOOL", Kind.BOOL)
 
+      @JvmField
       public val STRING: Type = Type(9, "STRING", Kind.STRING)
 
       /**
        * Tag-delimited aggregate. Group type is deprecated and not supported after google.protobuf. However, Proto3 implementations should still be able to parse the group wire format and treat group fields as unknown fields.  In Editions, the group wire format can be enabled via the `message_encoding` feature.
        */
+      @JvmField
       public val GROUP: Type = Type(10, "GROUP", Kind.GROUP)
 
+      @JvmField
       public val MESSAGE: Type = Type(11, "MESSAGE", Kind.MESSAGE)
 
       /**
        * New in version 2.
        */
+      @JvmField
       public val BYTES: Type = Type(12, "BYTES", Kind.BYTES)
 
+      @JvmField
       public val UINT32: Type = Type(13, "UINT32", Kind.UINT32)
 
+      @JvmField
       public val ENUM: Type = Type(14, "ENUM", Kind.ENUM)
 
+      @JvmField
       public val SFIXED32: Type = Type(15, "SFIXED32", Kind.SFIXED32)
 
+      @JvmField
       public val SFIXED64: Type = Type(16, "SFIXED64", Kind.SFIXED64)
 
+      @JvmField
       public val SINT32: Type = Type(17, "SINT32", Kind.SINT32)
 
+      @JvmField
       public val SINT64: Type = Type(18, "SINT64", Kind.SINT64)
 
+      @JvmStatic
       public fun deserialize(`value`: Int): Type =
         when (value) {
           1 -> DOUBLE
@@ -2497,15 +2539,19 @@ public class FieldDescriptorProto private constructor(
       /**
        * 0 is reserved for errors
        */
+      @JvmField
       public val OPTIONAL: Label = Label(1, "OPTIONAL", Kind.OPTIONAL)
 
+      @JvmField
       public val REPEATED: Label = Label(3, "REPEATED", Kind.REPEATED)
 
       /**
        * The required label is only allowed in google.protobuf.  In proto3 and Editions it's explicitly prohibited.  In Editions, the `field_presence` feature can be used to get this behavior.
        */
+      @JvmField
       public val REQUIRED: Label = Label(2, "REQUIRED", Kind.REQUIRED)
 
+      @JvmStatic
       public fun deserialize(`value`: Int): Label =
         when (value) {
           1 -> OPTIONAL
@@ -4374,15 +4420,19 @@ public class FileOptions private constructor(
     }
 
     public companion object {
+      @JvmField
       public val SPEED: OptimizeMode = OptimizeMode(1, "SPEED", Kind.SPEED)
 
       /**
        * etc.
        */
+      @JvmField
       public val CODE_SIZE: OptimizeMode = OptimizeMode(2, "CODE_SIZE", Kind.CODE_SIZE)
 
+      @JvmField
       public val LITE_RUNTIME: OptimizeMode = OptimizeMode(3, "LITE_RUNTIME", Kind.LITE_RUNTIME)
 
+      @JvmStatic
       public fun deserialize(`value`: Int): OptimizeMode =
         when (value) {
           1 -> SPEED
@@ -5146,15 +5196,19 @@ public class FieldOptions private constructor(
       /**
        * Default mode.
        */
+      @JvmField
       public val STRING: CType = CType(0, "STRING", Kind.STRING)
 
       /**
        * The option [ctype=CORD] may be applied to a non-repeated field of type "bytes". It indicates that in C++, the data should be stored in a Cord instead of a string.  For very large strings, this may reduce memory fragmentation. It may also allow better performance when parsing from a Cord, or when parsing with aliasing enabled, as the parsed Cord may then alias the original buffer.
        */
+      @JvmField
       public val CORD: CType = CType(1, "CORD", Kind.CORD)
 
+      @JvmField
       public val STRING_PIECE: CType = CType(2, "STRING_PIECE", Kind.STRING_PIECE)
 
+      @JvmStatic
       public fun deserialize(`value`: Int): CType =
         when (value) {
           0 -> STRING
@@ -5181,18 +5235,22 @@ public class FieldOptions private constructor(
       /**
        * Use the default type.
        */
+      @JvmField
       public val JS_NORMAL: JSType = JSType(0, "JS_NORMAL", Kind.JS_NORMAL)
 
       /**
        * Use JavaScript strings.
        */
+      @JvmField
       public val JS_STRING: JSType = JSType(1, "JS_STRING", Kind.JS_STRING)
 
       /**
        * Use JavaScript numbers.
        */
+      @JvmField
       public val JS_NUMBER: JSType = JSType(2, "JS_NUMBER", Kind.JS_NUMBER)
 
+      @JvmStatic
       public fun deserialize(`value`: Int): JSType =
         when (value) {
           0 -> JS_NORMAL
@@ -5219,15 +5277,19 @@ public class FieldOptions private constructor(
     }
 
     public companion object {
+      @JvmField
       public val RETENTION_UNKNOWN: OptionRetention =
         OptionRetention(0, "RETENTION_UNKNOWN", Kind.RETENTION_UNKNOWN)
 
+      @JvmField
       public val RETENTION_RUNTIME: OptionRetention =
         OptionRetention(1, "RETENTION_RUNTIME", Kind.RETENTION_RUNTIME)
 
+      @JvmField
       public val RETENTION_SOURCE: OptionRetention =
         OptionRetention(2, "RETENTION_SOURCE", Kind.RETENTION_SOURCE)
 
+      @JvmStatic
       public fun deserialize(`value`: Int): OptionRetention =
         when (value) {
           0 -> RETENTION_UNKNOWN
@@ -5261,36 +5323,47 @@ public class FieldOptions private constructor(
     }
 
     public companion object {
+      @JvmField
       public val TARGET_TYPE_UNKNOWN: OptionTargetType =
         OptionTargetType(0, "TARGET_TYPE_UNKNOWN", Kind.TARGET_TYPE_UNKNOWN)
 
+      @JvmField
       public val TARGET_TYPE_FILE: OptionTargetType =
         OptionTargetType(1, "TARGET_TYPE_FILE", Kind.TARGET_TYPE_FILE)
 
+      @JvmField
       public val TARGET_TYPE_EXTENSION_RANGE: OptionTargetType =
         OptionTargetType(2, "TARGET_TYPE_EXTENSION_RANGE", Kind.TARGET_TYPE_EXTENSION_RANGE)
 
+      @JvmField
       public val TARGET_TYPE_MESSAGE: OptionTargetType =
         OptionTargetType(3, "TARGET_TYPE_MESSAGE", Kind.TARGET_TYPE_MESSAGE)
 
+      @JvmField
       public val TARGET_TYPE_FIELD: OptionTargetType =
         OptionTargetType(4, "TARGET_TYPE_FIELD", Kind.TARGET_TYPE_FIELD)
 
+      @JvmField
       public val TARGET_TYPE_ONEOF: OptionTargetType =
         OptionTargetType(5, "TARGET_TYPE_ONEOF", Kind.TARGET_TYPE_ONEOF)
 
+      @JvmField
       public val TARGET_TYPE_ENUM: OptionTargetType =
         OptionTargetType(6, "TARGET_TYPE_ENUM", Kind.TARGET_TYPE_ENUM)
 
+      @JvmField
       public val TARGET_TYPE_ENUM_ENTRY: OptionTargetType =
         OptionTargetType(7, "TARGET_TYPE_ENUM_ENTRY", Kind.TARGET_TYPE_ENUM_ENTRY)
 
+      @JvmField
       public val TARGET_TYPE_SERVICE: OptionTargetType =
         OptionTargetType(8, "TARGET_TYPE_SERVICE", Kind.TARGET_TYPE_SERVICE)
 
+      @JvmField
       public val TARGET_TYPE_METHOD: OptionTargetType =
         OptionTargetType(9, "TARGET_TYPE_METHOD", Kind.TARGET_TYPE_METHOD)
 
+      @JvmStatic
       public fun deserialize(`value`: Int): OptionTargetType =
         when (value) {
           0 -> TARGET_TYPE_UNKNOWN
@@ -6645,14 +6718,18 @@ public class MethodOptions private constructor(
     }
 
     public companion object {
+      @JvmField
       public val IDEMPOTENCY_UNKNOWN: IdempotencyLevel =
         IdempotencyLevel(0, "IDEMPOTENCY_UNKNOWN", Kind.IDEMPOTENCY_UNKNOWN)
 
+      @JvmField
       public val NO_SIDE_EFFECTS: IdempotencyLevel =
         IdempotencyLevel(1, "NO_SIDE_EFFECTS", Kind.NO_SIDE_EFFECTS)
 
+      @JvmField
       public val IDEMPOTENT: IdempotencyLevel = IdempotencyLevel(2, "IDEMPOTENT", Kind.IDEMPOTENT)
 
+      @JvmStatic
       public fun deserialize(`value`: Int): IdempotencyLevel =
         when (value) {
           0 -> IDEMPOTENCY_UNKNOWN
@@ -7355,16 +7432,21 @@ public class FeatureSet private constructor(
     }
 
     public companion object {
+      @JvmField
       public val FIELD_PRESENCE_UNKNOWN: FieldPresence =
         FieldPresence(0, "FIELD_PRESENCE_UNKNOWN", Kind.FIELD_PRESENCE_UNKNOWN)
 
+      @JvmField
       public val EXPLICIT: FieldPresence = FieldPresence(1, "EXPLICIT", Kind.EXPLICIT)
 
+      @JvmField
       public val IMPLICIT: FieldPresence = FieldPresence(2, "IMPLICIT", Kind.IMPLICIT)
 
+      @JvmField
       public val LEGACY_REQUIRED: FieldPresence =
         FieldPresence(3, "LEGACY_REQUIRED", Kind.LEGACY_REQUIRED)
 
+      @JvmStatic
       public fun deserialize(`value`: Int): FieldPresence =
         when (value) {
           0 -> FIELD_PRESENCE_UNKNOWN
@@ -7389,13 +7471,17 @@ public class FeatureSet private constructor(
     }
 
     public companion object {
+      @JvmField
       public val ENUM_TYPE_UNKNOWN: EnumType =
         EnumType(0, "ENUM_TYPE_UNKNOWN", Kind.ENUM_TYPE_UNKNOWN)
 
+      @JvmField
       public val OPEN: EnumType = EnumType(1, "OPEN", Kind.OPEN)
 
+      @JvmField
       public val CLOSED: EnumType = EnumType(2, "CLOSED", Kind.CLOSED)
 
+      @JvmStatic
       public fun deserialize(`value`: Int): EnumType =
         when (value) {
           0 -> ENUM_TYPE_UNKNOWN
@@ -7419,14 +7505,18 @@ public class FeatureSet private constructor(
     }
 
     public companion object {
+      @JvmField
       public val REPEATED_FIELD_ENCODING_UNKNOWN: RepeatedFieldEncoding =
         RepeatedFieldEncoding(0, "REPEATED_FIELD_ENCODING_UNKNOWN", Kind.REPEATED_FIELD_ENCODING_UNKNOWN)
 
+      @JvmField
       public val PACKED: RepeatedFieldEncoding = RepeatedFieldEncoding(1, "PACKED", Kind.PACKED)
 
+      @JvmField
       public val EXPANDED: RepeatedFieldEncoding =
         RepeatedFieldEncoding(2, "EXPANDED", Kind.EXPANDED)
 
+      @JvmStatic
       public fun deserialize(`value`: Int): RepeatedFieldEncoding =
         when (value) {
           0 -> REPEATED_FIELD_ENCODING_UNKNOWN
@@ -7450,13 +7540,17 @@ public class FeatureSet private constructor(
     }
 
     public companion object {
+      @JvmField
       public val UTF8_VALIDATION_UNKNOWN: Utf8Validation =
         Utf8Validation(0, "UTF8_VALIDATION_UNKNOWN", Kind.UTF8_VALIDATION_UNKNOWN)
 
+      @JvmField
       public val VERIFY: Utf8Validation = Utf8Validation(2, "VERIFY", Kind.VERIFY)
 
+      @JvmField
       public val NONE: Utf8Validation = Utf8Validation(3, "NONE", Kind.NONE)
 
+      @JvmStatic
       public fun deserialize(`value`: Int): Utf8Validation =
         when (value) {
           0 -> UTF8_VALIDATION_UNKNOWN
@@ -7480,14 +7574,18 @@ public class FeatureSet private constructor(
     }
 
     public companion object {
+      @JvmField
       public val MESSAGE_ENCODING_UNKNOWN: MessageEncoding =
         MessageEncoding(0, "MESSAGE_ENCODING_UNKNOWN", Kind.MESSAGE_ENCODING_UNKNOWN)
 
+      @JvmField
       public val LENGTH_PREFIXED: MessageEncoding =
         MessageEncoding(1, "LENGTH_PREFIXED", Kind.LENGTH_PREFIXED)
 
+      @JvmField
       public val DELIMITED: MessageEncoding = MessageEncoding(2, "DELIMITED", Kind.DELIMITED)
 
+      @JvmStatic
       public fun deserialize(`value`: Int): MessageEncoding =
         when (value) {
           0 -> MESSAGE_ENCODING_UNKNOWN
@@ -7511,14 +7609,18 @@ public class FeatureSet private constructor(
     }
 
     public companion object {
+      @JvmField
       public val JSON_FORMAT_UNKNOWN: JsonFormat =
         JsonFormat(0, "JSON_FORMAT_UNKNOWN", Kind.JSON_FORMAT_UNKNOWN)
 
+      @JvmField
       public val ALLOW: JsonFormat = JsonFormat(1, "ALLOW", Kind.ALLOW)
 
+      @JvmField
       public val LEGACY_BEST_EFFORT: JsonFormat =
         JsonFormat(2, "LEGACY_BEST_EFFORT", Kind.LEGACY_BEST_EFFORT)
 
+      @JvmStatic
       public fun deserialize(`value`: Int): JsonFormat =
         when (value) {
           0 -> JSON_FORMAT_UNKNOWN
@@ -7543,16 +7645,21 @@ public class FeatureSet private constructor(
     }
 
     public companion object {
+      @JvmField
       public val ENFORCE_NAMING_STYLE_UNKNOWN: EnforceNamingStyle =
         EnforceNamingStyle(0, "ENFORCE_NAMING_STYLE_UNKNOWN", Kind.ENFORCE_NAMING_STYLE_UNKNOWN)
 
+      @JvmField
       public val STYLE2024: EnforceNamingStyle = EnforceNamingStyle(1, "STYLE2024", Kind.STYLE2024)
 
+      @JvmField
       public val STYLE_LEGACY: EnforceNamingStyle =
         EnforceNamingStyle(2, "STYLE_LEGACY", Kind.STYLE_LEGACY)
 
+      @JvmField
       public val STYLE2026: EnforceNamingStyle = EnforceNamingStyle(3, "STYLE2026", Kind.STYLE2026)
 
+      @JvmStatic
       public fun deserialize(`value`: Int): EnforceNamingStyle =
         when (value) {
           0 -> ENFORCE_NAMING_STYLE_UNKNOWN
@@ -7663,33 +7770,39 @@ public class FeatureSet private constructor(
       }
 
       public companion object {
+        @JvmField
         public val DEFAULT_SYMBOL_VISIBILITY_UNKNOWN: DefaultSymbolVisibility =
           DefaultSymbolVisibility(0, "DEFAULT_SYMBOL_VISIBILITY_UNKNOWN", Kind.DEFAULT_SYMBOL_VISIBILITY_UNKNOWN)
 
         /**
          * Default pre-EDITION_2024, all UNSET visibility are export.
          */
+        @JvmField
         public val EXPORT_ALL: DefaultSymbolVisibility =
           DefaultSymbolVisibility(1, "EXPORT_ALL", Kind.EXPORT_ALL)
 
         /**
          * All top-level symbols default to export, nested default to local.
          */
+        @JvmField
         public val EXPORT_TOP_LEVEL: DefaultSymbolVisibility =
           DefaultSymbolVisibility(2, "EXPORT_TOP_LEVEL", Kind.EXPORT_TOP_LEVEL)
 
         /**
          * All symbols default to local.
          */
+        @JvmField
         public val LOCAL_ALL: DefaultSymbolVisibility =
           DefaultSymbolVisibility(3, "LOCAL_ALL", Kind.LOCAL_ALL)
 
         /**
          * All symbols local by default. Nested types cannot be exported. With special case caveat for message { enum {} reserved 1 to max; } This is the recommended setting for new protos.
          */
+        @JvmField
         public val STRICT: DefaultSymbolVisibility =
           DefaultSymbolVisibility(4, "STRICT", Kind.STRICT)
 
+        @JvmStatic
         public fun deserialize(`value`: Int): DefaultSymbolVisibility =
           when (value) {
             0 -> DEFAULT_SYMBOL_VISIBILITY_UNKNOWN
@@ -8849,18 +8962,22 @@ public class GeneratedCodeInfo private constructor(
         /**
          * There is no effect or the effect is indescribable.
          */
+        @JvmField
         public val NONE: Semantic = Semantic(0, "NONE", Kind.NONE)
 
         /**
          * The element is set or otherwise mutated.
          */
+        @JvmField
         public val SET: Semantic = Semantic(1, "SET", Kind.SET)
 
         /**
          * An alias to the element is returned.
          */
+        @JvmField
         public val ALIAS: Semantic = Semantic(2, "ALIAS", Kind.ALIAS)
 
+        @JvmStatic
         public fun deserialize(`value`: Int): Semantic =
           when (value) {
             0 -> NONE
