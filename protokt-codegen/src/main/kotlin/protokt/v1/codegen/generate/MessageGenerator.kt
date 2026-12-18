@@ -117,11 +117,7 @@ private class MessageGenerator(
                                 }
                             }
                         )
-                        .addParameter(
-                            ParameterSpec.builder("unknownFields", UnknownFieldSet::class)
-                                .defaultValue("%T.empty()", UnknownFieldSet::class)
-                                .build()
-                        )
+                        .addParameter("unknownFields", UnknownFieldSet::class)
                         .addParameters(props.trailingParams)
                         .build()
                 )

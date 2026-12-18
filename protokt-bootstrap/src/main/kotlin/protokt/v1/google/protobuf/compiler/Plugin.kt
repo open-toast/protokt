@@ -64,7 +64,7 @@ public class Version private constructor(
   @get:GeneratedProperty(3)
   public val patch: Int?,
   private val _suffix: LazyReference<Bytes, String>?,
-  override val unknownFields: UnknownFieldSet = UnknownFieldSet.empty()
+  override val unknownFields: UnknownFieldSet
 ) : AbstractMessage() {
   @Transient
   private var __serializedSize: Int = -1
@@ -275,7 +275,7 @@ public class CodeGeneratorRequest private constructor(
    */
   @get:GeneratedProperty(17)
   public val sourceFileDescriptors: List<FileDescriptorProto>,
-  override val unknownFields: UnknownFieldSet = UnknownFieldSet.empty()
+  override val unknownFields: UnknownFieldSet
 ) : AbstractMessage() {
   @Transient
   private var __serializedSize: Int = -1
@@ -526,7 +526,7 @@ public class CodeGeneratorResponse private constructor(
   public val maximumEdition: Int?,
   @get:GeneratedProperty(15)
   public val `file`: List<File>,
-  override val unknownFields: UnknownFieldSet = UnknownFieldSet.empty()
+  override val unknownFields: UnknownFieldSet
 ) : AbstractMessage() {
   @Transient
   private var __serializedSize: Int = -1
@@ -772,7 +772,7 @@ public class CodeGeneratorResponse private constructor(
      */
     @get:GeneratedProperty(16)
     public val generatedCodeInfo: GeneratedCodeInfo?,
-    override val unknownFields: UnknownFieldSet = UnknownFieldSet.empty()
+    override val unknownFields: UnknownFieldSet
   ) : AbstractMessage() {
     @Transient
     private var __serializedSize: Int = -1

@@ -33,7 +33,7 @@ import kotlin.jvm.Transient
 @GeneratedMessage("protokt.v1.FileOptions")
 public class FileOptions private constructor(
   private val _fileDescriptorObjectName: LazyReference<Bytes, String>,
-  override val unknownFields: UnknownFieldSet = UnknownFieldSet.empty()
+  override val unknownFields: UnknownFieldSet
 ) : AbstractMessage() {
   @Transient
   private var __serializedSize: Int = -1
@@ -159,7 +159,7 @@ public class FileOptions private constructor(
 public class MessageOptions private constructor(
   private val _implements: LazyReference<Bytes, String>,
   private val _deprecationMessage: LazyReference<Bytes, String>,
-  override val unknownFields: UnknownFieldSet = UnknownFieldSet.empty()
+  override val unknownFields: UnknownFieldSet
 ) : AbstractMessage() {
   @Transient
   private var __serializedSize: Int = -1
@@ -335,7 +335,7 @@ public class FieldOptions private constructor(
   private val _deprecationMessage: LazyReference<Bytes, String>,
   private val _keyWrap: LazyReference<Bytes, String>,
   private val _valueWrap: LazyReference<Bytes, String>,
-  override val unknownFields: UnknownFieldSet = UnknownFieldSet.empty()
+  override val unknownFields: UnknownFieldSet
 ) : AbstractMessage() {
   @Transient
   private var __serializedSize: Int = -1
@@ -638,7 +638,7 @@ public class OneofOptions private constructor(
   public val generateNonNullAccessor: Boolean,
   private val _implements: LazyReference<Bytes, String>,
   private val _deprecationMessage: LazyReference<Bytes, String>,
-  override val unknownFields: UnknownFieldSet = UnknownFieldSet.empty()
+  override val unknownFields: UnknownFieldSet
 ) : AbstractMessage() {
   @Transient
   private var __serializedSize: Int = -1
@@ -814,7 +814,7 @@ public class OneofOptions private constructor(
 @GeneratedMessage("protokt.v1.EnumOptions")
 public class EnumOptions private constructor(
   private val _deprecationMessage: LazyReference<Bytes, String>,
-  override val unknownFields: UnknownFieldSet = UnknownFieldSet.empty()
+  override val unknownFields: UnknownFieldSet
 ) : AbstractMessage() {
   @Transient
   private var __serializedSize: Int = -1
@@ -939,7 +939,7 @@ public class EnumOptions private constructor(
 @GeneratedMessage("protokt.v1.EnumValueOptions")
 public class EnumValueOptions private constructor(
   private val _deprecationMessage: LazyReference<Bytes, String>,
-  override val unknownFields: UnknownFieldSet = UnknownFieldSet.empty()
+  override val unknownFields: UnknownFieldSet
 ) : AbstractMessage() {
   @Transient
   private var __serializedSize: Int = -1
@@ -1063,7 +1063,7 @@ public class EnumValueOptions private constructor(
 
 @GeneratedMessage("protokt.v1.ServiceOptions")
 public class ServiceOptions private constructor(
-  override val unknownFields: UnknownFieldSet = UnknownFieldSet.empty()
+  override val unknownFields: UnknownFieldSet
 ) : AbstractMessage() {
   @Transient
   private var __serializedSize: Int = -1
@@ -1150,7 +1150,7 @@ public class ServiceOptions private constructor(
 public class MethodOptions private constructor(
   private val _requestMarshaller: LazyReference<Bytes, String>,
   private val _responseMarshaller: LazyReference<Bytes, String>,
-  override val unknownFields: UnknownFieldSet = UnknownFieldSet.empty()
+  override val unknownFields: UnknownFieldSet
 ) : AbstractMessage() {
   @Transient
   private var __serializedSize: Int = -1

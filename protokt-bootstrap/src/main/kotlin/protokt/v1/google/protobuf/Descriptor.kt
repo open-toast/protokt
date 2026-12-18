@@ -152,7 +152,7 @@ public sealed class SymbolVisibility(
 public class FileDescriptorSet private constructor(
   @get:GeneratedProperty(1)
   public val `file`: List<FileDescriptorProto>,
-  override val unknownFields: UnknownFieldSet = UnknownFieldSet.empty()
+  override val unknownFields: UnknownFieldSet
 ) : AbstractMessage() {
   @Transient
   private var __serializedSize: Int = -1
@@ -318,7 +318,7 @@ public class FileDescriptorProto private constructor(
    */
   @get:GeneratedProperty(15)
   public val optionDependency: List<String>,
-  override val unknownFields: UnknownFieldSet = UnknownFieldSet.empty()
+  override val unknownFields: UnknownFieldSet
 ) : AbstractMessage() {
   @Transient
   private var __serializedSize: Int = -1
@@ -831,7 +831,7 @@ public class DescriptorProto private constructor(
    */
   @get:GeneratedProperty(11)
   public val visibility: SymbolVisibility?,
-  override val unknownFields: UnknownFieldSet = UnknownFieldSet.empty()
+  override val unknownFields: UnknownFieldSet
 ) : AbstractMessage() {
   @Transient
   private var __serializedSize: Int = -1
@@ -1207,7 +1207,7 @@ public class DescriptorProto private constructor(
     public val end: Int?,
     @get:GeneratedProperty(3)
     public val options: ExtensionRangeOptions?,
-    override val unknownFields: UnknownFieldSet = UnknownFieldSet.empty()
+    override val unknownFields: UnknownFieldSet
   ) : AbstractMessage() {
     @Transient
     private var __serializedSize: Int = -1
@@ -1363,7 +1363,7 @@ public class DescriptorProto private constructor(
     public val start: Int?,
     @get:GeneratedProperty(2)
     public val end: Int?,
-    override val unknownFields: UnknownFieldSet = UnknownFieldSet.empty()
+    override val unknownFields: UnknownFieldSet
   ) : AbstractMessage() {
     @Transient
     private var __serializedSize: Int = -1
@@ -1514,7 +1514,7 @@ public class ExtensionRangeOptions private constructor(
    */
   @get:GeneratedProperty(999)
   public val uninterpretedOption: List<UninterpretedOption>,
-  override val unknownFields: UnknownFieldSet = UnknownFieldSet.empty()
+  override val unknownFields: UnknownFieldSet
 ) : AbstractMessage() {
   @Transient
   private var __serializedSize: Int = -1
@@ -1738,7 +1738,7 @@ public class ExtensionRangeOptions private constructor(
      */
     @get:GeneratedProperty(6)
     public val repeated: Boolean?,
-    override val unknownFields: UnknownFieldSet = UnknownFieldSet.empty()
+    override val unknownFields: UnknownFieldSet
   ) : AbstractMessage() {
     @Transient
     private var __serializedSize: Int = -1
@@ -1987,7 +1987,7 @@ public class FieldDescriptorProto private constructor(
    */
   @get:GeneratedProperty(17)
   public val proto3Optional: Boolean?,
-  override val unknownFields: UnknownFieldSet = UnknownFieldSet.empty()
+  override val unknownFields: UnknownFieldSet
 ) : AbstractMessage() {
   @Transient
   private var __serializedSize: Int = -1
@@ -2472,7 +2472,7 @@ public class OneofDescriptorProto private constructor(
   private val _name: LazyReference<Bytes, String>?,
   @get:GeneratedProperty(2)
   public val options: OneofOptions?,
-  override val unknownFields: UnknownFieldSet = UnknownFieldSet.empty()
+  override val unknownFields: UnknownFieldSet
 ) : AbstractMessage() {
   @Transient
   private var __serializedSize: Int = -1
@@ -2635,7 +2635,7 @@ public class EnumDescriptorProto private constructor(
    */
   @get:GeneratedProperty(6)
   public val visibility: SymbolVisibility?,
-  override val unknownFields: UnknownFieldSet = UnknownFieldSet.empty()
+  override val unknownFields: UnknownFieldSet
 ) : AbstractMessage() {
   @Transient
   private var __serializedSize: Int = -1
@@ -2889,7 +2889,7 @@ public class EnumDescriptorProto private constructor(
     public val start: Int?,
     @get:GeneratedProperty(2)
     public val end: Int?,
-    override val unknownFields: UnknownFieldSet = UnknownFieldSet.empty()
+    override val unknownFields: UnknownFieldSet
   ) : AbstractMessage() {
     @Transient
     private var __serializedSize: Int = -1
@@ -3028,7 +3028,7 @@ public class EnumValueDescriptorProto private constructor(
   public val number: Int?,
   @get:GeneratedProperty(3)
   public val options: EnumValueOptions?,
-  override val unknownFields: UnknownFieldSet = UnknownFieldSet.empty()
+  override val unknownFields: UnknownFieldSet
 ) : AbstractMessage() {
   @Transient
   private var __serializedSize: Int = -1
@@ -3195,7 +3195,7 @@ public class ServiceDescriptorProto private constructor(
   public val method: List<MethodDescriptorProto>,
   @get:GeneratedProperty(3)
   public val options: ServiceOptions?,
-  override val unknownFields: UnknownFieldSet = UnknownFieldSet.empty()
+  override val unknownFields: UnknownFieldSet
 ) : AbstractMessage() {
   @Transient
   private var __serializedSize: Int = -1
@@ -3378,7 +3378,7 @@ public class MethodDescriptorProto private constructor(
    */
   @get:GeneratedProperty(6)
   public val serverStreaming: Boolean?,
-  override val unknownFields: UnknownFieldSet = UnknownFieldSet.empty()
+  override val unknownFields: UnknownFieldSet
 ) : AbstractMessage() {
   @Transient
   private var __serializedSize: Int = -1
@@ -3680,7 +3680,7 @@ public class FileOptions private constructor(
    */
   @get:GeneratedProperty(999)
   public val uninterpretedOption: List<UninterpretedOption>,
-  override val unknownFields: UnknownFieldSet = UnknownFieldSet.empty()
+  override val unknownFields: UnknownFieldSet
 ) : AbstractMessage() {
   @Transient
   private var __serializedSize: Int = -1
@@ -4391,7 +4391,7 @@ public class MessageOptions private constructor(
    */
   @get:GeneratedProperty(999)
   public val uninterpretedOption: List<UninterpretedOption>,
-  override val unknownFields: UnknownFieldSet = UnknownFieldSet.empty()
+  override val unknownFields: UnknownFieldSet
 ) : AbstractMessage() {
   @Transient
   private var __serializedSize: Int = -1
@@ -4690,7 +4690,7 @@ public class FieldOptions private constructor(
    */
   @get:GeneratedProperty(999)
   public val uninterpretedOption: List<UninterpretedOption>,
-  override val unknownFields: UnknownFieldSet = UnknownFieldSet.empty()
+  override val unknownFields: UnknownFieldSet
 ) : AbstractMessage() {
   @Transient
   private var __serializedSize: Int = -1
@@ -5220,7 +5220,7 @@ public class FieldOptions private constructor(
     private val _value: LazyReference<Bytes, String>?,
     @get:GeneratedProperty(3)
     public val edition: Edition?,
-    override val unknownFields: UnknownFieldSet = UnknownFieldSet.empty()
+    override val unknownFields: UnknownFieldSet
   ) : AbstractMessage() {
     @Transient
     private var __serializedSize: Int = -1
@@ -5380,7 +5380,7 @@ public class FieldOptions private constructor(
     @get:GeneratedProperty(4)
     public val editionRemoved: Edition?,
     private val _removalError: LazyReference<Bytes, String>?,
-    override val unknownFields: UnknownFieldSet = UnknownFieldSet.empty()
+    override val unknownFields: UnknownFieldSet
   ) : AbstractMessage() {
     @Transient
     private var __serializedSize: Int = -1
@@ -5604,7 +5604,7 @@ public class OneofOptions private constructor(
    */
   @get:GeneratedProperty(999)
   public val uninterpretedOption: List<UninterpretedOption>,
-  override val unknownFields: UnknownFieldSet = UnknownFieldSet.empty()
+  override val unknownFields: UnknownFieldSet
 ) : AbstractMessage() {
   @Transient
   private var __serializedSize: Int = -1
@@ -5766,7 +5766,7 @@ public class EnumOptions private constructor(
    */
   @get:GeneratedProperty(999)
   public val uninterpretedOption: List<UninterpretedOption>,
-  override val unknownFields: UnknownFieldSet = UnknownFieldSet.empty()
+  override val unknownFields: UnknownFieldSet
 ) : AbstractMessage() {
   @Transient
   private var __serializedSize: Int = -1
@@ -5985,7 +5985,7 @@ public class EnumValueOptions private constructor(
    */
   @get:GeneratedProperty(999)
   public val uninterpretedOption: List<UninterpretedOption>,
-  override val unknownFields: UnknownFieldSet = UnknownFieldSet.empty()
+  override val unknownFields: UnknownFieldSet
 ) : AbstractMessage() {
   @Transient
   private var __serializedSize: Int = -1
@@ -6193,7 +6193,7 @@ public class ServiceOptions private constructor(
    */
   @get:GeneratedProperty(999)
   public val uninterpretedOption: List<UninterpretedOption>,
-  override val unknownFields: UnknownFieldSet = UnknownFieldSet.empty()
+  override val unknownFields: UnknownFieldSet
 ) : AbstractMessage() {
   @Transient
   private var __serializedSize: Int = -1
@@ -6365,7 +6365,7 @@ public class MethodOptions private constructor(
    */
   @get:GeneratedProperty(999)
   public val uninterpretedOption: List<UninterpretedOption>,
-  override val unknownFields: UnknownFieldSet = UnknownFieldSet.empty()
+  override val unknownFields: UnknownFieldSet
 ) : AbstractMessage() {
   @Transient
   private var __serializedSize: Int = -1
@@ -6582,7 +6582,7 @@ public class UninterpretedOption private constructor(
   @get:GeneratedProperty(7)
   public val stringValue: Bytes?,
   private val _aggregateValue: LazyReference<Bytes, String>?,
-  override val unknownFields: UnknownFieldSet = UnknownFieldSet.empty()
+  override val unknownFields: UnknownFieldSet
 ) : AbstractMessage() {
   @Transient
   private var __serializedSize: Int = -1
@@ -6841,7 +6841,7 @@ public class UninterpretedOption private constructor(
     private val _namePart: LazyReference<Bytes, String>,
     @get:GeneratedProperty(2)
     public val isExtension: Boolean,
-    override val unknownFields: UnknownFieldSet = UnknownFieldSet.empty()
+    override val unknownFields: UnknownFieldSet
   ) : AbstractMessage() {
     @Transient
     private var __serializedSize: Int = -1
@@ -7001,7 +7001,7 @@ public class FeatureSet private constructor(
   public val enforceNamingStyle: EnforceNamingStyle?,
   @get:GeneratedProperty(8)
   public val defaultSymbolVisibility: VisibilityFeature.DefaultSymbolVisibility?,
-  override val unknownFields: UnknownFieldSet = UnknownFieldSet.empty()
+  override val unknownFields: UnknownFieldSet
 ) : AbstractMessage() {
   @Transient
   private var __serializedSize: Int = -1
@@ -7425,7 +7425,7 @@ public class FeatureSet private constructor(
 
   @GeneratedMessage("google.protobuf.FeatureSet.VisibilityFeature")
   public class VisibilityFeature private constructor(
-    override val unknownFields: UnknownFieldSet = UnknownFieldSet.empty()
+    override val unknownFields: UnknownFieldSet
   ) : AbstractMessage() {
     @Transient
     private var __serializedSize: Int = -1
@@ -7569,7 +7569,7 @@ public class FeatureSetDefaults private constructor(
    */
   @get:GeneratedProperty(5)
   public val maximumEdition: Edition?,
-  override val unknownFields: UnknownFieldSet = UnknownFieldSet.empty()
+  override val unknownFields: UnknownFieldSet
 ) : AbstractMessage() {
   @Transient
   private var __serializedSize: Int = -1
@@ -7738,7 +7738,7 @@ public class FeatureSetDefaults private constructor(
      */
     @get:GeneratedProperty(5)
     public val fixedFeatures: FeatureSet?,
-    override val unknownFields: UnknownFieldSet = UnknownFieldSet.empty()
+    override val unknownFields: UnknownFieldSet
   ) : AbstractMessage() {
     @Transient
     private var __serializedSize: Int = -1
@@ -7900,7 +7900,7 @@ public class SourceCodeInfo private constructor(
    */
   @get:GeneratedProperty(1)
   public val location: List<Location>,
-  override val unknownFields: UnknownFieldSet = UnknownFieldSet.empty()
+  override val unknownFields: UnknownFieldSet
 ) : AbstractMessage() {
   @Transient
   private var __serializedSize: Int = -1
@@ -8034,7 +8034,7 @@ public class SourceCodeInfo private constructor(
     private val _trailingComments: LazyReference<Bytes, String>?,
     @get:GeneratedProperty(6)
     public val leadingDetachedComments: List<String>,
-    override val unknownFields: UnknownFieldSet = UnknownFieldSet.empty()
+    override val unknownFields: UnknownFieldSet
   ) : AbstractMessage() {
     @Transient
     private var __serializedSize: Int = -1
@@ -8329,7 +8329,7 @@ public class GeneratedCodeInfo private constructor(
    */
   @get:GeneratedProperty(1)
   public val `annotation`: List<Annotation>,
-  override val unknownFields: UnknownFieldSet = UnknownFieldSet.empty()
+  override val unknownFields: UnknownFieldSet
 ) : AbstractMessage() {
   @Transient
   private var __serializedSize: Int = -1
@@ -8463,7 +8463,7 @@ public class GeneratedCodeInfo private constructor(
     public val end: Int?,
     @get:GeneratedProperty(5)
     public val semantic: Semantic?,
-    override val unknownFields: UnknownFieldSet = UnknownFieldSet.empty()
+    override val unknownFields: UnknownFieldSet
   ) : AbstractMessage() {
     @Transient
     private var __serializedSize: Int = -1
