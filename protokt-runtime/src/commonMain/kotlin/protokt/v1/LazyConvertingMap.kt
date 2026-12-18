@@ -27,6 +27,9 @@ class LazyConvertingMap<KotlinK : Any, KotlinV : Any>(
 
     @Suppress("UNCHECKED_CAST")
     override fun get(key: KotlinK): KotlinV? {
+        if (!isKeyType(key)) {
+            return null
+        }
         val lookupKey = if (keyWrapped) (keyConverter as Converter<Any, Any>).unwrap(key) else key
         val raw = backing[lookupKey] ?: return null
         return if (valueWrapped) (raw as LazyReference<*, *>).value() as KotlinV else raw as KotlinV
@@ -34,9 +37,15 @@ class LazyConvertingMap<KotlinK : Any, KotlinV : Any>(
 
     @Suppress("UNCHECKED_CAST")
     override fun containsKey(key: KotlinK): Boolean {
+        if (!isKeyType(key)) {
+            return false
+        }
         val lookupKey = if (keyWrapped) (keyConverter as Converter<Any, Any>).unwrap(key) else key
         return backing.containsKey(lookupKey)
     }
+
+    private fun isKeyType(key: Any?) =
+        !keyWrapped || keyConverter!!.valueType.isInstance(key)
 
     override val entries: Set<Map.Entry<KotlinK, KotlinV>>
         get() = ConvertingEntrySet()
