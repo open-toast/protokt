@@ -26,19 +26,16 @@ import com.squareup.kotlinpoet.PropertySpec
 import com.squareup.kotlinpoet.TypeName
 import com.squareup.kotlinpoet.TypeSpec
 import com.squareup.kotlinpoet.asTypeName
-import protokt.v1.Bytes
 import protokt.v1.GeneratedProperty
 import protokt.v1.LazyReference
-import protokt.v1.StringConverter
 import protokt.v1.codegen.generate.CodeGenerator.Context
 import protokt.v1.codegen.generate.Deprecation.renderOptions
 import protokt.v1.codegen.generate.Implements.handleSuperInterface
+import protokt.v1.codegen.generate.Wrapper.cachingFieldInfo
 import protokt.v1.codegen.generate.Wrapper.interceptTypeName
-import protokt.v1.codegen.generate.Wrapper.wrapped
 import protokt.v1.codegen.util.Message
 import protokt.v1.codegen.util.Oneof
 import protokt.v1.codegen.util.StandardField
-import protokt.v1.reflect.FieldType
 
 internal fun annotateOneofs(msg: Message, ctx: Context) =
     OneofGenerator(msg, ctx).generate()
@@ -60,8 +57,8 @@ private class OneofGenerator(
                 .handleSuperInterface(implements)
                 .addTypes(
                     types.map { (k, v) ->
-                        if (v.cachingString) {
-                            buildCachingStringVariant(k, v, oneof, implements)
+                        if (v.caching != null) {
+                            buildCachingVariant(k, v, v.caching, oneof, implements)
                         } else {
                             buildDataClassVariant(k, v, oneof, implements)
                         }
@@ -140,14 +137,14 @@ private class OneofGenerator(
             .addStatement("return %L", v.type.hashCodeExpression(CodeBlock.of("%N", v.fieldName)))
             .build()
 
-    private fun buildCachingStringVariant(
+    private fun buildCachingVariant(
         name: String,
         v: OneofGeneratorInfo,
+        caching: CachingFieldInfo,
         oneof: Oneof,
         implements: ClassName?
     ): TypeSpec {
-        val lazyRefType = LazyReference::class.asTypeName()
-            .parameterizedBy(Bytes::class.asTypeName(), String::class.asTypeName())
+        val lazyRefType = LazyReference::class.asTypeName().parameterizedBy(caching.wireTypeName, v.type)
         val variantClassName = oneof.className.nestedClass(name)
         val backingName = "_${v.fieldName}"
 
@@ -185,14 +182,14 @@ private class OneofGenerator(
             )
             .addFunction(
                 FunSpec.constructorBuilder()
-                    .addParameter(v.fieldName, String::class)
+                    .addParameter(v.fieldName, v.type)
                     .callThisConstructor(
-                        CodeBlock.of("%T(%N, %T)", LazyReference::class, v.fieldName, StringConverter::class)
+                        CodeBlock.of("%T(%N, %T)", LazyReference::class, v.fieldName, caching.converterClassName)
                     )
                     .build()
             )
             .addProperty(
-                PropertySpec.builder(v.fieldName, String::class)
+                PropertySpec.builder(v.fieldName, v.type)
                     .addAnnotation(
                         AnnotationSpec.builder(GeneratedProperty::class)
                             .addMember("${v.number}")
@@ -208,14 +205,14 @@ private class OneofGenerator(
             .addFunction(
                 FunSpec.builder("component1")
                     .addModifiers(KModifier.OPERATOR)
-                    .returns(String::class)
+                    .returns(v.type)
                     .addStatement("return %N", v.fieldName)
                     .build()
             )
             .addFunction(
                 FunSpec.builder("copy")
                     .addParameter(
-                        ParameterSpec.builder(v.fieldName, String::class)
+                        ParameterSpec.builder(v.fieldName, v.type)
                             .defaultValue("this.%N", v.fieldName)
                             .build()
                     )
@@ -261,7 +258,7 @@ private class OneofGenerator(
             type = f.interceptTypeName(ctx),
             documentation = annotatePropertyDocumentation(f, ctx),
             deprecation = deprecation(f),
-            cachingString = f.type == FieldType.String && !f.wrapped
+            caching = f.cachingFieldInfo(ctx, false)
         )
 
     private fun deprecation(f: StandardField) =
@@ -274,11 +271,11 @@ private class OneofGenerator(
         }
 }
 
-class OneofGeneratorInfo(
+internal class OneofGeneratorInfo(
     val fieldName: String,
     val type: TypeName,
     val number: Int,
     val documentation: List<String>?,
     val deprecation: Deprecation.RenderOptions?,
-    val cachingString: Boolean = false
+    val caching: CachingFieldInfo? = null
 )

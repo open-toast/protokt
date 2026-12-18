@@ -25,17 +25,16 @@ import protokt.v1.Bytes
 import protokt.v1.LazyConvertingList
 import protokt.v1.LazyConvertingMap
 import protokt.v1.codegen.generate.CodeGenerator.Context
+import protokt.v1.codegen.generate.Wrapper.cachingFieldInfo
 import protokt.v1.codegen.generate.Wrapper.interceptFieldSizeof
 import protokt.v1.codegen.generate.Wrapper.interceptSizeof
 import protokt.v1.codegen.generate.Wrapper.interceptTypeName
 import protokt.v1.codegen.generate.Wrapper.interceptValueAccess
-import protokt.v1.codegen.generate.Wrapper.wrapped
 import protokt.v1.codegen.util.Message
 import protokt.v1.codegen.util.Oneof
 import protokt.v1.codegen.util.SizeFn
 import protokt.v1.codegen.util.StandardField
 import protokt.v1.codegen.util.sizeFn
-import protokt.v1.reflect.FieldType
 
 internal const val SERIALIZED_SIZE = "__serializedSize"
 internal const val COMPUTE_SERIALIZED_SIZE = "__computeSerializedSize"
@@ -124,7 +123,7 @@ private class MessageSizeGenerator(
     }
 
     private fun sizeofOneof(o: Oneof, f: StandardField) =
-        if (f.type == FieldType.String && !f.wrapped) {
+        if (f.cachingFieldInfo(ctx, false) != null) {
             buildCodeBlock {
                 add(
                     "$resultVarName·+=·%M(${f.tag}u) + %L",

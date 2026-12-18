@@ -32,6 +32,7 @@ import protokt.v1.Reader
 import protokt.v1.StringConverter
 import protokt.v1.UnknownFieldSet
 import protokt.v1.codegen.generate.CodeGenerator.Context
+import protokt.v1.codegen.generate.Wrapper.cachingFieldInfo
 import protokt.v1.codegen.generate.Wrapper.interceptRead
 import protokt.v1.codegen.generate.Wrapper.wrapField
 import protokt.v1.codegen.generate.Wrapper.wrapped
@@ -365,16 +366,26 @@ private class DeserializerGenerator(
     )
 
     private fun oneofDes(f: Oneof, ff: StandardField) =
-        if (ff.type == FieldType.String && !ff.wrapped) {
-            CodeBlock.of(
-                "%T(%T(%T.readValidatedBytes($READER), %T))",
-                f.qualify(ff),
-                LazyReference::class,
-                StringConverter::class,
-                StringConverter::class
-            )
-        } else {
-            CodeBlock.of("%T(%L)", f.qualify(ff), deserialize(ff, ctx))
+        when (val caching = ff.cachingFieldInfo(ctx, false)) {
+            is CachingFieldInfo.PlainString ->
+                CodeBlock.of(
+                    "%T(%T(%T.readValidatedBytes($READER), %T))",
+                    f.qualify(ff),
+                    LazyReference::class,
+                    StringConverter::class,
+                    StringConverter::class
+                )
+
+            is CachingFieldInfo.Converted ->
+                CodeBlock.of(
+                    "%T(%T($READER.%L, %T))",
+                    f.qualify(ff),
+                    LazyReference::class,
+                    interceptRead(ff, ff.readFn()),
+                    caching.converterClassName
+                )
+
+            null -> CodeBlock.of("%T(%L)", f.qualify(ff), deserialize(ff, ctx))
         }
 }
 
