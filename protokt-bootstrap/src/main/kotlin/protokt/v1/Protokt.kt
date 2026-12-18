@@ -72,18 +72,18 @@ public class FileOptions private constructor(
 
   override fun equals(other: Any?): Boolean =
     other is FileOptions &&
-      other.fileDescriptorObjectName == this.fileDescriptorObjectName &&
+      other._fileDescriptorObjectName == this._fileDescriptorObjectName &&
       other.unknownFields == unknownFields
 
   override fun hashCode(): Int {
     var result = unknownFields.hashCode()
-    result = 31 * result + fileDescriptorObjectName.hashCode()
+    result = 31 * result + _fileDescriptorObjectName.hashCode()
     return result
   }
 
   override fun toString(): String =
     "FileOptions(" +
-      "fileDescriptorObjectName=$fileDescriptorObjectName" +
+      "fileDescriptorObjectName=$_fileDescriptorObjectName" +
       if (unknownFields.isEmpty()) ")" else ", unknownFields=$unknownFields)"
 
   public fun toBuilder(): Builder =
@@ -211,21 +211,21 @@ public class MessageOptions private constructor(
 
   override fun equals(other: Any?): Boolean =
     other is MessageOptions &&
-      other.implements == this.implements &&
-      other.deprecationMessage == this.deprecationMessage &&
+      other._implements == this._implements &&
+      other._deprecationMessage == this._deprecationMessage &&
       other.unknownFields == unknownFields
 
   override fun hashCode(): Int {
     var result = unknownFields.hashCode()
-    result = 31 * result + implements.hashCode()
-    result = 31 * result + deprecationMessage.hashCode()
+    result = 31 * result + _implements.hashCode()
+    result = 31 * result + _deprecationMessage.hashCode()
     return result
   }
 
   override fun toString(): String =
     "MessageOptions(" +
-      "implements=$implements, " +
-      "deprecationMessage=$deprecationMessage" +
+      "implements=$_implements, " +
+      "deprecationMessage=$_deprecationMessage" +
       if (unknownFields.isEmpty()) ")" else ", unknownFields=$unknownFields)"
 
   public fun toBuilder(): Builder =
@@ -458,32 +458,32 @@ public class FieldOptions private constructor(
   override fun equals(other: Any?): Boolean =
     other is FieldOptions &&
       other.generateNonNullAccessor == this.generateNonNullAccessor &&
-      other.wrap == this.wrap &&
+      other._wrap == this._wrap &&
       other.bytesSlice == this.bytesSlice &&
-      other.deprecationMessage == this.deprecationMessage &&
-      other.keyWrap == this.keyWrap &&
-      other.valueWrap == this.valueWrap &&
+      other._deprecationMessage == this._deprecationMessage &&
+      other._keyWrap == this._keyWrap &&
+      other._valueWrap == this._valueWrap &&
       other.unknownFields == unknownFields
 
   override fun hashCode(): Int {
     var result = unknownFields.hashCode()
     result = 31 * result + generateNonNullAccessor.hashCode()
-    result = 31 * result + wrap.hashCode()
+    result = 31 * result + _wrap.hashCode()
     result = 31 * result + bytesSlice.hashCode()
-    result = 31 * result + deprecationMessage.hashCode()
-    result = 31 * result + keyWrap.hashCode()
-    result = 31 * result + valueWrap.hashCode()
+    result = 31 * result + _deprecationMessage.hashCode()
+    result = 31 * result + _keyWrap.hashCode()
+    result = 31 * result + _valueWrap.hashCode()
     return result
   }
 
   override fun toString(): String =
     "FieldOptions(" +
       "generateNonNullAccessor=$generateNonNullAccessor, " +
-      "wrap=$wrap, " +
+      "wrap=$_wrap, " +
       "bytesSlice=$bytesSlice, " +
-      "deprecationMessage=$deprecationMessage, " +
-      "keyWrap=$keyWrap, " +
-      "valueWrap=$valueWrap" +
+      "deprecationMessage=$_deprecationMessage, " +
+      "keyWrap=$_keyWrap, " +
+      "valueWrap=$_valueWrap" +
       if (unknownFields.isEmpty()) ")" else ", unknownFields=$unknownFields)"
 
   public fun toBuilder(): Builder =
@@ -697,23 +697,23 @@ public class OneofOptions private constructor(
   override fun equals(other: Any?): Boolean =
     other is OneofOptions &&
       other.generateNonNullAccessor == this.generateNonNullAccessor &&
-      other.implements == this.implements &&
-      other.deprecationMessage == this.deprecationMessage &&
+      other._implements == this._implements &&
+      other._deprecationMessage == this._deprecationMessage &&
       other.unknownFields == unknownFields
 
   override fun hashCode(): Int {
     var result = unknownFields.hashCode()
     result = 31 * result + generateNonNullAccessor.hashCode()
-    result = 31 * result + implements.hashCode()
-    result = 31 * result + deprecationMessage.hashCode()
+    result = 31 * result + _implements.hashCode()
+    result = 31 * result + _deprecationMessage.hashCode()
     return result
   }
 
   override fun toString(): String =
     "OneofOptions(" +
       "generateNonNullAccessor=$generateNonNullAccessor, " +
-      "implements=$implements, " +
-      "deprecationMessage=$deprecationMessage" +
+      "implements=$_implements, " +
+      "deprecationMessage=$_deprecationMessage" +
       if (unknownFields.isEmpty()) ")" else ", unknownFields=$unknownFields)"
 
   public fun toBuilder(): Builder =
@@ -853,18 +853,18 @@ public class EnumOptions private constructor(
 
   override fun equals(other: Any?): Boolean =
     other is EnumOptions &&
-      other.deprecationMessage == this.deprecationMessage &&
+      other._deprecationMessage == this._deprecationMessage &&
       other.unknownFields == unknownFields
 
   override fun hashCode(): Int {
     var result = unknownFields.hashCode()
-    result = 31 * result + deprecationMessage.hashCode()
+    result = 31 * result + _deprecationMessage.hashCode()
     return result
   }
 
   override fun toString(): String =
     "EnumOptions(" +
-      "deprecationMessage=$deprecationMessage" +
+      "deprecationMessage=$_deprecationMessage" +
       if (unknownFields.isEmpty()) ")" else ", unknownFields=$unknownFields)"
 
   public fun toBuilder(): Builder =
@@ -978,18 +978,18 @@ public class EnumValueOptions private constructor(
 
   override fun equals(other: Any?): Boolean =
     other is EnumValueOptions &&
-      other.deprecationMessage == this.deprecationMessage &&
+      other._deprecationMessage == this._deprecationMessage &&
       other.unknownFields == unknownFields
 
   override fun hashCode(): Int {
     var result = unknownFields.hashCode()
-    result = 31 * result + deprecationMessage.hashCode()
+    result = 31 * result + _deprecationMessage.hashCode()
     return result
   }
 
   override fun toString(): String =
     "EnumValueOptions(" +
-      "deprecationMessage=$deprecationMessage" +
+      "deprecationMessage=$_deprecationMessage" +
       if (unknownFields.isEmpty()) ")" else ", unknownFields=$unknownFields)"
 
   public fun toBuilder(): Builder =
@@ -1202,21 +1202,21 @@ public class MethodOptions private constructor(
 
   override fun equals(other: Any?): Boolean =
     other is MethodOptions &&
-      other.requestMarshaller == this.requestMarshaller &&
-      other.responseMarshaller == this.responseMarshaller &&
+      other._requestMarshaller == this._requestMarshaller &&
+      other._responseMarshaller == this._responseMarshaller &&
       other.unknownFields == unknownFields
 
   override fun hashCode(): Int {
     var result = unknownFields.hashCode()
-    result = 31 * result + requestMarshaller.hashCode()
-    result = 31 * result + responseMarshaller.hashCode()
+    result = 31 * result + _requestMarshaller.hashCode()
+    result = 31 * result + _responseMarshaller.hashCode()
     return result
   }
 
   override fun toString(): String =
     "MethodOptions(" +
-      "requestMarshaller=$requestMarshaller, " +
-      "responseMarshaller=$responseMarshaller" +
+      "requestMarshaller=$_requestMarshaller, " +
+      "responseMarshaller=$_responseMarshaller" +
       if (unknownFields.isEmpty()) ")" else ", unknownFields=$unknownFields)"
 
   public fun toBuilder(): Builder =

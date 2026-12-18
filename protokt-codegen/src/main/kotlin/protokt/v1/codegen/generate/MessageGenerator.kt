@@ -347,7 +347,11 @@ private class MessageGenerator(
         properties.map {
             CodeBlock.of(
                 "%L &&\n".bindSpaces(),
-                it.propertyType.equalsExpression(CodeBlock.of("other.%N", it.name), CodeBlock.of("this.%N", it.name))
+                if (it.cachingInfo != null) {
+                    CodeBlock.of("other.%N == this.%N", "_${it.name}", "_${it.name}")
+                } else {
+                    it.propertyType.equalsExpression(CodeBlock.of("other.%N", it.name), CodeBlock.of("this.%N", it.name))
+                }
             )
         }
 
@@ -376,7 +380,11 @@ private class MessageGenerator(
         properties.map {
             CodeBlock.of(
                 "result = 31 * result + %L\n".bindSpaces(),
-                it.propertyType.hashCodeExpression(CodeBlock.of("%N", it.name))
+                if (it.cachingInfo != null) {
+                    CodeBlock.of("%N.hashCode()", "_${it.name}")
+                } else {
+                    it.propertyType.hashCodeExpression(CodeBlock.of("%N", it.name))
+                }
             )
         }
 
@@ -412,7 +420,7 @@ private class MessageGenerator(
             CodeBlock.of(
                 "\"%N=\$%N" + if (idx == properties.size - 1) "\" + \n" else ", \" +\n".bindSpaces(),
                 prop.name,
-                prop.name
+                if (prop.cachingInfo != null) "_${prop.name}" else prop.name
             )
         }
 }

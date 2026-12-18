@@ -69,8 +69,15 @@ class LazyReference<WireT : Any, ValueT : Any>(
     override fun hashCode(): Int =
         wireValue().hashCode()
 
+    /**
+     * Renders the value, or the wire form if the wire form cannot be converted.
+     */
     override fun toString(): String =
-        value().toString()
+        try {
+            value().toString()
+        } catch (_: Exception) {
+            wireValue().toString()
+        }
 
     private fun representation(value: Any): Representation {
         val isWire = converter.wireType.isInstance(value)

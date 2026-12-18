@@ -124,7 +124,7 @@ public class Version private constructor(
       other.major == this.major &&
       other.minor == this.minor &&
       other.patch == this.patch &&
-      other.suffix == this.suffix &&
+      other._suffix == this._suffix &&
       other.unknownFields == unknownFields
 
   override fun hashCode(): Int {
@@ -132,7 +132,7 @@ public class Version private constructor(
     result = 31 * result + major.hashCode()
     result = 31 * result + minor.hashCode()
     result = 31 * result + patch.hashCode()
-    result = 31 * result + suffix.hashCode()
+    result = 31 * result + _suffix.hashCode()
     return result
   }
 
@@ -141,7 +141,7 @@ public class Version private constructor(
       "major=$major, " +
       "minor=$minor, " +
       "patch=$patch, " +
-      "suffix=$suffix" +
+      "suffix=$_suffix" +
       if (unknownFields.isEmpty()) ")" else ", unknownFields=$unknownFields)"
 
   public fun toBuilder(): Builder =
@@ -345,7 +345,7 @@ public class CodeGeneratorRequest private constructor(
   override fun equals(other: Any?): Boolean =
     other is CodeGeneratorRequest &&
       other.fileToGenerate == this.fileToGenerate &&
-      other.parameter == this.parameter &&
+      other._parameter == this._parameter &&
       other.compilerVersion == this.compilerVersion &&
       other.protoFile == this.protoFile &&
       other.sourceFileDescriptors == this.sourceFileDescriptors &&
@@ -354,7 +354,7 @@ public class CodeGeneratorRequest private constructor(
   override fun hashCode(): Int {
     var result = unknownFields.hashCode()
     result = 31 * result + fileToGenerate.hashCode()
-    result = 31 * result + parameter.hashCode()
+    result = 31 * result + _parameter.hashCode()
     result = 31 * result + compilerVersion.hashCode()
     result = 31 * result + protoFile.hashCode()
     result = 31 * result + sourceFileDescriptors.hashCode()
@@ -364,7 +364,7 @@ public class CodeGeneratorRequest private constructor(
   override fun toString(): String =
     "CodeGeneratorRequest(" +
       "fileToGenerate=$fileToGenerate, " +
-      "parameter=$parameter, " +
+      "parameter=$_parameter, " +
       "compilerVersion=$compilerVersion, " +
       "protoFile=$protoFile, " +
       "sourceFileDescriptors=$sourceFileDescriptors" +
@@ -589,7 +589,7 @@ public class CodeGeneratorResponse private constructor(
 
   override fun equals(other: Any?): Boolean =
     other is CodeGeneratorResponse &&
-      other.error == this.error &&
+      other._error == this._error &&
       other.supportedFeatures == this.supportedFeatures &&
       other.minimumEdition == this.minimumEdition &&
       other.maximumEdition == this.maximumEdition &&
@@ -598,7 +598,7 @@ public class CodeGeneratorResponse private constructor(
 
   override fun hashCode(): Int {
     var result = unknownFields.hashCode()
-    result = 31 * result + error.hashCode()
+    result = 31 * result + _error.hashCode()
     result = 31 * result + supportedFeatures.hashCode()
     result = 31 * result + minimumEdition.hashCode()
     result = 31 * result + maximumEdition.hashCode()
@@ -608,7 +608,7 @@ public class CodeGeneratorResponse private constructor(
 
   override fun toString(): String =
     "CodeGeneratorResponse(" +
-      "error=$error, " +
+      "error=$_error, " +
       "supportedFeatures=$supportedFeatures, " +
       "minimumEdition=$minimumEdition, " +
       "maximumEdition=$maximumEdition, " +
@@ -853,26 +853,26 @@ public class CodeGeneratorResponse private constructor(
 
     override fun equals(other: Any?): Boolean =
       other is File &&
-        other.name == this.name &&
-        other.insertionPoint == this.insertionPoint &&
-        other.content == this.content &&
+        other._name == this._name &&
+        other._insertionPoint == this._insertionPoint &&
+        other._content == this._content &&
         other.generatedCodeInfo == this.generatedCodeInfo &&
         other.unknownFields == unknownFields
 
     override fun hashCode(): Int {
       var result = unknownFields.hashCode()
-      result = 31 * result + name.hashCode()
-      result = 31 * result + insertionPoint.hashCode()
-      result = 31 * result + content.hashCode()
+      result = 31 * result + _name.hashCode()
+      result = 31 * result + _insertionPoint.hashCode()
+      result = 31 * result + _content.hashCode()
       result = 31 * result + generatedCodeInfo.hashCode()
       return result
     }
 
     override fun toString(): String =
       "File(" +
-        "name=$name, " +
-        "insertionPoint=$insertionPoint, " +
-        "content=$content, " +
+        "name=$_name, " +
+        "insertionPoint=$_insertionPoint, " +
+        "content=$_content, " +
         "generatedCodeInfo=$generatedCodeInfo" +
         if (unknownFields.isEmpty()) ")" else ", unknownFields=$unknownFields)"
 

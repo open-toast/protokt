@@ -453,8 +453,8 @@ public class FileDescriptorProto private constructor(
 
   override fun equals(other: Any?): Boolean =
     other is FileDescriptorProto &&
-      other.name == this.name &&
-      other.`package` == this.`package` &&
+      other._name == this._name &&
+      other._package == this._package &&
       other.dependency == this.dependency &&
       other.messageType == this.messageType &&
       other.enumType == this.enumType &&
@@ -464,15 +464,15 @@ public class FileDescriptorProto private constructor(
       other.sourceCodeInfo == this.sourceCodeInfo &&
       other.publicDependency == this.publicDependency &&
       other.weakDependency == this.weakDependency &&
-      other.syntax == this.syntax &&
+      other._syntax == this._syntax &&
       other.edition == this.edition &&
       other.optionDependency == this.optionDependency &&
       other.unknownFields == unknownFields
 
   override fun hashCode(): Int {
     var result = unknownFields.hashCode()
-    result = 31 * result + name.hashCode()
-    result = 31 * result + `package`.hashCode()
+    result = 31 * result + _name.hashCode()
+    result = 31 * result + _package.hashCode()
     result = 31 * result + dependency.hashCode()
     result = 31 * result + messageType.hashCode()
     result = 31 * result + enumType.hashCode()
@@ -482,7 +482,7 @@ public class FileDescriptorProto private constructor(
     result = 31 * result + sourceCodeInfo.hashCode()
     result = 31 * result + publicDependency.hashCode()
     result = 31 * result + weakDependency.hashCode()
-    result = 31 * result + syntax.hashCode()
+    result = 31 * result + _syntax.hashCode()
     result = 31 * result + edition.hashCode()
     result = 31 * result + optionDependency.hashCode()
     return result
@@ -490,8 +490,8 @@ public class FileDescriptorProto private constructor(
 
   override fun toString(): String =
     "FileDescriptorProto(" +
-      "name=$name, " +
-      "`package`=$`package`, " +
+      "name=$_name, " +
+      "`package`=$_package, " +
       "dependency=$dependency, " +
       "messageType=$messageType, " +
       "enumType=$enumType, " +
@@ -501,7 +501,7 @@ public class FileDescriptorProto private constructor(
       "sourceCodeInfo=$sourceCodeInfo, " +
       "publicDependency=$publicDependency, " +
       "weakDependency=$weakDependency, " +
-      "syntax=$syntax, " +
+      "syntax=$_syntax, " +
       "edition=$edition, " +
       "optionDependency=$optionDependency" +
       if (unknownFields.isEmpty()) ")" else ", unknownFields=$unknownFields)"
@@ -923,7 +923,7 @@ public class DescriptorProto private constructor(
 
   override fun equals(other: Any?): Boolean =
     other is DescriptorProto &&
-      other.name == this.name &&
+      other._name == this._name &&
       other.`field` == this.`field` &&
       other.nestedType == this.nestedType &&
       other.enumType == this.enumType &&
@@ -938,7 +938,7 @@ public class DescriptorProto private constructor(
 
   override fun hashCode(): Int {
     var result = unknownFields.hashCode()
-    result = 31 * result + name.hashCode()
+    result = 31 * result + _name.hashCode()
     result = 31 * result + `field`.hashCode()
     result = 31 * result + nestedType.hashCode()
     result = 31 * result + enumType.hashCode()
@@ -954,7 +954,7 @@ public class DescriptorProto private constructor(
 
   override fun toString(): String =
     "DescriptorProto(" +
-      "name=$name, " +
+      "name=$_name, " +
       "`field`=$`field`, " +
       "nestedType=$nestedType, " +
       "enumType=$enumType, " +
@@ -1809,8 +1809,8 @@ public class ExtensionRangeOptions private constructor(
     override fun equals(other: Any?): Boolean =
       other is Declaration &&
         other.number == this.number &&
-        other.fullName == this.fullName &&
-        other.type == this.type &&
+        other._fullName == this._fullName &&
+        other._type == this._type &&
         other.reserved == this.reserved &&
         other.repeated == this.repeated &&
         other.unknownFields == unknownFields
@@ -1818,8 +1818,8 @@ public class ExtensionRangeOptions private constructor(
     override fun hashCode(): Int {
       var result = unknownFields.hashCode()
       result = 31 * result + number.hashCode()
-      result = 31 * result + fullName.hashCode()
-      result = 31 * result + type.hashCode()
+      result = 31 * result + _fullName.hashCode()
+      result = 31 * result + _type.hashCode()
       result = 31 * result + reserved.hashCode()
       result = 31 * result + repeated.hashCode()
       return result
@@ -1828,8 +1828,8 @@ public class ExtensionRangeOptions private constructor(
     override fun toString(): String =
       "Declaration(" +
         "number=$number, " +
-        "fullName=$fullName, " +
-        "type=$type, " +
+        "fullName=$_fullName, " +
+        "type=$_type, " +
         "reserved=$reserved, " +
         "repeated=$repeated" +
         if (unknownFields.isEmpty()) ")" else ", unknownFields=$unknownFields)"
@@ -2111,47 +2111,47 @@ public class FieldDescriptorProto private constructor(
 
   override fun equals(other: Any?): Boolean =
     other is FieldDescriptorProto &&
-      other.name == this.name &&
-      other.extendee == this.extendee &&
+      other._name == this._name &&
+      other._extendee == this._extendee &&
       other.number == this.number &&
       other.label == this.label &&
       other.type == this.type &&
-      other.typeName == this.typeName &&
-      other.defaultValue == this.defaultValue &&
+      other._typeName == this._typeName &&
+      other._defaultValue == this._defaultValue &&
       other.options == this.options &&
       other.oneofIndex == this.oneofIndex &&
-      other.jsonName == this.jsonName &&
+      other._jsonName == this._jsonName &&
       other.proto3Optional == this.proto3Optional &&
       other.unknownFields == unknownFields
 
   override fun hashCode(): Int {
     var result = unknownFields.hashCode()
-    result = 31 * result + name.hashCode()
-    result = 31 * result + extendee.hashCode()
+    result = 31 * result + _name.hashCode()
+    result = 31 * result + _extendee.hashCode()
     result = 31 * result + number.hashCode()
     result = 31 * result + label.hashCode()
     result = 31 * result + type.hashCode()
-    result = 31 * result + typeName.hashCode()
-    result = 31 * result + defaultValue.hashCode()
+    result = 31 * result + _typeName.hashCode()
+    result = 31 * result + _defaultValue.hashCode()
     result = 31 * result + options.hashCode()
     result = 31 * result + oneofIndex.hashCode()
-    result = 31 * result + jsonName.hashCode()
+    result = 31 * result + _jsonName.hashCode()
     result = 31 * result + proto3Optional.hashCode()
     return result
   }
 
   override fun toString(): String =
     "FieldDescriptorProto(" +
-      "name=$name, " +
-      "extendee=$extendee, " +
+      "name=$_name, " +
+      "extendee=$_extendee, " +
       "number=$number, " +
       "label=$label, " +
       "type=$type, " +
-      "typeName=$typeName, " +
-      "defaultValue=$defaultValue, " +
+      "typeName=$_typeName, " +
+      "defaultValue=$_defaultValue, " +
       "options=$options, " +
       "oneofIndex=$oneofIndex, " +
-      "jsonName=$jsonName, " +
+      "jsonName=$_jsonName, " +
       "proto3Optional=$proto3Optional" +
       if (unknownFields.isEmpty()) ")" else ", unknownFields=$unknownFields)"
 
@@ -2514,20 +2514,20 @@ public class OneofDescriptorProto private constructor(
 
   override fun equals(other: Any?): Boolean =
     other is OneofDescriptorProto &&
-      other.name == this.name &&
+      other._name == this._name &&
       other.options == this.options &&
       other.unknownFields == unknownFields
 
   override fun hashCode(): Int {
     var result = unknownFields.hashCode()
-    result = 31 * result + name.hashCode()
+    result = 31 * result + _name.hashCode()
     result = 31 * result + options.hashCode()
     return result
   }
 
   override fun toString(): String =
     "OneofDescriptorProto(" +
-      "name=$name, " +
+      "name=$_name, " +
       "options=$options" +
       if (unknownFields.isEmpty()) ")" else ", unknownFields=$unknownFields)"
 
@@ -2707,7 +2707,7 @@ public class EnumDescriptorProto private constructor(
 
   override fun equals(other: Any?): Boolean =
     other is EnumDescriptorProto &&
-      other.name == this.name &&
+      other._name == this._name &&
       other.`value` == this.`value` &&
       other.options == this.options &&
       other.reservedRange == this.reservedRange &&
@@ -2717,7 +2717,7 @@ public class EnumDescriptorProto private constructor(
 
   override fun hashCode(): Int {
     var result = unknownFields.hashCode()
-    result = 31 * result + name.hashCode()
+    result = 31 * result + _name.hashCode()
     result = 31 * result + `value`.hashCode()
     result = 31 * result + options.hashCode()
     result = 31 * result + reservedRange.hashCode()
@@ -2728,7 +2728,7 @@ public class EnumDescriptorProto private constructor(
 
   override fun toString(): String =
     "EnumDescriptorProto(" +
-      "name=$name, " +
+      "name=$_name, " +
       "`value`=$`value`, " +
       "options=$options, " +
       "reservedRange=$reservedRange, " +
@@ -3076,14 +3076,14 @@ public class EnumValueDescriptorProto private constructor(
 
   override fun equals(other: Any?): Boolean =
     other is EnumValueDescriptorProto &&
-      other.name == this.name &&
+      other._name == this._name &&
       other.number == this.number &&
       other.options == this.options &&
       other.unknownFields == unknownFields
 
   override fun hashCode(): Int {
     var result = unknownFields.hashCode()
-    result = 31 * result + name.hashCode()
+    result = 31 * result + _name.hashCode()
     result = 31 * result + number.hashCode()
     result = 31 * result + options.hashCode()
     return result
@@ -3091,7 +3091,7 @@ public class EnumValueDescriptorProto private constructor(
 
   override fun toString(): String =
     "EnumValueDescriptorProto(" +
-      "name=$name, " +
+      "name=$_name, " +
       "number=$number, " +
       "options=$options" +
       if (unknownFields.isEmpty()) ")" else ", unknownFields=$unknownFields)"
@@ -3241,14 +3241,14 @@ public class ServiceDescriptorProto private constructor(
 
   override fun equals(other: Any?): Boolean =
     other is ServiceDescriptorProto &&
-      other.name == this.name &&
+      other._name == this._name &&
       other.method == this.method &&
       other.options == this.options &&
       other.unknownFields == unknownFields
 
   override fun hashCode(): Int {
     var result = unknownFields.hashCode()
-    result = 31 * result + name.hashCode()
+    result = 31 * result + _name.hashCode()
     result = 31 * result + method.hashCode()
     result = 31 * result + options.hashCode()
     return result
@@ -3256,7 +3256,7 @@ public class ServiceDescriptorProto private constructor(
 
   override fun toString(): String =
     "ServiceDescriptorProto(" +
-      "name=$name, " +
+      "name=$_name, " +
       "method=$method, " +
       "options=$options" +
       if (unknownFields.isEmpty()) ")" else ", unknownFields=$unknownFields)"
@@ -3455,9 +3455,9 @@ public class MethodDescriptorProto private constructor(
 
   override fun equals(other: Any?): Boolean =
     other is MethodDescriptorProto &&
-      other.name == this.name &&
-      other.inputType == this.inputType &&
-      other.outputType == this.outputType &&
+      other._name == this._name &&
+      other._inputType == this._inputType &&
+      other._outputType == this._outputType &&
       other.options == this.options &&
       other.clientStreaming == this.clientStreaming &&
       other.serverStreaming == this.serverStreaming &&
@@ -3465,9 +3465,9 @@ public class MethodDescriptorProto private constructor(
 
   override fun hashCode(): Int {
     var result = unknownFields.hashCode()
-    result = 31 * result + name.hashCode()
-    result = 31 * result + inputType.hashCode()
-    result = 31 * result + outputType.hashCode()
+    result = 31 * result + _name.hashCode()
+    result = 31 * result + _inputType.hashCode()
+    result = 31 * result + _outputType.hashCode()
     result = 31 * result + options.hashCode()
     result = 31 * result + clientStreaming.hashCode()
     result = 31 * result + serverStreaming.hashCode()
@@ -3476,9 +3476,9 @@ public class MethodDescriptorProto private constructor(
 
   override fun toString(): String =
     "MethodDescriptorProto(" +
-      "name=$name, " +
-      "inputType=$inputType, " +
-      "outputType=$outputType, " +
+      "name=$_name, " +
+      "inputType=$_inputType, " +
+      "outputType=$_outputType, " +
       "options=$options, " +
       "clientStreaming=$clientStreaming, " +
       "serverStreaming=$serverStreaming" +
@@ -3900,11 +3900,11 @@ public class FileOptions private constructor(
 
   override fun equals(other: Any?): Boolean =
     other is FileOptions &&
-      other.javaPackage == this.javaPackage &&
-      other.javaOuterClassname == this.javaOuterClassname &&
+      other._javaPackage == this._javaPackage &&
+      other._javaOuterClassname == this._javaOuterClassname &&
       other.optimizeFor == this.optimizeFor &&
       other.javaMultipleFiles == this.javaMultipleFiles &&
-      other.goPackage == this.goPackage &&
+      other._goPackage == this._goPackage &&
       other.ccGenericServices == this.ccGenericServices &&
       other.javaGenericServices == this.javaGenericServices &&
       other.pyGenericServices == this.pyGenericServices &&
@@ -3912,24 +3912,24 @@ public class FileOptions private constructor(
       other.deprecated == this.deprecated &&
       other.javaStringCheckUtf8 == this.javaStringCheckUtf8 &&
       other.ccEnableArenas == this.ccEnableArenas &&
-      other.objcClassPrefix == this.objcClassPrefix &&
-      other.csharpNamespace == this.csharpNamespace &&
-      other.swiftPrefix == this.swiftPrefix &&
-      other.phpClassPrefix == this.phpClassPrefix &&
-      other.phpNamespace == this.phpNamespace &&
-      other.phpMetadataNamespace == this.phpMetadataNamespace &&
-      other.rubyPackage == this.rubyPackage &&
+      other._objcClassPrefix == this._objcClassPrefix &&
+      other._csharpNamespace == this._csharpNamespace &&
+      other._swiftPrefix == this._swiftPrefix &&
+      other._phpClassPrefix == this._phpClassPrefix &&
+      other._phpNamespace == this._phpNamespace &&
+      other._phpMetadataNamespace == this._phpMetadataNamespace &&
+      other._rubyPackage == this._rubyPackage &&
       other.features == this.features &&
       other.uninterpretedOption == this.uninterpretedOption &&
       other.unknownFields == unknownFields
 
   override fun hashCode(): Int {
     var result = unknownFields.hashCode()
-    result = 31 * result + javaPackage.hashCode()
-    result = 31 * result + javaOuterClassname.hashCode()
+    result = 31 * result + _javaPackage.hashCode()
+    result = 31 * result + _javaOuterClassname.hashCode()
     result = 31 * result + optimizeFor.hashCode()
     result = 31 * result + javaMultipleFiles.hashCode()
-    result = 31 * result + goPackage.hashCode()
+    result = 31 * result + _goPackage.hashCode()
     result = 31 * result + ccGenericServices.hashCode()
     result = 31 * result + javaGenericServices.hashCode()
     result = 31 * result + pyGenericServices.hashCode()
@@ -3937,13 +3937,13 @@ public class FileOptions private constructor(
     result = 31 * result + deprecated.hashCode()
     result = 31 * result + javaStringCheckUtf8.hashCode()
     result = 31 * result + ccEnableArenas.hashCode()
-    result = 31 * result + objcClassPrefix.hashCode()
-    result = 31 * result + csharpNamespace.hashCode()
-    result = 31 * result + swiftPrefix.hashCode()
-    result = 31 * result + phpClassPrefix.hashCode()
-    result = 31 * result + phpNamespace.hashCode()
-    result = 31 * result + phpMetadataNamespace.hashCode()
-    result = 31 * result + rubyPackage.hashCode()
+    result = 31 * result + _objcClassPrefix.hashCode()
+    result = 31 * result + _csharpNamespace.hashCode()
+    result = 31 * result + _swiftPrefix.hashCode()
+    result = 31 * result + _phpClassPrefix.hashCode()
+    result = 31 * result + _phpNamespace.hashCode()
+    result = 31 * result + _phpMetadataNamespace.hashCode()
+    result = 31 * result + _rubyPackage.hashCode()
     result = 31 * result + features.hashCode()
     result = 31 * result + uninterpretedOption.hashCode()
     return result
@@ -3951,11 +3951,11 @@ public class FileOptions private constructor(
 
   override fun toString(): String =
     "FileOptions(" +
-      "javaPackage=$javaPackage, " +
-      "javaOuterClassname=$javaOuterClassname, " +
+      "javaPackage=$_javaPackage, " +
+      "javaOuterClassname=$_javaOuterClassname, " +
       "optimizeFor=$optimizeFor, " +
       "javaMultipleFiles=$javaMultipleFiles, " +
-      "goPackage=$goPackage, " +
+      "goPackage=$_goPackage, " +
       "ccGenericServices=$ccGenericServices, " +
       "javaGenericServices=$javaGenericServices, " +
       "pyGenericServices=$pyGenericServices, " +
@@ -3963,13 +3963,13 @@ public class FileOptions private constructor(
       "deprecated=$deprecated, " +
       "javaStringCheckUtf8=$javaStringCheckUtf8, " +
       "ccEnableArenas=$ccEnableArenas, " +
-      "objcClassPrefix=$objcClassPrefix, " +
-      "csharpNamespace=$csharpNamespace, " +
-      "swiftPrefix=$swiftPrefix, " +
-      "phpClassPrefix=$phpClassPrefix, " +
-      "phpNamespace=$phpNamespace, " +
-      "phpMetadataNamespace=$phpMetadataNamespace, " +
-      "rubyPackage=$rubyPackage, " +
+      "objcClassPrefix=$_objcClassPrefix, " +
+      "csharpNamespace=$_csharpNamespace, " +
+      "swiftPrefix=$_swiftPrefix, " +
+      "phpClassPrefix=$_phpClassPrefix, " +
+      "phpNamespace=$_phpNamespace, " +
+      "phpMetadataNamespace=$_phpMetadataNamespace, " +
+      "rubyPackage=$_rubyPackage, " +
       "features=$features, " +
       "uninterpretedOption=$uninterpretedOption" +
       if (unknownFields.isEmpty()) ")" else ", unknownFields=$unknownFields)"
@@ -5262,20 +5262,20 @@ public class FieldOptions private constructor(
 
     override fun equals(other: Any?): Boolean =
       other is EditionDefault &&
-        other.`value` == this.`value` &&
+        other._value == this._value &&
         other.edition == this.edition &&
         other.unknownFields == unknownFields
 
     override fun hashCode(): Int {
       var result = unknownFields.hashCode()
-      result = 31 * result + `value`.hashCode()
+      result = 31 * result + _value.hashCode()
       result = 31 * result + edition.hashCode()
       return result
     }
 
     override fun toString(): String =
       "EditionDefault(" +
-        "`value`=$`value`, " +
+        "`value`=$_value, " +
         "edition=$edition" +
         if (unknownFields.isEmpty()) ")" else ", unknownFields=$unknownFields)"
 
@@ -5452,18 +5452,18 @@ public class FieldOptions private constructor(
       other is FeatureSupport &&
         other.editionIntroduced == this.editionIntroduced &&
         other.editionDeprecated == this.editionDeprecated &&
-        other.deprecationWarning == this.deprecationWarning &&
+        other._deprecationWarning == this._deprecationWarning &&
         other.editionRemoved == this.editionRemoved &&
-        other.removalError == this.removalError &&
+        other._removalError == this._removalError &&
         other.unknownFields == unknownFields
 
     override fun hashCode(): Int {
       var result = unknownFields.hashCode()
       result = 31 * result + editionIntroduced.hashCode()
       result = 31 * result + editionDeprecated.hashCode()
-      result = 31 * result + deprecationWarning.hashCode()
+      result = 31 * result + _deprecationWarning.hashCode()
       result = 31 * result + editionRemoved.hashCode()
-      result = 31 * result + removalError.hashCode()
+      result = 31 * result + _removalError.hashCode()
       return result
     }
 
@@ -5471,9 +5471,9 @@ public class FieldOptions private constructor(
       "FeatureSupport(" +
         "editionIntroduced=$editionIntroduced, " +
         "editionDeprecated=$editionDeprecated, " +
-        "deprecationWarning=$deprecationWarning, " +
+        "deprecationWarning=$_deprecationWarning, " +
         "editionRemoved=$editionRemoved, " +
-        "removalError=$removalError" +
+        "removalError=$_removalError" +
         if (unknownFields.isEmpty()) ")" else ", unknownFields=$unknownFields)"
 
     public fun toBuilder(): Builder =
@@ -6660,35 +6660,35 @@ public class UninterpretedOption private constructor(
   override fun equals(other: Any?): Boolean =
     other is UninterpretedOption &&
       other.name == this.name &&
-      other.identifierValue == this.identifierValue &&
+      other._identifierValue == this._identifierValue &&
       other.positiveIntValue == this.positiveIntValue &&
       other.negativeIntValue == this.negativeIntValue &&
       other.doubleValue?.toBits() == this.doubleValue?.toBits() &&
       other.stringValue == this.stringValue &&
-      other.aggregateValue == this.aggregateValue &&
+      other._aggregateValue == this._aggregateValue &&
       other.unknownFields == unknownFields
 
   override fun hashCode(): Int {
     var result = unknownFields.hashCode()
     result = 31 * result + name.hashCode()
-    result = 31 * result + identifierValue.hashCode()
+    result = 31 * result + _identifierValue.hashCode()
     result = 31 * result + positiveIntValue.hashCode()
     result = 31 * result + negativeIntValue.hashCode()
     result = 31 * result + doubleValue?.toBits().hashCode()
     result = 31 * result + stringValue.hashCode()
-    result = 31 * result + aggregateValue.hashCode()
+    result = 31 * result + _aggregateValue.hashCode()
     return result
   }
 
   override fun toString(): String =
     "UninterpretedOption(" +
       "name=$name, " +
-      "identifierValue=$identifierValue, " +
+      "identifierValue=$_identifierValue, " +
       "positiveIntValue=$positiveIntValue, " +
       "negativeIntValue=$negativeIntValue, " +
       "doubleValue=$doubleValue, " +
       "stringValue=$stringValue, " +
-      "aggregateValue=$aggregateValue" +
+      "aggregateValue=$_aggregateValue" +
       if (unknownFields.isEmpty()) ")" else ", unknownFields=$unknownFields)"
 
   public fun toBuilder(): Builder =
@@ -6883,20 +6883,20 @@ public class UninterpretedOption private constructor(
 
     override fun equals(other: Any?): Boolean =
       other is NamePart &&
-        other.namePart == this.namePart &&
+        other._namePart == this._namePart &&
         other.isExtension == this.isExtension &&
         other.unknownFields == unknownFields
 
     override fun hashCode(): Int {
       var result = unknownFields.hashCode()
-      result = 31 * result + namePart.hashCode()
+      result = 31 * result + _namePart.hashCode()
       result = 31 * result + isExtension.hashCode()
       return result
     }
 
     override fun toString(): String =
       "NamePart(" +
-        "namePart=$namePart, " +
+        "namePart=$_namePart, " +
         "isExtension=$isExtension" +
         if (unknownFields.isEmpty()) ")" else ", unknownFields=$unknownFields)"
 
@@ -8137,8 +8137,8 @@ public class SourceCodeInfo private constructor(
       other is Location &&
         other.path == this.path &&
         other.span == this.span &&
-        other.leadingComments == this.leadingComments &&
-        other.trailingComments == this.trailingComments &&
+        other._leadingComments == this._leadingComments &&
+        other._trailingComments == this._trailingComments &&
         other.leadingDetachedComments == this.leadingDetachedComments &&
         other.unknownFields == unknownFields
 
@@ -8146,8 +8146,8 @@ public class SourceCodeInfo private constructor(
       var result = unknownFields.hashCode()
       result = 31 * result + path.hashCode()
       result = 31 * result + span.hashCode()
-      result = 31 * result + leadingComments.hashCode()
-      result = 31 * result + trailingComments.hashCode()
+      result = 31 * result + _leadingComments.hashCode()
+      result = 31 * result + _trailingComments.hashCode()
       result = 31 * result + leadingDetachedComments.hashCode()
       return result
     }
@@ -8156,8 +8156,8 @@ public class SourceCodeInfo private constructor(
       "Location(" +
         "path=$path, " +
         "span=$span, " +
-        "leadingComments=$leadingComments, " +
-        "trailingComments=$trailingComments, " +
+        "leadingComments=$_leadingComments, " +
+        "trailingComments=$_trailingComments, " +
         "leadingDetachedComments=$leadingDetachedComments" +
         if (unknownFields.isEmpty()) ")" else ", unknownFields=$unknownFields)"
 
@@ -8528,7 +8528,7 @@ public class GeneratedCodeInfo private constructor(
     override fun equals(other: Any?): Boolean =
       other is Annotation &&
         other.path == this.path &&
-        other.sourceFile == this.sourceFile &&
+        other._sourceFile == this._sourceFile &&
         other.begin == this.begin &&
         other.end == this.end &&
         other.semantic == this.semantic &&
@@ -8537,7 +8537,7 @@ public class GeneratedCodeInfo private constructor(
     override fun hashCode(): Int {
       var result = unknownFields.hashCode()
       result = 31 * result + path.hashCode()
-      result = 31 * result + sourceFile.hashCode()
+      result = 31 * result + _sourceFile.hashCode()
       result = 31 * result + begin.hashCode()
       result = 31 * result + end.hashCode()
       result = 31 * result + semantic.hashCode()
@@ -8547,7 +8547,7 @@ public class GeneratedCodeInfo private constructor(
     override fun toString(): String =
       "Annotation(" +
         "path=$path, " +
-        "sourceFile=$sourceFile, " +
+        "sourceFile=$_sourceFile, " +
         "begin=$begin, " +
         "end=$end, " +
         "semantic=$semantic" +
