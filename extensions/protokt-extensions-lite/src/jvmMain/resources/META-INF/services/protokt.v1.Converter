@@ -3,6 +3,10 @@ protokt.v1.InetAddressBytesConverter
 protokt.v1.InetAddressBytesValueConverter
 protokt.v1.InetSocketAddressConverter
 protokt.v1.InstantConverter
+protokt.v1.KotlinDurationConverter
+protokt.v1.KotlinInstantConverter
+protokt.v1.KotlinUuidBytesConverter
+protokt.v1.KotlinUuidBytesValueConverter
 protokt.v1.LocalDateStringConverter
 protokt.v1.LocalDateStringValueConverter
 protokt.v1.UuidBytesConverter

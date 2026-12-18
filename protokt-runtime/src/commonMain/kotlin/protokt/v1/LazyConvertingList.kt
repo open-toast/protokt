@@ -34,12 +34,12 @@ class LazyConvertingList<WireT : Any, KotlinT : Any>(
     }
 
     operator fun plus(element: KotlinT): LazyConvertingList<WireT, KotlinT> {
-        val newBacking = collectionFactory.listPlus(backing as List<Any?>, LazyReference(element, converter))
+        val newBacking = collectionFactory.listPlus(backing, LazyReference(element, converter))
         return LazyConvertingList(newBacking, converter)
     }
 
     operator fun plus(elements: Iterable<KotlinT>): LazyConvertingList<WireT, KotlinT> {
-        val newBacking = collectionFactory.listPlusAll(backing as List<Any?>, elements.map { LazyReference(it, converter) })
+        val newBacking = collectionFactory.listPlusAll(backing, elements.map { LazyReference(it, converter) })
         return LazyConvertingList(newBacking, converter)
     }
 

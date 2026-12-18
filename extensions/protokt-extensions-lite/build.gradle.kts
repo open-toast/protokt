@@ -37,7 +37,7 @@ protokt {
 
 kotlin {
     sourceSets {
-        val jvmMain by getting {
+        val commonMain by getting {
             dependencies {
                 api(project(":protokt-core-lite"))
             }

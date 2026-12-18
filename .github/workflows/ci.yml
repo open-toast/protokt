@@ -87,11 +87,8 @@ jobs:
     strategy:
       matrix:
         os: [ ubuntu-latest, windows-latest, macos-latest ]
-        kotlin: [ 2.2.21, 2.3.21, 2.4.0 ]
+        kotlin: [ 2.4.0 ]
         jdk: [ 17, 21, 25 ]
-        exclude:
-          - kotlin: 2.2.21
-            jdk: 25
 
     runs-on: ${{ matrix.os }}
 

@@ -90,8 +90,8 @@ configure<KotlinMultiplatformExtension> {
 
     compilerOptions {
         allWarningsAsErrors = true
-        languageVersion.set(KotlinVersion.KOTLIN_2_2)
-        apiVersion.set(KotlinVersion.KOTLIN_2_2)
+        languageVersion.set(KotlinVersion.KOTLIN_2_4)
+        apiVersion.set(KotlinVersion.KOTLIN_2_4)
         freeCompilerArgs.addAll(
             "-Xexpect-actual-classes",
             "-opt-in=kotlinx.rpc.internal.utils.ExperimentalRpcApi",

@@ -72,12 +72,12 @@ internal fun wrapDeserializedValueForConstructor(p: PropertyInfo, fromBuilder: B
 internal fun wrapDeserializedBuilderValueForConstructor(p: PropertyInfo) =
     when {
         p.repeatedCachingInfo != null -> {
-            val wireType = when (val info = p.repeatedCachingInfo!!) {
+            val wireType = when (val info = p.repeatedCachingInfo) {
                 is RepeatedCachingInfo.PlainString -> Bytes::class.asTypeName()
                 is RepeatedCachingInfo.Converted -> info.wireTypeName
             }
             val kotlinElementType = (p.propertyType as ParameterizedTypeName).typeArguments[0]
-            val converterRef = when (val info = p.repeatedCachingInfo!!) {
+            val converterRef = when (val info = p.repeatedCachingInfo) {
                 is RepeatedCachingInfo.PlainString -> CodeBlock.of("%T", StringConverter::class)
                 is RepeatedCachingInfo.Converted -> CodeBlock.of("%T", info.converterClassName)
             }
