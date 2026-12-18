@@ -32,6 +32,10 @@ message RepeatedPrimitiveWrappedTypes {
     packed = false,
     (.protokt.v1.property).wrap = "LongBox"
   ];
+
+  repeated string string = 4 [
+    (.protokt.v1.property).wrap = "StringBox"
+  ];
 }
 
 message RepeatedPrimitiveTypes {
@@ -42,4 +46,6 @@ message RepeatedPrimitiveTypes {
   repeated int64 unpacked_int64 = 3 [
     packed = false
   ];
+
+  repeated string string = 4;
 }

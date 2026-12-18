@@ -24,6 +24,7 @@ class RepeatedPrimitiveWrappedTypesTest {
             int64 = listOf(LongBox(5), LongBox(300))
             fixed64 = listOf(ULongBox(1u), ULongBox(2u))
             unpackedInt64 = listOf(LongBox(5), LongBox(300))
+            string = listOf(StringBox("a"), StringBox("b"))
         }
 
     private val plain =
@@ -31,6 +32,7 @@ class RepeatedPrimitiveWrappedTypesTest {
             int64 = listOf(5, 300)
             fixed64 = listOf(1u, 2u)
             unpackedInt64 = listOf(5, 300)
+            string = listOf("a", "b")
         }
 
     @Test
