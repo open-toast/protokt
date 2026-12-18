@@ -24,6 +24,9 @@ import kotlin.reflect.KClass
  * message holds only one of the two forms at a time and caches its serialized size, so behavior is undefined for a wire
  * value the converter does not reproduce: the value may change, and the message may serialize with an incorrect length.
  * In particular, unknown fields on a wrapped message are not preserved once the field is read.
+ *
+ * Behavior is also undefined for a wire value [wrap] throws for, including the default value of a field that is not
+ * set: the property accessor and the message's `equals`, `hashCode` and `toString` convert the field and may throw.
  */
 interface Converter<WireT : Any, ValueT : Any> {
     /**

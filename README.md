@@ -781,6 +781,11 @@ incorrect length. In particular:
 - Unknown fields on a wrapped message are not preserved once the field is read.
 - `Timestamp` and `Duration` values outside the ranges protobuf defines as
   valid are undefined.
+- A wire value `wrap` throws for is undefined, including the default value of
+  a field that is not set. The property accessor and the message's `equals`,
+  `hashCode` and `toString` convert the field and may throw. For example, a
+  non-optional `bytes` field wrapped as `java.util.UUID` has an empty default
+  that `UuidBytesConverter` rejects; declare such a field `optional`.
 
 The converters in `extensions` reject values that are not normalized: for
 example, `InstantConverter` throws for a `Timestamp` whose nanos are out of
