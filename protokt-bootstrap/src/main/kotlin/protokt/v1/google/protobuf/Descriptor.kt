@@ -197,7 +197,7 @@ public class FileDescriptorSet private constructor(
       if (unknownFields.isEmpty()) ")" else ", unknownFields=$unknownFields)"
 
   public fun toBuilder(): Builder =
-    Builder.from(this)
+    Builder().from(`file`, unknownFields)
 
   public fun copy(builder: Builder.() -> Unit): FileDescriptorSet =
     toBuilder().apply { builder() }.build()
@@ -217,13 +217,14 @@ public class FileDescriptorSet private constructor(
         unknownFields
       )
 
-    public companion object Factory {
-      @OnlyForUseByGeneratedProtoCode
-      internal fun from(msg: FileDescriptorSet): Builder =
-        Builder().also {
-          it.`file` = msg.`file`
-          it.unknownFields = msg.unknownFields
-        }
+    @OnlyForUseByGeneratedProtoCode
+    internal fun from(
+      `file`: List<FileDescriptorProto>,
+      unknownFields: UnknownFieldSet
+    ): Builder {
+      this.`file` = `file`
+      this.unknownFields = unknownFields
+      return this
     }
   }
 
@@ -507,7 +508,23 @@ public class FileDescriptorProto private constructor(
       if (unknownFields.isEmpty()) ")" else ", unknownFields=$unknownFields)"
 
   public fun toBuilder(): Builder =
-    Builder.from(this)
+    Builder().from(
+      _name,
+      _package,
+      dependency,
+      messageType,
+      enumType,
+      service,
+      extension,
+      options,
+      sourceCodeInfo,
+      publicDependency,
+      weakDependency,
+      _syntax,
+      edition,
+      optionDependency,
+      unknownFields
+    )
 
   public fun copy(builder: Builder.() -> Unit): FileDescriptorProto =
     toBuilder().apply { builder() }.build()
@@ -605,26 +622,40 @@ public class FileDescriptorProto private constructor(
         unknownFields
       )
 
-    public companion object Factory {
-      @OnlyForUseByGeneratedProtoCode
-      internal fun from(msg: FileDescriptorProto): Builder =
-        Builder().also {
-          it._nameRef = msg._name
-          it._packageRef = msg._package
-          it.dependency = msg.dependency
-          it.messageType = msg.messageType
-          it.enumType = msg.enumType
-          it.service = msg.service
-          it.extension = msg.extension
-          it.options = msg.options
-          it.sourceCodeInfo = msg.sourceCodeInfo
-          it.publicDependency = msg.publicDependency
-          it.weakDependency = msg.weakDependency
-          it._syntaxRef = msg._syntax
-          it.edition = msg.edition
-          it.optionDependency = msg.optionDependency
-          it.unknownFields = msg.unknownFields
-        }
+    @OnlyForUseByGeneratedProtoCode
+    internal fun from(
+      _name: LazyReference<Bytes, String>?,
+      _package: LazyReference<Bytes, String>?,
+      dependency: List<String>,
+      messageType: List<DescriptorProto>,
+      enumType: List<EnumDescriptorProto>,
+      service: List<ServiceDescriptorProto>,
+      extension: List<FieldDescriptorProto>,
+      options: FileOptions?,
+      sourceCodeInfo: SourceCodeInfo?,
+      publicDependency: List<Int>,
+      weakDependency: List<Int>,
+      _syntax: LazyReference<Bytes, String>?,
+      edition: Edition?,
+      optionDependency: List<String>,
+      unknownFields: UnknownFieldSet
+    ): Builder {
+      _nameRef = _name
+      _packageRef = _package
+      this.dependency = dependency
+      this.messageType = messageType
+      this.enumType = enumType
+      this.service = service
+      this.extension = extension
+      this.options = options
+      this.sourceCodeInfo = sourceCodeInfo
+      this.publicDependency = publicDependency
+      this.weakDependency = weakDependency
+      _syntaxRef = _syntax
+      this.edition = edition
+      this.optionDependency = optionDependency
+      this.unknownFields = unknownFields
+      return this
     }
   }
 
@@ -968,7 +999,20 @@ public class DescriptorProto private constructor(
       if (unknownFields.isEmpty()) ")" else ", unknownFields=$unknownFields)"
 
   public fun toBuilder(): Builder =
-    Builder.from(this)
+    Builder().from(
+      _name,
+      `field`,
+      nestedType,
+      enumType,
+      extensionRange,
+      extension,
+      options,
+      oneofDecl,
+      reservedRange,
+      reservedName,
+      visibility,
+      unknownFields
+    )
 
   public fun copy(builder: Builder.() -> Unit): DescriptorProto =
     toBuilder().apply { builder() }.build()
@@ -1045,23 +1089,34 @@ public class DescriptorProto private constructor(
         unknownFields
       )
 
-    public companion object Factory {
-      @OnlyForUseByGeneratedProtoCode
-      internal fun from(msg: DescriptorProto): Builder =
-        Builder().also {
-          it._nameRef = msg._name
-          it.`field` = msg.`field`
-          it.nestedType = msg.nestedType
-          it.enumType = msg.enumType
-          it.extensionRange = msg.extensionRange
-          it.extension = msg.extension
-          it.options = msg.options
-          it.oneofDecl = msg.oneofDecl
-          it.reservedRange = msg.reservedRange
-          it.reservedName = msg.reservedName
-          it.visibility = msg.visibility
-          it.unknownFields = msg.unknownFields
-        }
+    @OnlyForUseByGeneratedProtoCode
+    internal fun from(
+      _name: LazyReference<Bytes, String>?,
+      `field`: List<FieldDescriptorProto>,
+      nestedType: List<DescriptorProto>,
+      enumType: List<EnumDescriptorProto>,
+      extensionRange: List<ExtensionRange>,
+      extension: List<FieldDescriptorProto>,
+      options: MessageOptions?,
+      oneofDecl: List<OneofDescriptorProto>,
+      reservedRange: List<ReservedRange>,
+      reservedName: List<String>,
+      visibility: SymbolVisibility?,
+      unknownFields: UnknownFieldSet
+    ): Builder {
+      _nameRef = _name
+      this.`field` = `field`
+      this.nestedType = nestedType
+      this.enumType = enumType
+      this.extensionRange = extensionRange
+      this.extension = extension
+      this.options = options
+      this.oneofDecl = oneofDecl
+      this.reservedRange = reservedRange
+      this.reservedName = reservedName
+      this.visibility = visibility
+      this.unknownFields = unknownFields
+      return this
     }
   }
 
@@ -1272,7 +1327,7 @@ public class DescriptorProto private constructor(
         if (unknownFields.isEmpty()) ")" else ", unknownFields=$unknownFields)"
 
     public fun toBuilder(): Builder =
-      Builder.from(this)
+      Builder().from(start, end, options, unknownFields)
 
     public fun copy(builder: Builder.() -> Unit): ExtensionRange =
       toBuilder().apply { builder() }.build()
@@ -1295,15 +1350,18 @@ public class DescriptorProto private constructor(
           unknownFields
         )
 
-      public companion object Factory {
-        @OnlyForUseByGeneratedProtoCode
-        internal fun from(msg: ExtensionRange): Builder =
-          Builder().also {
-            it.start = msg.start
-            it.end = msg.end
-            it.options = msg.options
-            it.unknownFields = msg.unknownFields
-          }
+      @OnlyForUseByGeneratedProtoCode
+      internal fun from(
+        start: Int?,
+        end: Int?,
+        options: ExtensionRangeOptions?,
+        unknownFields: UnknownFieldSet
+      ): Builder {
+        this.start = start
+        this.end = end
+        this.options = options
+        this.unknownFields = unknownFields
+        return this
       }
     }
 
@@ -1419,7 +1477,7 @@ public class DescriptorProto private constructor(
         if (unknownFields.isEmpty()) ")" else ", unknownFields=$unknownFields)"
 
     public fun toBuilder(): Builder =
-      Builder.from(this)
+      Builder().from(start, end, unknownFields)
 
     public fun copy(builder: Builder.() -> Unit): ReservedRange =
       toBuilder().apply { builder() }.build()
@@ -1439,14 +1497,16 @@ public class DescriptorProto private constructor(
           unknownFields
         )
 
-      public companion object Factory {
-        @OnlyForUseByGeneratedProtoCode
-        internal fun from(msg: ReservedRange): Builder =
-          Builder().also {
-            it.start = msg.start
-            it.end = msg.end
-            it.unknownFields = msg.unknownFields
-          }
+      @OnlyForUseByGeneratedProtoCode
+      internal fun from(
+        start: Int?,
+        end: Int?,
+        unknownFields: UnknownFieldSet
+      ): Builder {
+        this.start = start
+        this.end = end
+        this.unknownFields = unknownFields
+        return this
       }
     }
 
@@ -1584,7 +1644,7 @@ public class ExtensionRangeOptions private constructor(
       if (unknownFields.isEmpty()) ")" else ", unknownFields=$unknownFields)"
 
   public fun toBuilder(): Builder =
-    Builder.from(this)
+    Builder().from(declaration, verification, features, uninterpretedOption, unknownFields)
 
   public fun copy(builder: Builder.() -> Unit): ExtensionRangeOptions =
     toBuilder().apply { builder() }.build()
@@ -1616,16 +1676,20 @@ public class ExtensionRangeOptions private constructor(
         unknownFields
       )
 
-    public companion object Factory {
-      @OnlyForUseByGeneratedProtoCode
-      internal fun from(msg: ExtensionRangeOptions): Builder =
-        Builder().also {
-          it.declaration = msg.declaration
-          it.verification = msg.verification
-          it.features = msg.features
-          it.uninterpretedOption = msg.uninterpretedOption
-          it.unknownFields = msg.unknownFields
-        }
+    @OnlyForUseByGeneratedProtoCode
+    internal fun from(
+      declaration: List<Declaration>,
+      verification: VerificationState?,
+      features: FeatureSet?,
+      uninterpretedOption: List<UninterpretedOption>,
+      unknownFields: UnknownFieldSet
+    ): Builder {
+      this.declaration = declaration
+      this.verification = verification
+      this.features = features
+      this.uninterpretedOption = uninterpretedOption
+      this.unknownFields = unknownFields
+      return this
     }
   }
 
@@ -1835,7 +1899,7 @@ public class ExtensionRangeOptions private constructor(
         if (unknownFields.isEmpty()) ")" else ", unknownFields=$unknownFields)"
 
     public fun toBuilder(): Builder =
-      Builder.from(this)
+      Builder().from(number, _fullName, _type, reserved, repeated, unknownFields)
 
     public fun copy(builder: Builder.() -> Unit): Declaration =
       toBuilder().apply { builder() }.build()
@@ -1876,17 +1940,22 @@ public class ExtensionRangeOptions private constructor(
           unknownFields
         )
 
-      public companion object Factory {
-        @OnlyForUseByGeneratedProtoCode
-        internal fun from(msg: Declaration): Builder =
-          Builder().also {
-            it.number = msg.number
-            it._fullNameRef = msg._fullName
-            it._typeRef = msg._type
-            it.reserved = msg.reserved
-            it.repeated = msg.repeated
-            it.unknownFields = msg.unknownFields
-          }
+      @OnlyForUseByGeneratedProtoCode
+      internal fun from(
+        number: Int?,
+        _fullName: LazyReference<Bytes, String>?,
+        _type: LazyReference<Bytes, String>?,
+        reserved: Boolean?,
+        repeated: Boolean?,
+        unknownFields: UnknownFieldSet
+      ): Builder {
+        this.number = number
+        _fullNameRef = _fullName
+        _typeRef = _type
+        this.reserved = reserved
+        this.repeated = repeated
+        this.unknownFields = unknownFields
+        return this
       }
     }
 
@@ -2156,7 +2225,20 @@ public class FieldDescriptorProto private constructor(
       if (unknownFields.isEmpty()) ")" else ", unknownFields=$unknownFields)"
 
   public fun toBuilder(): Builder =
-    Builder.from(this)
+    Builder().from(
+      _name,
+      _extendee,
+      number,
+      label,
+      type,
+      _typeName,
+      _defaultValue,
+      options,
+      oneofIndex,
+      _jsonName,
+      proto3Optional,
+      unknownFields
+    )
 
   public fun copy(builder: Builder.() -> Unit): FieldDescriptorProto =
     toBuilder().apply { builder() }.build()
@@ -2233,23 +2315,34 @@ public class FieldDescriptorProto private constructor(
         unknownFields
       )
 
-    public companion object Factory {
-      @OnlyForUseByGeneratedProtoCode
-      internal fun from(msg: FieldDescriptorProto): Builder =
-        Builder().also {
-          it._nameRef = msg._name
-          it._extendeeRef = msg._extendee
-          it.number = msg.number
-          it.label = msg.label
-          it.type = msg.type
-          it._typeNameRef = msg._typeName
-          it._defaultValueRef = msg._defaultValue
-          it.options = msg.options
-          it.oneofIndex = msg.oneofIndex
-          it._jsonNameRef = msg._jsonName
-          it.proto3Optional = msg.proto3Optional
-          it.unknownFields = msg.unknownFields
-        }
+    @OnlyForUseByGeneratedProtoCode
+    internal fun from(
+      _name: LazyReference<Bytes, String>?,
+      _extendee: LazyReference<Bytes, String>?,
+      number: Int?,
+      label: Label?,
+      type: Type?,
+      _typeName: LazyReference<Bytes, String>?,
+      _defaultValue: LazyReference<Bytes, String>?,
+      options: FieldOptions?,
+      oneofIndex: Int?,
+      _jsonName: LazyReference<Bytes, String>?,
+      proto3Optional: Boolean?,
+      unknownFields: UnknownFieldSet
+    ): Builder {
+      _nameRef = _name
+      _extendeeRef = _extendee
+      this.number = number
+      this.label = label
+      this.type = type
+      _typeNameRef = _typeName
+      _defaultValueRef = _defaultValue
+      this.options = options
+      this.oneofIndex = oneofIndex
+      _jsonNameRef = _jsonName
+      this.proto3Optional = proto3Optional
+      this.unknownFields = unknownFields
+      return this
     }
   }
 
@@ -2532,7 +2625,7 @@ public class OneofDescriptorProto private constructor(
       if (unknownFields.isEmpty()) ")" else ", unknownFields=$unknownFields)"
 
   public fun toBuilder(): Builder =
-    Builder.from(this)
+    Builder().from(_name, options, unknownFields)
 
   public fun copy(builder: Builder.() -> Unit): OneofDescriptorProto =
     toBuilder().apply { builder() }.build()
@@ -2558,14 +2651,16 @@ public class OneofDescriptorProto private constructor(
         unknownFields
       )
 
-    public companion object Factory {
-      @OnlyForUseByGeneratedProtoCode
-      internal fun from(msg: OneofDescriptorProto): Builder =
-        Builder().also {
-          it._nameRef = msg._name
-          it.options = msg.options
-          it.unknownFields = msg.unknownFields
-        }
+    @OnlyForUseByGeneratedProtoCode
+    internal fun from(
+      _name: LazyReference<Bytes, String>?,
+      options: OneofOptions?,
+      unknownFields: UnknownFieldSet
+    ): Builder {
+      _nameRef = _name
+      this.options = options
+      this.unknownFields = unknownFields
+      return this
     }
   }
 
@@ -2737,7 +2832,7 @@ public class EnumDescriptorProto private constructor(
       if (unknownFields.isEmpty()) ")" else ", unknownFields=$unknownFields)"
 
   public fun toBuilder(): Builder =
-    Builder.from(this)
+    Builder().from(_name, `value`, options, reservedRange, reservedName, visibility, unknownFields)
 
   public fun copy(builder: Builder.() -> Unit): EnumDescriptorProto =
     toBuilder().apply { builder() }.build()
@@ -2784,18 +2879,24 @@ public class EnumDescriptorProto private constructor(
         unknownFields
       )
 
-    public companion object Factory {
-      @OnlyForUseByGeneratedProtoCode
-      internal fun from(msg: EnumDescriptorProto): Builder =
-        Builder().also {
-          it._nameRef = msg._name
-          it.`value` = msg.`value`
-          it.options = msg.options
-          it.reservedRange = msg.reservedRange
-          it.reservedName = msg.reservedName
-          it.visibility = msg.visibility
-          it.unknownFields = msg.unknownFields
-        }
+    @OnlyForUseByGeneratedProtoCode
+    internal fun from(
+      _name: LazyReference<Bytes, String>?,
+      `value`: List<EnumValueDescriptorProto>,
+      options: EnumOptions?,
+      reservedRange: List<EnumReservedRange>,
+      reservedName: List<String>,
+      visibility: SymbolVisibility?,
+      unknownFields: UnknownFieldSet
+    ): Builder {
+      _nameRef = _name
+      this.`value` = `value`
+      this.options = options
+      this.reservedRange = reservedRange
+      this.reservedName = reservedName
+      this.visibility = visibility
+      this.unknownFields = unknownFields
+      return this
     }
   }
 
@@ -2945,7 +3046,7 @@ public class EnumDescriptorProto private constructor(
         if (unknownFields.isEmpty()) ")" else ", unknownFields=$unknownFields)"
 
     public fun toBuilder(): Builder =
-      Builder.from(this)
+      Builder().from(start, end, unknownFields)
 
     public fun copy(builder: Builder.() -> Unit): EnumReservedRange =
       toBuilder().apply { builder() }.build()
@@ -2965,14 +3066,16 @@ public class EnumDescriptorProto private constructor(
           unknownFields
         )
 
-      public companion object Factory {
-        @OnlyForUseByGeneratedProtoCode
-        internal fun from(msg: EnumReservedRange): Builder =
-          Builder().also {
-            it.start = msg.start
-            it.end = msg.end
-            it.unknownFields = msg.unknownFields
-          }
+      @OnlyForUseByGeneratedProtoCode
+      internal fun from(
+        start: Int?,
+        end: Int?,
+        unknownFields: UnknownFieldSet
+      ): Builder {
+        this.start = start
+        this.end = end
+        this.unknownFields = unknownFields
+        return this
       }
     }
 
@@ -3097,7 +3200,7 @@ public class EnumValueDescriptorProto private constructor(
       if (unknownFields.isEmpty()) ")" else ", unknownFields=$unknownFields)"
 
   public fun toBuilder(): Builder =
-    Builder.from(this)
+    Builder().from(_name, number, options, unknownFields)
 
   public fun copy(builder: Builder.() -> Unit): EnumValueDescriptorProto =
     toBuilder().apply { builder() }.build()
@@ -3126,15 +3229,18 @@ public class EnumValueDescriptorProto private constructor(
         unknownFields
       )
 
-    public companion object Factory {
-      @OnlyForUseByGeneratedProtoCode
-      internal fun from(msg: EnumValueDescriptorProto): Builder =
-        Builder().also {
-          it._nameRef = msg._name
-          it.number = msg.number
-          it.options = msg.options
-          it.unknownFields = msg.unknownFields
-        }
+    @OnlyForUseByGeneratedProtoCode
+    internal fun from(
+      _name: LazyReference<Bytes, String>?,
+      number: Int?,
+      options: EnumValueOptions?,
+      unknownFields: UnknownFieldSet
+    ): Builder {
+      _nameRef = _name
+      this.number = number
+      this.options = options
+      this.unknownFields = unknownFields
+      return this
     }
   }
 
@@ -3262,7 +3368,7 @@ public class ServiceDescriptorProto private constructor(
       if (unknownFields.isEmpty()) ")" else ", unknownFields=$unknownFields)"
 
   public fun toBuilder(): Builder =
-    Builder.from(this)
+    Builder().from(_name, method, options, unknownFields)
 
   public fun copy(builder: Builder.() -> Unit): ServiceDescriptorProto =
     toBuilder().apply { builder() }.build()
@@ -3294,15 +3400,18 @@ public class ServiceDescriptorProto private constructor(
         unknownFields
       )
 
-    public companion object Factory {
-      @OnlyForUseByGeneratedProtoCode
-      internal fun from(msg: ServiceDescriptorProto): Builder =
-        Builder().also {
-          it._nameRef = msg._name
-          it.method = msg.method
-          it.options = msg.options
-          it.unknownFields = msg.unknownFields
-        }
+    @OnlyForUseByGeneratedProtoCode
+    internal fun from(
+      _name: LazyReference<Bytes, String>?,
+      method: List<MethodDescriptorProto>,
+      options: ServiceOptions?,
+      unknownFields: UnknownFieldSet
+    ): Builder {
+      _nameRef = _name
+      this.method = method
+      this.options = options
+      this.unknownFields = unknownFields
+      return this
     }
   }
 
@@ -3485,7 +3594,7 @@ public class MethodDescriptorProto private constructor(
       if (unknownFields.isEmpty()) ")" else ", unknownFields=$unknownFields)"
 
   public fun toBuilder(): Builder =
-    Builder.from(this)
+    Builder().from(_name, _inputType, _outputType, options, clientStreaming, serverStreaming, unknownFields)
 
   public fun copy(builder: Builder.() -> Unit): MethodDescriptorProto =
     toBuilder().apply { builder() }.build()
@@ -3535,18 +3644,24 @@ public class MethodDescriptorProto private constructor(
         unknownFields
       )
 
-    public companion object Factory {
-      @OnlyForUseByGeneratedProtoCode
-      internal fun from(msg: MethodDescriptorProto): Builder =
-        Builder().also {
-          it._nameRef = msg._name
-          it._inputTypeRef = msg._inputType
-          it._outputTypeRef = msg._outputType
-          it.options = msg.options
-          it.clientStreaming = msg.clientStreaming
-          it.serverStreaming = msg.serverStreaming
-          it.unknownFields = msg.unknownFields
-        }
+    @OnlyForUseByGeneratedProtoCode
+    internal fun from(
+      _name: LazyReference<Bytes, String>?,
+      _inputType: LazyReference<Bytes, String>?,
+      _outputType: LazyReference<Bytes, String>?,
+      options: MethodOptions?,
+      clientStreaming: Boolean?,
+      serverStreaming: Boolean?,
+      unknownFields: UnknownFieldSet
+    ): Builder {
+      _nameRef = _name
+      _inputTypeRef = _inputType
+      _outputTypeRef = _outputType
+      this.options = options
+      this.clientStreaming = clientStreaming
+      this.serverStreaming = serverStreaming
+      this.unknownFields = unknownFields
+      return this
     }
   }
 
@@ -3975,7 +4090,30 @@ public class FileOptions private constructor(
       if (unknownFields.isEmpty()) ")" else ", unknownFields=$unknownFields)"
 
   public fun toBuilder(): Builder =
-    Builder.from(this)
+    Builder().from(
+      _javaPackage,
+      _javaOuterClassname,
+      optimizeFor,
+      javaMultipleFiles,
+      _goPackage,
+      ccGenericServices,
+      javaGenericServices,
+      pyGenericServices,
+      javaGenerateEqualsAndHash,
+      deprecated,
+      javaStringCheckUtf8,
+      ccEnableArenas,
+      _objcClassPrefix,
+      _csharpNamespace,
+      _swiftPrefix,
+      _phpClassPrefix,
+      _phpNamespace,
+      _phpMetadataNamespace,
+      _rubyPackage,
+      features,
+      uninterpretedOption,
+      unknownFields
+    )
 
   public fun copy(builder: Builder.() -> Unit): FileOptions =
     toBuilder().apply { builder() }.build()
@@ -4116,33 +4254,54 @@ public class FileOptions private constructor(
         unknownFields
       )
 
-    public companion object Factory {
-      @OnlyForUseByGeneratedProtoCode
-      internal fun from(msg: FileOptions): Builder =
-        Builder().also {
-          it._javaPackageRef = msg._javaPackage
-          it._javaOuterClassnameRef = msg._javaOuterClassname
-          it.optimizeFor = msg.optimizeFor
-          it.javaMultipleFiles = msg.javaMultipleFiles
-          it._goPackageRef = msg._goPackage
-          it.ccGenericServices = msg.ccGenericServices
-          it.javaGenericServices = msg.javaGenericServices
-          it.pyGenericServices = msg.pyGenericServices
-          it.javaGenerateEqualsAndHash = msg.javaGenerateEqualsAndHash
-          it.deprecated = msg.deprecated
-          it.javaStringCheckUtf8 = msg.javaStringCheckUtf8
-          it.ccEnableArenas = msg.ccEnableArenas
-          it._objcClassPrefixRef = msg._objcClassPrefix
-          it._csharpNamespaceRef = msg._csharpNamespace
-          it._swiftPrefixRef = msg._swiftPrefix
-          it._phpClassPrefixRef = msg._phpClassPrefix
-          it._phpNamespaceRef = msg._phpNamespace
-          it._phpMetadataNamespaceRef = msg._phpMetadataNamespace
-          it._rubyPackageRef = msg._rubyPackage
-          it.features = msg.features
-          it.uninterpretedOption = msg.uninterpretedOption
-          it.unknownFields = msg.unknownFields
-        }
+    @OnlyForUseByGeneratedProtoCode
+    internal fun from(
+      _javaPackage: LazyReference<Bytes, String>?,
+      _javaOuterClassname: LazyReference<Bytes, String>?,
+      optimizeFor: OptimizeMode?,
+      javaMultipleFiles: Boolean?,
+      _goPackage: LazyReference<Bytes, String>?,
+      ccGenericServices: Boolean?,
+      javaGenericServices: Boolean?,
+      pyGenericServices: Boolean?,
+      javaGenerateEqualsAndHash: Boolean?,
+      deprecated: Boolean?,
+      javaStringCheckUtf8: Boolean?,
+      ccEnableArenas: Boolean?,
+      _objcClassPrefix: LazyReference<Bytes, String>?,
+      _csharpNamespace: LazyReference<Bytes, String>?,
+      _swiftPrefix: LazyReference<Bytes, String>?,
+      _phpClassPrefix: LazyReference<Bytes, String>?,
+      _phpNamespace: LazyReference<Bytes, String>?,
+      _phpMetadataNamespace: LazyReference<Bytes, String>?,
+      _rubyPackage: LazyReference<Bytes, String>?,
+      features: FeatureSet?,
+      uninterpretedOption: List<UninterpretedOption>,
+      unknownFields: UnknownFieldSet
+    ): Builder {
+      _javaPackageRef = _javaPackage
+      _javaOuterClassnameRef = _javaOuterClassname
+      this.optimizeFor = optimizeFor
+      this.javaMultipleFiles = javaMultipleFiles
+      _goPackageRef = _goPackage
+      this.ccGenericServices = ccGenericServices
+      this.javaGenericServices = javaGenericServices
+      this.pyGenericServices = pyGenericServices
+      this.javaGenerateEqualsAndHash = javaGenerateEqualsAndHash
+      this.deprecated = deprecated
+      this.javaStringCheckUtf8 = javaStringCheckUtf8
+      this.ccEnableArenas = ccEnableArenas
+      _objcClassPrefixRef = _objcClassPrefix
+      _csharpNamespaceRef = _csharpNamespace
+      _swiftPrefixRef = _swiftPrefix
+      _phpClassPrefixRef = _phpClassPrefix
+      _phpNamespaceRef = _phpNamespace
+      _phpMetadataNamespaceRef = _phpMetadataNamespace
+      _rubyPackageRef = _rubyPackage
+      this.features = features
+      this.uninterpretedOption = uninterpretedOption
+      this.unknownFields = unknownFields
+      return this
     }
   }
 
@@ -4490,7 +4649,16 @@ public class MessageOptions private constructor(
       if (unknownFields.isEmpty()) ")" else ", unknownFields=$unknownFields)"
 
   public fun toBuilder(): Builder =
-    Builder.from(this)
+    Builder().from(
+      messageSetWireFormat,
+      noStandardDescriptorAccessor,
+      deprecated,
+      mapEntry,
+      deprecatedLegacyJsonFieldConflicts,
+      features,
+      uninterpretedOption,
+      unknownFields
+    )
 
   public fun copy(builder: Builder.() -> Unit): MessageOptions =
     toBuilder().apply { builder() }.build()
@@ -4529,19 +4697,26 @@ public class MessageOptions private constructor(
         unknownFields
       )
 
-    public companion object Factory {
-      @OnlyForUseByGeneratedProtoCode
-      internal fun from(msg: MessageOptions): Builder =
-        Builder().also {
-          it.messageSetWireFormat = msg.messageSetWireFormat
-          it.noStandardDescriptorAccessor = msg.noStandardDescriptorAccessor
-          it.deprecated = msg.deprecated
-          it.mapEntry = msg.mapEntry
-          it.deprecatedLegacyJsonFieldConflicts = msg.deprecatedLegacyJsonFieldConflicts
-          it.features = msg.features
-          it.uninterpretedOption = msg.uninterpretedOption
-          it.unknownFields = msg.unknownFields
-        }
+    @OnlyForUseByGeneratedProtoCode
+    internal fun from(
+      messageSetWireFormat: Boolean?,
+      noStandardDescriptorAccessor: Boolean?,
+      deprecated: Boolean?,
+      mapEntry: Boolean?,
+      deprecatedLegacyJsonFieldConflicts: Boolean?,
+      features: FeatureSet?,
+      uninterpretedOption: List<UninterpretedOption>,
+      unknownFields: UnknownFieldSet
+    ): Builder {
+      this.messageSetWireFormat = messageSetWireFormat
+      this.noStandardDescriptorAccessor = noStandardDescriptorAccessor
+      this.deprecated = deprecated
+      this.mapEntry = mapEntry
+      this.deprecatedLegacyJsonFieldConflicts = deprecatedLegacyJsonFieldConflicts
+      this.features = features
+      this.uninterpretedOption = uninterpretedOption
+      this.unknownFields = unknownFields
+      return this
     }
   }
 
@@ -4848,7 +5023,23 @@ public class FieldOptions private constructor(
       if (unknownFields.isEmpty()) ")" else ", unknownFields=$unknownFields)"
 
   public fun toBuilder(): Builder =
-    Builder.from(this)
+    Builder().from(
+      ctype,
+      packed,
+      deprecated,
+      lazy,
+      jstype,
+      weak,
+      unverifiedLazy,
+      debugRedact,
+      retention,
+      targets,
+      editionDefaults,
+      features,
+      featureSupport,
+      uninterpretedOption,
+      unknownFields
+    )
 
   public fun copy(builder: Builder.() -> Unit): FieldOptions =
     toBuilder().apply { builder() }.build()
@@ -4914,26 +5105,40 @@ public class FieldOptions private constructor(
         unknownFields
       )
 
-    public companion object Factory {
-      @OnlyForUseByGeneratedProtoCode
-      internal fun from(msg: FieldOptions): Builder =
-        Builder().also {
-          it.ctype = msg.ctype
-          it.packed = msg.packed
-          it.deprecated = msg.deprecated
-          it.lazy = msg.lazy
-          it.jstype = msg.jstype
-          it.weak = msg.weak
-          it.unverifiedLazy = msg.unverifiedLazy
-          it.debugRedact = msg.debugRedact
-          it.retention = msg.retention
-          it.targets = msg.targets
-          it.editionDefaults = msg.editionDefaults
-          it.features = msg.features
-          it.featureSupport = msg.featureSupport
-          it.uninterpretedOption = msg.uninterpretedOption
-          it.unknownFields = msg.unknownFields
-        }
+    @OnlyForUseByGeneratedProtoCode
+    internal fun from(
+      ctype: CType?,
+      packed: Boolean?,
+      deprecated: Boolean?,
+      lazy: Boolean?,
+      jstype: JSType?,
+      weak: Boolean?,
+      unverifiedLazy: Boolean?,
+      debugRedact: Boolean?,
+      retention: OptionRetention?,
+      targets: List<OptionTargetType>,
+      editionDefaults: List<EditionDefault>,
+      features: FeatureSet?,
+      featureSupport: FeatureSupport?,
+      uninterpretedOption: List<UninterpretedOption>,
+      unknownFields: UnknownFieldSet
+    ): Builder {
+      this.ctype = ctype
+      this.packed = packed
+      this.deprecated = deprecated
+      this.lazy = lazy
+      this.jstype = jstype
+      this.weak = weak
+      this.unverifiedLazy = unverifiedLazy
+      this.debugRedact = debugRedact
+      this.retention = retention
+      this.targets = targets
+      this.editionDefaults = editionDefaults
+      this.features = features
+      this.featureSupport = featureSupport
+      this.uninterpretedOption = uninterpretedOption
+      this.unknownFields = unknownFields
+      return this
     }
   }
 
@@ -5280,7 +5485,7 @@ public class FieldOptions private constructor(
         if (unknownFields.isEmpty()) ")" else ", unknownFields=$unknownFields)"
 
     public fun toBuilder(): Builder =
-      Builder.from(this)
+      Builder().from(_value, edition, unknownFields)
 
     public fun copy(builder: Builder.() -> Unit): EditionDefault =
       toBuilder().apply { builder() }.build()
@@ -5306,14 +5511,16 @@ public class FieldOptions private constructor(
           unknownFields
         )
 
-      public companion object Factory {
-        @OnlyForUseByGeneratedProtoCode
-        internal fun from(msg: EditionDefault): Builder =
-          Builder().also {
-            it._valueRef = msg._value
-            it.edition = msg.edition
-            it.unknownFields = msg.unknownFields
-          }
+      @OnlyForUseByGeneratedProtoCode
+      internal fun from(
+        _value: LazyReference<Bytes, String>?,
+        edition: Edition?,
+        unknownFields: UnknownFieldSet
+      ): Builder {
+        _valueRef = _value
+        this.edition = edition
+        this.unknownFields = unknownFields
+        return this
       }
     }
 
@@ -5477,7 +5684,7 @@ public class FieldOptions private constructor(
         if (unknownFields.isEmpty()) ")" else ", unknownFields=$unknownFields)"
 
     public fun toBuilder(): Builder =
-      Builder.from(this)
+      Builder().from(editionIntroduced, editionDeprecated, _deprecationWarning, editionRemoved, _removalError, unknownFields)
 
     public fun copy(builder: Builder.() -> Unit): FeatureSupport =
       toBuilder().apply { builder() }.build()
@@ -5518,17 +5725,22 @@ public class FieldOptions private constructor(
           unknownFields
         )
 
-      public companion object Factory {
-        @OnlyForUseByGeneratedProtoCode
-        internal fun from(msg: FeatureSupport): Builder =
-          Builder().also {
-            it.editionIntroduced = msg.editionIntroduced
-            it.editionDeprecated = msg.editionDeprecated
-            it._deprecationWarningRef = msg._deprecationWarning
-            it.editionRemoved = msg.editionRemoved
-            it._removalErrorRef = msg._removalError
-            it.unknownFields = msg.unknownFields
-          }
+      @OnlyForUseByGeneratedProtoCode
+      internal fun from(
+        editionIntroduced: Edition?,
+        editionDeprecated: Edition?,
+        _deprecationWarning: LazyReference<Bytes, String>?,
+        editionRemoved: Edition?,
+        _removalError: LazyReference<Bytes, String>?,
+        unknownFields: UnknownFieldSet
+      ): Builder {
+        this.editionIntroduced = editionIntroduced
+        this.editionDeprecated = editionDeprecated
+        _deprecationWarningRef = _deprecationWarning
+        this.editionRemoved = editionRemoved
+        _removalErrorRef = _removalError
+        this.unknownFields = unknownFields
+        return this
       }
     }
 
@@ -5658,7 +5870,7 @@ public class OneofOptions private constructor(
       if (unknownFields.isEmpty()) ")" else ", unknownFields=$unknownFields)"
 
   public fun toBuilder(): Builder =
-    Builder.from(this)
+    Builder().from(features, uninterpretedOption, unknownFields)
 
   public fun copy(builder: Builder.() -> Unit): OneofOptions =
     toBuilder().apply { builder() }.build()
@@ -5681,14 +5893,16 @@ public class OneofOptions private constructor(
         unknownFields
       )
 
-    public companion object Factory {
-      @OnlyForUseByGeneratedProtoCode
-      internal fun from(msg: OneofOptions): Builder =
-        Builder().also {
-          it.features = msg.features
-          it.uninterpretedOption = msg.uninterpretedOption
-          it.unknownFields = msg.unknownFields
-        }
+    @OnlyForUseByGeneratedProtoCode
+    internal fun from(
+      features: FeatureSet?,
+      uninterpretedOption: List<UninterpretedOption>,
+      unknownFields: UnknownFieldSet
+    ): Builder {
+      this.features = features
+      this.uninterpretedOption = uninterpretedOption
+      this.unknownFields = unknownFields
+      return this
     }
   }
 
@@ -5847,7 +6061,7 @@ public class EnumOptions private constructor(
       if (unknownFields.isEmpty()) ")" else ", unknownFields=$unknownFields)"
 
   public fun toBuilder(): Builder =
-    Builder.from(this)
+    Builder().from(allowAlias, deprecated, deprecatedLegacyJsonFieldConflicts, features, uninterpretedOption, unknownFields)
 
   public fun copy(builder: Builder.() -> Unit): EnumOptions =
     toBuilder().apply { builder() }.build()
@@ -5880,17 +6094,22 @@ public class EnumOptions private constructor(
         unknownFields
       )
 
-    public companion object Factory {
-      @OnlyForUseByGeneratedProtoCode
-      internal fun from(msg: EnumOptions): Builder =
-        Builder().also {
-          it.allowAlias = msg.allowAlias
-          it.deprecated = msg.deprecated
-          it.deprecatedLegacyJsonFieldConflicts = msg.deprecatedLegacyJsonFieldConflicts
-          it.features = msg.features
-          it.uninterpretedOption = msg.uninterpretedOption
-          it.unknownFields = msg.unknownFields
-        }
+    @OnlyForUseByGeneratedProtoCode
+    internal fun from(
+      allowAlias: Boolean?,
+      deprecated: Boolean?,
+      deprecatedLegacyJsonFieldConflicts: Boolean?,
+      features: FeatureSet?,
+      uninterpretedOption: List<UninterpretedOption>,
+      unknownFields: UnknownFieldSet
+    ): Builder {
+      this.allowAlias = allowAlias
+      this.deprecated = deprecated
+      this.deprecatedLegacyJsonFieldConflicts = deprecatedLegacyJsonFieldConflicts
+      this.features = features
+      this.uninterpretedOption = uninterpretedOption
+      this.unknownFields = unknownFields
+      return this
     }
   }
 
@@ -6066,7 +6285,7 @@ public class EnumValueOptions private constructor(
       if (unknownFields.isEmpty()) ")" else ", unknownFields=$unknownFields)"
 
   public fun toBuilder(): Builder =
-    Builder.from(this)
+    Builder().from(deprecated, features, debugRedact, featureSupport, uninterpretedOption, unknownFields)
 
   public fun copy(builder: Builder.() -> Unit): EnumValueOptions =
     toBuilder().apply { builder() }.build()
@@ -6098,17 +6317,22 @@ public class EnumValueOptions private constructor(
         unknownFields
       )
 
-    public companion object Factory {
-      @OnlyForUseByGeneratedProtoCode
-      internal fun from(msg: EnumValueOptions): Builder =
-        Builder().also {
-          it.deprecated = msg.deprecated
-          it.features = msg.features
-          it.debugRedact = msg.debugRedact
-          it.featureSupport = msg.featureSupport
-          it.uninterpretedOption = msg.uninterpretedOption
-          it.unknownFields = msg.unknownFields
-        }
+    @OnlyForUseByGeneratedProtoCode
+    internal fun from(
+      deprecated: Boolean?,
+      features: FeatureSet?,
+      debugRedact: Boolean?,
+      featureSupport: FieldOptions.FeatureSupport?,
+      uninterpretedOption: List<UninterpretedOption>,
+      unknownFields: UnknownFieldSet
+    ): Builder {
+      this.deprecated = deprecated
+      this.features = features
+      this.debugRedact = debugRedact
+      this.featureSupport = featureSupport
+      this.uninterpretedOption = uninterpretedOption
+      this.unknownFields = unknownFields
+      return this
     }
   }
 
@@ -6256,7 +6480,7 @@ public class ServiceOptions private constructor(
       if (unknownFields.isEmpty()) ")" else ", unknownFields=$unknownFields)"
 
   public fun toBuilder(): Builder =
-    Builder.from(this)
+    Builder().from(deprecated, features, uninterpretedOption, unknownFields)
 
   public fun copy(builder: Builder.() -> Unit): ServiceOptions =
     toBuilder().apply { builder() }.build()
@@ -6282,15 +6506,18 @@ public class ServiceOptions private constructor(
         unknownFields
       )
 
-    public companion object Factory {
-      @OnlyForUseByGeneratedProtoCode
-      internal fun from(msg: ServiceOptions): Builder =
-        Builder().also {
-          it.deprecated = msg.deprecated
-          it.features = msg.features
-          it.uninterpretedOption = msg.uninterpretedOption
-          it.unknownFields = msg.unknownFields
-        }
+    @OnlyForUseByGeneratedProtoCode
+    internal fun from(
+      deprecated: Boolean?,
+      features: FeatureSet?,
+      uninterpretedOption: List<UninterpretedOption>,
+      unknownFields: UnknownFieldSet
+    ): Builder {
+      this.deprecated = deprecated
+      this.features = features
+      this.uninterpretedOption = uninterpretedOption
+      this.unknownFields = unknownFields
+      return this
     }
   }
 
@@ -6437,7 +6664,7 @@ public class MethodOptions private constructor(
       if (unknownFields.isEmpty()) ")" else ", unknownFields=$unknownFields)"
 
   public fun toBuilder(): Builder =
-    Builder.from(this)
+    Builder().from(deprecated, idempotencyLevel, features, uninterpretedOption, unknownFields)
 
   public fun copy(builder: Builder.() -> Unit): MethodOptions =
     toBuilder().apply { builder() }.build()
@@ -6466,16 +6693,20 @@ public class MethodOptions private constructor(
         unknownFields
       )
 
-    public companion object Factory {
-      @OnlyForUseByGeneratedProtoCode
-      internal fun from(msg: MethodOptions): Builder =
-        Builder().also {
-          it.deprecated = msg.deprecated
-          it.idempotencyLevel = msg.idempotencyLevel
-          it.features = msg.features
-          it.uninterpretedOption = msg.uninterpretedOption
-          it.unknownFields = msg.unknownFields
-        }
+    @OnlyForUseByGeneratedProtoCode
+    internal fun from(
+      deprecated: Boolean?,
+      idempotencyLevel: IdempotencyLevel?,
+      features: FeatureSet?,
+      uninterpretedOption: List<UninterpretedOption>,
+      unknownFields: UnknownFieldSet
+    ): Builder {
+      this.deprecated = deprecated
+      this.idempotencyLevel = idempotencyLevel
+      this.features = features
+      this.uninterpretedOption = uninterpretedOption
+      this.unknownFields = unknownFields
+      return this
     }
   }
 
@@ -6692,7 +6923,7 @@ public class UninterpretedOption private constructor(
       if (unknownFields.isEmpty()) ")" else ", unknownFields=$unknownFields)"
 
   public fun toBuilder(): Builder =
-    Builder.from(this)
+    Builder().from(name, _identifierValue, positiveIntValue, negativeIntValue, doubleValue, stringValue, _aggregateValue, unknownFields)
 
   public fun copy(builder: Builder.() -> Unit): UninterpretedOption =
     toBuilder().apply { builder() }.build()
@@ -6742,19 +6973,26 @@ public class UninterpretedOption private constructor(
         unknownFields
       )
 
-    public companion object Factory {
-      @OnlyForUseByGeneratedProtoCode
-      internal fun from(msg: UninterpretedOption): Builder =
-        Builder().also {
-          it.name = msg.name
-          it._identifierValueRef = msg._identifierValue
-          it.positiveIntValue = msg.positiveIntValue
-          it.negativeIntValue = msg.negativeIntValue
-          it.doubleValue = msg.doubleValue
-          it.stringValue = msg.stringValue
-          it._aggregateValueRef = msg._aggregateValue
-          it.unknownFields = msg.unknownFields
-        }
+    @OnlyForUseByGeneratedProtoCode
+    internal fun from(
+      name: List<NamePart>,
+      _identifierValue: LazyReference<Bytes, String>?,
+      positiveIntValue: ULong?,
+      negativeIntValue: Long?,
+      doubleValue: Double?,
+      stringValue: Bytes?,
+      _aggregateValue: LazyReference<Bytes, String>?,
+      unknownFields: UnknownFieldSet
+    ): Builder {
+      this.name = name
+      _identifierValueRef = _identifierValue
+      this.positiveIntValue = positiveIntValue
+      this.negativeIntValue = negativeIntValue
+      this.doubleValue = doubleValue
+      this.stringValue = stringValue
+      _aggregateValueRef = _aggregateValue
+      this.unknownFields = unknownFields
+      return this
     }
   }
 
@@ -6901,7 +7139,7 @@ public class UninterpretedOption private constructor(
         if (unknownFields.isEmpty()) ")" else ", unknownFields=$unknownFields)"
 
     public fun toBuilder(): Builder =
-      Builder.from(this)
+      Builder().from(_namePart, isExtension, unknownFields)
 
     public fun copy(builder: Builder.() -> Unit): NamePart =
       toBuilder().apply { builder() }.build()
@@ -6927,14 +7165,16 @@ public class UninterpretedOption private constructor(
           unknownFields
         )
 
-      public companion object Factory {
-        @OnlyForUseByGeneratedProtoCode
-        internal fun from(msg: NamePart): Builder =
-          Builder().also {
-            it._namePartRef = msg._namePart
-            it.isExtension = msg.isExtension
-            it.unknownFields = msg.unknownFields
-          }
+      @OnlyForUseByGeneratedProtoCode
+      internal fun from(
+        _namePart: LazyReference<Bytes, String>?,
+        isExtension: Boolean,
+        unknownFields: UnknownFieldSet
+      ): Builder {
+        _namePartRef = _namePart
+        this.isExtension = isExtension
+        this.unknownFields = unknownFields
+        return this
       }
     }
 
@@ -7111,7 +7351,17 @@ public class FeatureSet private constructor(
       if (unknownFields.isEmpty()) ")" else ", unknownFields=$unknownFields)"
 
   public fun toBuilder(): Builder =
-    Builder.from(this)
+    Builder().from(
+      fieldPresence,
+      enumType,
+      repeatedFieldEncoding,
+      utf8Validation,
+      messageEncoding,
+      jsonFormat,
+      enforceNamingStyle,
+      defaultSymbolVisibility,
+      unknownFields
+    )
 
   public fun copy(builder: Builder.() -> Unit): FeatureSet =
     toBuilder().apply { builder() }.build()
@@ -7149,20 +7399,28 @@ public class FeatureSet private constructor(
         unknownFields
       )
 
-    public companion object Factory {
-      @OnlyForUseByGeneratedProtoCode
-      internal fun from(msg: FeatureSet): Builder =
-        Builder().also {
-          it.fieldPresence = msg.fieldPresence
-          it.enumType = msg.enumType
-          it.repeatedFieldEncoding = msg.repeatedFieldEncoding
-          it.utf8Validation = msg.utf8Validation
-          it.messageEncoding = msg.messageEncoding
-          it.jsonFormat = msg.jsonFormat
-          it.enforceNamingStyle = msg.enforceNamingStyle
-          it.defaultSymbolVisibility = msg.defaultSymbolVisibility
-          it.unknownFields = msg.unknownFields
-        }
+    @OnlyForUseByGeneratedProtoCode
+    internal fun from(
+      fieldPresence: FieldPresence?,
+      enumType: EnumType?,
+      repeatedFieldEncoding: RepeatedFieldEncoding?,
+      utf8Validation: Utf8Validation?,
+      messageEncoding: MessageEncoding?,
+      jsonFormat: JsonFormat?,
+      enforceNamingStyle: EnforceNamingStyle?,
+      defaultSymbolVisibility: VisibilityFeature.DefaultSymbolVisibility?,
+      unknownFields: UnknownFieldSet
+    ): Builder {
+      this.fieldPresence = fieldPresence
+      this.enumType = enumType
+      this.repeatedFieldEncoding = repeatedFieldEncoding
+      this.utf8Validation = utf8Validation
+      this.messageEncoding = messageEncoding
+      this.jsonFormat = jsonFormat
+      this.enforceNamingStyle = enforceNamingStyle
+      this.defaultSymbolVisibility = defaultSymbolVisibility
+      this.unknownFields = unknownFields
+      return this
     }
   }
 
@@ -7456,7 +7714,7 @@ public class FeatureSet private constructor(
       "VisibilityFeature(${if (unknownFields.isEmpty()) ")" else "unknownFields=$unknownFields)"}"
 
     public fun toBuilder(): Builder =
-      Builder.from(this)
+      Builder().from(unknownFields)
 
     public fun copy(builder: Builder.() -> Unit): VisibilityFeature =
       toBuilder().apply { builder() }.build()
@@ -7470,12 +7728,10 @@ public class FeatureSet private constructor(
           unknownFields
         )
 
-      public companion object Factory {
-        @OnlyForUseByGeneratedProtoCode
-        internal fun from(msg: VisibilityFeature): Builder =
-          Builder().also {
-            it.unknownFields = msg.unknownFields
-          }
+      @OnlyForUseByGeneratedProtoCode
+      internal fun from(unknownFields: UnknownFieldSet): Builder {
+        this.unknownFields = unknownFields
+        return this
       }
     }
 
@@ -7632,7 +7888,7 @@ public class FeatureSetDefaults private constructor(
       if (unknownFields.isEmpty()) ")" else ", unknownFields=$unknownFields)"
 
   public fun toBuilder(): Builder =
-    Builder.from(this)
+    Builder().from(defaults, minimumEdition, maximumEdition, unknownFields)
 
   public fun copy(builder: Builder.() -> Unit): FeatureSetDefaults =
     toBuilder().apply { builder() }.build()
@@ -7658,15 +7914,18 @@ public class FeatureSetDefaults private constructor(
         unknownFields
       )
 
-    public companion object Factory {
-      @OnlyForUseByGeneratedProtoCode
-      internal fun from(msg: FeatureSetDefaults): Builder =
-        Builder().also {
-          it.defaults = msg.defaults
-          it.minimumEdition = msg.minimumEdition
-          it.maximumEdition = msg.maximumEdition
-          it.unknownFields = msg.unknownFields
-        }
+    @OnlyForUseByGeneratedProtoCode
+    internal fun from(
+      defaults: List<FeatureSetEditionDefault>,
+      minimumEdition: Edition?,
+      maximumEdition: Edition?,
+      unknownFields: UnknownFieldSet
+    ): Builder {
+      this.defaults = defaults
+      this.minimumEdition = minimumEdition
+      this.maximumEdition = maximumEdition
+      this.unknownFields = unknownFields
+      return this
     }
   }
 
@@ -7803,7 +8062,7 @@ public class FeatureSetDefaults private constructor(
         if (unknownFields.isEmpty()) ")" else ", unknownFields=$unknownFields)"
 
     public fun toBuilder(): Builder =
-      Builder.from(this)
+      Builder().from(edition, overridableFeatures, fixedFeatures, unknownFields)
 
     public fun copy(builder: Builder.() -> Unit): FeatureSetEditionDefault =
       toBuilder().apply { builder() }.build()
@@ -7826,15 +8085,18 @@ public class FeatureSetDefaults private constructor(
           unknownFields
         )
 
-      public companion object Factory {
-        @OnlyForUseByGeneratedProtoCode
-        internal fun from(msg: FeatureSetEditionDefault): Builder =
-          Builder().also {
-            it.edition = msg.edition
-            it.overridableFeatures = msg.overridableFeatures
-            it.fixedFeatures = msg.fixedFeatures
-            it.unknownFields = msg.unknownFields
-          }
+      @OnlyForUseByGeneratedProtoCode
+      internal fun from(
+        edition: Edition?,
+        overridableFeatures: FeatureSet?,
+        fixedFeatures: FeatureSet?,
+        unknownFields: UnknownFieldSet
+      ): Builder {
+        this.edition = edition
+        this.overridableFeatures = overridableFeatures
+        this.fixedFeatures = fixedFeatures
+        this.unknownFields = unknownFields
+        return this
       }
     }
 
@@ -7945,7 +8207,7 @@ public class SourceCodeInfo private constructor(
       if (unknownFields.isEmpty()) ")" else ", unknownFields=$unknownFields)"
 
   public fun toBuilder(): Builder =
-    Builder.from(this)
+    Builder().from(location, unknownFields)
 
   public fun copy(builder: Builder.() -> Unit): SourceCodeInfo =
     toBuilder().apply { builder() }.build()
@@ -7965,13 +8227,14 @@ public class SourceCodeInfo private constructor(
         unknownFields
       )
 
-    public companion object Factory {
-      @OnlyForUseByGeneratedProtoCode
-      internal fun from(msg: SourceCodeInfo): Builder =
-        Builder().also {
-          it.location = msg.location
-          it.unknownFields = msg.unknownFields
-        }
+    @OnlyForUseByGeneratedProtoCode
+    internal fun from(
+      location: List<Location>,
+      unknownFields: UnknownFieldSet
+    ): Builder {
+      this.location = location
+      this.unknownFields = unknownFields
+      return this
     }
   }
 
@@ -8162,7 +8425,7 @@ public class SourceCodeInfo private constructor(
         if (unknownFields.isEmpty()) ")" else ", unknownFields=$unknownFields)"
 
     public fun toBuilder(): Builder =
-      Builder.from(this)
+      Builder().from(path, span, _leadingComments, _trailingComments, leadingDetachedComments, unknownFields)
 
     public fun copy(builder: Builder.() -> Unit): Location =
       toBuilder().apply { builder() }.build()
@@ -8212,17 +8475,22 @@ public class SourceCodeInfo private constructor(
           unknownFields
         )
 
-      public companion object Factory {
-        @OnlyForUseByGeneratedProtoCode
-        internal fun from(msg: Location): Builder =
-          Builder().also {
-            it.path = msg.path
-            it.span = msg.span
-            it._leadingCommentsRef = msg._leadingComments
-            it._trailingCommentsRef = msg._trailingComments
-            it.leadingDetachedComments = msg.leadingDetachedComments
-            it.unknownFields = msg.unknownFields
-          }
+      @OnlyForUseByGeneratedProtoCode
+      internal fun from(
+        path: List<Int>,
+        span: List<Int>,
+        _leadingComments: LazyReference<Bytes, String>?,
+        _trailingComments: LazyReference<Bytes, String>?,
+        leadingDetachedComments: List<String>,
+        unknownFields: UnknownFieldSet
+      ): Builder {
+        this.path = path
+        this.span = span
+        _leadingCommentsRef = _leadingComments
+        _trailingCommentsRef = _trailingComments
+        this.leadingDetachedComments = leadingDetachedComments
+        this.unknownFields = unknownFields
+        return this
       }
     }
 
@@ -8374,7 +8642,7 @@ public class GeneratedCodeInfo private constructor(
       if (unknownFields.isEmpty()) ")" else ", unknownFields=$unknownFields)"
 
   public fun toBuilder(): Builder =
-    Builder.from(this)
+    Builder().from(`annotation`, unknownFields)
 
   public fun copy(builder: Builder.() -> Unit): GeneratedCodeInfo =
     toBuilder().apply { builder() }.build()
@@ -8394,13 +8662,14 @@ public class GeneratedCodeInfo private constructor(
         unknownFields
       )
 
-    public companion object Factory {
-      @OnlyForUseByGeneratedProtoCode
-      internal fun from(msg: GeneratedCodeInfo): Builder =
-        Builder().also {
-          it.`annotation` = msg.`annotation`
-          it.unknownFields = msg.unknownFields
-        }
+    @OnlyForUseByGeneratedProtoCode
+    internal fun from(
+      `annotation`: List<Annotation>,
+      unknownFields: UnknownFieldSet
+    ): Builder {
+      this.`annotation` = `annotation`
+      this.unknownFields = unknownFields
+      return this
     }
   }
 
@@ -8554,7 +8823,7 @@ public class GeneratedCodeInfo private constructor(
         if (unknownFields.isEmpty()) ")" else ", unknownFields=$unknownFields)"
 
     public fun toBuilder(): Builder =
-      Builder.from(this)
+      Builder().from(path, _sourceFile, begin, end, semantic, unknownFields)
 
     public fun copy(builder: Builder.() -> Unit): Annotation =
       toBuilder().apply { builder() }.build()
@@ -8592,17 +8861,22 @@ public class GeneratedCodeInfo private constructor(
           unknownFields
         )
 
-      public companion object Factory {
-        @OnlyForUseByGeneratedProtoCode
-        internal fun from(msg: Annotation): Builder =
-          Builder().also {
-            it.path = msg.path
-            it._sourceFileRef = msg._sourceFile
-            it.begin = msg.begin
-            it.end = msg.end
-            it.semantic = msg.semantic
-            it.unknownFields = msg.unknownFields
-          }
+      @OnlyForUseByGeneratedProtoCode
+      internal fun from(
+        path: List<Int>,
+        _sourceFile: LazyReference<Bytes, String>?,
+        begin: Int?,
+        end: Int?,
+        semantic: Semantic?,
+        unknownFields: UnknownFieldSet
+      ): Builder {
+        this.path = path
+        _sourceFileRef = _sourceFile
+        this.begin = begin
+        this.end = end
+        this.semantic = semantic
+        this.unknownFields = unknownFields
+        return this
       }
     }
 

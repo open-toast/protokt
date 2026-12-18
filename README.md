@@ -192,7 +192,7 @@ public class Sample private constructor(
       if (unknownFields.isEmpty()) ")" else ", unknownFields=$unknownFields)"
 
   public fun toBuilder(): Builder =
-    Builder.from(this)
+    Builder().from(sampleField, unknownFields)
 
   public fun copy(builder: Builder.() -> Unit): Sample =
     toBuilder().apply { builder() }.build()

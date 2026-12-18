@@ -87,7 +87,7 @@ public class FileOptions private constructor(
       if (unknownFields.isEmpty()) ")" else ", unknownFields=$unknownFields)"
 
   public fun toBuilder(): Builder =
-    Builder.from(this)
+    Builder().from(_fileDescriptorObjectName, unknownFields)
 
   public fun copy(builder: Builder.() -> Unit): FileOptions =
     toBuilder().apply { builder() }.build()
@@ -110,13 +110,14 @@ public class FileOptions private constructor(
         unknownFields
       )
 
-    public companion object Factory {
-      @OnlyForUseByGeneratedProtoCode
-      internal fun from(msg: FileOptions): Builder =
-        Builder().also {
-          it._fileDescriptorObjectNameRef = msg._fileDescriptorObjectName
-          it.unknownFields = msg.unknownFields
-        }
+    @OnlyForUseByGeneratedProtoCode
+    internal fun from(
+      _fileDescriptorObjectName: LazyReference<Bytes, String>?,
+      unknownFields: UnknownFieldSet
+    ): Builder {
+      _fileDescriptorObjectNameRef = _fileDescriptorObjectName
+      this.unknownFields = unknownFields
+      return this
     }
   }
 
@@ -229,7 +230,7 @@ public class MessageOptions private constructor(
       if (unknownFields.isEmpty()) ")" else ", unknownFields=$unknownFields)"
 
   public fun toBuilder(): Builder =
-    Builder.from(this)
+    Builder().from(_implements, _deprecationMessage, unknownFields)
 
   public fun copy(builder: Builder.() -> Unit): MessageOptions =
     toBuilder().apply { builder() }.build()
@@ -261,14 +262,16 @@ public class MessageOptions private constructor(
         unknownFields
       )
 
-    public companion object Factory {
-      @OnlyForUseByGeneratedProtoCode
-      internal fun from(msg: MessageOptions): Builder =
-        Builder().also {
-          it._implementsRef = msg._implements
-          it._deprecationMessageRef = msg._deprecationMessage
-          it.unknownFields = msg.unknownFields
-        }
+    @OnlyForUseByGeneratedProtoCode
+    internal fun from(
+      _implements: LazyReference<Bytes, String>?,
+      _deprecationMessage: LazyReference<Bytes, String>?,
+      unknownFields: UnknownFieldSet
+    ): Builder {
+      _implementsRef = _implements
+      _deprecationMessageRef = _deprecationMessage
+      this.unknownFields = unknownFields
+      return this
     }
   }
 
@@ -487,7 +490,7 @@ public class FieldOptions private constructor(
       if (unknownFields.isEmpty()) ")" else ", unknownFields=$unknownFields)"
 
   public fun toBuilder(): Builder =
-    Builder.from(this)
+    Builder().from(generateNonNullAccessor, _wrap, bytesSlice, _deprecationMessage, _keyWrap, _valueWrap, unknownFields)
 
   public fun copy(builder: Builder.() -> Unit): FieldOptions =
     toBuilder().apply { builder() }.build()
@@ -543,18 +546,24 @@ public class FieldOptions private constructor(
         unknownFields
       )
 
-    public companion object Factory {
-      @OnlyForUseByGeneratedProtoCode
-      internal fun from(msg: FieldOptions): Builder =
-        Builder().also {
-          it.generateNonNullAccessor = msg.generateNonNullAccessor
-          it._wrapRef = msg._wrap
-          it.bytesSlice = msg.bytesSlice
-          it._deprecationMessageRef = msg._deprecationMessage
-          it._keyWrapRef = msg._keyWrap
-          it._valueWrapRef = msg._valueWrap
-          it.unknownFields = msg.unknownFields
-        }
+    @OnlyForUseByGeneratedProtoCode
+    internal fun from(
+      generateNonNullAccessor: Boolean,
+      _wrap: LazyReference<Bytes, String>?,
+      bytesSlice: Boolean,
+      _deprecationMessage: LazyReference<Bytes, String>?,
+      _keyWrap: LazyReference<Bytes, String>?,
+      _valueWrap: LazyReference<Bytes, String>?,
+      unknownFields: UnknownFieldSet
+    ): Builder {
+      this.generateNonNullAccessor = generateNonNullAccessor
+      _wrapRef = _wrap
+      this.bytesSlice = bytesSlice
+      _deprecationMessageRef = _deprecationMessage
+      _keyWrapRef = _keyWrap
+      _valueWrapRef = _valueWrap
+      this.unknownFields = unknownFields
+      return this
     }
   }
 
@@ -717,7 +726,7 @@ public class OneofOptions private constructor(
       if (unknownFields.isEmpty()) ")" else ", unknownFields=$unknownFields)"
 
   public fun toBuilder(): Builder =
-    Builder.from(this)
+    Builder().from(generateNonNullAccessor, _implements, _deprecationMessage, unknownFields)
 
   public fun copy(builder: Builder.() -> Unit): OneofOptions =
     toBuilder().apply { builder() }.build()
@@ -752,15 +761,18 @@ public class OneofOptions private constructor(
         unknownFields
       )
 
-    public companion object Factory {
-      @OnlyForUseByGeneratedProtoCode
-      internal fun from(msg: OneofOptions): Builder =
-        Builder().also {
-          it.generateNonNullAccessor = msg.generateNonNullAccessor
-          it._implementsRef = msg._implements
-          it._deprecationMessageRef = msg._deprecationMessage
-          it.unknownFields = msg.unknownFields
-        }
+    @OnlyForUseByGeneratedProtoCode
+    internal fun from(
+      generateNonNullAccessor: Boolean,
+      _implements: LazyReference<Bytes, String>?,
+      _deprecationMessage: LazyReference<Bytes, String>?,
+      unknownFields: UnknownFieldSet
+    ): Builder {
+      this.generateNonNullAccessor = generateNonNullAccessor
+      _implementsRef = _implements
+      _deprecationMessageRef = _deprecationMessage
+      this.unknownFields = unknownFields
+      return this
     }
   }
 
@@ -868,7 +880,7 @@ public class EnumOptions private constructor(
       if (unknownFields.isEmpty()) ")" else ", unknownFields=$unknownFields)"
 
   public fun toBuilder(): Builder =
-    Builder.from(this)
+    Builder().from(_deprecationMessage, unknownFields)
 
   public fun copy(builder: Builder.() -> Unit): EnumOptions =
     toBuilder().apply { builder() }.build()
@@ -891,13 +903,14 @@ public class EnumOptions private constructor(
         unknownFields
       )
 
-    public companion object Factory {
-      @OnlyForUseByGeneratedProtoCode
-      internal fun from(msg: EnumOptions): Builder =
-        Builder().also {
-          it._deprecationMessageRef = msg._deprecationMessage
-          it.unknownFields = msg.unknownFields
-        }
+    @OnlyForUseByGeneratedProtoCode
+    internal fun from(
+      _deprecationMessage: LazyReference<Bytes, String>?,
+      unknownFields: UnknownFieldSet
+    ): Builder {
+      _deprecationMessageRef = _deprecationMessage
+      this.unknownFields = unknownFields
+      return this
     }
   }
 
@@ -993,7 +1006,7 @@ public class EnumValueOptions private constructor(
       if (unknownFields.isEmpty()) ")" else ", unknownFields=$unknownFields)"
 
   public fun toBuilder(): Builder =
-    Builder.from(this)
+    Builder().from(_deprecationMessage, unknownFields)
 
   public fun copy(builder: Builder.() -> Unit): EnumValueOptions =
     toBuilder().apply { builder() }.build()
@@ -1016,13 +1029,14 @@ public class EnumValueOptions private constructor(
         unknownFields
       )
 
-    public companion object Factory {
-      @OnlyForUseByGeneratedProtoCode
-      internal fun from(msg: EnumValueOptions): Builder =
-        Builder().also {
-          it._deprecationMessageRef = msg._deprecationMessage
-          it.unknownFields = msg.unknownFields
-        }
+    @OnlyForUseByGeneratedProtoCode
+    internal fun from(
+      _deprecationMessage: LazyReference<Bytes, String>?,
+      unknownFields: UnknownFieldSet
+    ): Builder {
+      _deprecationMessageRef = _deprecationMessage
+      this.unknownFields = unknownFields
+      return this
     }
   }
 
@@ -1094,7 +1108,7 @@ public class ServiceOptions private constructor(
     "ServiceOptions(${if (unknownFields.isEmpty()) ")" else "unknownFields=$unknownFields)"}"
 
   public fun toBuilder(): Builder =
-    Builder.from(this)
+    Builder().from(unknownFields)
 
   public fun copy(builder: Builder.() -> Unit): ServiceOptions =
     toBuilder().apply { builder() }.build()
@@ -1108,12 +1122,10 @@ public class ServiceOptions private constructor(
         unknownFields
       )
 
-    public companion object Factory {
-      @OnlyForUseByGeneratedProtoCode
-      internal fun from(msg: ServiceOptions): Builder =
-        Builder().also {
-          it.unknownFields = msg.unknownFields
-        }
+    @OnlyForUseByGeneratedProtoCode
+    internal fun from(unknownFields: UnknownFieldSet): Builder {
+      this.unknownFields = unknownFields
+      return this
     }
   }
 
@@ -1220,7 +1232,7 @@ public class MethodOptions private constructor(
       if (unknownFields.isEmpty()) ")" else ", unknownFields=$unknownFields)"
 
   public fun toBuilder(): Builder =
-    Builder.from(this)
+    Builder().from(_requestMarshaller, _responseMarshaller, unknownFields)
 
   public fun copy(builder: Builder.() -> Unit): MethodOptions =
     toBuilder().apply { builder() }.build()
@@ -1252,14 +1264,16 @@ public class MethodOptions private constructor(
         unknownFields
       )
 
-    public companion object Factory {
-      @OnlyForUseByGeneratedProtoCode
-      internal fun from(msg: MethodOptions): Builder =
-        Builder().also {
-          it._requestMarshallerRef = msg._requestMarshaller
-          it._responseMarshallerRef = msg._responseMarshaller
-          it.unknownFields = msg.unknownFields
-        }
+    @OnlyForUseByGeneratedProtoCode
+    internal fun from(
+      _requestMarshaller: LazyReference<Bytes, String>?,
+      _responseMarshaller: LazyReference<Bytes, String>?,
+      unknownFields: UnknownFieldSet
+    ): Builder {
+      _requestMarshallerRef = _requestMarshaller
+      _responseMarshallerRef = _responseMarshaller
+      this.unknownFields = unknownFields
+      return this
     }
   }
 

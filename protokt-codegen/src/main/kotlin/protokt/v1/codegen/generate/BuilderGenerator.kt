@@ -21,9 +21,10 @@ import com.squareup.kotlinpoet.KModifier
 import com.squareup.kotlinpoet.LambdaTypeName
 import com.squareup.kotlinpoet.ParameterizedTypeName.Companion.parameterizedBy
 import com.squareup.kotlinpoet.PropertySpec
+import com.squareup.kotlinpoet.TypeName
 import com.squareup.kotlinpoet.TypeSpec
 import com.squareup.kotlinpoet.asTypeName
-import com.squareup.kotlinpoet.buildCodeBlock
+import com.squareup.kotlinpoet.joinToCode
 import protokt.v1.BuilderDsl
 import protokt.v1.BuilderScope
 import protokt.v1.Bytes
@@ -44,7 +45,7 @@ internal fun TypeSpec.Builder.handleBuilder(msg: Message, properties: List<Prope
 private class BuilderGenerator(
     private val msg: Message,
     private val properties: List<PropertyInfo>,
-    construction: MessageConstruction
+    private val construction: MessageConstruction
 ) {
     private val construct =
         construction.construct(properties.map { wrapDeserializedValueForConstructor(it, fromBuilder = true) } + CodeBlock.of("unknownFields"))
@@ -53,7 +54,7 @@ private class BuilderGenerator(
         builder.addFunction(
             FunSpec.builder("toBuilder")
                 .returns(msg.builderClassName)
-                .addCode("return %T.from(this)", msg.builderClassName)
+                .addCode("return %T().from(%L)", msg.builderClassName, fromArguments())
                 .build()
         )
         builder.addFunction(
@@ -130,11 +131,7 @@ private class BuilderGenerator(
                         .addCode("return %L", construct.body.single())
                         .build()
                 )
-                .addType(
-                    TypeSpec.companionObjectBuilder("Factory")
-                        .addFunction(fromFunction())
-                        .build()
-                )
+                .addFunction(fromFunction())
                 .build()
         )
     }
@@ -232,27 +229,52 @@ private class BuilderGenerator(
             .build()
     }
 
+    private fun fromArguments() =
+        if (construction.usesHolder) {
+            CodeBlock.of("this")
+        } else {
+            (properties.map { CodeBlock.of("%N", messagePropertyName(it)) } + CodeBlock.of("unknownFields")).joinToCode(", ")
+        }
+
     private fun fromFunction(): FunSpec =
         FunSpec.builder("from")
             .addAnnotation(OnlyForUseByGeneratedProtoCode::class)
             .addModifiers(KModifier.INTERNAL)
-            .addParameter("msg", msg.className)
             .returns(msg.builderClassName)
-            .addCode(
-                buildCodeBlock {
-                    beginControlFlow("return %T().also", msg.builderClassName)
-                    properties.forEach { prop ->
-                        if (prop.cachingInfo != null) {
-                            addStatement("it.%N = msg.%N", "_${prop.name}Ref", "_${prop.name}")
-                        } else {
-                            addStatement("it.%N = msg.%N", prop.name, prop.name)
-                        }
+            .apply {
+                if (construction.usesHolder) {
+                    addParameter("msg", msg.className)
+                    properties.forEach { addStatement("%L = msg.%N", builderTarget(it), messagePropertyName(it)) }
+                    addStatement("this.unknownFields = msg.unknownFields")
+                } else {
+                    properties.forEach {
+                        addParameter(messagePropertyName(it), fromParameterType(it))
+                        addStatement("%L = %N", builderTarget(it), messagePropertyName(it))
                     }
-                    addStatement("it.unknownFields = msg.unknownFields")
-                    endControlFlow()
+                    addParameter("unknownFields", UnknownFieldSet::class)
+                    addStatement("this.unknownFields = unknownFields")
                 }
-            )
+                addStatement("return this")
+            }
             .build()
+
+    private fun messagePropertyName(prop: PropertyInfo) =
+        if (prop.cachingInfo != null) "_${prop.name}" else prop.name
+
+    private fun builderTarget(prop: PropertyInfo) =
+        if (prop.cachingInfo != null) CodeBlock.of("%N", "_${prop.name}Ref") else CodeBlock.of("this.%N", prop.name)
+
+    private fun fromParameterType(prop: PropertyInfo): TypeName {
+        val info = prop.cachingInfo ?: return prop.builderPropertyType
+        val wireTypeName =
+            when (info) {
+                is CachingFieldInfo.PlainString -> Bytes::class.asTypeName()
+                is CachingFieldInfo.Converted -> info.wireTypeName
+            }
+        return LazyReference::class.asTypeName()
+            .parameterizedBy(wireTypeName, prop.propertyType.copy(nullable = false))
+            .copy(nullable = true)
+    }
 }
 
 val Message.builderClassName

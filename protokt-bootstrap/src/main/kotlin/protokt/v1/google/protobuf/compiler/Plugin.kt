@@ -145,7 +145,7 @@ public class Version private constructor(
       if (unknownFields.isEmpty()) ")" else ", unknownFields=$unknownFields)"
 
   public fun toBuilder(): Builder =
-    Builder.from(this)
+    Builder().from(major, minor, patch, _suffix, unknownFields)
 
   public fun copy(builder: Builder.() -> Unit): Version =
     toBuilder().apply { builder() }.build()
@@ -177,16 +177,20 @@ public class Version private constructor(
         unknownFields
       )
 
-    public companion object Factory {
-      @OnlyForUseByGeneratedProtoCode
-      internal fun from(msg: Version): Builder =
-        Builder().also {
-          it.major = msg.major
-          it.minor = msg.minor
-          it.patch = msg.patch
-          it._suffixRef = msg._suffix
-          it.unknownFields = msg.unknownFields
-        }
+    @OnlyForUseByGeneratedProtoCode
+    internal fun from(
+      major: Int?,
+      minor: Int?,
+      patch: Int?,
+      _suffix: LazyReference<Bytes, String>?,
+      unknownFields: UnknownFieldSet
+    ): Builder {
+      this.major = major
+      this.minor = minor
+      this.patch = patch
+      _suffixRef = _suffix
+      this.unknownFields = unknownFields
+      return this
     }
   }
 
@@ -371,7 +375,7 @@ public class CodeGeneratorRequest private constructor(
       if (unknownFields.isEmpty()) ")" else ", unknownFields=$unknownFields)"
 
   public fun toBuilder(): Builder =
-    Builder.from(this)
+    Builder().from(fileToGenerate, _parameter, compilerVersion, protoFile, sourceFileDescriptors, unknownFields)
 
   public fun copy(builder: Builder.() -> Unit): CodeGeneratorRequest =
     toBuilder().apply { builder() }.build()
@@ -415,17 +419,22 @@ public class CodeGeneratorRequest private constructor(
         unknownFields
       )
 
-    public companion object Factory {
-      @OnlyForUseByGeneratedProtoCode
-      internal fun from(msg: CodeGeneratorRequest): Builder =
-        Builder().also {
-          it.fileToGenerate = msg.fileToGenerate
-          it._parameterRef = msg._parameter
-          it.compilerVersion = msg.compilerVersion
-          it.protoFile = msg.protoFile
-          it.sourceFileDescriptors = msg.sourceFileDescriptors
-          it.unknownFields = msg.unknownFields
-        }
+    @OnlyForUseByGeneratedProtoCode
+    internal fun from(
+      fileToGenerate: List<String>,
+      _parameter: LazyReference<Bytes, String>?,
+      compilerVersion: Version?,
+      protoFile: List<FileDescriptorProto>,
+      sourceFileDescriptors: List<FileDescriptorProto>,
+      unknownFields: UnknownFieldSet
+    ): Builder {
+      this.fileToGenerate = fileToGenerate
+      _parameterRef = _parameter
+      this.compilerVersion = compilerVersion
+      this.protoFile = protoFile
+      this.sourceFileDescriptors = sourceFileDescriptors
+      this.unknownFields = unknownFields
+      return this
     }
   }
 
@@ -616,7 +625,7 @@ public class CodeGeneratorResponse private constructor(
       if (unknownFields.isEmpty()) ")" else ", unknownFields=$unknownFields)"
 
   public fun toBuilder(): Builder =
-    Builder.from(this)
+    Builder().from(_error, supportedFeatures, minimumEdition, maximumEdition, `file`, unknownFields)
 
   public fun copy(builder: Builder.() -> Unit): CodeGeneratorResponse =
     toBuilder().apply { builder() }.build()
@@ -654,17 +663,22 @@ public class CodeGeneratorResponse private constructor(
         unknownFields
       )
 
-    public companion object Factory {
-      @OnlyForUseByGeneratedProtoCode
-      internal fun from(msg: CodeGeneratorResponse): Builder =
-        Builder().also {
-          it._errorRef = msg._error
-          it.supportedFeatures = msg.supportedFeatures
-          it.minimumEdition = msg.minimumEdition
-          it.maximumEdition = msg.maximumEdition
-          it.`file` = msg.`file`
-          it.unknownFields = msg.unknownFields
-        }
+    @OnlyForUseByGeneratedProtoCode
+    internal fun from(
+      _error: LazyReference<Bytes, String>?,
+      supportedFeatures: ULong?,
+      minimumEdition: Int?,
+      maximumEdition: Int?,
+      `file`: List<File>,
+      unknownFields: UnknownFieldSet
+    ): Builder {
+      _errorRef = _error
+      this.supportedFeatures = supportedFeatures
+      this.minimumEdition = minimumEdition
+      this.maximumEdition = maximumEdition
+      this.`file` = `file`
+      this.unknownFields = unknownFields
+      return this
     }
   }
 
@@ -877,7 +891,7 @@ public class CodeGeneratorResponse private constructor(
         if (unknownFields.isEmpty()) ")" else ", unknownFields=$unknownFields)"
 
     public fun toBuilder(): Builder =
-      Builder.from(this)
+      Builder().from(_name, _insertionPoint, _content, generatedCodeInfo, unknownFields)
 
     public fun copy(builder: Builder.() -> Unit): File =
       toBuilder().apply { builder() }.build()
@@ -921,16 +935,20 @@ public class CodeGeneratorResponse private constructor(
           unknownFields
         )
 
-      public companion object Factory {
-        @OnlyForUseByGeneratedProtoCode
-        internal fun from(msg: File): Builder =
-          Builder().also {
-            it._nameRef = msg._name
-            it._insertionPointRef = msg._insertionPoint
-            it._contentRef = msg._content
-            it.generatedCodeInfo = msg.generatedCodeInfo
-            it.unknownFields = msg.unknownFields
-          }
+      @OnlyForUseByGeneratedProtoCode
+      internal fun from(
+        _name: LazyReference<Bytes, String>?,
+        _insertionPoint: LazyReference<Bytes, String>?,
+        _content: LazyReference<Bytes, String>?,
+        generatedCodeInfo: GeneratedCodeInfo?,
+        unknownFields: UnknownFieldSet
+      ): Builder {
+        _nameRef = _name
+        _insertionPointRef = _insertionPoint
+        _contentRef = _content
+        this.generatedCodeInfo = generatedCodeInfo
+        this.unknownFields = unknownFields
+        return this
       }
     }
 
