@@ -20,15 +20,23 @@ import kotlin.time.Duration.Companion.nanoseconds
 import kotlin.time.Duration.Companion.seconds
 import protokt.v1.google.protobuf.Duration as ProtobufDuration
 
+/**
+ * Converts `google.protobuf.Duration` to [Duration]. [Duration] keeps nanosecond precision only up to about 146 years,
+ * so behavior is undefined for longer durations with a sub-millisecond part.
+ */
 object KotlinDurationConverter : Converter<ProtobufDuration, Duration> {
     override val wireType = ProtobufDuration::class
 
     override val valueType = Duration::class
 
     override fun wrap(unwrapped: ProtobufDuration): Duration {
-        val duration = unwrapped.seconds.seconds + unwrapped.nanos.nanoseconds
-        require(unwrap(duration) == unwrapped) { "Duration cannot be represented exactly as a kotlin.time.Duration: $unwrapped" }
-        return duration
+        val seconds = unwrapped.seconds
+        val nanos = unwrapped.nanos
+        require(nanos in -MAX_NANOS..MAX_NANOS) { "Duration nanos out of range: $nanos" }
+        require(seconds == 0L || nanos == 0 || (seconds < 0) == (nanos < 0)) {
+            "Duration seconds and nanos have different signs: $seconds, $nanos"
+        }
+        return seconds.seconds + nanos.nanoseconds
     }
 
     override fun unwrap(wrapped: Duration) =
@@ -39,3 +47,5 @@ object KotlinDurationConverter : Converter<ProtobufDuration, Duration> {
             }
         }
 }
+
+private const val MAX_NANOS = 999_999_999

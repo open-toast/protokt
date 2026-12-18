@@ -24,9 +24,8 @@ object KotlinInstantConverter : Converter<Timestamp, Instant> {
     override val valueType = Instant::class
 
     override fun wrap(unwrapped: Timestamp): Instant {
-        val instant = Instant.fromEpochSeconds(unwrapped.seconds, unwrapped.nanos)
-        require(unwrap(instant) == unwrapped) { "Timestamp cannot be represented exactly as an Instant: $unwrapped" }
-        return instant
+        require(unwrapped.nanos in 0..MAX_NANOS) { "Timestamp nanos out of range: ${unwrapped.nanos}" }
+        return Instant.fromEpochSeconds(unwrapped.seconds, unwrapped.nanos)
     }
 
     override fun unwrap(wrapped: Instant) =
@@ -35,3 +34,5 @@ object KotlinInstantConverter : Converter<Timestamp, Instant> {
             nanos = wrapped.nanosecondsOfSecond
         }
 }
+
+private const val MAX_NANOS = 999_999_999

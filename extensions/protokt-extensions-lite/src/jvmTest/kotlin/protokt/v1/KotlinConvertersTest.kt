@@ -97,34 +97,15 @@ class KotlinConvertersTest {
     }
 
     @Test
-    fun `a wire value that cannot be reproduced is rejected`() {
-        val unknown = UnknownFieldSet.Builder().apply { add(UnknownField.varint(100u, 1)) }.build()
-
+    fun `a wire value that is not normalized is rejected`() {
         assertThrows<IllegalArgumentException> { KotlinInstantConverter.wrap(Timestamp { nanos = -1 }) }
-        assertThrows<IllegalArgumentException> { KotlinInstantConverter.wrap(Timestamp { seconds = Long.MAX_VALUE }) }
-        assertThrows<IllegalArgumentException> { KotlinInstantConverter.wrap(Timestamp { unknownFields = unknown }) }
+        assertThrows<IllegalArgumentException> { KotlinInstantConverter.wrap(Timestamp { nanos = 1_000_000_000 }) }
+        assertThrows<IllegalArgumentException> { KotlinDurationConverter.wrap(ProtobufDuration { nanos = 1_000_000_000 }) }
         assertThrows<IllegalArgumentException> {
             KotlinDurationConverter.wrap(
                 ProtobufDuration {
                     seconds = -1
                     nanos = 500_000_000
-                }
-            )
-        }
-        assertThrows<IllegalArgumentException> {
-            KotlinDurationConverter.wrap(
-                ProtobufDuration {
-                    seconds = Long.MAX_VALUE / 2
-                    nanos = 1
-                }
-            )
-        }
-        assertThrows<IllegalArgumentException> { KotlinDurationConverter.wrap(ProtobufDuration { unknownFields = unknown }) }
-        assertThrows<IllegalArgumentException> {
-            KotlinUuidBytesValueConverter.wrap(
-                BytesValue {
-                    value = KotlinUuidBytesConverter.unwrap(Uuid.parse("123e4567-e89b-12d3-a456-426614174000"))
-                    unknownFields = unknown
                 }
             )
         }
