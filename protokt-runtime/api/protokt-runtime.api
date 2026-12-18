@@ -1,4 +1,5 @@
 public abstract class protokt/v1/AbstractBytes {
+	public final fun asByteArrayUnsafe ()[B
 	public final fun equals (Ljava/lang/Object;)Z
 	public final fun getBytes ()[B
 	public final fun hashCode ()I
@@ -42,6 +43,7 @@ public final class protokt/v1/Bytes : protokt/v1/AbstractBytes {
 	public static final fun from (Ljava/io/InputStream;)Lprotokt/v1/Bytes;
 	public static final fun from (Lprotokt/v1/Message;)Lprotokt/v1/Bytes;
 	public static final fun from ([B)Lprotokt/v1/Bytes;
+	public static final fun fromByteArrayUnsafe ([B)Lprotokt/v1/Bytes;
 	public final fun inputStream ()Ljava/io/InputStream;
 }
 
@@ -50,6 +52,7 @@ public final class protokt/v1/Bytes$Companion {
 	public final fun from (Ljava/io/InputStream;)Lprotokt/v1/Bytes;
 	public final fun from (Lprotokt/v1/Message;)Lprotokt/v1/Bytes;
 	public final fun from ([B)Lprotokt/v1/Bytes;
+	public final fun fromByteArrayUnsafe ([B)Lprotokt/v1/Bytes;
 }
 
 public final class protokt/v1/BytesSlice {

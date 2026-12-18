@@ -91,6 +91,26 @@ class BytesTest {
 
         assertThat(slice.toString()).isEqualTo("Bytes(size=3, hex=\"010203\")")
     }
+
+    @Test
+    fun `unsafe wrap and unsafe access share the array`() {
+        val array = byteArrayOf(1, 2, 3)
+        val bytes = Bytes.fromByteArrayUnsafe(array)
+
+        assertThat(bytes.asByteArrayUnsafe()).isSameInstanceAs(array)
+        assertThat(bytes).isEqualTo(Bytes.from(byteArrayOf(1, 2, 3)))
+    }
+
+    @Test
+    fun `safe wrap and safe access still copy`() {
+        val array = byteArrayOf(1, 2, 3)
+        val bytes = Bytes.from(array)
+
+        array[0] = 9
+        bytes.bytes[1] = 9
+
+        assertThat(bytes).isEqualTo(Bytes.from(byteArrayOf(1, 2, 3)))
+    }
 }
 
 private class TestBytes(value: ByteArray) : AbstractBytes(value)

@@ -22,6 +22,13 @@ abstract class AbstractBytes internal constructor(
     val bytes
         get() = clone(value)
 
+    /**
+     * Returns the backing array without copying it. The caller must not modify the array: doing so changes this
+     * value and anything that holds it, including messages, map keys and cached hash codes. Use [bytes] for a copy.
+     */
+    fun asByteArrayUnsafe(): ByteArray =
+        value
+
     fun isNotEmpty() =
         value.isNotEmpty()
 
@@ -48,6 +55,9 @@ abstract class AbstractBytes internal constructor(
 
         fun from(bytes: ByteArray) =
             Bytes(clone(bytes))
+
+        fun fromByteArrayUnsafe(bytes: ByteArray) =
+            Bytes(bytes)
 
         fun from(message: Message) =
             Bytes(message.serialize())
