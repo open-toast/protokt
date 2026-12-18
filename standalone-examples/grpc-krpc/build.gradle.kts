@@ -95,6 +95,7 @@ configure<KotlinMultiplatformExtension> {
         freeCompilerArgs.addAll(
             "-Xexpect-actual-classes",
             "-opt-in=kotlinx.rpc.internal.utils.ExperimentalRpcApi",
+            "-opt-in=protokt.v1.Beta",
         )
     }
 
