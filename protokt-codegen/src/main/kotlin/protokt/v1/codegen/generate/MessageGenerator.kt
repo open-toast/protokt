@@ -166,6 +166,7 @@ private class MessageGenerator(
             if (property.number != null) {
                 addAnnotation(
                     AnnotationSpec.builder(GeneratedProperty::class)
+                        .useSiteTarget(AnnotationSpec.UseSiteTarget.GET)
                         .addMember("${property.number}")
                         .build()
                 )
@@ -191,6 +192,7 @@ private class MessageGenerator(
             if (property.number != null) {
                 addAnnotation(
                     AnnotationSpec.builder(GeneratedProperty::class)
+                        .useSiteTarget(AnnotationSpec.UseSiteTarget.GET)
                         .addMember("${property.number}")
                         .build()
                 )
@@ -239,6 +241,7 @@ private class MessageGenerator(
         val publicProp = PropertySpec.builder(property.name, property.propertyType).apply {
             addAnnotation(
                 AnnotationSpec.builder(GeneratedProperty::class)
+                    .useSiteTarget(AnnotationSpec.UseSiteTarget.GET)
                     .addMember("${property.number}")
                     .build()
             )

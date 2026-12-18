@@ -56,7 +56,7 @@ internal object ProtoktReflect {
 
     private fun <T> gettersByNumber(klass: KClass<*>): Map<Int, KProperty1<T, Any?>> =
         klass.declaredMemberProperties
-            .map { it.findAnnotation<GeneratedProperty>()?.number to it }
+            .map { it.getter.findAnnotation<GeneratedProperty>()?.number to it }
             .filter { (number, _) -> number != null }
             .associate { (number, getter) ->
                 @Suppress("UNCHECKED_CAST")

@@ -41,7 +41,7 @@ public class FileOptions private constructor(
   /**
    * Specify the name of the Kotlin object that contains the reference to this file's FileDescriptor object.
    */
-  @GeneratedProperty(1)
+  @get:GeneratedProperty(1)
   public val fileDescriptorObjectName: String
     get() = _fileDescriptorObjectName.value()
 
@@ -167,14 +167,14 @@ public class MessageOptions private constructor(
   /**
    * Declares that the message class implements an interface. Scoping rules are the same as those for declaring wrapper types.
    */
-  @GeneratedProperty(1)
+  @get:GeneratedProperty(1)
   public val implements: String
     get() = _implements.value()
 
   /**
    * Provides a message for deprecation
    */
-  @GeneratedProperty(2)
+  @get:GeneratedProperty(2)
   public val deprecationMessage: String
     get() = _deprecationMessage.value()
 
@@ -324,13 +324,13 @@ public class FieldOptions private constructor(
    *
    *  will generate an accessor called [requireId] that has the non-nullable type [Bar] (as opposed to [Bar?]).
    */
-  @GeneratedProperty(1)
+  @get:GeneratedProperty(1)
   public val generateNonNullAccessor: Boolean,
   private val _wrap: LazyReference<Bytes, String>,
   /**
    * Maps a bytes field to BytesSlice. If deserialized from a byte array, BytesSlice will point to the source array without copying the subarray.
    */
-  @GeneratedProperty(3)
+  @get:GeneratedProperty(3)
   public val bytesSlice: Boolean,
   private val _deprecationMessage: LazyReference<Bytes, String>,
   private val _keyWrap: LazyReference<Bytes, String>,
@@ -355,14 +355,14 @@ public class FieldOptions private constructor(
    *
    *  This option can be applied to repeated fields.
    */
-  @GeneratedProperty(2)
+  @get:GeneratedProperty(2)
   public val wrap: String
     get() = _wrap.value()
 
   /**
    * Provides a message for deprecation
    */
-  @GeneratedProperty(4)
+  @get:GeneratedProperty(4)
   public val deprecationMessage: String
     get() = _deprecationMessage.value()
 
@@ -379,7 +379,7 @@ public class FieldOptions private constructor(
    *
    *  Scoping rules  are the same as those for declaring regular field wrapper types.
    */
-  @GeneratedProperty(5)
+  @get:GeneratedProperty(5)
   public val keyWrap: String
     get() = _keyWrap.value()
 
@@ -396,7 +396,7 @@ public class FieldOptions private constructor(
    *
    *  Scoping rules  are the same as those for declaring regular field wrapper types.
    */
-  @GeneratedProperty(6)
+  @get:GeneratedProperty(6)
   public val valueWrap: String
     get() = _valueWrap.value()
 
@@ -634,7 +634,7 @@ public class OneofOptions private constructor(
    *
    *      string id = 1;   } }
    */
-  @GeneratedProperty(1)
+  @get:GeneratedProperty(1)
   public val generateNonNullAccessor: Boolean,
   private val _implements: LazyReference<Bytes, String>,
   private val _deprecationMessage: LazyReference<Bytes, String>,
@@ -646,14 +646,14 @@ public class OneofOptions private constructor(
   /**
    * Make the sealed class implement an interface, enforcing the presence of a property in each possible variant. Scoping rules  are the same as those for declaring wrapper types.
    */
-  @GeneratedProperty(2)
+  @get:GeneratedProperty(2)
   public val implements: String
     get() = _implements.value()
 
   /**
    * Provides a message for deprecation
    */
-  @GeneratedProperty(3)
+  @get:GeneratedProperty(3)
   public val deprecationMessage: String
     get() = _deprecationMessage.value()
 
@@ -822,7 +822,7 @@ public class EnumOptions private constructor(
   /**
    * Provides a message for deprecation
    */
-  @GeneratedProperty(1)
+  @get:GeneratedProperty(1)
   public val deprecationMessage: String
     get() = _deprecationMessage.value()
 
@@ -947,7 +947,7 @@ public class EnumValueOptions private constructor(
   /**
    * Provides a message for deprecation
    */
-  @GeneratedProperty(1)
+  @get:GeneratedProperty(1)
   public val deprecationMessage: String
     get() = _deprecationMessage.value()
 
@@ -1158,14 +1158,14 @@ public class MethodOptions private constructor(
   /**
    * Provides a custom request marshaller for the generated method descriptor. Substitutes the provided expression directly for `com.toasttab.protokt.grpc.KtMarshaller(<request_type>)`
    */
-  @GeneratedProperty(1)
+  @get:GeneratedProperty(1)
   public val requestMarshaller: String
     get() = _requestMarshaller.value()
 
   /**
    * Provides a custom response marshaller for the generated method descriptor. Substitutes the provided expression directly for `com.toasttab.protokt.grpc.KtMarshaller(<response_type>)`
    */
-  @GeneratedProperty(2)
+  @get:GeneratedProperty(2)
   public val responseMarshaller: String
     get() = _responseMarshaller.value()
 
