@@ -25,7 +25,7 @@ object StringConverter : Converter<Bytes, String> {
         decodeUtf8(unwrapped.value)
 
     override fun unwrap(wrapped: String): Bytes =
-        Bytes(wrapped.encodeToByteArray())
+        Bytes(encodeUtf8(wrapped))
 
     fun readValidatedBytes(reader: Reader): Bytes {
         val bytes = reader.readBytes()

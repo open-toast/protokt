@@ -56,7 +56,7 @@ internal class ProtobufJavaWriter(
         stream.writeBoolNoTag(b)
 
     override fun write(s: String) =
-        stream.writeStringNoTag(s)
+        write(encodeUtf8(s))
 
     override fun write(f: Float) =
         stream.writeFloatNoTag(f)

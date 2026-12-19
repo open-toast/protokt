@@ -64,7 +64,7 @@ internal class ProtobufJsWriter(
     }
 
     override fun write(s: String) {
-        writer.string(s)
+        write(encodeUtf8(s))
     }
 
     override fun write(f: Float) {

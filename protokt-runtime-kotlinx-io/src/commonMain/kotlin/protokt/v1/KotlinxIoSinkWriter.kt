@@ -19,7 +19,6 @@ import kotlinx.io.Buffer
 import kotlinx.io.UnsafeIoApi
 import kotlinx.io.readByteArray
 import kotlinx.io.unsafe.UnsafeBufferOperations
-import kotlinx.io.writeString
 
 // Writes protobuf wire format into a Buffer using UnsafeBufferOperations for
 // direct segment access. Each varint or fixed-width write is a single
@@ -51,10 +50,7 @@ internal class KotlinxIoSinkWriter(
     // segment pool checkout. Reserve-and-backtrack (as in ProtoktWriter.write(String))
     // isn't possible on a linked segment chain.
     override fun write(s: String) {
-        val tmp = Buffer()
-        tmp.writeString(s)
-        writeRawVarint32(tmp.size.toInt())
-        buffer.write(tmp, tmp.size)
+        write(encodeUtf8(s))
     }
 
     override fun write(b: ByteArray) {
