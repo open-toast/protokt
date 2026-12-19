@@ -228,7 +228,7 @@ private class OneofGenerator(
                     .addModifiers(KModifier.OVERRIDE)
                     .addParameter("other", Any::class.asTypeName().copy(nullable = true))
                     .returns(Boolean::class)
-                    .addStatement("return other is %T && other.%N == %N", variantClassName, v.fieldName, v.fieldName)
+                    .addStatement("return other is %T && other.%N == this.%N", variantClassName, v.fieldName, v.fieldName)
                     .build()
             )
             .addFunction(
