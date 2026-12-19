@@ -26,6 +26,5 @@ actual interface Deserializer<T : Message> {
 
     actual fun deserialize(reader: Reader): T
 
-    fun deserialize(bytes: Uint8Array): T =
-        deserialize(bytes.asByteArray())
+    fun deserialize(bytes: Uint8Array): T
 }

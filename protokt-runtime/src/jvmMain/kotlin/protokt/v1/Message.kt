@@ -26,8 +26,5 @@ actual interface Message {
 
     actual fun serialize(): ByteArray
 
-    fun serialize(outputStream: OutputStream) {
-        check(codec is JvmCodec) { "Configured codec ${codec::class.java.name} does not support OutputStream serialization" }
-        (codec as JvmCodec).serialize(this, outputStream)
-    }
+    fun serialize(outputStream: OutputStream)
 }
