@@ -64,19 +64,16 @@ class LazyConvertingMap<KotlinK : Any, KotlinV : Any>(
             return this
         }
         if (other is LazyConvertingMap<*, *> && other.matchesConversion(keyWrapped, valueWrapped, keyConverter, valueConverter)) {
-            var newBacking = backing
-            for ((k, v) in other.backing) {
-                newBacking = collectionFactory.mapPlus(newBacking, k to v)
-            }
+            val newBacking = collectionFactory.mapPlusAll(backing, other.backing.map { (k, v) -> k to v })
             return LazyConvertingMap(newBacking, keyWrapped, valueWrapped, keyConverter, valueConverter)
         }
-        var newBacking = backing
-        for ((k, v) in other) {
-            val bk = if (keyWrapped) (keyConverter as Converter<Any, Any>).unwrap(k) else k
-            val bv = if (valueWrapped) LazyReference(v as Any, valueConverter as Converter<Any, Any>) else v
-            newBacking = collectionFactory.mapPlus(newBacking, bk to bv)
-        }
-        return LazyConvertingMap(newBacking, keyWrapped, valueWrapped, keyConverter, valueConverter)
+        val pairs =
+            other.map { (k, v) ->
+                val bk = if (keyWrapped) (keyConverter as Converter<Any, Any>).unwrap(k) else k
+                val bv = if (valueWrapped) LazyReference(v as Any, valueConverter as Converter<Any, Any>) else v
+                bk to bv
+            }
+        return LazyConvertingMap(collectionFactory.mapPlusAll(backing, pairs), keyWrapped, valueWrapped, keyConverter, valueConverter)
     }
 
     private fun matchesConversion(

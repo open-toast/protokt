@@ -56,10 +56,6 @@ interface BuilderScope {
         if (this is LazyConvertingMap<*, *>) {
             (this as LazyConvertingMap<K, V>).plus(other)
         } else {
-            var result: Map<K, V> = this
-            for ((k, v) in other) {
-                result = collectionFactory.mapPlus(result, k to v)
-            }
-            result
+            collectionFactory.mapPlusAll(this, other.map { (k, v) -> k to v })
         }
 }
