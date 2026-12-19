@@ -15,6 +15,7 @@
 
 package protokt.v1
 
+import java.net.Inet6Address
 import java.net.InetAddress
 
 object InetAddressBytesConverter : Converter<Bytes, InetAddress> {
@@ -26,9 +27,16 @@ object InetAddressBytesConverter : Converter<Bytes, InetAddress> {
         require(unwrapped.isNotEmpty()) {
             "cannot unwrap absent InetAddress"
         }
-        return InetAddress.getByAddress(unwrapped.bytes)
+        val bytes = unwrapped.bytes
+        val address = InetAddress.getByAddress(bytes)
+        require(bytes.size == IPV4_SIZE || address is Inet6Address) {
+            "cannot wrap an IPv4-mapped IPv6 address; encode it as four bytes"
+        }
+        return address
     }
 
     override fun unwrap(wrapped: InetAddress): Bytes =
         Bytes.from(wrapped.address)
 }
+
+private const val IPV4_SIZE = 4

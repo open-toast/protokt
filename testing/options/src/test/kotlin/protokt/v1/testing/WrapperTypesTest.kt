@@ -20,6 +20,9 @@ import org.junit.jupiter.api.Test
 import org.junit.jupiter.api.assertDoesNotThrow
 import org.junit.jupiter.api.assertThrows
 import protokt.v1.Bytes
+import protokt.v1.UnknownField
+import protokt.v1.UnknownFieldSet
+import protokt.v1.google.protobuf.Timestamp
 import protokt.v1.testing.OneofWrappers.WrappedOneof
 import java.net.InetAddress
 import java.net.InetSocketAddress
@@ -214,6 +217,20 @@ class WrapperTypesTest {
             Wrappers.deserialize(model.copy { optionalIpAddress = null }.serialize())
 
         assertThat(deserialized.optionalIpAddress).isNull()
+    }
+
+    @Test
+    fun `a wire value the converter cannot reproduce is rejected on access and reserialized unchanged`() {
+        val invalidTimestamp = Timestamp { nanos = -1 }.serialize()
+        val input =
+            Wrappers { unknownFields = UnknownFieldSet.Builder().apply { add(UnknownField.lengthDelimited(6u, invalidTimestamp)) }.build() }
+                .serialize()
+
+        val message = Wrappers.deserialize(input)
+
+        assertThat(message.serializedSize()).isEqualTo(input.size)
+        assertThrows<IllegalArgumentException> { message.instant }
+        assertThat(message.serialize()).isEqualTo(input)
     }
 
     @Test
