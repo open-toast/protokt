@@ -87,6 +87,32 @@ class LazyConvertingMapTest {
         combined.wireEntryForEach<WireKey, String> { key, value -> wireEntries += key to value }
         assertThat(wireEntries).containsExactly(WireKey("a:first") to "one", WireKey("a:second") to "two").inOrder()
     }
+
+    @Test
+    fun `a key of another type is absent`() {
+        val converter = CountingKeyConverter()
+        val map = LazyConvertingMap<ValueKey, String>(mapOf(WireKey("key") to "value"), true, false, converter, null)
+
+        @Suppress("UNCHECKED_CAST")
+        val untyped = map as Map<Any, String>
+
+        assertThat(untyped[1]).isNull()
+        assertThat(untyped.containsKey("key")).isFalse()
+        assertThat(untyped[WireKey("key")]).isNull()
+        assertThat(converter.unwrapCount).isEqualTo(0)
+    }
+
+    @Test
+    fun `a key of another type is absent from a string-keyed map`() {
+        val map = LazyConvertingMap.fromKotlin(mapOf("key" to "value"), true, false, StringConverter, null)
+
+        @Suppress("UNCHECKED_CAST")
+        val untyped = map as Map<Any, String>
+
+        assertThat(untyped[1]).isNull()
+        assertThat(untyped.containsKey(1)).isFalse()
+        assertThat(untyped["key"]).isEqualTo("value")
+    }
 }
 
 private data class WireKey(val value: String)
