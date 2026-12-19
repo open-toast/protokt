@@ -78,6 +78,8 @@ private fun StandardField.nonDefault(ctx: Context, property: PropertySpec): Code
                 type == FieldType.Bytes || type == FieldType.String ->
                     CodeBlock.of("%L.isNotEmpty()", wireValueAccess)
 
+                type == FieldType.Enum -> CodeBlock.of("%L.value != 0", wireValueAccess)
+
                 type == FieldType.Bool -> wireValueAccess
 
                 type == FieldType.Float -> CodeBlock.of("%L.toRawBits() != 0", wireValueAccess)
