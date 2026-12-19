@@ -23,12 +23,6 @@ plugins {
 kotlin {
     js(IR) {
         configureJsTests()
-
-        nodejs {
-            testTask {
-                environment("PROTOKT_V1_CODEC", "protokt.v1.ProtobufJsCodec")
-            }
-        }
     }
 
     sourceSets {

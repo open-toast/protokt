@@ -13,18 +13,10 @@
  * limitations under the License.
  */
 
-@file:OptIn(kotlinx.cinterop.ExperimentalForeignApi::class)
+package protokt.v1.benchmarks
 
-package protokt.v1
+import protokt.v1.Codec
+import protokt.v1.ProtobufJavaCodec
 
-import kotlinx.cinterop.toKString
-import platform.posix.getenv
-
-fun configureKotlinxIoCodec() {
-    val env = getenv("PROTOKT_V1_CODEC")?.toKString() ?: ""
-    if (env == "protokt.v1.OptimalKmpCodec") {
-        codecOverride = OptimalKmpCodec
-    } else if (env == "protokt.v1.KotlinxIoCodec") {
-        codecOverride = KotlinxIoCodec
-    }
-}
+internal actual fun platformCodec(name: String): Codec? =
+    if (name == "protokt.v1.ProtobufJavaCodec") ProtobufJavaCodec else null

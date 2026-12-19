@@ -20,10 +20,13 @@ package protokt.v1.grpc
 import com.google.common.truth.Truth.assertThat
 import io.grpc.Drainable
 import io.grpc.KnownLength
+import org.junit.jupiter.api.BeforeAll
 import org.junit.jupiter.api.Test
 import protokt.v1.AbstractDeserializer
 import protokt.v1.AbstractMessage
 import protokt.v1.OnlyForUseByGeneratedProtoCode
+import protokt.v1.ProtobufJavaCodec
+import protokt.v1.ProtoktRuntime
 import protokt.v1.Reader
 import protokt.v1.UnknownField
 import protokt.v1.UnknownFieldSet
@@ -42,6 +45,14 @@ class MarshallerTest {
         )
 
     private val marshaller = Marshaller(TestMessage)
+
+    companion object {
+        @BeforeAll
+        @JvmStatic
+        fun configureRuntime() {
+            ProtoktRuntime.configure(ProtobufJavaCodec)
+        }
+    }
 
     @Test
     fun `stream reports its length without serializing`() {

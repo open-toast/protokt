@@ -17,11 +17,16 @@ package protokt.v1.conformance
 
 import kotlinx.coroutines.CoroutineScope
 import protokt.v1.Bytes
+import protokt.v1.Codec
 import protokt.v1.Deserializer
 import protokt.v1.Message
 
 internal expect object Platform {
     val streaming: Boolean
+
+    val codec: Codec?
+
+    val persistentCollections: Boolean
 
     fun printErr(message: String)
 

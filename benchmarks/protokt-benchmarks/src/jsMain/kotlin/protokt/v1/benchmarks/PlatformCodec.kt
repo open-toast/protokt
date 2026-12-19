@@ -15,4 +15,7 @@
 
 package protokt.v1.benchmarks
 
-actual fun applyBenchmarkConfig(collectionFactory: String, codec: String) {}
+import protokt.v1.Codec
+
+internal actual fun platformCodec(name: String): Codec? =
+    null

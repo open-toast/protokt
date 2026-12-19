@@ -16,10 +16,18 @@
 package protokt.v1.testing.android
 
 import com.google.common.truth.Truth.assertThat
+import org.junit.jupiter.api.BeforeEach
 import org.junit.jupiter.api.Test
 import org.junit.jupiter.api.assertThrows
+import protokt.v1.OptimalJvmCodec
+import protokt.v1.ProtoktRuntime
 
 class AndroidProtobufTest {
+    @BeforeEach
+    fun configureProtoktRuntime() {
+        ProtoktRuntime.configure(OptimalJvmCodec)
+    }
+
     @Test
     fun `can use protobuf lite on android protos`() {
         assertThat(

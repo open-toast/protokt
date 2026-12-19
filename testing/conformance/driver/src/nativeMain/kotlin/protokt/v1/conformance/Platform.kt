@@ -37,8 +37,11 @@ import platform.posix.read
 import platform.posix.stdout
 import platform.posix.write
 import protokt.v1.Bytes
+import protokt.v1.Codec
 import protokt.v1.Deserializer
+import protokt.v1.KotlinxIoCodec
 import protokt.v1.Message
+import protokt.v1.OptimalKmpCodec
 import protokt.v1.conformance.ConformanceResponse.Result.ParseError
 import protokt.v1.conformance.ConformanceResponse.Result.RuntimeError
 import protokt.v1.conformance.ConformanceResponse.Result.SerializeError
@@ -47,6 +50,16 @@ import protokt.v1.serialize
 
 internal actual object Platform {
     actual val streaming = getenv("PROTOKT_STREAMING")?.toKString()?.toBoolean() ?: false
+
+    actual val codec: Codec? =
+        when (getenv("PROTOKT_V1_CODEC")?.toKString()) {
+            "protokt.v1.KotlinxIoCodec" -> KotlinxIoCodec
+            "protokt.v1.OptimalKmpCodec" -> OptimalKmpCodec
+            else -> null
+        }
+
+    actual val persistentCollections =
+        getenv("PROTOKT_V1_COLLECTION_FACTORY")?.toKString() == "protokt.v1.PersistentCollectionFactory"
 
     actual fun printErr(message: String) {
         val bytes = (message + "\n").encodeToByteArray()

@@ -13,10 +13,9 @@
  * limitations under the License.
  */
 
-package protokt.v1
+package protokt.v1.benchmarks
 
-internal actual val collectionFactory: CollectionFactory by lazy {
-    collectionFactoryOverride ?: DefaultCollectionFactory
-}
+import protokt.v1.Codec
 
-internal var collectionFactoryOverride: CollectionFactory? = null
+internal actual fun platformCodec(name: String): Codec? =
+    null

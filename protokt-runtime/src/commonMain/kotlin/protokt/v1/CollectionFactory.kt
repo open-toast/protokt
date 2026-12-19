@@ -15,7 +15,12 @@
 
 package protokt.v1
 
-@OnlyForUseByGeneratedProtoCode
+/**
+ * Creates and freezes collection values used by generated messages.
+ *
+ * An implementation must accept lists and maps that it did not build, because the active implementation can change
+ * while messages built by another one are still in use.
+ */
 interface CollectionFactory {
     fun <T> listBuilder(): ListBuilder<T>
     fun <K, V> mapBuilder(): MapBuilder<K, V>
@@ -27,4 +32,5 @@ interface CollectionFactory {
     fun <K, V> mapPlusAll(map: Map<K, V>, pairs: Iterable<Pair<K, V>>): Map<K, V>
 }
 
-internal expect val collectionFactory: CollectionFactory
+internal val collectionFactory: CollectionFactory
+    get() = ProtoktRuntime.collectionFactory

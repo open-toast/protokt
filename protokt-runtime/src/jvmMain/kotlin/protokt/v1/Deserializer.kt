@@ -27,15 +27,15 @@ actual interface Deserializer<T : Message> {
 
     actual fun deserialize(reader: Reader): T
 
-    fun deserialize(stream: InputStream): T {
-        val c = codec
-        check(c is JvmCodec) { "Configured codec ${c::class.java.name} does not support InputStream deserialization" }
-        return deserialize(c.reader(stream))
-    }
+    fun deserialize(stream: InputStream): T =
+        when (val c = codec) {
+            is JvmCodec -> deserialize(c.reader(stream))
+            else -> deserialize(stream.readBytes())
+        }
 
-    fun deserialize(buffer: ByteBuffer): T {
-        val c = codec
-        check(c is JvmCodec) { "Configured codec ${c::class.java.name} does not support ByteBuffer deserialization" }
-        return deserialize(c.reader(buffer))
-    }
+    fun deserialize(buffer: ByteBuffer): T =
+        when (val c = codec) {
+            is JvmCodec -> deserialize(c.reader(buffer))
+            else -> deserialize(ByteArray(buffer.remaining()).also { buffer.duplicate().get(it) })
+        }
 }

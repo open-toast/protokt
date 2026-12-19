@@ -20,8 +20,10 @@ import kotlinx.coroutines.runBlocking
 import kotlinx.io.Buffer
 import kotlinx.io.readByteArray
 import protokt.v1.Bytes
+import protokt.v1.Codec
 import protokt.v1.Deserializer
 import protokt.v1.Message
+import protokt.v1.ProtobufJavaCodec
 import protokt.v1.conformance.ConformanceResponse.Result.ParseError
 import protokt.v1.conformance.ConformanceResponse.Result.RuntimeError
 import protokt.v1.conformance.ConformanceResponse.Result.SerializeError
@@ -32,6 +34,12 @@ import java.nio.ByteOrder
 
 internal actual object Platform {
     actual val streaming = System.getProperty("protokt.streaming")?.toBoolean() ?: false
+
+    actual val codec: Codec? =
+        if (System.getProperty("protokt.v1.codec") == "protokt.v1.ProtobufJavaCodec") ProtobufJavaCodec else null
+
+    actual val persistentCollections =
+        System.getProperty("protokt.v1.collection.factory") == "protokt.v1.PersistentCollectionFactory"
 
     actual fun printErr(message: String) {
         System.err.println(message)
