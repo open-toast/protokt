@@ -27,6 +27,13 @@ expect class Bytes internal constructor(
         @JvmStatic
         fun from(bytes: ByteArray): Bytes
 
+        /**
+         * Wraps [bytes] without copying it. The caller must not modify the array afterward: doing so changes the
+         * returned value and anything that holds it. Use [from] for a copy.
+         */
+        @JvmStatic
+        fun fromByteArrayUnsafe(bytes: ByteArray): Bytes
+
         @JvmStatic
         fun from(message: Message): Bytes
     }

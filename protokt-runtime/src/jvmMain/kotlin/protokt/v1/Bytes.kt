@@ -36,6 +36,10 @@ actual class Bytes internal actual constructor(value: ByteArray) : AbstractBytes
             AbstractBytes.from(bytes)
 
         @JvmStatic
+        actual fun fromByteArrayUnsafe(bytes: ByteArray) =
+            AbstractBytes.fromByteArrayUnsafe(bytes)
+
+        @JvmStatic
         actual fun from(message: Message) =
             AbstractBytes.from(message)
 
