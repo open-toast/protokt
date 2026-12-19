@@ -24,6 +24,6 @@ javaBasedProjectConventions()
 
 kotlin {
     jvmToolchain(libs.versions.java.get().toInt())
-    compilerOptions.apiVersion = KotlinVersion.KOTLIN_2_2
-    compilerOptions.languageVersion = KotlinVersion.KOTLIN_2_2
+    compilerOptions.apiVersion = KotlinVersion.KOTLIN_2_4
+    compilerOptions.languageVersion = KotlinVersion.KOTLIN_2_4
 }

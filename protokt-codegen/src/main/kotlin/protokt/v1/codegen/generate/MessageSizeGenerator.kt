@@ -253,7 +253,7 @@ internal fun sizeOf(
             add(
                 "%M(${f.tag}u) + %L",
                 sizeOf,
-                f.sizeOf(CodeBlock.of("%N.wireValue()", property!!))
+                f.sizeOf(CodeBlock.of("%N.wireValue()", property))
             )
         }
 

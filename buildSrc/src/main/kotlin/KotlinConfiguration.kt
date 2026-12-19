@@ -25,8 +25,8 @@ import org.jetbrains.kotlin.gradle.dsl.KotlinVersion
 
 fun KotlinCommonCompilerOptions.configureKotlin() {
     allWarningsAsErrors = true
-    languageVersion.set(KotlinVersion.KOTLIN_2_2)
-    apiVersion.set(KotlinVersion.KOTLIN_2_2)
+    languageVersion.set(KotlinVersion.KOTLIN_2_4)
+    apiVersion.set(KotlinVersion.KOTLIN_2_4)
 
     freeCompilerArgs.add("-Xexpect-actual-classes")
 }
