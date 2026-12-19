@@ -15,7 +15,7 @@
 
 package protokt.v1
 
-@Target(AnnotationTarget.PROPERTY)
+@Target(AnnotationTarget.PROPERTY_GETTER)
 annotation class GeneratedProperty(
     /**
      * The property's Protobuf field number.

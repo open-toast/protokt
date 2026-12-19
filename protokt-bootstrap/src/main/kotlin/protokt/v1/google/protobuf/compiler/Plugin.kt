@@ -57,14 +57,14 @@ import kotlin.jvm.Transient
  */
 @GeneratedMessage("google.protobuf.compiler.Version")
 public class Version private constructor(
-  @GeneratedProperty(1)
+  @get:GeneratedProperty(1)
   public val major: Int?,
-  @GeneratedProperty(2)
+  @get:GeneratedProperty(2)
   public val minor: Int?,
-  @GeneratedProperty(3)
+  @get:GeneratedProperty(3)
   public val patch: Int?,
   private val _suffix: LazyReference<Bytes, String>?,
-  override val unknownFields: UnknownFieldSet = UnknownFieldSet.empty()
+  override val unknownFields: UnknownFieldSet
 ) : AbstractMessage() {
   @Transient
   private var __serializedSize: Int = -1
@@ -72,7 +72,7 @@ public class Version private constructor(
   /**
    * A suffix for alpha, beta or rc release, e.g., "alpha-1", "rc2". It should be empty for mainline stable releases.
    */
-  @GeneratedProperty(4)
+  @get:GeneratedProperty(4)
   public val suffix: String?
     get() = _suffix?.value()
 
@@ -145,7 +145,7 @@ public class Version private constructor(
       if (unknownFields.isEmpty()) ")" else ", unknownFields=$unknownFields)"
 
   public fun toBuilder(): Builder =
-    Builder.from(this)
+    Builder().from(major, minor, patch, _suffix, unknownFields)
 
   public fun copy(builder: Builder.() -> Unit): Version =
     toBuilder().apply { builder() }.build()
@@ -177,16 +177,20 @@ public class Version private constructor(
         unknownFields
       )
 
-    public companion object Factory {
-      @OnlyForUseByGeneratedProtoCode
-      internal fun from(msg: Version): Builder =
-        Builder().also {
-          it.major = msg.major
-          it.minor = msg.minor
-          it.patch = msg.patch
-          it._suffixRef = msg._suffix
-          it.unknownFields = msg.unknownFields
-        }
+    @OnlyForUseByGeneratedProtoCode
+    internal fun from(
+      major: Int?,
+      minor: Int?,
+      patch: Int?,
+      _suffix: LazyReference<Bytes, String>?,
+      unknownFields: UnknownFieldSet
+    ): Builder {
+      this.major = major
+      this.minor = minor
+      this.patch = patch
+      _suffixRef = _suffix
+      this.unknownFields = unknownFields
+      return this
     }
   }
 
@@ -251,13 +255,13 @@ public class CodeGeneratorRequest private constructor(
   /**
    * The .proto files that were explicitly listed on the command-line.  The code generator should generate code only for these files.  Each file's descriptor will be included in proto_file, below.
    */
-  @GeneratedProperty(1)
+  @get:GeneratedProperty(1)
   public val fileToGenerate: List<String>,
   private val _parameter: LazyReference<Bytes, String>?,
   /**
    * The version number of protocol compiler.
    */
-  @GeneratedProperty(3)
+  @get:GeneratedProperty(3)
   public val compilerVersion: Version?,
   /**
    * FileDescriptorProtos for all files in files_to_generate and everything they import.  The files will appear in topological order, so each file appears before any file that imports it.
@@ -268,14 +272,14 @@ public class CodeGeneratorRequest private constructor(
    *
    *  Type names of fields and extensions in the FileDescriptorProto are always fully qualified.
    */
-  @GeneratedProperty(15)
+  @get:GeneratedProperty(15)
   public val protoFile: List<FileDescriptorProto>,
   /**
    * File descriptors with all options, including source-retention options. These descriptors are only provided for the files listed in files_to_generate.
    */
-  @GeneratedProperty(17)
+  @get:GeneratedProperty(17)
   public val sourceFileDescriptors: List<FileDescriptorProto>,
-  override val unknownFields: UnknownFieldSet = UnknownFieldSet.empty()
+  override val unknownFields: UnknownFieldSet
 ) : AbstractMessage() {
   @Transient
   private var __serializedSize: Int = -1
@@ -283,7 +287,7 @@ public class CodeGeneratorRequest private constructor(
   /**
    * The generator parameter passed on the command-line.
    */
-  @GeneratedProperty(2)
+  @get:GeneratedProperty(2)
   public val parameter: String?
     get() = _parameter?.value()
 
@@ -371,7 +375,7 @@ public class CodeGeneratorRequest private constructor(
       if (unknownFields.isEmpty()) ")" else ", unknownFields=$unknownFields)"
 
   public fun toBuilder(): Builder =
-    Builder.from(this)
+    Builder().from(fileToGenerate, _parameter, compilerVersion, protoFile, sourceFileDescriptors, unknownFields)
 
   public fun copy(builder: Builder.() -> Unit): CodeGeneratorRequest =
     toBuilder().apply { builder() }.build()
@@ -415,17 +419,22 @@ public class CodeGeneratorRequest private constructor(
         unknownFields
       )
 
-    public companion object Factory {
-      @OnlyForUseByGeneratedProtoCode
-      internal fun from(msg: CodeGeneratorRequest): Builder =
-        Builder().also {
-          it.fileToGenerate = msg.fileToGenerate
-          it._parameterRef = msg._parameter
-          it.compilerVersion = msg.compilerVersion
-          it.protoFile = msg.protoFile
-          it.sourceFileDescriptors = msg.sourceFileDescriptors
-          it.unknownFields = msg.unknownFields
-        }
+    @OnlyForUseByGeneratedProtoCode
+    internal fun from(
+      fileToGenerate: List<String>,
+      _parameter: LazyReference<Bytes, String>?,
+      compilerVersion: Version?,
+      protoFile: List<FileDescriptorProto>,
+      sourceFileDescriptors: List<FileDescriptorProto>,
+      unknownFields: UnknownFieldSet
+    ): Builder {
+      this.fileToGenerate = fileToGenerate
+      _parameterRef = _parameter
+      this.compilerVersion = compilerVersion
+      this.protoFile = protoFile
+      this.sourceFileDescriptors = sourceFileDescriptors
+      this.unknownFields = unknownFields
+      return this
     }
   }
 
@@ -512,21 +521,21 @@ public class CodeGeneratorResponse private constructor(
   /**
    * A bitmask of supported features that the code generator supports. This is a bitwise "or" of values from the Feature enum.
    */
-  @GeneratedProperty(2)
+  @get:GeneratedProperty(2)
   public val supportedFeatures: ULong?,
   /**
    * The minimum edition this plugin supports.  This will be treated as an Edition enum, but we want to allow unknown values.  It should be specified according the edition enum value, *not* the edition number.  Only takes effect for plugins that have FEATURE_SUPPORTS_EDITIONS set.
    */
-  @GeneratedProperty(3)
+  @get:GeneratedProperty(3)
   public val minimumEdition: Int?,
   /**
    * The maximum edition this plugin supports.  This will be treated as an Edition enum, but we want to allow unknown values.  It should be specified according the edition enum value, *not* the edition number.  Only takes effect for plugins that have FEATURE_SUPPORTS_EDITIONS set.
    */
-  @GeneratedProperty(4)
+  @get:GeneratedProperty(4)
   public val maximumEdition: Int?,
-  @GeneratedProperty(15)
+  @get:GeneratedProperty(15)
   public val `file`: List<File>,
-  override val unknownFields: UnknownFieldSet = UnknownFieldSet.empty()
+  override val unknownFields: UnknownFieldSet
 ) : AbstractMessage() {
   @Transient
   private var __serializedSize: Int = -1
@@ -536,7 +545,7 @@ public class CodeGeneratorResponse private constructor(
    *
    *  This should be used to indicate errors in .proto files which prevent the code generator from generating correct code.  Errors which indicate a problem in protoc itself -- such as the input CodeGeneratorRequest being unparseable -- should be reported by writing a message to stderr and exiting with a non-zero status code.
    */
-  @GeneratedProperty(1)
+  @get:GeneratedProperty(1)
   public val error: String?
     get() = _error?.value()
 
@@ -616,7 +625,7 @@ public class CodeGeneratorResponse private constructor(
       if (unknownFields.isEmpty()) ")" else ", unknownFields=$unknownFields)"
 
   public fun toBuilder(): Builder =
-    Builder.from(this)
+    Builder().from(_error, supportedFeatures, minimumEdition, maximumEdition, `file`, unknownFields)
 
   public fun copy(builder: Builder.() -> Unit): CodeGeneratorResponse =
     toBuilder().apply { builder() }.build()
@@ -654,17 +663,22 @@ public class CodeGeneratorResponse private constructor(
         unknownFields
       )
 
-    public companion object Factory {
-      @OnlyForUseByGeneratedProtoCode
-      internal fun from(msg: CodeGeneratorResponse): Builder =
-        Builder().also {
-          it._errorRef = msg._error
-          it.supportedFeatures = msg.supportedFeatures
-          it.minimumEdition = msg.minimumEdition
-          it.maximumEdition = msg.maximumEdition
-          it.`file` = msg.`file`
-          it.unknownFields = msg.unknownFields
-        }
+    @OnlyForUseByGeneratedProtoCode
+    internal fun from(
+      _error: LazyReference<Bytes, String>?,
+      supportedFeatures: ULong?,
+      minimumEdition: Int?,
+      maximumEdition: Int?,
+      `file`: List<File>,
+      unknownFields: UnknownFieldSet
+    ): Builder {
+      _errorRef = _error
+      this.supportedFeatures = supportedFeatures
+      this.minimumEdition = minimumEdition
+      this.maximumEdition = maximumEdition
+      this.`file` = `file`
+      this.unknownFields = unknownFields
+      return this
     }
   }
 
@@ -770,9 +784,9 @@ public class CodeGeneratorResponse private constructor(
     /**
      * Information describing the file content being inserted. If an insertion point is used, this information will be appropriately offset and inserted into the code generation metadata for the generated files.
      */
-    @GeneratedProperty(16)
+    @get:GeneratedProperty(16)
     public val generatedCodeInfo: GeneratedCodeInfo?,
-    override val unknownFields: UnknownFieldSet = UnknownFieldSet.empty()
+    override val unknownFields: UnknownFieldSet
   ) : AbstractMessage() {
     @Transient
     private var __serializedSize: Int = -1
@@ -782,7 +796,7 @@ public class CodeGeneratorResponse private constructor(
      *
      *  If the name is omitted, the content will be appended to the previous file.  This allows the generator to break large files into small chunks, and allows the generated text to be streamed back to protoc so that large files need not reside completely in memory at one time.  Note that as of this writing protoc does not optimize for this -- it will read the entire CodeGeneratorResponse before writing files to disk.
      */
-    @GeneratedProperty(1)
+    @get:GeneratedProperty(1)
     public val name: String?
       get() = _name?.value()
 
@@ -797,14 +811,14 @@ public class CodeGeneratorResponse private constructor(
      *
      *  If |insertion_point| is present, |name| must also be present.
      */
-    @GeneratedProperty(2)
+    @get:GeneratedProperty(2)
     public val insertionPoint: String?
       get() = _insertionPoint?.value()
 
     /**
      * The file contents.
      */
-    @GeneratedProperty(15)
+    @get:GeneratedProperty(15)
     public val content: String?
       get() = _content?.value()
 
@@ -877,7 +891,7 @@ public class CodeGeneratorResponse private constructor(
         if (unknownFields.isEmpty()) ")" else ", unknownFields=$unknownFields)"
 
     public fun toBuilder(): Builder =
-      Builder.from(this)
+      Builder().from(_name, _insertionPoint, _content, generatedCodeInfo, unknownFields)
 
     public fun copy(builder: Builder.() -> Unit): File =
       toBuilder().apply { builder() }.build()
@@ -921,16 +935,20 @@ public class CodeGeneratorResponse private constructor(
           unknownFields
         )
 
-      public companion object Factory {
-        @OnlyForUseByGeneratedProtoCode
-        internal fun from(msg: File): Builder =
-          Builder().also {
-            it._nameRef = msg._name
-            it._insertionPointRef = msg._insertionPoint
-            it._contentRef = msg._content
-            it.generatedCodeInfo = msg.generatedCodeInfo
-            it.unknownFields = msg.unknownFields
-          }
+      @OnlyForUseByGeneratedProtoCode
+      internal fun from(
+        _name: LazyReference<Bytes, String>?,
+        _insertionPoint: LazyReference<Bytes, String>?,
+        _content: LazyReference<Bytes, String>?,
+        generatedCodeInfo: GeneratedCodeInfo?,
+        unknownFields: UnknownFieldSet
+      ): Builder {
+        _nameRef = _name
+        _insertionPointRef = _insertionPoint
+        _contentRef = _content
+        this.generatedCodeInfo = generatedCodeInfo
+        this.unknownFields = unknownFields
+        return this
       }
     }
 

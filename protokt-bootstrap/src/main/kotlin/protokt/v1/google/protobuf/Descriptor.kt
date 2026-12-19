@@ -150,9 +150,9 @@ public sealed class SymbolVisibility(
  */
 @GeneratedMessage("google.protobuf.FileDescriptorSet")
 public class FileDescriptorSet private constructor(
-  @GeneratedProperty(1)
+  @get:GeneratedProperty(1)
   public val `file`: List<FileDescriptorProto>,
-  override val unknownFields: UnknownFieldSet = UnknownFieldSet.empty()
+  override val unknownFields: UnknownFieldSet
 ) : AbstractMessage() {
   @Transient
   private var __serializedSize: Int = -1
@@ -197,7 +197,7 @@ public class FileDescriptorSet private constructor(
       if (unknownFields.isEmpty()) ")" else ", unknownFields=$unknownFields)"
 
   public fun toBuilder(): Builder =
-    Builder.from(this)
+    Builder().from(`file`, unknownFields)
 
   public fun copy(builder: Builder.() -> Unit): FileDescriptorSet =
     toBuilder().apply { builder() }.build()
@@ -217,13 +217,14 @@ public class FileDescriptorSet private constructor(
         unknownFields
       )
 
-    public companion object Factory {
-      @OnlyForUseByGeneratedProtoCode
-      internal fun from(msg: FileDescriptorSet): Builder =
-        Builder().also {
-          it.`file` = msg.`file`
-          it.unknownFields = msg.unknownFields
-        }
+    @OnlyForUseByGeneratedProtoCode
+    internal fun from(
+      `file`: List<FileDescriptorProto>,
+      unknownFields: UnknownFieldSet
+    ): Builder {
+      this.`file` = `file`
+      this.unknownFields = unknownFields
+      return this
     }
   }
 
@@ -277,57 +278,57 @@ public class FileDescriptorProto private constructor(
   /**
    * Names of files imported by this file.
    */
-  @GeneratedProperty(3)
+  @get:GeneratedProperty(3)
   public val dependency: List<String>,
   /**
    * All top-level definitions in this file.
    */
-  @GeneratedProperty(4)
+  @get:GeneratedProperty(4)
   public val messageType: List<DescriptorProto>,
-  @GeneratedProperty(5)
+  @get:GeneratedProperty(5)
   public val enumType: List<EnumDescriptorProto>,
-  @GeneratedProperty(6)
+  @get:GeneratedProperty(6)
   public val service: List<ServiceDescriptorProto>,
-  @GeneratedProperty(7)
+  @get:GeneratedProperty(7)
   public val extension: List<FieldDescriptorProto>,
-  @GeneratedProperty(8)
+  @get:GeneratedProperty(8)
   public val options: FileOptions?,
   /**
    * This field contains optional information about the original source code. You may safely remove this entire field without harming runtime functionality of the descriptors -- the information is needed only by development tools.
    */
-  @GeneratedProperty(9)
+  @get:GeneratedProperty(9)
   public val sourceCodeInfo: SourceCodeInfo?,
   /**
    * Indexes of the public imported files in the dependency list above.
    */
-  @GeneratedProperty(10)
+  @get:GeneratedProperty(10)
   public val publicDependency: List<Int>,
   /**
    * Indexes of the weak imported files in the dependency list. For Google-internal migration only. Do not use.
    */
-  @GeneratedProperty(11)
+  @get:GeneratedProperty(11)
   public val weakDependency: List<Int>,
   private val _syntax: LazyReference<Bytes, String>?,
   /**
    * The edition of the proto file. WARNING: This field should only be used by protobuf plugins or special cases like the proto compiler. Other uses are discouraged and developers should rely on the protoreflect APIs for their client language.
    */
-  @GeneratedProperty(14)
+  @get:GeneratedProperty(14)
   public val edition: Edition?,
   /**
    * Names of files imported by this file purely for the purpose of providing option extensions. These are excluded from the dependency list above.
    */
-  @GeneratedProperty(15)
+  @get:GeneratedProperty(15)
   public val optionDependency: List<String>,
-  override val unknownFields: UnknownFieldSet = UnknownFieldSet.empty()
+  override val unknownFields: UnknownFieldSet
 ) : AbstractMessage() {
   @Transient
   private var __serializedSize: Int = -1
 
-  @GeneratedProperty(1)
+  @get:GeneratedProperty(1)
   public val name: String?
     get() = _name?.value()
 
-  @GeneratedProperty(2)
+  @get:GeneratedProperty(2)
   public val `package`: String?
     get() = _package?.value()
 
@@ -336,7 +337,7 @@ public class FileDescriptorProto private constructor(
    *
    *  If `edition` is present, this value must be "editions". WARNING: This field should only be used by protobuf plugins or special cases like the proto compiler. Other uses are discouraged and developers should rely on the protoreflect APIs for their client language.
    */
-  @GeneratedProperty(12)
+  @get:GeneratedProperty(12)
   public val syntax: String?
     get() = _syntax?.value()
 
@@ -507,7 +508,23 @@ public class FileDescriptorProto private constructor(
       if (unknownFields.isEmpty()) ")" else ", unknownFields=$unknownFields)"
 
   public fun toBuilder(): Builder =
-    Builder.from(this)
+    Builder().from(
+      _name,
+      _package,
+      dependency,
+      messageType,
+      enumType,
+      service,
+      extension,
+      options,
+      sourceCodeInfo,
+      publicDependency,
+      weakDependency,
+      _syntax,
+      edition,
+      optionDependency,
+      unknownFields
+    )
 
   public fun copy(builder: Builder.() -> Unit): FileDescriptorProto =
     toBuilder().apply { builder() }.build()
@@ -605,26 +622,40 @@ public class FileDescriptorProto private constructor(
         unknownFields
       )
 
-    public companion object Factory {
-      @OnlyForUseByGeneratedProtoCode
-      internal fun from(msg: FileDescriptorProto): Builder =
-        Builder().also {
-          it._nameRef = msg._name
-          it._packageRef = msg._package
-          it.dependency = msg.dependency
-          it.messageType = msg.messageType
-          it.enumType = msg.enumType
-          it.service = msg.service
-          it.extension = msg.extension
-          it.options = msg.options
-          it.sourceCodeInfo = msg.sourceCodeInfo
-          it.publicDependency = msg.publicDependency
-          it.weakDependency = msg.weakDependency
-          it._syntaxRef = msg._syntax
-          it.edition = msg.edition
-          it.optionDependency = msg.optionDependency
-          it.unknownFields = msg.unknownFields
-        }
+    @OnlyForUseByGeneratedProtoCode
+    internal fun from(
+      _name: LazyReference<Bytes, String>?,
+      _package: LazyReference<Bytes, String>?,
+      dependency: List<String>,
+      messageType: List<DescriptorProto>,
+      enumType: List<EnumDescriptorProto>,
+      service: List<ServiceDescriptorProto>,
+      extension: List<FieldDescriptorProto>,
+      options: FileOptions?,
+      sourceCodeInfo: SourceCodeInfo?,
+      publicDependency: List<Int>,
+      weakDependency: List<Int>,
+      _syntax: LazyReference<Bytes, String>?,
+      edition: Edition?,
+      optionDependency: List<String>,
+      unknownFields: UnknownFieldSet
+    ): Builder {
+      _nameRef = _name
+      _packageRef = _package
+      this.dependency = dependency
+      this.messageType = messageType
+      this.enumType = enumType
+      this.service = service
+      this.extension = extension
+      this.options = options
+      this.sourceCodeInfo = sourceCodeInfo
+      this.publicDependency = publicDependency
+      this.weakDependency = weakDependency
+      _syntaxRef = _syntax
+      this.edition = edition
+      this.optionDependency = optionDependency
+      this.unknownFields = unknownFields
+      return this
     }
   }
 
@@ -805,38 +836,38 @@ public class FileDescriptorProto private constructor(
 @GeneratedMessage("google.protobuf.DescriptorProto")
 public class DescriptorProto private constructor(
   private val _name: LazyReference<Bytes, String>?,
-  @GeneratedProperty(2)
+  @get:GeneratedProperty(2)
   public val `field`: List<FieldDescriptorProto>,
-  @GeneratedProperty(3)
+  @get:GeneratedProperty(3)
   public val nestedType: List<DescriptorProto>,
-  @GeneratedProperty(4)
+  @get:GeneratedProperty(4)
   public val enumType: List<EnumDescriptorProto>,
-  @GeneratedProperty(5)
+  @get:GeneratedProperty(5)
   public val extensionRange: List<ExtensionRange>,
-  @GeneratedProperty(6)
+  @get:GeneratedProperty(6)
   public val extension: List<FieldDescriptorProto>,
-  @GeneratedProperty(7)
+  @get:GeneratedProperty(7)
   public val options: MessageOptions?,
-  @GeneratedProperty(8)
+  @get:GeneratedProperty(8)
   public val oneofDecl: List<OneofDescriptorProto>,
-  @GeneratedProperty(9)
+  @get:GeneratedProperty(9)
   public val reservedRange: List<ReservedRange>,
   /**
    * Reserved field names, which may not be used by fields in the same message. A given name may only be reserved once.
    */
-  @GeneratedProperty(10)
+  @get:GeneratedProperty(10)
   public val reservedName: List<String>,
   /**
    * Support for `export` and `local` keywords on enums.
    */
-  @GeneratedProperty(11)
+  @get:GeneratedProperty(11)
   public val visibility: SymbolVisibility?,
-  override val unknownFields: UnknownFieldSet = UnknownFieldSet.empty()
+  override val unknownFields: UnknownFieldSet
 ) : AbstractMessage() {
   @Transient
   private var __serializedSize: Int = -1
 
-  @GeneratedProperty(1)
+  @get:GeneratedProperty(1)
   public val name: String?
     get() = _name?.value()
 
@@ -968,7 +999,20 @@ public class DescriptorProto private constructor(
       if (unknownFields.isEmpty()) ")" else ", unknownFields=$unknownFields)"
 
   public fun toBuilder(): Builder =
-    Builder.from(this)
+    Builder().from(
+      _name,
+      `field`,
+      nestedType,
+      enumType,
+      extensionRange,
+      extension,
+      options,
+      oneofDecl,
+      reservedRange,
+      reservedName,
+      visibility,
+      unknownFields
+    )
 
   public fun copy(builder: Builder.() -> Unit): DescriptorProto =
     toBuilder().apply { builder() }.build()
@@ -1045,23 +1089,34 @@ public class DescriptorProto private constructor(
         unknownFields
       )
 
-    public companion object Factory {
-      @OnlyForUseByGeneratedProtoCode
-      internal fun from(msg: DescriptorProto): Builder =
-        Builder().also {
-          it._nameRef = msg._name
-          it.`field` = msg.`field`
-          it.nestedType = msg.nestedType
-          it.enumType = msg.enumType
-          it.extensionRange = msg.extensionRange
-          it.extension = msg.extension
-          it.options = msg.options
-          it.oneofDecl = msg.oneofDecl
-          it.reservedRange = msg.reservedRange
-          it.reservedName = msg.reservedName
-          it.visibility = msg.visibility
-          it.unknownFields = msg.unknownFields
-        }
+    @OnlyForUseByGeneratedProtoCode
+    internal fun from(
+      _name: LazyReference<Bytes, String>?,
+      `field`: List<FieldDescriptorProto>,
+      nestedType: List<DescriptorProto>,
+      enumType: List<EnumDescriptorProto>,
+      extensionRange: List<ExtensionRange>,
+      extension: List<FieldDescriptorProto>,
+      options: MessageOptions?,
+      oneofDecl: List<OneofDescriptorProto>,
+      reservedRange: List<ReservedRange>,
+      reservedName: List<String>,
+      visibility: SymbolVisibility?,
+      unknownFields: UnknownFieldSet
+    ): Builder {
+      _nameRef = _name
+      this.`field` = `field`
+      this.nestedType = nestedType
+      this.enumType = enumType
+      this.extensionRange = extensionRange
+      this.extension = extension
+      this.options = options
+      this.oneofDecl = oneofDecl
+      this.reservedRange = reservedRange
+      this.reservedName = reservedName
+      this.visibility = visibility
+      this.unknownFields = unknownFields
+      return this
     }
   }
 
@@ -1201,13 +1256,13 @@ public class DescriptorProto private constructor(
 
   @GeneratedMessage("google.protobuf.DescriptorProto.ExtensionRange")
   public class ExtensionRange private constructor(
-    @GeneratedProperty(1)
+    @get:GeneratedProperty(1)
     public val start: Int?,
-    @GeneratedProperty(2)
+    @get:GeneratedProperty(2)
     public val end: Int?,
-    @GeneratedProperty(3)
+    @get:GeneratedProperty(3)
     public val options: ExtensionRangeOptions?,
-    override val unknownFields: UnknownFieldSet = UnknownFieldSet.empty()
+    override val unknownFields: UnknownFieldSet
   ) : AbstractMessage() {
     @Transient
     private var __serializedSize: Int = -1
@@ -1272,7 +1327,7 @@ public class DescriptorProto private constructor(
         if (unknownFields.isEmpty()) ")" else ", unknownFields=$unknownFields)"
 
     public fun toBuilder(): Builder =
-      Builder.from(this)
+      Builder().from(start, end, options, unknownFields)
 
     public fun copy(builder: Builder.() -> Unit): ExtensionRange =
       toBuilder().apply { builder() }.build()
@@ -1295,15 +1350,18 @@ public class DescriptorProto private constructor(
           unknownFields
         )
 
-      public companion object Factory {
-        @OnlyForUseByGeneratedProtoCode
-        internal fun from(msg: ExtensionRange): Builder =
-          Builder().also {
-            it.start = msg.start
-            it.end = msg.end
-            it.options = msg.options
-            it.unknownFields = msg.unknownFields
-          }
+      @OnlyForUseByGeneratedProtoCode
+      internal fun from(
+        start: Int?,
+        end: Int?,
+        options: ExtensionRangeOptions?,
+        unknownFields: UnknownFieldSet
+      ): Builder {
+        this.start = start
+        this.end = end
+        this.options = options
+        this.unknownFields = unknownFields
+        return this
       }
     }
 
@@ -1359,11 +1417,11 @@ public class DescriptorProto private constructor(
    */
   @GeneratedMessage("google.protobuf.DescriptorProto.ReservedRange")
   public class ReservedRange private constructor(
-    @GeneratedProperty(1)
+    @get:GeneratedProperty(1)
     public val start: Int?,
-    @GeneratedProperty(2)
+    @get:GeneratedProperty(2)
     public val end: Int?,
-    override val unknownFields: UnknownFieldSet = UnknownFieldSet.empty()
+    override val unknownFields: UnknownFieldSet
   ) : AbstractMessage() {
     @Transient
     private var __serializedSize: Int = -1
@@ -1419,7 +1477,7 @@ public class DescriptorProto private constructor(
         if (unknownFields.isEmpty()) ")" else ", unknownFields=$unknownFields)"
 
     public fun toBuilder(): Builder =
-      Builder.from(this)
+      Builder().from(start, end, unknownFields)
 
     public fun copy(builder: Builder.() -> Unit): ReservedRange =
       toBuilder().apply { builder() }.build()
@@ -1439,14 +1497,16 @@ public class DescriptorProto private constructor(
           unknownFields
         )
 
-      public companion object Factory {
-        @OnlyForUseByGeneratedProtoCode
-        internal fun from(msg: ReservedRange): Builder =
-          Builder().also {
-            it.start = msg.start
-            it.end = msg.end
-            it.unknownFields = msg.unknownFields
-          }
+      @OnlyForUseByGeneratedProtoCode
+      internal fun from(
+        start: Int?,
+        end: Int?,
+        unknownFields: UnknownFieldSet
+      ): Builder {
+        this.start = start
+        this.end = end
+        this.unknownFields = unknownFields
+        return this
       }
     }
 
@@ -1497,24 +1557,24 @@ public class ExtensionRangeOptions private constructor(
   /**
    * For external users: DO NOT USE. We are in the process of open sourcing extension declaration and executing internal cleanups before it can be used externally.
    */
-  @GeneratedProperty(2)
+  @get:GeneratedProperty(2)
   public val declaration: List<Declaration>,
   /**
    * The verification state of the range. TODO: flip the default to DECLARATION once all empty ranges are marked as UNVERIFIED.
    */
-  @GeneratedProperty(3)
+  @get:GeneratedProperty(3)
   public val verification: VerificationState?,
   /**
    * Any features defined in the specific edition.
    */
-  @GeneratedProperty(50)
+  @get:GeneratedProperty(50)
   public val features: FeatureSet?,
   /**
    * The parser stores options it doesn't recognize here. See above.
    */
-  @GeneratedProperty(999)
+  @get:GeneratedProperty(999)
   public val uninterpretedOption: List<UninterpretedOption>,
-  override val unknownFields: UnknownFieldSet = UnknownFieldSet.empty()
+  override val unknownFields: UnknownFieldSet
 ) : AbstractMessage() {
   @Transient
   private var __serializedSize: Int = -1
@@ -1584,7 +1644,7 @@ public class ExtensionRangeOptions private constructor(
       if (unknownFields.isEmpty()) ")" else ", unknownFields=$unknownFields)"
 
   public fun toBuilder(): Builder =
-    Builder.from(this)
+    Builder().from(declaration, verification, features, uninterpretedOption, unknownFields)
 
   public fun copy(builder: Builder.() -> Unit): ExtensionRangeOptions =
     toBuilder().apply { builder() }.build()
@@ -1616,16 +1676,20 @@ public class ExtensionRangeOptions private constructor(
         unknownFields
       )
 
-    public companion object Factory {
-      @OnlyForUseByGeneratedProtoCode
-      internal fun from(msg: ExtensionRangeOptions): Builder =
-        Builder().also {
-          it.declaration = msg.declaration
-          it.verification = msg.verification
-          it.features = msg.features
-          it.uninterpretedOption = msg.uninterpretedOption
-          it.unknownFields = msg.unknownFields
-        }
+    @OnlyForUseByGeneratedProtoCode
+    internal fun from(
+      declaration: List<Declaration>,
+      verification: VerificationState?,
+      features: FeatureSet?,
+      uninterpretedOption: List<UninterpretedOption>,
+      unknownFields: UnknownFieldSet
+    ): Builder {
+      this.declaration = declaration
+      this.verification = verification
+      this.features = features
+      this.uninterpretedOption = uninterpretedOption
+      this.unknownFields = unknownFields
+      return this
     }
   }
 
@@ -1724,21 +1788,21 @@ public class ExtensionRangeOptions private constructor(
     /**
      * The extension number declared within the extension range.
      */
-    @GeneratedProperty(1)
+    @get:GeneratedProperty(1)
     public val number: Int?,
     private val _fullName: LazyReference<Bytes, String>?,
     private val _type: LazyReference<Bytes, String>?,
     /**
      * If true, indicates that the number is reserved in the extension range, and any extension field with the number will fail to compile. Set this when a declared extension field is deleted.
      */
-    @GeneratedProperty(5)
+    @get:GeneratedProperty(5)
     public val reserved: Boolean?,
     /**
      * If true, indicates that the extension must be defined as repeated. Otherwise the extension must be defined as optional.
      */
-    @GeneratedProperty(6)
+    @get:GeneratedProperty(6)
     public val repeated: Boolean?,
-    override val unknownFields: UnknownFieldSet = UnknownFieldSet.empty()
+    override val unknownFields: UnknownFieldSet
   ) : AbstractMessage() {
     @Transient
     private var __serializedSize: Int = -1
@@ -1746,14 +1810,14 @@ public class ExtensionRangeOptions private constructor(
     /**
      * The fully-qualified name of the extension field. There must be a leading dot in front of the full name.
      */
-    @GeneratedProperty(2)
+    @get:GeneratedProperty(2)
     public val fullName: String?
       get() = _fullName?.value()
 
     /**
      * The fully-qualified type name of the extension field. Unlike Metadata.type, Declaration.type must have a leading dot for messages and enums.
      */
-    @GeneratedProperty(3)
+    @get:GeneratedProperty(3)
     public val type: String?
       get() = _type?.value()
 
@@ -1835,7 +1899,7 @@ public class ExtensionRangeOptions private constructor(
         if (unknownFields.isEmpty()) ")" else ", unknownFields=$unknownFields)"
 
     public fun toBuilder(): Builder =
-      Builder.from(this)
+      Builder().from(number, _fullName, _type, reserved, repeated, unknownFields)
 
     public fun copy(builder: Builder.() -> Unit): Declaration =
       toBuilder().apply { builder() }.build()
@@ -1876,17 +1940,22 @@ public class ExtensionRangeOptions private constructor(
           unknownFields
         )
 
-      public companion object Factory {
-        @OnlyForUseByGeneratedProtoCode
-        internal fun from(msg: Declaration): Builder =
-          Builder().also {
-            it.number = msg.number
-            it._fullNameRef = msg._fullName
-            it._typeRef = msg._type
-            it.reserved = msg.reserved
-            it.repeated = msg.repeated
-            it.unknownFields = msg.unknownFields
-          }
+      @OnlyForUseByGeneratedProtoCode
+      internal fun from(
+        number: Int?,
+        _fullName: LazyReference<Bytes, String>?,
+        _type: LazyReference<Bytes, String>?,
+        reserved: Boolean?,
+        repeated: Boolean?,
+        unknownFields: UnknownFieldSet
+      ): Builder {
+        this.number = number
+        _fullNameRef = _fullName
+        _typeRef = _type
+        this.reserved = reserved
+        this.repeated = repeated
+        this.unknownFields = unknownFields
+        return this
       }
     }
 
@@ -1957,23 +2026,23 @@ public class ExtensionRangeOptions private constructor(
 public class FieldDescriptorProto private constructor(
   private val _name: LazyReference<Bytes, String>?,
   private val _extendee: LazyReference<Bytes, String>?,
-  @GeneratedProperty(3)
+  @get:GeneratedProperty(3)
   public val number: Int?,
-  @GeneratedProperty(4)
+  @get:GeneratedProperty(4)
   public val label: Label?,
   /**
    * If type_name is set, this need not be set.  If both this and type_name are set, this must be one of TYPE_ENUM, TYPE_MESSAGE or TYPE_GROUP.
    */
-  @GeneratedProperty(5)
+  @get:GeneratedProperty(5)
   public val type: Type?,
   private val _typeName: LazyReference<Bytes, String>?,
   private val _defaultValue: LazyReference<Bytes, String>?,
-  @GeneratedProperty(8)
+  @get:GeneratedProperty(8)
   public val options: FieldOptions?,
   /**
    * If set, gives the index of a oneof in the containing type's oneof_decl list.  This field is a member of that oneof.
    */
-  @GeneratedProperty(9)
+  @get:GeneratedProperty(9)
   public val oneofIndex: Int?,
   private val _jsonName: LazyReference<Bytes, String>?,
   /**
@@ -1985,42 +2054,42 @@ public class FieldDescriptorProto private constructor(
    *
    *  Proto2 optional fields do not set this flag, because they already indicate optional with `LABEL_OPTIONAL`.
    */
-  @GeneratedProperty(17)
+  @get:GeneratedProperty(17)
   public val proto3Optional: Boolean?,
-  override val unknownFields: UnknownFieldSet = UnknownFieldSet.empty()
+  override val unknownFields: UnknownFieldSet
 ) : AbstractMessage() {
   @Transient
   private var __serializedSize: Int = -1
 
-  @GeneratedProperty(1)
+  @get:GeneratedProperty(1)
   public val name: String?
     get() = _name?.value()
 
   /**
    * For extensions, this is the name of the type being extended.  It is resolved in the same manner as type_name.
    */
-  @GeneratedProperty(2)
+  @get:GeneratedProperty(2)
   public val extendee: String?
     get() = _extendee?.value()
 
   /**
    * For message and enum types, this is the name of the type.  If the name starts with a '.', it is fully-qualified.  Otherwise, C++-like scoping rules are used to find the type (i.e. first the nested types within this message are searched, then within the parent, on up to the root namespace).
    */
-  @GeneratedProperty(6)
+  @get:GeneratedProperty(6)
   public val typeName: String?
     get() = _typeName?.value()
 
   /**
    * For numeric types, contains the original text representation of the value. For booleans, "true" or "false". For strings, contains the default text contents (not escaped in any way). For bytes, contains the C escaped value.  All bytes >= 128 are escaped.
    */
-  @GeneratedProperty(7)
+  @get:GeneratedProperty(7)
   public val defaultValue: String?
     get() = _defaultValue?.value()
 
   /**
    * JSON name of this field. The value is set by protocol compiler. If the user has set a "json_name" option on this field, that option's value will be used. Otherwise, it's deduced from the field's name by converting it to camelCase.
    */
-  @GeneratedProperty(10)
+  @get:GeneratedProperty(10)
   public val jsonName: String?
     get() = _jsonName?.value()
 
@@ -2156,7 +2225,20 @@ public class FieldDescriptorProto private constructor(
       if (unknownFields.isEmpty()) ")" else ", unknownFields=$unknownFields)"
 
   public fun toBuilder(): Builder =
-    Builder.from(this)
+    Builder().from(
+      _name,
+      _extendee,
+      number,
+      label,
+      type,
+      _typeName,
+      _defaultValue,
+      options,
+      oneofIndex,
+      _jsonName,
+      proto3Optional,
+      unknownFields
+    )
 
   public fun copy(builder: Builder.() -> Unit): FieldDescriptorProto =
     toBuilder().apply { builder() }.build()
@@ -2233,23 +2315,34 @@ public class FieldDescriptorProto private constructor(
         unknownFields
       )
 
-    public companion object Factory {
-      @OnlyForUseByGeneratedProtoCode
-      internal fun from(msg: FieldDescriptorProto): Builder =
-        Builder().also {
-          it._nameRef = msg._name
-          it._extendeeRef = msg._extendee
-          it.number = msg.number
-          it.label = msg.label
-          it.type = msg.type
-          it._typeNameRef = msg._typeName
-          it._defaultValueRef = msg._defaultValue
-          it.options = msg.options
-          it.oneofIndex = msg.oneofIndex
-          it._jsonNameRef = msg._jsonName
-          it.proto3Optional = msg.proto3Optional
-          it.unknownFields = msg.unknownFields
-        }
+    @OnlyForUseByGeneratedProtoCode
+    internal fun from(
+      _name: LazyReference<Bytes, String>?,
+      _extendee: LazyReference<Bytes, String>?,
+      number: Int?,
+      label: Label?,
+      type: Type?,
+      _typeName: LazyReference<Bytes, String>?,
+      _defaultValue: LazyReference<Bytes, String>?,
+      options: FieldOptions?,
+      oneofIndex: Int?,
+      _jsonName: LazyReference<Bytes, String>?,
+      proto3Optional: Boolean?,
+      unknownFields: UnknownFieldSet
+    ): Builder {
+      _nameRef = _name
+      _extendeeRef = _extendee
+      this.number = number
+      this.label = label
+      this.type = type
+      _typeNameRef = _typeName
+      _defaultValueRef = _defaultValue
+      this.options = options
+      this.oneofIndex = oneofIndex
+      _jsonNameRef = _jsonName
+      this.proto3Optional = proto3Optional
+      this.unknownFields = unknownFields
+      return this
     }
   }
 
@@ -2470,14 +2563,14 @@ public class FieldDescriptorProto private constructor(
 @GeneratedMessage("google.protobuf.OneofDescriptorProto")
 public class OneofDescriptorProto private constructor(
   private val _name: LazyReference<Bytes, String>?,
-  @GeneratedProperty(2)
+  @get:GeneratedProperty(2)
   public val options: OneofOptions?,
-  override val unknownFields: UnknownFieldSet = UnknownFieldSet.empty()
+  override val unknownFields: UnknownFieldSet
 ) : AbstractMessage() {
   @Transient
   private var __serializedSize: Int = -1
 
-  @GeneratedProperty(1)
+  @get:GeneratedProperty(1)
   public val name: String?
     get() = _name?.value()
 
@@ -2532,7 +2625,7 @@ public class OneofDescriptorProto private constructor(
       if (unknownFields.isEmpty()) ")" else ", unknownFields=$unknownFields)"
 
   public fun toBuilder(): Builder =
-    Builder.from(this)
+    Builder().from(_name, options, unknownFields)
 
   public fun copy(builder: Builder.() -> Unit): OneofDescriptorProto =
     toBuilder().apply { builder() }.build()
@@ -2558,14 +2651,16 @@ public class OneofDescriptorProto private constructor(
         unknownFields
       )
 
-    public companion object Factory {
-      @OnlyForUseByGeneratedProtoCode
-      internal fun from(msg: OneofDescriptorProto): Builder =
-        Builder().also {
-          it._nameRef = msg._name
-          it.options = msg.options
-          it.unknownFields = msg.unknownFields
-        }
+    @OnlyForUseByGeneratedProtoCode
+    internal fun from(
+      _name: LazyReference<Bytes, String>?,
+      options: OneofOptions?,
+      unknownFields: UnknownFieldSet
+    ): Builder {
+      _nameRef = _name
+      this.options = options
+      this.unknownFields = unknownFields
+      return this
     }
   }
 
@@ -2616,31 +2711,31 @@ public class OneofDescriptorProto private constructor(
 @GeneratedMessage("google.protobuf.EnumDescriptorProto")
 public class EnumDescriptorProto private constructor(
   private val _name: LazyReference<Bytes, String>?,
-  @GeneratedProperty(2)
+  @get:GeneratedProperty(2)
   public val `value`: List<EnumValueDescriptorProto>,
-  @GeneratedProperty(3)
+  @get:GeneratedProperty(3)
   public val options: EnumOptions?,
   /**
    * Range of reserved numeric values. Reserved numeric values may not be used by enum values in the same enum declaration. Reserved ranges may not overlap.
    */
-  @GeneratedProperty(4)
+  @get:GeneratedProperty(4)
   public val reservedRange: List<EnumReservedRange>,
   /**
    * Reserved enum value names, which may not be reused. A given name may only be reserved once.
    */
-  @GeneratedProperty(5)
+  @get:GeneratedProperty(5)
   public val reservedName: List<String>,
   /**
    * Support for `export` and `local` keywords on enums.
    */
-  @GeneratedProperty(6)
+  @get:GeneratedProperty(6)
   public val visibility: SymbolVisibility?,
-  override val unknownFields: UnknownFieldSet = UnknownFieldSet.empty()
+  override val unknownFields: UnknownFieldSet
 ) : AbstractMessage() {
   @Transient
   private var __serializedSize: Int = -1
 
-  @GeneratedProperty(1)
+  @get:GeneratedProperty(1)
   public val name: String?
     get() = _name?.value()
 
@@ -2737,7 +2832,7 @@ public class EnumDescriptorProto private constructor(
       if (unknownFields.isEmpty()) ")" else ", unknownFields=$unknownFields)"
 
   public fun toBuilder(): Builder =
-    Builder.from(this)
+    Builder().from(_name, `value`, options, reservedRange, reservedName, visibility, unknownFields)
 
   public fun copy(builder: Builder.() -> Unit): EnumDescriptorProto =
     toBuilder().apply { builder() }.build()
@@ -2784,18 +2879,24 @@ public class EnumDescriptorProto private constructor(
         unknownFields
       )
 
-    public companion object Factory {
-      @OnlyForUseByGeneratedProtoCode
-      internal fun from(msg: EnumDescriptorProto): Builder =
-        Builder().also {
-          it._nameRef = msg._name
-          it.`value` = msg.`value`
-          it.options = msg.options
-          it.reservedRange = msg.reservedRange
-          it.reservedName = msg.reservedName
-          it.visibility = msg.visibility
-          it.unknownFields = msg.unknownFields
-        }
+    @OnlyForUseByGeneratedProtoCode
+    internal fun from(
+      _name: LazyReference<Bytes, String>?,
+      `value`: List<EnumValueDescriptorProto>,
+      options: EnumOptions?,
+      reservedRange: List<EnumReservedRange>,
+      reservedName: List<String>,
+      visibility: SymbolVisibility?,
+      unknownFields: UnknownFieldSet
+    ): Builder {
+      _nameRef = _name
+      this.`value` = `value`
+      this.options = options
+      this.reservedRange = reservedRange
+      this.reservedName = reservedName
+      this.visibility = visibility
+      this.unknownFields = unknownFields
+      return this
     }
   }
 
@@ -2885,11 +2986,11 @@ public class EnumDescriptorProto private constructor(
    */
   @GeneratedMessage("google.protobuf.EnumDescriptorProto.EnumReservedRange")
   public class EnumReservedRange private constructor(
-    @GeneratedProperty(1)
+    @get:GeneratedProperty(1)
     public val start: Int?,
-    @GeneratedProperty(2)
+    @get:GeneratedProperty(2)
     public val end: Int?,
-    override val unknownFields: UnknownFieldSet = UnknownFieldSet.empty()
+    override val unknownFields: UnknownFieldSet
   ) : AbstractMessage() {
     @Transient
     private var __serializedSize: Int = -1
@@ -2945,7 +3046,7 @@ public class EnumDescriptorProto private constructor(
         if (unknownFields.isEmpty()) ")" else ", unknownFields=$unknownFields)"
 
     public fun toBuilder(): Builder =
-      Builder.from(this)
+      Builder().from(start, end, unknownFields)
 
     public fun copy(builder: Builder.() -> Unit): EnumReservedRange =
       toBuilder().apply { builder() }.build()
@@ -2965,14 +3066,16 @@ public class EnumDescriptorProto private constructor(
           unknownFields
         )
 
-      public companion object Factory {
-        @OnlyForUseByGeneratedProtoCode
-        internal fun from(msg: EnumReservedRange): Builder =
-          Builder().also {
-            it.start = msg.start
-            it.end = msg.end
-            it.unknownFields = msg.unknownFields
-          }
+      @OnlyForUseByGeneratedProtoCode
+      internal fun from(
+        start: Int?,
+        end: Int?,
+        unknownFields: UnknownFieldSet
+      ): Builder {
+        this.start = start
+        this.end = end
+        this.unknownFields = unknownFields
+        return this
       }
     }
 
@@ -3024,16 +3127,16 @@ public class EnumDescriptorProto private constructor(
 @GeneratedMessage("google.protobuf.EnumValueDescriptorProto")
 public class EnumValueDescriptorProto private constructor(
   private val _name: LazyReference<Bytes, String>?,
-  @GeneratedProperty(2)
+  @get:GeneratedProperty(2)
   public val number: Int?,
-  @GeneratedProperty(3)
+  @get:GeneratedProperty(3)
   public val options: EnumValueOptions?,
-  override val unknownFields: UnknownFieldSet = UnknownFieldSet.empty()
+  override val unknownFields: UnknownFieldSet
 ) : AbstractMessage() {
   @Transient
   private var __serializedSize: Int = -1
 
-  @GeneratedProperty(1)
+  @get:GeneratedProperty(1)
   public val name: String?
     get() = _name?.value()
 
@@ -3097,7 +3200,7 @@ public class EnumValueDescriptorProto private constructor(
       if (unknownFields.isEmpty()) ")" else ", unknownFields=$unknownFields)"
 
   public fun toBuilder(): Builder =
-    Builder.from(this)
+    Builder().from(_name, number, options, unknownFields)
 
   public fun copy(builder: Builder.() -> Unit): EnumValueDescriptorProto =
     toBuilder().apply { builder() }.build()
@@ -3126,15 +3229,18 @@ public class EnumValueDescriptorProto private constructor(
         unknownFields
       )
 
-    public companion object Factory {
-      @OnlyForUseByGeneratedProtoCode
-      internal fun from(msg: EnumValueDescriptorProto): Builder =
-        Builder().also {
-          it._nameRef = msg._name
-          it.number = msg.number
-          it.options = msg.options
-          it.unknownFields = msg.unknownFields
-        }
+    @OnlyForUseByGeneratedProtoCode
+    internal fun from(
+      _name: LazyReference<Bytes, String>?,
+      number: Int?,
+      options: EnumValueOptions?,
+      unknownFields: UnknownFieldSet
+    ): Builder {
+      _nameRef = _name
+      this.number = number
+      this.options = options
+      this.unknownFields = unknownFields
+      return this
     }
   }
 
@@ -3191,16 +3297,16 @@ public class EnumValueDescriptorProto private constructor(
 @GeneratedMessage("google.protobuf.ServiceDescriptorProto")
 public class ServiceDescriptorProto private constructor(
   private val _name: LazyReference<Bytes, String>?,
-  @GeneratedProperty(2)
+  @get:GeneratedProperty(2)
   public val method: List<MethodDescriptorProto>,
-  @GeneratedProperty(3)
+  @get:GeneratedProperty(3)
   public val options: ServiceOptions?,
-  override val unknownFields: UnknownFieldSet = UnknownFieldSet.empty()
+  override val unknownFields: UnknownFieldSet
 ) : AbstractMessage() {
   @Transient
   private var __serializedSize: Int = -1
 
-  @GeneratedProperty(1)
+  @get:GeneratedProperty(1)
   public val name: String?
     get() = _name?.value()
 
@@ -3262,7 +3368,7 @@ public class ServiceDescriptorProto private constructor(
       if (unknownFields.isEmpty()) ")" else ", unknownFields=$unknownFields)"
 
   public fun toBuilder(): Builder =
-    Builder.from(this)
+    Builder().from(_name, method, options, unknownFields)
 
   public fun copy(builder: Builder.() -> Unit): ServiceDescriptorProto =
     toBuilder().apply { builder() }.build()
@@ -3294,15 +3400,18 @@ public class ServiceDescriptorProto private constructor(
         unknownFields
       )
 
-    public companion object Factory {
-      @OnlyForUseByGeneratedProtoCode
-      internal fun from(msg: ServiceDescriptorProto): Builder =
-        Builder().also {
-          it._nameRef = msg._name
-          it.method = msg.method
-          it.options = msg.options
-          it.unknownFields = msg.unknownFields
-        }
+    @OnlyForUseByGeneratedProtoCode
+    internal fun from(
+      _name: LazyReference<Bytes, String>?,
+      method: List<MethodDescriptorProto>,
+      options: ServiceOptions?,
+      unknownFields: UnknownFieldSet
+    ): Builder {
+      _nameRef = _name
+      this.method = method
+      this.options = options
+      this.unknownFields = unknownFields
+      return this
     }
   }
 
@@ -3366,35 +3475,35 @@ public class MethodDescriptorProto private constructor(
   private val _name: LazyReference<Bytes, String>?,
   private val _inputType: LazyReference<Bytes, String>?,
   private val _outputType: LazyReference<Bytes, String>?,
-  @GeneratedProperty(4)
+  @get:GeneratedProperty(4)
   public val options: MethodOptions?,
   /**
    * Identifies if client streams multiple client messages
    */
-  @GeneratedProperty(5)
+  @get:GeneratedProperty(5)
   public val clientStreaming: Boolean?,
   /**
    * Identifies if server streams multiple server messages
    */
-  @GeneratedProperty(6)
+  @get:GeneratedProperty(6)
   public val serverStreaming: Boolean?,
-  override val unknownFields: UnknownFieldSet = UnknownFieldSet.empty()
+  override val unknownFields: UnknownFieldSet
 ) : AbstractMessage() {
   @Transient
   private var __serializedSize: Int = -1
 
-  @GeneratedProperty(1)
+  @get:GeneratedProperty(1)
   public val name: String?
     get() = _name?.value()
 
   /**
    * Input and output type names.  These are resolved in the same way as FieldDescriptorProto.type_name, but must refer to a message type.
    */
-  @GeneratedProperty(2)
+  @get:GeneratedProperty(2)
   public val inputType: String?
     get() = _inputType?.value()
 
-  @GeneratedProperty(3)
+  @get:GeneratedProperty(3)
   public val outputType: String?
     get() = _outputType?.value()
 
@@ -3485,7 +3594,7 @@ public class MethodDescriptorProto private constructor(
       if (unknownFields.isEmpty()) ")" else ", unknownFields=$unknownFields)"
 
   public fun toBuilder(): Builder =
-    Builder.from(this)
+    Builder().from(_name, _inputType, _outputType, options, clientStreaming, serverStreaming, unknownFields)
 
   public fun copy(builder: Builder.() -> Unit): MethodDescriptorProto =
     toBuilder().apply { builder() }.build()
@@ -3535,18 +3644,24 @@ public class MethodDescriptorProto private constructor(
         unknownFields
       )
 
-    public companion object Factory {
-      @OnlyForUseByGeneratedProtoCode
-      internal fun from(msg: MethodDescriptorProto): Builder =
-        Builder().also {
-          it._nameRef = msg._name
-          it._inputTypeRef = msg._inputType
-          it._outputTypeRef = msg._outputType
-          it.options = msg.options
-          it.clientStreaming = msg.clientStreaming
-          it.serverStreaming = msg.serverStreaming
-          it.unknownFields = msg.unknownFields
-        }
+    @OnlyForUseByGeneratedProtoCode
+    internal fun from(
+      _name: LazyReference<Bytes, String>?,
+      _inputType: LazyReference<Bytes, String>?,
+      _outputType: LazyReference<Bytes, String>?,
+      options: MethodOptions?,
+      clientStreaming: Boolean?,
+      serverStreaming: Boolean?,
+      unknownFields: UnknownFieldSet
+    ): Builder {
+      _nameRef = _name
+      _inputTypeRef = _inputType
+      _outputTypeRef = _outputType
+      this.options = options
+      this.clientStreaming = clientStreaming
+      this.serverStreaming = serverStreaming
+      this.unknownFields = unknownFields
+      return this
     }
   }
 
@@ -3619,12 +3734,12 @@ public class MethodDescriptorProto private constructor(
 public class FileOptions private constructor(
   private val _javaPackage: LazyReference<Bytes, String>?,
   private val _javaOuterClassname: LazyReference<Bytes, String>?,
-  @GeneratedProperty(9)
+  @get:GeneratedProperty(9)
   public val optimizeFor: OptimizeMode?,
   /**
    * If enabled, then the Java code generator will generate a separate .java file for each top-level message, enum, and service defined in the .proto file.  Thus, these types will *not* be nested inside the wrapper class named by java_outer_classname.  However, the wrapper class will still be generated to contain the file's getDescriptor() method as well as any top-level extensions defined in the file.
    */
-  @GeneratedProperty(10)
+  @get:GeneratedProperty(10)
   public val javaMultipleFiles: Boolean?,
   private val _goPackage: LazyReference<Bytes, String>?,
   /**
@@ -3632,22 +3747,22 @@ public class FileOptions private constructor(
    *
    *  Generic services are now considered deprecated in favor of using plugins that generate code specific to your particular RPC system.  Therefore, these default to false.  Old code which depends on generic services should explicitly set them to true.
    */
-  @GeneratedProperty(16)
+  @get:GeneratedProperty(16)
   public val ccGenericServices: Boolean?,
-  @GeneratedProperty(17)
+  @get:GeneratedProperty(17)
   public val javaGenericServices: Boolean?,
-  @GeneratedProperty(18)
+  @get:GeneratedProperty(18)
   public val pyGenericServices: Boolean?,
   /**
    * This option does nothing.
    */
-  @GeneratedProperty(20)
+  @get:GeneratedProperty(20)
   @Deprecated("deprecated in proto")
   public val javaGenerateEqualsAndHash: Boolean?,
   /**
    * Is this file deprecated? Depending on the target platform, this can emit Deprecated annotations for everything in the file, or it will be completely ignored; in the very least, this is a formalization for deprecating files.
    */
-  @GeneratedProperty(23)
+  @get:GeneratedProperty(23)
   public val deprecated: Boolean?,
   /**
    * A proto2 file can set this to true to opt in to UTF-8 checking for Java, which will throw an exception if invalid UTF-8 is parsed from the wire or assigned to a string field.
@@ -3656,12 +3771,12 @@ public class FileOptions private constructor(
    *
    *  Proto3 files already perform these checks. Setting the option explicitly to false has no effect: it cannot be used to opt proto3 files out of UTF-8 checks.
    */
-  @GeneratedProperty(27)
+  @get:GeneratedProperty(27)
   public val javaStringCheckUtf8: Boolean?,
   /**
    * Enables the use of arenas for the proto messages in this file. This applies only to generated classes for C++.
    */
-  @GeneratedProperty(31)
+  @get:GeneratedProperty(31)
   public val ccEnableArenas: Boolean?,
   private val _objcClassPrefix: LazyReference<Bytes, String>?,
   private val _csharpNamespace: LazyReference<Bytes, String>?,
@@ -3673,14 +3788,14 @@ public class FileOptions private constructor(
   /**
    * Any features defined in the specific edition. WARNING: This field should only be used by protobuf plugins or special cases like the proto compiler. Other uses are discouraged and developers should rely on the protoreflect APIs for their client language.
    */
-  @GeneratedProperty(50)
+  @get:GeneratedProperty(50)
   public val features: FeatureSet?,
   /**
    * The parser stores options it doesn't recognize here. See the documentation for the "Options" section above.
    */
-  @GeneratedProperty(999)
+  @get:GeneratedProperty(999)
   public val uninterpretedOption: List<UninterpretedOption>,
-  override val unknownFields: UnknownFieldSet = UnknownFieldSet.empty()
+  override val unknownFields: UnknownFieldSet
 ) : AbstractMessage() {
   @Transient
   private var __serializedSize: Int = -1
@@ -3688,70 +3803,70 @@ public class FileOptions private constructor(
   /**
    * Sets the Java package where classes generated from this .proto will be placed.  By default, the proto package is used, but this is often inappropriate because proto packages do not normally start with backwards domain names.
    */
-  @GeneratedProperty(1)
+  @get:GeneratedProperty(1)
   public val javaPackage: String?
     get() = _javaPackage?.value()
 
   /**
    * Controls the name of the wrapper Java class generated for the .proto file. That class will always contain the .proto file's getDescriptor() method as well as any top-level extensions defined in the .proto file. If java_multiple_files is disabled, then all the other classes from the .proto file will be nested inside the single wrapper outer class.
    */
-  @GeneratedProperty(8)
+  @get:GeneratedProperty(8)
   public val javaOuterClassname: String?
     get() = _javaOuterClassname?.value()
 
   /**
    * Sets the Go package where structs generated from this .proto will be placed. If omitted, the Go package will be derived from the following:   - The basename of the package import path, if provided.   - Otherwise, the package statement in the .proto file, if present.   - Otherwise, the basename of the .proto file, without extension.
    */
-  @GeneratedProperty(11)
+  @get:GeneratedProperty(11)
   public val goPackage: String?
     get() = _goPackage?.value()
 
   /**
    * Sets the objective c class prefix which is prepended to all objective c generated classes from this .proto. There is no default.
    */
-  @GeneratedProperty(36)
+  @get:GeneratedProperty(36)
   public val objcClassPrefix: String?
     get() = _objcClassPrefix?.value()
 
   /**
    * Namespace for generated classes; defaults to the package.
    */
-  @GeneratedProperty(37)
+  @get:GeneratedProperty(37)
   public val csharpNamespace: String?
     get() = _csharpNamespace?.value()
 
   /**
    * By default Swift generators will take the proto package and CamelCase it replacing '.' with underscore and use that to prefix the types/symbols defined. When this options is provided, they will use this value instead to prefix the types/symbols defined.
    */
-  @GeneratedProperty(39)
+  @get:GeneratedProperty(39)
   public val swiftPrefix: String?
     get() = _swiftPrefix?.value()
 
   /**
    * Sets the php class prefix which is prepended to all php generated classes from this .proto. Default is empty.
    */
-  @GeneratedProperty(40)
+  @get:GeneratedProperty(40)
   public val phpClassPrefix: String?
     get() = _phpClassPrefix?.value()
 
   /**
    * Use this option to change the namespace of php generated classes. Default is empty. When this option is empty, the package name will be used for determining the namespace.
    */
-  @GeneratedProperty(41)
+  @get:GeneratedProperty(41)
   public val phpNamespace: String?
     get() = _phpNamespace?.value()
 
   /**
    * Use this option to change the namespace of php generated metadata classes. Default is empty. When this option is empty, the proto file name will be used for determining the namespace.
    */
-  @GeneratedProperty(44)
+  @get:GeneratedProperty(44)
   public val phpMetadataNamespace: String?
     get() = _phpMetadataNamespace?.value()
 
   /**
    * Use this option to change the package of ruby generated classes. Default is empty. When this option is not set, the package name will be used for determining the ruby package.
    */
-  @GeneratedProperty(45)
+  @get:GeneratedProperty(45)
   public val rubyPackage: String?
     get() = _rubyPackage?.value()
 
@@ -3975,7 +4090,30 @@ public class FileOptions private constructor(
       if (unknownFields.isEmpty()) ")" else ", unknownFields=$unknownFields)"
 
   public fun toBuilder(): Builder =
-    Builder.from(this)
+    Builder().from(
+      _javaPackage,
+      _javaOuterClassname,
+      optimizeFor,
+      javaMultipleFiles,
+      _goPackage,
+      ccGenericServices,
+      javaGenericServices,
+      pyGenericServices,
+      javaGenerateEqualsAndHash,
+      deprecated,
+      javaStringCheckUtf8,
+      ccEnableArenas,
+      _objcClassPrefix,
+      _csharpNamespace,
+      _swiftPrefix,
+      _phpClassPrefix,
+      _phpNamespace,
+      _phpMetadataNamespace,
+      _rubyPackage,
+      features,
+      uninterpretedOption,
+      unknownFields
+    )
 
   public fun copy(builder: Builder.() -> Unit): FileOptions =
     toBuilder().apply { builder() }.build()
@@ -4116,33 +4254,54 @@ public class FileOptions private constructor(
         unknownFields
       )
 
-    public companion object Factory {
-      @OnlyForUseByGeneratedProtoCode
-      internal fun from(msg: FileOptions): Builder =
-        Builder().also {
-          it._javaPackageRef = msg._javaPackage
-          it._javaOuterClassnameRef = msg._javaOuterClassname
-          it.optimizeFor = msg.optimizeFor
-          it.javaMultipleFiles = msg.javaMultipleFiles
-          it._goPackageRef = msg._goPackage
-          it.ccGenericServices = msg.ccGenericServices
-          it.javaGenericServices = msg.javaGenericServices
-          it.pyGenericServices = msg.pyGenericServices
-          it.javaGenerateEqualsAndHash = msg.javaGenerateEqualsAndHash
-          it.deprecated = msg.deprecated
-          it.javaStringCheckUtf8 = msg.javaStringCheckUtf8
-          it.ccEnableArenas = msg.ccEnableArenas
-          it._objcClassPrefixRef = msg._objcClassPrefix
-          it._csharpNamespaceRef = msg._csharpNamespace
-          it._swiftPrefixRef = msg._swiftPrefix
-          it._phpClassPrefixRef = msg._phpClassPrefix
-          it._phpNamespaceRef = msg._phpNamespace
-          it._phpMetadataNamespaceRef = msg._phpMetadataNamespace
-          it._rubyPackageRef = msg._rubyPackage
-          it.features = msg.features
-          it.uninterpretedOption = msg.uninterpretedOption
-          it.unknownFields = msg.unknownFields
-        }
+    @OnlyForUseByGeneratedProtoCode
+    internal fun from(
+      _javaPackage: LazyReference<Bytes, String>?,
+      _javaOuterClassname: LazyReference<Bytes, String>?,
+      optimizeFor: OptimizeMode?,
+      javaMultipleFiles: Boolean?,
+      _goPackage: LazyReference<Bytes, String>?,
+      ccGenericServices: Boolean?,
+      javaGenericServices: Boolean?,
+      pyGenericServices: Boolean?,
+      javaGenerateEqualsAndHash: Boolean?,
+      deprecated: Boolean?,
+      javaStringCheckUtf8: Boolean?,
+      ccEnableArenas: Boolean?,
+      _objcClassPrefix: LazyReference<Bytes, String>?,
+      _csharpNamespace: LazyReference<Bytes, String>?,
+      _swiftPrefix: LazyReference<Bytes, String>?,
+      _phpClassPrefix: LazyReference<Bytes, String>?,
+      _phpNamespace: LazyReference<Bytes, String>?,
+      _phpMetadataNamespace: LazyReference<Bytes, String>?,
+      _rubyPackage: LazyReference<Bytes, String>?,
+      features: FeatureSet?,
+      uninterpretedOption: List<UninterpretedOption>,
+      unknownFields: UnknownFieldSet
+    ): Builder {
+      _javaPackageRef = _javaPackage
+      _javaOuterClassnameRef = _javaOuterClassname
+      this.optimizeFor = optimizeFor
+      this.javaMultipleFiles = javaMultipleFiles
+      _goPackageRef = _goPackage
+      this.ccGenericServices = ccGenericServices
+      this.javaGenericServices = javaGenericServices
+      this.pyGenericServices = pyGenericServices
+      this.javaGenerateEqualsAndHash = javaGenerateEqualsAndHash
+      this.deprecated = deprecated
+      this.javaStringCheckUtf8 = javaStringCheckUtf8
+      this.ccEnableArenas = ccEnableArenas
+      _objcClassPrefixRef = _objcClassPrefix
+      _csharpNamespaceRef = _csharpNamespace
+      _swiftPrefixRef = _swiftPrefix
+      _phpClassPrefixRef = _phpClassPrefix
+      _phpNamespaceRef = _phpNamespace
+      _phpMetadataNamespaceRef = _phpMetadataNamespace
+      _rubyPackageRef = _rubyPackage
+      this.features = features
+      this.uninterpretedOption = uninterpretedOption
+      this.unknownFields = unknownFields
+      return this
     }
   }
 
@@ -4348,17 +4507,17 @@ public class MessageOptions private constructor(
    *
    *  Because this is an option, the above two restrictions are not enforced by the protocol compiler.
    */
-  @GeneratedProperty(1)
+  @get:GeneratedProperty(1)
   public val messageSetWireFormat: Boolean?,
   /**
    * Disables the generation of the standard "descriptor()" accessor, which can conflict with a field of the same name.  This is meant to make migration from proto1 easier; new code should avoid fields named "descriptor".
    */
-  @GeneratedProperty(2)
+  @get:GeneratedProperty(2)
   public val noStandardDescriptorAccessor: Boolean?,
   /**
    * Is this message deprecated? Depending on the target platform, this can emit Deprecated annotations for the message, or it will be completely ignored; in the very least, this is a formalization for deprecating messages.
    */
-  @GeneratedProperty(3)
+  @get:GeneratedProperty(3)
   public val deprecated: Boolean?,
   /**
    * Whether the message is an automatically generated map entry type for the maps field.
@@ -4369,7 +4528,7 @@ public class MessageOptions private constructor(
    *
    *  NOTE: Do not set the option in .proto files. Always use the maps syntax instead. The option should only be implicitly set by the proto compiler parser.
    */
-  @GeneratedProperty(7)
+  @get:GeneratedProperty(7)
   public val mapEntry: Boolean?,
   /**
    * Enable the legacy handling of JSON field name conflicts.  This lowercases and strips underscored from the fields before comparison in proto3 only. The new behavior takes `json_name` into account and applies to proto2 as well.
@@ -4378,20 +4537,20 @@ public class MessageOptions private constructor(
    *
    *  TODO This is legacy behavior we plan to remove once downstream teams have had time to migrate.
    */
-  @GeneratedProperty(11)
+  @get:GeneratedProperty(11)
   @Deprecated("deprecated in proto")
   public val deprecatedLegacyJsonFieldConflicts: Boolean?,
   /**
    * Any features defined in the specific edition. WARNING: This field should only be used by protobuf plugins or special cases like the proto compiler. Other uses are discouraged and developers should rely on the protoreflect APIs for their client language.
    */
-  @GeneratedProperty(12)
+  @get:GeneratedProperty(12)
   public val features: FeatureSet?,
   /**
    * The parser stores options it doesn't recognize here. See above.
    */
-  @GeneratedProperty(999)
+  @get:GeneratedProperty(999)
   public val uninterpretedOption: List<UninterpretedOption>,
-  override val unknownFields: UnknownFieldSet = UnknownFieldSet.empty()
+  override val unknownFields: UnknownFieldSet
 ) : AbstractMessage() {
   @Transient
   private var __serializedSize: Int = -1
@@ -4490,7 +4649,16 @@ public class MessageOptions private constructor(
       if (unknownFields.isEmpty()) ")" else ", unknownFields=$unknownFields)"
 
   public fun toBuilder(): Builder =
-    Builder.from(this)
+    Builder().from(
+      messageSetWireFormat,
+      noStandardDescriptorAccessor,
+      deprecated,
+      mapEntry,
+      deprecatedLegacyJsonFieldConflicts,
+      features,
+      uninterpretedOption,
+      unknownFields
+    )
 
   public fun copy(builder: Builder.() -> Unit): MessageOptions =
     toBuilder().apply { builder() }.build()
@@ -4529,19 +4697,26 @@ public class MessageOptions private constructor(
         unknownFields
       )
 
-    public companion object Factory {
-      @OnlyForUseByGeneratedProtoCode
-      internal fun from(msg: MessageOptions): Builder =
-        Builder().also {
-          it.messageSetWireFormat = msg.messageSetWireFormat
-          it.noStandardDescriptorAccessor = msg.noStandardDescriptorAccessor
-          it.deprecated = msg.deprecated
-          it.mapEntry = msg.mapEntry
-          it.deprecatedLegacyJsonFieldConflicts = msg.deprecatedLegacyJsonFieldConflicts
-          it.features = msg.features
-          it.uninterpretedOption = msg.uninterpretedOption
-          it.unknownFields = msg.unknownFields
-        }
+    @OnlyForUseByGeneratedProtoCode
+    internal fun from(
+      messageSetWireFormat: Boolean?,
+      noStandardDescriptorAccessor: Boolean?,
+      deprecated: Boolean?,
+      mapEntry: Boolean?,
+      deprecatedLegacyJsonFieldConflicts: Boolean?,
+      features: FeatureSet?,
+      uninterpretedOption: List<UninterpretedOption>,
+      unknownFields: UnknownFieldSet
+    ): Builder {
+      this.messageSetWireFormat = messageSetWireFormat
+      this.noStandardDescriptorAccessor = noStandardDescriptorAccessor
+      this.deprecated = deprecated
+      this.mapEntry = mapEntry
+      this.deprecatedLegacyJsonFieldConflicts = deprecatedLegacyJsonFieldConflicts
+      this.features = features
+      this.uninterpretedOption = uninterpretedOption
+      this.unknownFields = unknownFields
+      return this
     }
   }
 
@@ -4626,17 +4801,17 @@ public class FieldOptions private constructor(
   /**
    * NOTE: ctype is deprecated. Use `features.(pb.cpp).string_type` instead. The ctype option instructs the C++ code generator to use a different representation of the field than it normally would.  See the specific options below.  This option is only implemented to support use of [ctype=CORD] and [ctype=STRING] (the default) on non-repeated fields of type "bytes" in the open source release. TODO: make ctype actually deprecated.
    */
-  @GeneratedProperty(1)
+  @get:GeneratedProperty(1)
   public val ctype: CType?,
   /**
    * The packed option can be enabled for repeated primitive fields to enable a more efficient representation on the wire. Rather than repeatedly writing the tag and type for each element, the entire array is encoded as a single length-delimited blob. In proto3, only explicit setting it to false will avoid using packed encoding.  This option is prohibited in Editions, but the `repeated_field_encoding` feature can be used to control the behavior.
    */
-  @GeneratedProperty(2)
+  @get:GeneratedProperty(2)
   public val packed: Boolean?,
   /**
    * Is this field deprecated? Depending on the target platform, this can emit Deprecated annotations for accessors, or it will be completely ignored; in the very least, this is a formalization for deprecating fields.
    */
-  @GeneratedProperty(3)
+  @get:GeneratedProperty(3)
   public val deprecated: Boolean?,
   /**
    * Should this field be parsed lazily?  Lazy applies only to message-type fields.  It means that when the outer message is initially parsed, the inner message's contents will not be parsed but instead stored in encoded form.  The inner message will actually be parsed when it is first accessed.
@@ -4647,50 +4822,50 @@ public class FieldOptions private constructor(
    *
    *  Note that lazy message fields are still eagerly verified to check ill-formed wireformat or missing required fields. Calling IsInitialized() on the outer message would fail if the inner message has missing required fields. Failed verification would result in parsing failure (except when uninitialized messages are acceptable).
    */
-  @GeneratedProperty(5)
+  @get:GeneratedProperty(5)
   public val lazy: Boolean?,
   /**
    * The jstype option determines the JavaScript type used for values of the field.  The option is permitted only for 64 bit integral and fixed types (int64, uint64, sint64, fixed64, sfixed64).  A field with jstype JS_STRING is represented as JavaScript string, which avoids loss of precision that can happen when a large value is converted to a floating point JavaScript. Specifying JS_NUMBER for the jstype causes the generated JavaScript code to use the JavaScript "number" type.  The behavior of the default option JS_NORMAL is implementation dependent.
    *
    *  This option is an enum to permit additional types to be added, e.g. goog.math.Integer.
    */
-  @GeneratedProperty(6)
+  @get:GeneratedProperty(6)
   public val jstype: JSType?,
   /**
    * DEPRECATED. DO NOT USE! For Google-internal migration only. Do not use.
    */
-  @GeneratedProperty(10)
+  @get:GeneratedProperty(10)
   @Deprecated("deprecated in proto")
   public val weak: Boolean?,
   /**
    * unverified_lazy does no correctness checks on the byte stream. This should only be used where lazy with verification is prohibitive for performance reasons.
    */
-  @GeneratedProperty(15)
+  @get:GeneratedProperty(15)
   public val unverifiedLazy: Boolean?,
   /**
    * Indicate that the field value should not be printed out when using debug formats, e.g. when the field contains sensitive credentials.
    */
-  @GeneratedProperty(16)
+  @get:GeneratedProperty(16)
   public val debugRedact: Boolean?,
-  @GeneratedProperty(17)
+  @get:GeneratedProperty(17)
   public val retention: OptionRetention?,
-  @GeneratedProperty(19)
+  @get:GeneratedProperty(19)
   public val targets: List<OptionTargetType>,
-  @GeneratedProperty(20)
+  @get:GeneratedProperty(20)
   public val editionDefaults: List<EditionDefault>,
   /**
    * Any features defined in the specific edition. WARNING: This field should only be used by protobuf plugins or special cases like the proto compiler. Other uses are discouraged and developers should rely on the protoreflect APIs for their client language.
    */
-  @GeneratedProperty(21)
+  @get:GeneratedProperty(21)
   public val features: FeatureSet?,
-  @GeneratedProperty(22)
+  @get:GeneratedProperty(22)
   public val featureSupport: FeatureSupport?,
   /**
    * The parser stores options it doesn't recognize here. See above.
    */
-  @GeneratedProperty(999)
+  @get:GeneratedProperty(999)
   public val uninterpretedOption: List<UninterpretedOption>,
-  override val unknownFields: UnknownFieldSet = UnknownFieldSet.empty()
+  override val unknownFields: UnknownFieldSet
 ) : AbstractMessage() {
   @Transient
   private var __serializedSize: Int = -1
@@ -4848,7 +5023,23 @@ public class FieldOptions private constructor(
       if (unknownFields.isEmpty()) ")" else ", unknownFields=$unknownFields)"
 
   public fun toBuilder(): Builder =
-    Builder.from(this)
+    Builder().from(
+      ctype,
+      packed,
+      deprecated,
+      lazy,
+      jstype,
+      weak,
+      unverifiedLazy,
+      debugRedact,
+      retention,
+      targets,
+      editionDefaults,
+      features,
+      featureSupport,
+      uninterpretedOption,
+      unknownFields
+    )
 
   public fun copy(builder: Builder.() -> Unit): FieldOptions =
     toBuilder().apply { builder() }.build()
@@ -4914,26 +5105,40 @@ public class FieldOptions private constructor(
         unknownFields
       )
 
-    public companion object Factory {
-      @OnlyForUseByGeneratedProtoCode
-      internal fun from(msg: FieldOptions): Builder =
-        Builder().also {
-          it.ctype = msg.ctype
-          it.packed = msg.packed
-          it.deprecated = msg.deprecated
-          it.lazy = msg.lazy
-          it.jstype = msg.jstype
-          it.weak = msg.weak
-          it.unverifiedLazy = msg.unverifiedLazy
-          it.debugRedact = msg.debugRedact
-          it.retention = msg.retention
-          it.targets = msg.targets
-          it.editionDefaults = msg.editionDefaults
-          it.features = msg.features
-          it.featureSupport = msg.featureSupport
-          it.uninterpretedOption = msg.uninterpretedOption
-          it.unknownFields = msg.unknownFields
-        }
+    @OnlyForUseByGeneratedProtoCode
+    internal fun from(
+      ctype: CType?,
+      packed: Boolean?,
+      deprecated: Boolean?,
+      lazy: Boolean?,
+      jstype: JSType?,
+      weak: Boolean?,
+      unverifiedLazy: Boolean?,
+      debugRedact: Boolean?,
+      retention: OptionRetention?,
+      targets: List<OptionTargetType>,
+      editionDefaults: List<EditionDefault>,
+      features: FeatureSet?,
+      featureSupport: FeatureSupport?,
+      uninterpretedOption: List<UninterpretedOption>,
+      unknownFields: UnknownFieldSet
+    ): Builder {
+      this.ctype = ctype
+      this.packed = packed
+      this.deprecated = deprecated
+      this.lazy = lazy
+      this.jstype = jstype
+      this.weak = weak
+      this.unverifiedLazy = unverifiedLazy
+      this.debugRedact = debugRedact
+      this.retention = retention
+      this.targets = targets
+      this.editionDefaults = editionDefaults
+      this.features = features
+      this.featureSupport = featureSupport
+      this.uninterpretedOption = uninterpretedOption
+      this.unknownFields = unknownFields
+      return this
     }
   }
 
@@ -5218,14 +5423,14 @@ public class FieldOptions private constructor(
   @GeneratedMessage("google.protobuf.FieldOptions.EditionDefault")
   public class EditionDefault private constructor(
     private val _value: LazyReference<Bytes, String>?,
-    @GeneratedProperty(3)
+    @get:GeneratedProperty(3)
     public val edition: Edition?,
-    override val unknownFields: UnknownFieldSet = UnknownFieldSet.empty()
+    override val unknownFields: UnknownFieldSet
   ) : AbstractMessage() {
     @Transient
     private var __serializedSize: Int = -1
 
-    @GeneratedProperty(2)
+    @get:GeneratedProperty(2)
     public val `value`: String?
       get() = _value?.value()
 
@@ -5280,7 +5485,7 @@ public class FieldOptions private constructor(
         if (unknownFields.isEmpty()) ")" else ", unknownFields=$unknownFields)"
 
     public fun toBuilder(): Builder =
-      Builder.from(this)
+      Builder().from(_value, edition, unknownFields)
 
     public fun copy(builder: Builder.() -> Unit): EditionDefault =
       toBuilder().apply { builder() }.build()
@@ -5306,14 +5511,16 @@ public class FieldOptions private constructor(
           unknownFields
         )
 
-      public companion object Factory {
-        @OnlyForUseByGeneratedProtoCode
-        internal fun from(msg: EditionDefault): Builder =
-          Builder().also {
-            it._valueRef = msg._value
-            it.edition = msg.edition
-            it.unknownFields = msg.unknownFields
-          }
+      @OnlyForUseByGeneratedProtoCode
+      internal fun from(
+        _value: LazyReference<Bytes, String>?,
+        edition: Edition?,
+        unknownFields: UnknownFieldSet
+      ): Builder {
+        _valueRef = _value
+        this.edition = edition
+        this.unknownFields = unknownFields
+        return this
       }
     }
 
@@ -5366,21 +5573,21 @@ public class FieldOptions private constructor(
     /**
      * The edition that this feature was first available in.  In editions earlier than this one, the default assigned to EDITION_LEGACY will be used, and proto files will not be able to override it.
      */
-    @GeneratedProperty(1)
+    @get:GeneratedProperty(1)
     public val editionIntroduced: Edition?,
     /**
      * The edition this feature becomes deprecated in.  Using this after this edition may trigger warnings.
      */
-    @GeneratedProperty(2)
+    @get:GeneratedProperty(2)
     public val editionDeprecated: Edition?,
     private val _deprecationWarning: LazyReference<Bytes, String>?,
     /**
      * The edition this feature is no longer available in.  In editions after this one, the last default assigned will be used, and proto files will not be able to override it.
      */
-    @GeneratedProperty(4)
+    @get:GeneratedProperty(4)
     public val editionRemoved: Edition?,
     private val _removalError: LazyReference<Bytes, String>?,
-    override val unknownFields: UnknownFieldSet = UnknownFieldSet.empty()
+    override val unknownFields: UnknownFieldSet
   ) : AbstractMessage() {
     @Transient
     private var __serializedSize: Int = -1
@@ -5388,14 +5595,14 @@ public class FieldOptions private constructor(
     /**
      * The deprecation warning text if this feature is used after the edition it was marked deprecated in.
      */
-    @GeneratedProperty(3)
+    @get:GeneratedProperty(3)
     public val deprecationWarning: String?
       get() = _deprecationWarning?.value()
 
     /**
      * The removal error text if this feature is used after the edition it was removed in.
      */
-    @GeneratedProperty(5)
+    @get:GeneratedProperty(5)
     public val removalError: String?
       get() = _removalError?.value()
 
@@ -5477,7 +5684,7 @@ public class FieldOptions private constructor(
         if (unknownFields.isEmpty()) ")" else ", unknownFields=$unknownFields)"
 
     public fun toBuilder(): Builder =
-      Builder.from(this)
+      Builder().from(editionIntroduced, editionDeprecated, _deprecationWarning, editionRemoved, _removalError, unknownFields)
 
     public fun copy(builder: Builder.() -> Unit): FeatureSupport =
       toBuilder().apply { builder() }.build()
@@ -5518,17 +5725,22 @@ public class FieldOptions private constructor(
           unknownFields
         )
 
-      public companion object Factory {
-        @OnlyForUseByGeneratedProtoCode
-        internal fun from(msg: FeatureSupport): Builder =
-          Builder().also {
-            it.editionIntroduced = msg.editionIntroduced
-            it.editionDeprecated = msg.editionDeprecated
-            it._deprecationWarningRef = msg._deprecationWarning
-            it.editionRemoved = msg.editionRemoved
-            it._removalErrorRef = msg._removalError
-            it.unknownFields = msg.unknownFields
-          }
+      @OnlyForUseByGeneratedProtoCode
+      internal fun from(
+        editionIntroduced: Edition?,
+        editionDeprecated: Edition?,
+        _deprecationWarning: LazyReference<Bytes, String>?,
+        editionRemoved: Edition?,
+        _removalError: LazyReference<Bytes, String>?,
+        unknownFields: UnknownFieldSet
+      ): Builder {
+        this.editionIntroduced = editionIntroduced
+        this.editionDeprecated = editionDeprecated
+        _deprecationWarningRef = _deprecationWarning
+        this.editionRemoved = editionRemoved
+        _removalErrorRef = _removalError
+        this.unknownFields = unknownFields
+        return this
       }
     }
 
@@ -5597,14 +5809,14 @@ public class OneofOptions private constructor(
   /**
    * Any features defined in the specific edition. WARNING: This field should only be used by protobuf plugins or special cases like the proto compiler. Other uses are discouraged and developers should rely on the protoreflect APIs for their client language.
    */
-  @GeneratedProperty(1)
+  @get:GeneratedProperty(1)
   public val features: FeatureSet?,
   /**
    * The parser stores options it doesn't recognize here. See above.
    */
-  @GeneratedProperty(999)
+  @get:GeneratedProperty(999)
   public val uninterpretedOption: List<UninterpretedOption>,
-  override val unknownFields: UnknownFieldSet = UnknownFieldSet.empty()
+  override val unknownFields: UnknownFieldSet
 ) : AbstractMessage() {
   @Transient
   private var __serializedSize: Int = -1
@@ -5658,7 +5870,7 @@ public class OneofOptions private constructor(
       if (unknownFields.isEmpty()) ")" else ", unknownFields=$unknownFields)"
 
   public fun toBuilder(): Builder =
-    Builder.from(this)
+    Builder().from(features, uninterpretedOption, unknownFields)
 
   public fun copy(builder: Builder.() -> Unit): OneofOptions =
     toBuilder().apply { builder() }.build()
@@ -5681,14 +5893,16 @@ public class OneofOptions private constructor(
         unknownFields
       )
 
-    public companion object Factory {
-      @OnlyForUseByGeneratedProtoCode
-      internal fun from(msg: OneofOptions): Builder =
-        Builder().also {
-          it.features = msg.features
-          it.uninterpretedOption = msg.uninterpretedOption
-          it.unknownFields = msg.unknownFields
-        }
+    @OnlyForUseByGeneratedProtoCode
+    internal fun from(
+      features: FeatureSet?,
+      uninterpretedOption: List<UninterpretedOption>,
+      unknownFields: UnknownFieldSet
+    ): Builder {
+      this.features = features
+      this.uninterpretedOption = uninterpretedOption
+      this.unknownFields = unknownFields
+      return this
     }
   }
 
@@ -5743,30 +5957,30 @@ public class EnumOptions private constructor(
   /**
    * Set this option to true to allow mapping different tag names to the same value.
    */
-  @GeneratedProperty(2)
+  @get:GeneratedProperty(2)
   public val allowAlias: Boolean?,
   /**
    * Is this enum deprecated? Depending on the target platform, this can emit Deprecated annotations for the enum, or it will be completely ignored; in the very least, this is a formalization for deprecating enums.
    */
-  @GeneratedProperty(3)
+  @get:GeneratedProperty(3)
   public val deprecated: Boolean?,
   /**
    * Enable the legacy handling of JSON field name conflicts.  This lowercases and strips underscored from the fields before comparison in proto3 only. The new behavior takes `json_name` into account and applies to proto2 as well. TODO Remove this legacy behavior once downstream teams have had time to migrate.
    */
-  @GeneratedProperty(6)
+  @get:GeneratedProperty(6)
   @Deprecated("deprecated in proto")
   public val deprecatedLegacyJsonFieldConflicts: Boolean?,
   /**
    * Any features defined in the specific edition. WARNING: This field should only be used by protobuf plugins or special cases like the proto compiler. Other uses are discouraged and developers should rely on the protoreflect APIs for their client language.
    */
-  @GeneratedProperty(7)
+  @get:GeneratedProperty(7)
   public val features: FeatureSet?,
   /**
    * The parser stores options it doesn't recognize here. See above.
    */
-  @GeneratedProperty(999)
+  @get:GeneratedProperty(999)
   public val uninterpretedOption: List<UninterpretedOption>,
-  override val unknownFields: UnknownFieldSet = UnknownFieldSet.empty()
+  override val unknownFields: UnknownFieldSet
 ) : AbstractMessage() {
   @Transient
   private var __serializedSize: Int = -1
@@ -5847,7 +6061,7 @@ public class EnumOptions private constructor(
       if (unknownFields.isEmpty()) ")" else ", unknownFields=$unknownFields)"
 
   public fun toBuilder(): Builder =
-    Builder.from(this)
+    Builder().from(allowAlias, deprecated, deprecatedLegacyJsonFieldConflicts, features, uninterpretedOption, unknownFields)
 
   public fun copy(builder: Builder.() -> Unit): EnumOptions =
     toBuilder().apply { builder() }.build()
@@ -5880,17 +6094,22 @@ public class EnumOptions private constructor(
         unknownFields
       )
 
-    public companion object Factory {
-      @OnlyForUseByGeneratedProtoCode
-      internal fun from(msg: EnumOptions): Builder =
-        Builder().also {
-          it.allowAlias = msg.allowAlias
-          it.deprecated = msg.deprecated
-          it.deprecatedLegacyJsonFieldConflicts = msg.deprecatedLegacyJsonFieldConflicts
-          it.features = msg.features
-          it.uninterpretedOption = msg.uninterpretedOption
-          it.unknownFields = msg.unknownFields
-        }
+    @OnlyForUseByGeneratedProtoCode
+    internal fun from(
+      allowAlias: Boolean?,
+      deprecated: Boolean?,
+      deprecatedLegacyJsonFieldConflicts: Boolean?,
+      features: FeatureSet?,
+      uninterpretedOption: List<UninterpretedOption>,
+      unknownFields: UnknownFieldSet
+    ): Builder {
+      this.allowAlias = allowAlias
+      this.deprecated = deprecated
+      this.deprecatedLegacyJsonFieldConflicts = deprecatedLegacyJsonFieldConflicts
+      this.features = features
+      this.uninterpretedOption = uninterpretedOption
+      this.unknownFields = unknownFields
+      return this
     }
   }
 
@@ -5963,29 +6182,29 @@ public class EnumValueOptions private constructor(
   /**
    * Is this enum value deprecated? Depending on the target platform, this can emit Deprecated annotations for the enum value, or it will be completely ignored; in the very least, this is a formalization for deprecating enum values.
    */
-  @GeneratedProperty(1)
+  @get:GeneratedProperty(1)
   public val deprecated: Boolean?,
   /**
    * Any features defined in the specific edition. WARNING: This field should only be used by protobuf plugins or special cases like the proto compiler. Other uses are discouraged and developers should rely on the protoreflect APIs for their client language.
    */
-  @GeneratedProperty(2)
+  @get:GeneratedProperty(2)
   public val features: FeatureSet?,
   /**
    * Indicate that fields annotated with this enum value should not be printed out when using debug formats, e.g. when the field contains sensitive credentials.
    */
-  @GeneratedProperty(3)
+  @get:GeneratedProperty(3)
   public val debugRedact: Boolean?,
   /**
    * Information about the support window of a feature value.
    */
-  @GeneratedProperty(4)
+  @get:GeneratedProperty(4)
   public val featureSupport: FieldOptions.FeatureSupport?,
   /**
    * The parser stores options it doesn't recognize here. See above.
    */
-  @GeneratedProperty(999)
+  @get:GeneratedProperty(999)
   public val uninterpretedOption: List<UninterpretedOption>,
-  override val unknownFields: UnknownFieldSet = UnknownFieldSet.empty()
+  override val unknownFields: UnknownFieldSet
 ) : AbstractMessage() {
   @Transient
   private var __serializedSize: Int = -1
@@ -6066,7 +6285,7 @@ public class EnumValueOptions private constructor(
       if (unknownFields.isEmpty()) ")" else ", unknownFields=$unknownFields)"
 
   public fun toBuilder(): Builder =
-    Builder.from(this)
+    Builder().from(deprecated, features, debugRedact, featureSupport, uninterpretedOption, unknownFields)
 
   public fun copy(builder: Builder.() -> Unit): EnumValueOptions =
     toBuilder().apply { builder() }.build()
@@ -6098,17 +6317,22 @@ public class EnumValueOptions private constructor(
         unknownFields
       )
 
-    public companion object Factory {
-      @OnlyForUseByGeneratedProtoCode
-      internal fun from(msg: EnumValueOptions): Builder =
-        Builder().also {
-          it.deprecated = msg.deprecated
-          it.features = msg.features
-          it.debugRedact = msg.debugRedact
-          it.featureSupport = msg.featureSupport
-          it.uninterpretedOption = msg.uninterpretedOption
-          it.unknownFields = msg.unknownFields
-        }
+    @OnlyForUseByGeneratedProtoCode
+    internal fun from(
+      deprecated: Boolean?,
+      features: FeatureSet?,
+      debugRedact: Boolean?,
+      featureSupport: FieldOptions.FeatureSupport?,
+      uninterpretedOption: List<UninterpretedOption>,
+      unknownFields: UnknownFieldSet
+    ): Builder {
+      this.deprecated = deprecated
+      this.features = features
+      this.debugRedact = debugRedact
+      this.featureSupport = featureSupport
+      this.uninterpretedOption = uninterpretedOption
+      this.unknownFields = unknownFields
+      return this
     }
   }
 
@@ -6181,19 +6405,19 @@ public class ServiceOptions private constructor(
   /**
    * Is this service deprecated? Depending on the target platform, this can emit Deprecated annotations for the service, or it will be completely ignored; in the very least, this is a formalization for deprecating services.
    */
-  @GeneratedProperty(33)
+  @get:GeneratedProperty(33)
   public val deprecated: Boolean?,
   /**
    * Any features defined in the specific edition. WARNING: This field should only be used by protobuf plugins or special cases like the proto compiler. Other uses are discouraged and developers should rely on the protoreflect APIs for their client language.
    */
-  @GeneratedProperty(34)
+  @get:GeneratedProperty(34)
   public val features: FeatureSet?,
   /**
    * The parser stores options it doesn't recognize here. See above.
    */
-  @GeneratedProperty(999)
+  @get:GeneratedProperty(999)
   public val uninterpretedOption: List<UninterpretedOption>,
-  override val unknownFields: UnknownFieldSet = UnknownFieldSet.empty()
+  override val unknownFields: UnknownFieldSet
 ) : AbstractMessage() {
   @Transient
   private var __serializedSize: Int = -1
@@ -6256,7 +6480,7 @@ public class ServiceOptions private constructor(
       if (unknownFields.isEmpty()) ")" else ", unknownFields=$unknownFields)"
 
   public fun toBuilder(): Builder =
-    Builder.from(this)
+    Builder().from(deprecated, features, uninterpretedOption, unknownFields)
 
   public fun copy(builder: Builder.() -> Unit): ServiceOptions =
     toBuilder().apply { builder() }.build()
@@ -6282,15 +6506,18 @@ public class ServiceOptions private constructor(
         unknownFields
       )
 
-    public companion object Factory {
-      @OnlyForUseByGeneratedProtoCode
-      internal fun from(msg: ServiceOptions): Builder =
-        Builder().also {
-          it.deprecated = msg.deprecated
-          it.features = msg.features
-          it.uninterpretedOption = msg.uninterpretedOption
-          it.unknownFields = msg.unknownFields
-        }
+    @OnlyForUseByGeneratedProtoCode
+    internal fun from(
+      deprecated: Boolean?,
+      features: FeatureSet?,
+      uninterpretedOption: List<UninterpretedOption>,
+      unknownFields: UnknownFieldSet
+    ): Builder {
+      this.deprecated = deprecated
+      this.features = features
+      this.uninterpretedOption = uninterpretedOption
+      this.unknownFields = unknownFields
+      return this
     }
   }
 
@@ -6351,21 +6578,21 @@ public class MethodOptions private constructor(
   /**
    * Is this method deprecated? Depending on the target platform, this can emit Deprecated annotations for the method, or it will be completely ignored; in the very least, this is a formalization for deprecating methods.
    */
-  @GeneratedProperty(33)
+  @get:GeneratedProperty(33)
   public val deprecated: Boolean?,
-  @GeneratedProperty(34)
+  @get:GeneratedProperty(34)
   public val idempotencyLevel: IdempotencyLevel?,
   /**
    * Any features defined in the specific edition. WARNING: This field should only be used by protobuf plugins or special cases like the proto compiler. Other uses are discouraged and developers should rely on the protoreflect APIs for their client language.
    */
-  @GeneratedProperty(35)
+  @get:GeneratedProperty(35)
   public val features: FeatureSet?,
   /**
    * The parser stores options it doesn't recognize here. See above.
    */
-  @GeneratedProperty(999)
+  @get:GeneratedProperty(999)
   public val uninterpretedOption: List<UninterpretedOption>,
-  override val unknownFields: UnknownFieldSet = UnknownFieldSet.empty()
+  override val unknownFields: UnknownFieldSet
 ) : AbstractMessage() {
   @Transient
   private var __serializedSize: Int = -1
@@ -6437,7 +6664,7 @@ public class MethodOptions private constructor(
       if (unknownFields.isEmpty()) ")" else ", unknownFields=$unknownFields)"
 
   public fun toBuilder(): Builder =
-    Builder.from(this)
+    Builder().from(deprecated, idempotencyLevel, features, uninterpretedOption, unknownFields)
 
   public fun copy(builder: Builder.() -> Unit): MethodOptions =
     toBuilder().apply { builder() }.build()
@@ -6466,16 +6693,20 @@ public class MethodOptions private constructor(
         unknownFields
       )
 
-    public companion object Factory {
-      @OnlyForUseByGeneratedProtoCode
-      internal fun from(msg: MethodOptions): Builder =
-        Builder().also {
-          it.deprecated = msg.deprecated
-          it.idempotencyLevel = msg.idempotencyLevel
-          it.features = msg.features
-          it.uninterpretedOption = msg.uninterpretedOption
-          it.unknownFields = msg.unknownFields
-        }
+    @OnlyForUseByGeneratedProtoCode
+    internal fun from(
+      deprecated: Boolean?,
+      idempotencyLevel: IdempotencyLevel?,
+      features: FeatureSet?,
+      uninterpretedOption: List<UninterpretedOption>,
+      unknownFields: UnknownFieldSet
+    ): Builder {
+      this.deprecated = deprecated
+      this.idempotencyLevel = idempotencyLevel
+      this.features = features
+      this.uninterpretedOption = uninterpretedOption
+      this.unknownFields = unknownFields
+      return this
     }
   }
 
@@ -6570,19 +6801,19 @@ public class MethodOptions private constructor(
  */
 @GeneratedMessage("google.protobuf.UninterpretedOption")
 public class UninterpretedOption private constructor(
-  @GeneratedProperty(2)
+  @get:GeneratedProperty(2)
   public val name: List<NamePart>,
   private val _identifierValue: LazyReference<Bytes, String>?,
-  @GeneratedProperty(4)
+  @get:GeneratedProperty(4)
   public val positiveIntValue: ULong?,
-  @GeneratedProperty(5)
+  @get:GeneratedProperty(5)
   public val negativeIntValue: Long?,
-  @GeneratedProperty(6)
+  @get:GeneratedProperty(6)
   public val doubleValue: Double?,
-  @GeneratedProperty(7)
+  @get:GeneratedProperty(7)
   public val stringValue: Bytes?,
   private val _aggregateValue: LazyReference<Bytes, String>?,
-  override val unknownFields: UnknownFieldSet = UnknownFieldSet.empty()
+  override val unknownFields: UnknownFieldSet
 ) : AbstractMessage() {
   @Transient
   private var __serializedSize: Int = -1
@@ -6590,11 +6821,11 @@ public class UninterpretedOption private constructor(
   /**
    * The value of the uninterpreted option, in whatever type the tokenizer identified it as during parsing. Exactly one of these should be set.
    */
-  @GeneratedProperty(3)
+  @get:GeneratedProperty(3)
   public val identifierValue: String?
     get() = _identifierValue?.value()
 
-  @GeneratedProperty(8)
+  @get:GeneratedProperty(8)
   public val aggregateValue: String?
     get() = _aggregateValue?.value()
 
@@ -6692,7 +6923,7 @@ public class UninterpretedOption private constructor(
       if (unknownFields.isEmpty()) ")" else ", unknownFields=$unknownFields)"
 
   public fun toBuilder(): Builder =
-    Builder.from(this)
+    Builder().from(name, _identifierValue, positiveIntValue, negativeIntValue, doubleValue, stringValue, _aggregateValue, unknownFields)
 
   public fun copy(builder: Builder.() -> Unit): UninterpretedOption =
     toBuilder().apply { builder() }.build()
@@ -6742,19 +6973,26 @@ public class UninterpretedOption private constructor(
         unknownFields
       )
 
-    public companion object Factory {
-      @OnlyForUseByGeneratedProtoCode
-      internal fun from(msg: UninterpretedOption): Builder =
-        Builder().also {
-          it.name = msg.name
-          it._identifierValueRef = msg._identifierValue
-          it.positiveIntValue = msg.positiveIntValue
-          it.negativeIntValue = msg.negativeIntValue
-          it.doubleValue = msg.doubleValue
-          it.stringValue = msg.stringValue
-          it._aggregateValueRef = msg._aggregateValue
-          it.unknownFields = msg.unknownFields
-        }
+    @OnlyForUseByGeneratedProtoCode
+    internal fun from(
+      name: List<NamePart>,
+      _identifierValue: LazyReference<Bytes, String>?,
+      positiveIntValue: ULong?,
+      negativeIntValue: Long?,
+      doubleValue: Double?,
+      stringValue: Bytes?,
+      _aggregateValue: LazyReference<Bytes, String>?,
+      unknownFields: UnknownFieldSet
+    ): Builder {
+      this.name = name
+      _identifierValueRef = _identifierValue
+      this.positiveIntValue = positiveIntValue
+      this.negativeIntValue = negativeIntValue
+      this.doubleValue = doubleValue
+      this.stringValue = stringValue
+      _aggregateValueRef = _aggregateValue
+      this.unknownFields = unknownFields
+      return this
     }
   }
 
@@ -6839,14 +7077,14 @@ public class UninterpretedOption private constructor(
   @GeneratedMessage("google.protobuf.UninterpretedOption.NamePart")
   public class NamePart private constructor(
     private val _namePart: LazyReference<Bytes, String>,
-    @GeneratedProperty(2)
+    @get:GeneratedProperty(2)
     public val isExtension: Boolean,
-    override val unknownFields: UnknownFieldSet = UnknownFieldSet.empty()
+    override val unknownFields: UnknownFieldSet
   ) : AbstractMessage() {
     @Transient
     private var __serializedSize: Int = -1
 
-    @GeneratedProperty(1)
+    @get:GeneratedProperty(1)
     public val namePart: String
       get() = _namePart.value()
 
@@ -6901,7 +7139,7 @@ public class UninterpretedOption private constructor(
         if (unknownFields.isEmpty()) ")" else ", unknownFields=$unknownFields)"
 
     public fun toBuilder(): Builder =
-      Builder.from(this)
+      Builder().from(_namePart, isExtension, unknownFields)
 
     public fun copy(builder: Builder.() -> Unit): NamePart =
       toBuilder().apply { builder() }.build()
@@ -6927,14 +7165,16 @@ public class UninterpretedOption private constructor(
           unknownFields
         )
 
-      public companion object Factory {
-        @OnlyForUseByGeneratedProtoCode
-        internal fun from(msg: NamePart): Builder =
-          Builder().also {
-            it._namePartRef = msg._namePart
-            it.isExtension = msg.isExtension
-            it.unknownFields = msg.unknownFields
-          }
+      @OnlyForUseByGeneratedProtoCode
+      internal fun from(
+        _namePart: LazyReference<Bytes, String>?,
+        isExtension: Boolean,
+        unknownFields: UnknownFieldSet
+      ): Builder {
+        _namePartRef = _namePart
+        this.isExtension = isExtension
+        this.unknownFields = unknownFields
+        return this
       }
     }
 
@@ -6985,23 +7225,23 @@ public class UninterpretedOption private constructor(
  */
 @GeneratedMessage("google.protobuf.FeatureSet")
 public class FeatureSet private constructor(
-  @GeneratedProperty(1)
+  @get:GeneratedProperty(1)
   public val fieldPresence: FieldPresence?,
-  @GeneratedProperty(2)
+  @get:GeneratedProperty(2)
   public val enumType: EnumType?,
-  @GeneratedProperty(3)
+  @get:GeneratedProperty(3)
   public val repeatedFieldEncoding: RepeatedFieldEncoding?,
-  @GeneratedProperty(4)
+  @get:GeneratedProperty(4)
   public val utf8Validation: Utf8Validation?,
-  @GeneratedProperty(5)
+  @get:GeneratedProperty(5)
   public val messageEncoding: MessageEncoding?,
-  @GeneratedProperty(6)
+  @get:GeneratedProperty(6)
   public val jsonFormat: JsonFormat?,
-  @GeneratedProperty(7)
+  @get:GeneratedProperty(7)
   public val enforceNamingStyle: EnforceNamingStyle?,
-  @GeneratedProperty(8)
+  @get:GeneratedProperty(8)
   public val defaultSymbolVisibility: VisibilityFeature.DefaultSymbolVisibility?,
-  override val unknownFields: UnknownFieldSet = UnknownFieldSet.empty()
+  override val unknownFields: UnknownFieldSet
 ) : AbstractMessage() {
   @Transient
   private var __serializedSize: Int = -1
@@ -7111,7 +7351,17 @@ public class FeatureSet private constructor(
       if (unknownFields.isEmpty()) ")" else ", unknownFields=$unknownFields)"
 
   public fun toBuilder(): Builder =
-    Builder.from(this)
+    Builder().from(
+      fieldPresence,
+      enumType,
+      repeatedFieldEncoding,
+      utf8Validation,
+      messageEncoding,
+      jsonFormat,
+      enforceNamingStyle,
+      defaultSymbolVisibility,
+      unknownFields
+    )
 
   public fun copy(builder: Builder.() -> Unit): FeatureSet =
     toBuilder().apply { builder() }.build()
@@ -7149,20 +7399,28 @@ public class FeatureSet private constructor(
         unknownFields
       )
 
-    public companion object Factory {
-      @OnlyForUseByGeneratedProtoCode
-      internal fun from(msg: FeatureSet): Builder =
-        Builder().also {
-          it.fieldPresence = msg.fieldPresence
-          it.enumType = msg.enumType
-          it.repeatedFieldEncoding = msg.repeatedFieldEncoding
-          it.utf8Validation = msg.utf8Validation
-          it.messageEncoding = msg.messageEncoding
-          it.jsonFormat = msg.jsonFormat
-          it.enforceNamingStyle = msg.enforceNamingStyle
-          it.defaultSymbolVisibility = msg.defaultSymbolVisibility
-          it.unknownFields = msg.unknownFields
-        }
+    @OnlyForUseByGeneratedProtoCode
+    internal fun from(
+      fieldPresence: FieldPresence?,
+      enumType: EnumType?,
+      repeatedFieldEncoding: RepeatedFieldEncoding?,
+      utf8Validation: Utf8Validation?,
+      messageEncoding: MessageEncoding?,
+      jsonFormat: JsonFormat?,
+      enforceNamingStyle: EnforceNamingStyle?,
+      defaultSymbolVisibility: VisibilityFeature.DefaultSymbolVisibility?,
+      unknownFields: UnknownFieldSet
+    ): Builder {
+      this.fieldPresence = fieldPresence
+      this.enumType = enumType
+      this.repeatedFieldEncoding = repeatedFieldEncoding
+      this.utf8Validation = utf8Validation
+      this.messageEncoding = messageEncoding
+      this.jsonFormat = jsonFormat
+      this.enforceNamingStyle = enforceNamingStyle
+      this.defaultSymbolVisibility = defaultSymbolVisibility
+      this.unknownFields = unknownFields
+      return this
     }
   }
 
@@ -7425,7 +7683,7 @@ public class FeatureSet private constructor(
 
   @GeneratedMessage("google.protobuf.FeatureSet.VisibilityFeature")
   public class VisibilityFeature private constructor(
-    override val unknownFields: UnknownFieldSet = UnknownFieldSet.empty()
+    override val unknownFields: UnknownFieldSet
   ) : AbstractMessage() {
     @Transient
     private var __serializedSize: Int = -1
@@ -7456,7 +7714,7 @@ public class FeatureSet private constructor(
       "VisibilityFeature(${if (unknownFields.isEmpty()) ")" else "unknownFields=$unknownFields)"}"
 
     public fun toBuilder(): Builder =
-      Builder.from(this)
+      Builder().from(unknownFields)
 
     public fun copy(builder: Builder.() -> Unit): VisibilityFeature =
       toBuilder().apply { builder() }.build()
@@ -7470,12 +7728,10 @@ public class FeatureSet private constructor(
           unknownFields
         )
 
-      public companion object Factory {
-        @OnlyForUseByGeneratedProtoCode
-        internal fun from(msg: VisibilityFeature): Builder =
-          Builder().also {
-            it.unknownFields = msg.unknownFields
-          }
+      @OnlyForUseByGeneratedProtoCode
+      internal fun from(unknownFields: UnknownFieldSet): Builder {
+        this.unknownFields = unknownFields
+        return this
       }
     }
 
@@ -7557,19 +7813,19 @@ public class FeatureSet private constructor(
  */
 @GeneratedMessage("google.protobuf.FeatureSetDefaults")
 public class FeatureSetDefaults private constructor(
-  @GeneratedProperty(1)
+  @get:GeneratedProperty(1)
   public val defaults: List<FeatureSetEditionDefault>,
   /**
    * The minimum supported edition (inclusive) when this was constructed. Editions before this will not have defaults.
    */
-  @GeneratedProperty(4)
+  @get:GeneratedProperty(4)
   public val minimumEdition: Edition?,
   /**
    * The maximum known edition (inclusive) when this was constructed. Editions after this will not have reliable defaults.
    */
-  @GeneratedProperty(5)
+  @get:GeneratedProperty(5)
   public val maximumEdition: Edition?,
-  override val unknownFields: UnknownFieldSet = UnknownFieldSet.empty()
+  override val unknownFields: UnknownFieldSet
 ) : AbstractMessage() {
   @Transient
   private var __serializedSize: Int = -1
@@ -7632,7 +7888,7 @@ public class FeatureSetDefaults private constructor(
       if (unknownFields.isEmpty()) ")" else ", unknownFields=$unknownFields)"
 
   public fun toBuilder(): Builder =
-    Builder.from(this)
+    Builder().from(defaults, minimumEdition, maximumEdition, unknownFields)
 
   public fun copy(builder: Builder.() -> Unit): FeatureSetDefaults =
     toBuilder().apply { builder() }.build()
@@ -7658,15 +7914,18 @@ public class FeatureSetDefaults private constructor(
         unknownFields
       )
 
-    public companion object Factory {
-      @OnlyForUseByGeneratedProtoCode
-      internal fun from(msg: FeatureSetDefaults): Builder =
-        Builder().also {
-          it.defaults = msg.defaults
-          it.minimumEdition = msg.minimumEdition
-          it.maximumEdition = msg.maximumEdition
-          it.unknownFields = msg.unknownFields
-        }
+    @OnlyForUseByGeneratedProtoCode
+    internal fun from(
+      defaults: List<FeatureSetEditionDefault>,
+      minimumEdition: Edition?,
+      maximumEdition: Edition?,
+      unknownFields: UnknownFieldSet
+    ): Builder {
+      this.defaults = defaults
+      this.minimumEdition = minimumEdition
+      this.maximumEdition = maximumEdition
+      this.unknownFields = unknownFields
+      return this
     }
   }
 
@@ -7726,19 +7985,19 @@ public class FeatureSetDefaults private constructor(
    */
   @GeneratedMessage("google.protobuf.FeatureSetDefaults.FeatureSetEditionDefault")
   public class FeatureSetEditionDefault private constructor(
-    @GeneratedProperty(3)
+    @get:GeneratedProperty(3)
     public val edition: Edition?,
     /**
      * Defaults of features that can be overridden in this edition.
      */
-    @GeneratedProperty(4)
+    @get:GeneratedProperty(4)
     public val overridableFeatures: FeatureSet?,
     /**
      * Defaults of features that can't be overridden in this edition.
      */
-    @GeneratedProperty(5)
+    @get:GeneratedProperty(5)
     public val fixedFeatures: FeatureSet?,
-    override val unknownFields: UnknownFieldSet = UnknownFieldSet.empty()
+    override val unknownFields: UnknownFieldSet
   ) : AbstractMessage() {
     @Transient
     private var __serializedSize: Int = -1
@@ -7803,7 +8062,7 @@ public class FeatureSetDefaults private constructor(
         if (unknownFields.isEmpty()) ")" else ", unknownFields=$unknownFields)"
 
     public fun toBuilder(): Builder =
-      Builder.from(this)
+      Builder().from(edition, overridableFeatures, fixedFeatures, unknownFields)
 
     public fun copy(builder: Builder.() -> Unit): FeatureSetEditionDefault =
       toBuilder().apply { builder() }.build()
@@ -7826,15 +8085,18 @@ public class FeatureSetDefaults private constructor(
           unknownFields
         )
 
-      public companion object Factory {
-        @OnlyForUseByGeneratedProtoCode
-        internal fun from(msg: FeatureSetEditionDefault): Builder =
-          Builder().also {
-            it.edition = msg.edition
-            it.overridableFeatures = msg.overridableFeatures
-            it.fixedFeatures = msg.fixedFeatures
-            it.unknownFields = msg.unknownFields
-          }
+      @OnlyForUseByGeneratedProtoCode
+      internal fun from(
+        edition: Edition?,
+        overridableFeatures: FeatureSet?,
+        fixedFeatures: FeatureSet?,
+        unknownFields: UnknownFieldSet
+      ): Builder {
+        this.edition = edition
+        this.overridableFeatures = overridableFeatures
+        this.fixedFeatures = fixedFeatures
+        this.unknownFields = unknownFields
+        return this
       }
     }
 
@@ -7898,9 +8160,9 @@ public class SourceCodeInfo private constructor(
    *
    *  Notes: - A location may refer to a repeated field itself (i.e. not to any   particular index within it).  This is used whenever a set of elements are   logically enclosed in a single code segment.  For example, an entire   extend block (possibly containing multiple extension definitions) will   have an outer location whose path refers to the "extensions" repeated   field without an index. - Multiple locations may have the same path.  This happens when a single   logical declaration is spread out across multiple places.  The most   obvious example is the "extend" block again -- there may be multiple   extend blocks in the same scope, each of which will have the same path. - A location's span is not always a subset of its parent's span.  For   example, the "extendee" of an extension declaration appears at the   beginning of the "extend" block and is shared by all extensions within   the block. - Just because a location's span is a subset of some other location's span   does not mean that it is a descendant.  For example, a "group" defines   both a type and a field in a single declaration.  Thus, the locations   corresponding to the type and field and their components will overlap. - Code which tries to interpret locations should probably be designed to   ignore those that it doesn't understand, as more types of locations could   be recorded in the future.
    */
-  @GeneratedProperty(1)
+  @get:GeneratedProperty(1)
   public val location: List<Location>,
-  override val unknownFields: UnknownFieldSet = UnknownFieldSet.empty()
+  override val unknownFields: UnknownFieldSet
 ) : AbstractMessage() {
   @Transient
   private var __serializedSize: Int = -1
@@ -7945,7 +8207,7 @@ public class SourceCodeInfo private constructor(
       if (unknownFields.isEmpty()) ")" else ", unknownFields=$unknownFields)"
 
   public fun toBuilder(): Builder =
-    Builder.from(this)
+    Builder().from(location, unknownFields)
 
   public fun copy(builder: Builder.() -> Unit): SourceCodeInfo =
     toBuilder().apply { builder() }.build()
@@ -7965,13 +8227,14 @@ public class SourceCodeInfo private constructor(
         unknownFields
       )
 
-    public companion object Factory {
-      @OnlyForUseByGeneratedProtoCode
-      internal fun from(msg: SourceCodeInfo): Builder =
-        Builder().also {
-          it.location = msg.location
-          it.unknownFields = msg.unknownFields
-        }
+    @OnlyForUseByGeneratedProtoCode
+    internal fun from(
+      location: List<Location>,
+      unknownFields: UnknownFieldSet
+    ): Builder {
+      this.location = location
+      this.unknownFields = unknownFields
+      return this
     }
   }
 
@@ -8023,18 +8286,18 @@ public class SourceCodeInfo private constructor(
      *
      *  Thus, the above path gives the location of a field name.  If we removed the last element:   [ 4, 3, 2, 7 ] this path refers to the whole field declaration (from the beginning of the label to the terminating semicolon).
      */
-    @GeneratedProperty(1)
+    @get:GeneratedProperty(1)
     public val path: List<Int>,
     /**
      * Always has exactly three or four elements: start line, start column, end line (optional, otherwise assumed same as start line), end column. These are packed into a single field for efficiency.  Note that line and column numbers are zero-based -- typically you will want to add 1 to each before displaying to a user.
      */
-    @GeneratedProperty(2)
+    @get:GeneratedProperty(2)
     public val span: List<Int>,
     private val _leadingComments: LazyReference<Bytes, String>?,
     private val _trailingComments: LazyReference<Bytes, String>?,
-    @GeneratedProperty(6)
+    @get:GeneratedProperty(6)
     public val leadingDetachedComments: List<String>,
-    override val unknownFields: UnknownFieldSet = UnknownFieldSet.empty()
+    override val unknownFields: UnknownFieldSet
   ) : AbstractMessage() {
     @Transient
     private var __serializedSize: Int = -1
@@ -8064,11 +8327,11 @@ public class SourceCodeInfo private constructor(
      *
      *    // ignored detached comments.
      */
-    @GeneratedProperty(3)
+    @get:GeneratedProperty(3)
     public val leadingComments: String?
       get() = _leadingComments?.value()
 
-    @GeneratedProperty(4)
+    @get:GeneratedProperty(4)
     public val trailingComments: String?
       get() = _trailingComments?.value()
 
@@ -8162,7 +8425,7 @@ public class SourceCodeInfo private constructor(
         if (unknownFields.isEmpty()) ")" else ", unknownFields=$unknownFields)"
 
     public fun toBuilder(): Builder =
-      Builder.from(this)
+      Builder().from(path, span, _leadingComments, _trailingComments, leadingDetachedComments, unknownFields)
 
     public fun copy(builder: Builder.() -> Unit): Location =
       toBuilder().apply { builder() }.build()
@@ -8212,17 +8475,22 @@ public class SourceCodeInfo private constructor(
           unknownFields
         )
 
-      public companion object Factory {
-        @OnlyForUseByGeneratedProtoCode
-        internal fun from(msg: Location): Builder =
-          Builder().also {
-            it.path = msg.path
-            it.span = msg.span
-            it._leadingCommentsRef = msg._leadingComments
-            it._trailingCommentsRef = msg._trailingComments
-            it.leadingDetachedComments = msg.leadingDetachedComments
-            it.unknownFields = msg.unknownFields
-          }
+      @OnlyForUseByGeneratedProtoCode
+      internal fun from(
+        path: List<Int>,
+        span: List<Int>,
+        _leadingComments: LazyReference<Bytes, String>?,
+        _trailingComments: LazyReference<Bytes, String>?,
+        leadingDetachedComments: List<String>,
+        unknownFields: UnknownFieldSet
+      ): Builder {
+        this.path = path
+        this.span = span
+        _leadingCommentsRef = _leadingComments
+        _trailingCommentsRef = _trailingComments
+        this.leadingDetachedComments = leadingDetachedComments
+        this.unknownFields = unknownFields
+        return this
       }
     }
 
@@ -8327,9 +8595,9 @@ public class GeneratedCodeInfo private constructor(
   /**
    * An Annotation connects some span of text in generated code to an element of its generating .proto file.
    */
-  @GeneratedProperty(1)
+  @get:GeneratedProperty(1)
   public val `annotation`: List<Annotation>,
-  override val unknownFields: UnknownFieldSet = UnknownFieldSet.empty()
+  override val unknownFields: UnknownFieldSet
 ) : AbstractMessage() {
   @Transient
   private var __serializedSize: Int = -1
@@ -8374,7 +8642,7 @@ public class GeneratedCodeInfo private constructor(
       if (unknownFields.isEmpty()) ")" else ", unknownFields=$unknownFields)"
 
   public fun toBuilder(): Builder =
-    Builder.from(this)
+    Builder().from(`annotation`, unknownFields)
 
   public fun copy(builder: Builder.() -> Unit): GeneratedCodeInfo =
     toBuilder().apply { builder() }.build()
@@ -8394,13 +8662,14 @@ public class GeneratedCodeInfo private constructor(
         unknownFields
       )
 
-    public companion object Factory {
-      @OnlyForUseByGeneratedProtoCode
-      internal fun from(msg: GeneratedCodeInfo): Builder =
-        Builder().also {
-          it.`annotation` = msg.`annotation`
-          it.unknownFields = msg.unknownFields
-        }
+    @OnlyForUseByGeneratedProtoCode
+    internal fun from(
+      `annotation`: List<Annotation>,
+      unknownFields: UnknownFieldSet
+    ): Builder {
+      this.`annotation` = `annotation`
+      this.unknownFields = unknownFields
+      return this
     }
   }
 
@@ -8448,22 +8717,22 @@ public class GeneratedCodeInfo private constructor(
     /**
      * Identifies the element in the original source .proto file. This field is formatted the same as SourceCodeInfo.Location.path.
      */
-    @GeneratedProperty(1)
+    @get:GeneratedProperty(1)
     public val path: List<Int>,
     private val _sourceFile: LazyReference<Bytes, String>?,
     /**
      * Identifies the starting offset in bytes in the generated code that relates to the identified object.
      */
-    @GeneratedProperty(3)
+    @get:GeneratedProperty(3)
     public val begin: Int?,
     /**
      * Identifies the ending offset in bytes in the generated code that relates to the identified object. The end offset should be one past the last relevant byte (so the length of the text = end - begin).
      */
-    @GeneratedProperty(4)
+    @get:GeneratedProperty(4)
     public val end: Int?,
-    @GeneratedProperty(5)
+    @get:GeneratedProperty(5)
     public val semantic: Semantic?,
-    override val unknownFields: UnknownFieldSet = UnknownFieldSet.empty()
+    override val unknownFields: UnknownFieldSet
   ) : AbstractMessage() {
     @Transient
     private var __serializedSize: Int = -1
@@ -8471,7 +8740,7 @@ public class GeneratedCodeInfo private constructor(
     /**
      * Identifies the filesystem path to the original source .proto.
      */
-    @GeneratedProperty(2)
+    @get:GeneratedProperty(2)
     public val sourceFile: String?
       get() = _sourceFile?.value()
 
@@ -8554,7 +8823,7 @@ public class GeneratedCodeInfo private constructor(
         if (unknownFields.isEmpty()) ")" else ", unknownFields=$unknownFields)"
 
     public fun toBuilder(): Builder =
-      Builder.from(this)
+      Builder().from(path, _sourceFile, begin, end, semantic, unknownFields)
 
     public fun copy(builder: Builder.() -> Unit): Annotation =
       toBuilder().apply { builder() }.build()
@@ -8592,17 +8861,22 @@ public class GeneratedCodeInfo private constructor(
           unknownFields
         )
 
-      public companion object Factory {
-        @OnlyForUseByGeneratedProtoCode
-        internal fun from(msg: Annotation): Builder =
-          Builder().also {
-            it.path = msg.path
-            it._sourceFileRef = msg._sourceFile
-            it.begin = msg.begin
-            it.end = msg.end
-            it.semantic = msg.semantic
-            it.unknownFields = msg.unknownFields
-          }
+      @OnlyForUseByGeneratedProtoCode
+      internal fun from(
+        path: List<Int>,
+        _sourceFile: LazyReference<Bytes, String>?,
+        begin: Int?,
+        end: Int?,
+        semantic: Semantic?,
+        unknownFields: UnknownFieldSet
+      ): Builder {
+        this.path = path
+        _sourceFileRef = _sourceFile
+        this.begin = begin
+        this.end = end
+        this.semantic = semantic
+        this.unknownFields = unknownFields
+        return this
       }
     }
 

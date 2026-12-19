@@ -33,7 +33,7 @@ import kotlin.jvm.Transient
 @GeneratedMessage("protokt.v1.FileOptions")
 public class FileOptions private constructor(
   private val _fileDescriptorObjectName: LazyReference<Bytes, String>,
-  override val unknownFields: UnknownFieldSet = UnknownFieldSet.empty()
+  override val unknownFields: UnknownFieldSet
 ) : AbstractMessage() {
   @Transient
   private var __serializedSize: Int = -1
@@ -41,7 +41,7 @@ public class FileOptions private constructor(
   /**
    * Specify the name of the Kotlin object that contains the reference to this file's FileDescriptor object.
    */
-  @GeneratedProperty(1)
+  @get:GeneratedProperty(1)
   public val fileDescriptorObjectName: String
     get() = _fileDescriptorObjectName.value()
 
@@ -87,7 +87,7 @@ public class FileOptions private constructor(
       if (unknownFields.isEmpty()) ")" else ", unknownFields=$unknownFields)"
 
   public fun toBuilder(): Builder =
-    Builder.from(this)
+    Builder().from(_fileDescriptorObjectName, unknownFields)
 
   public fun copy(builder: Builder.() -> Unit): FileOptions =
     toBuilder().apply { builder() }.build()
@@ -110,13 +110,14 @@ public class FileOptions private constructor(
         unknownFields
       )
 
-    public companion object Factory {
-      @OnlyForUseByGeneratedProtoCode
-      internal fun from(msg: FileOptions): Builder =
-        Builder().also {
-          it._fileDescriptorObjectNameRef = msg._fileDescriptorObjectName
-          it.unknownFields = msg.unknownFields
-        }
+    @OnlyForUseByGeneratedProtoCode
+    internal fun from(
+      _fileDescriptorObjectName: LazyReference<Bytes, String>?,
+      unknownFields: UnknownFieldSet
+    ): Builder {
+      _fileDescriptorObjectNameRef = _fileDescriptorObjectName
+      this.unknownFields = unknownFields
+      return this
     }
   }
 
@@ -159,7 +160,7 @@ public class FileOptions private constructor(
 public class MessageOptions private constructor(
   private val _implements: LazyReference<Bytes, String>,
   private val _deprecationMessage: LazyReference<Bytes, String>,
-  override val unknownFields: UnknownFieldSet = UnknownFieldSet.empty()
+  override val unknownFields: UnknownFieldSet
 ) : AbstractMessage() {
   @Transient
   private var __serializedSize: Int = -1
@@ -167,14 +168,14 @@ public class MessageOptions private constructor(
   /**
    * Declares that the message class implements an interface. Scoping rules are the same as those for declaring wrapper types.
    */
-  @GeneratedProperty(1)
+  @get:GeneratedProperty(1)
   public val implements: String
     get() = _implements.value()
 
   /**
    * Provides a message for deprecation
    */
-  @GeneratedProperty(2)
+  @get:GeneratedProperty(2)
   public val deprecationMessage: String
     get() = _deprecationMessage.value()
 
@@ -229,7 +230,7 @@ public class MessageOptions private constructor(
       if (unknownFields.isEmpty()) ")" else ", unknownFields=$unknownFields)"
 
   public fun toBuilder(): Builder =
-    Builder.from(this)
+    Builder().from(_implements, _deprecationMessage, unknownFields)
 
   public fun copy(builder: Builder.() -> Unit): MessageOptions =
     toBuilder().apply { builder() }.build()
@@ -261,14 +262,16 @@ public class MessageOptions private constructor(
         unknownFields
       )
 
-    public companion object Factory {
-      @OnlyForUseByGeneratedProtoCode
-      internal fun from(msg: MessageOptions): Builder =
-        Builder().also {
-          it._implementsRef = msg._implements
-          it._deprecationMessageRef = msg._deprecationMessage
-          it.unknownFields = msg.unknownFields
-        }
+    @OnlyForUseByGeneratedProtoCode
+    internal fun from(
+      _implements: LazyReference<Bytes, String>?,
+      _deprecationMessage: LazyReference<Bytes, String>?,
+      unknownFields: UnknownFieldSet
+    ): Builder {
+      _implementsRef = _implements
+      _deprecationMessageRef = _deprecationMessage
+      this.unknownFields = unknownFields
+      return this
     }
   }
 
@@ -324,18 +327,18 @@ public class FieldOptions private constructor(
    *
    *  will generate an accessor called [requireId] that has the non-nullable type [Bar] (as opposed to [Bar?]).
    */
-  @GeneratedProperty(1)
+  @get:GeneratedProperty(1)
   public val generateNonNullAccessor: Boolean,
   private val _wrap: LazyReference<Bytes, String>,
   /**
    * Maps a bytes field to BytesSlice. If deserialized from a byte array, BytesSlice will point to the source array without copying the subarray.
    */
-  @GeneratedProperty(3)
+  @get:GeneratedProperty(3)
   public val bytesSlice: Boolean,
   private val _deprecationMessage: LazyReference<Bytes, String>,
   private val _keyWrap: LazyReference<Bytes, String>,
   private val _valueWrap: LazyReference<Bytes, String>,
-  override val unknownFields: UnknownFieldSet = UnknownFieldSet.empty()
+  override val unknownFields: UnknownFieldSet
 ) : AbstractMessage() {
   @Transient
   private var __serializedSize: Int = -1
@@ -355,14 +358,14 @@ public class FieldOptions private constructor(
    *
    *  This option can be applied to repeated fields.
    */
-  @GeneratedProperty(2)
+  @get:GeneratedProperty(2)
   public val wrap: String
     get() = _wrap.value()
 
   /**
    * Provides a message for deprecation
    */
-  @GeneratedProperty(4)
+  @get:GeneratedProperty(4)
   public val deprecationMessage: String
     get() = _deprecationMessage.value()
 
@@ -379,7 +382,7 @@ public class FieldOptions private constructor(
    *
    *  Scoping rules  are the same as those for declaring regular field wrapper types.
    */
-  @GeneratedProperty(5)
+  @get:GeneratedProperty(5)
   public val keyWrap: String
     get() = _keyWrap.value()
 
@@ -396,7 +399,7 @@ public class FieldOptions private constructor(
    *
    *  Scoping rules  are the same as those for declaring regular field wrapper types.
    */
-  @GeneratedProperty(6)
+  @get:GeneratedProperty(6)
   public val valueWrap: String
     get() = _valueWrap.value()
 
@@ -487,7 +490,7 @@ public class FieldOptions private constructor(
       if (unknownFields.isEmpty()) ")" else ", unknownFields=$unknownFields)"
 
   public fun toBuilder(): Builder =
-    Builder.from(this)
+    Builder().from(generateNonNullAccessor, _wrap, bytesSlice, _deprecationMessage, _keyWrap, _valueWrap, unknownFields)
 
   public fun copy(builder: Builder.() -> Unit): FieldOptions =
     toBuilder().apply { builder() }.build()
@@ -543,18 +546,24 @@ public class FieldOptions private constructor(
         unknownFields
       )
 
-    public companion object Factory {
-      @OnlyForUseByGeneratedProtoCode
-      internal fun from(msg: FieldOptions): Builder =
-        Builder().also {
-          it.generateNonNullAccessor = msg.generateNonNullAccessor
-          it._wrapRef = msg._wrap
-          it.bytesSlice = msg.bytesSlice
-          it._deprecationMessageRef = msg._deprecationMessage
-          it._keyWrapRef = msg._keyWrap
-          it._valueWrapRef = msg._valueWrap
-          it.unknownFields = msg.unknownFields
-        }
+    @OnlyForUseByGeneratedProtoCode
+    internal fun from(
+      generateNonNullAccessor: Boolean,
+      _wrap: LazyReference<Bytes, String>?,
+      bytesSlice: Boolean,
+      _deprecationMessage: LazyReference<Bytes, String>?,
+      _keyWrap: LazyReference<Bytes, String>?,
+      _valueWrap: LazyReference<Bytes, String>?,
+      unknownFields: UnknownFieldSet
+    ): Builder {
+      this.generateNonNullAccessor = generateNonNullAccessor
+      _wrapRef = _wrap
+      this.bytesSlice = bytesSlice
+      _deprecationMessageRef = _deprecationMessage
+      _keyWrapRef = _keyWrap
+      _valueWrapRef = _valueWrap
+      this.unknownFields = unknownFields
+      return this
     }
   }
 
@@ -634,11 +643,11 @@ public class OneofOptions private constructor(
    *
    *      string id = 1;   } }
    */
-  @GeneratedProperty(1)
+  @get:GeneratedProperty(1)
   public val generateNonNullAccessor: Boolean,
   private val _implements: LazyReference<Bytes, String>,
   private val _deprecationMessage: LazyReference<Bytes, String>,
-  override val unknownFields: UnknownFieldSet = UnknownFieldSet.empty()
+  override val unknownFields: UnknownFieldSet
 ) : AbstractMessage() {
   @Transient
   private var __serializedSize: Int = -1
@@ -646,14 +655,14 @@ public class OneofOptions private constructor(
   /**
    * Make the sealed class implement an interface, enforcing the presence of a property in each possible variant. Scoping rules  are the same as those for declaring wrapper types.
    */
-  @GeneratedProperty(2)
+  @get:GeneratedProperty(2)
   public val implements: String
     get() = _implements.value()
 
   /**
    * Provides a message for deprecation
    */
-  @GeneratedProperty(3)
+  @get:GeneratedProperty(3)
   public val deprecationMessage: String
     get() = _deprecationMessage.value()
 
@@ -717,7 +726,7 @@ public class OneofOptions private constructor(
       if (unknownFields.isEmpty()) ")" else ", unknownFields=$unknownFields)"
 
   public fun toBuilder(): Builder =
-    Builder.from(this)
+    Builder().from(generateNonNullAccessor, _implements, _deprecationMessage, unknownFields)
 
   public fun copy(builder: Builder.() -> Unit): OneofOptions =
     toBuilder().apply { builder() }.build()
@@ -752,15 +761,18 @@ public class OneofOptions private constructor(
         unknownFields
       )
 
-    public companion object Factory {
-      @OnlyForUseByGeneratedProtoCode
-      internal fun from(msg: OneofOptions): Builder =
-        Builder().also {
-          it.generateNonNullAccessor = msg.generateNonNullAccessor
-          it._implementsRef = msg._implements
-          it._deprecationMessageRef = msg._deprecationMessage
-          it.unknownFields = msg.unknownFields
-        }
+    @OnlyForUseByGeneratedProtoCode
+    internal fun from(
+      generateNonNullAccessor: Boolean,
+      _implements: LazyReference<Bytes, String>?,
+      _deprecationMessage: LazyReference<Bytes, String>?,
+      unknownFields: UnknownFieldSet
+    ): Builder {
+      this.generateNonNullAccessor = generateNonNullAccessor
+      _implementsRef = _implements
+      _deprecationMessageRef = _deprecationMessage
+      this.unknownFields = unknownFields
+      return this
     }
   }
 
@@ -814,7 +826,7 @@ public class OneofOptions private constructor(
 @GeneratedMessage("protokt.v1.EnumOptions")
 public class EnumOptions private constructor(
   private val _deprecationMessage: LazyReference<Bytes, String>,
-  override val unknownFields: UnknownFieldSet = UnknownFieldSet.empty()
+  override val unknownFields: UnknownFieldSet
 ) : AbstractMessage() {
   @Transient
   private var __serializedSize: Int = -1
@@ -822,7 +834,7 @@ public class EnumOptions private constructor(
   /**
    * Provides a message for deprecation
    */
-  @GeneratedProperty(1)
+  @get:GeneratedProperty(1)
   public val deprecationMessage: String
     get() = _deprecationMessage.value()
 
@@ -868,7 +880,7 @@ public class EnumOptions private constructor(
       if (unknownFields.isEmpty()) ")" else ", unknownFields=$unknownFields)"
 
   public fun toBuilder(): Builder =
-    Builder.from(this)
+    Builder().from(_deprecationMessage, unknownFields)
 
   public fun copy(builder: Builder.() -> Unit): EnumOptions =
     toBuilder().apply { builder() }.build()
@@ -891,13 +903,14 @@ public class EnumOptions private constructor(
         unknownFields
       )
 
-    public companion object Factory {
-      @OnlyForUseByGeneratedProtoCode
-      internal fun from(msg: EnumOptions): Builder =
-        Builder().also {
-          it._deprecationMessageRef = msg._deprecationMessage
-          it.unknownFields = msg.unknownFields
-        }
+    @OnlyForUseByGeneratedProtoCode
+    internal fun from(
+      _deprecationMessage: LazyReference<Bytes, String>?,
+      unknownFields: UnknownFieldSet
+    ): Builder {
+      _deprecationMessageRef = _deprecationMessage
+      this.unknownFields = unknownFields
+      return this
     }
   }
 
@@ -939,7 +952,7 @@ public class EnumOptions private constructor(
 @GeneratedMessage("protokt.v1.EnumValueOptions")
 public class EnumValueOptions private constructor(
   private val _deprecationMessage: LazyReference<Bytes, String>,
-  override val unknownFields: UnknownFieldSet = UnknownFieldSet.empty()
+  override val unknownFields: UnknownFieldSet
 ) : AbstractMessage() {
   @Transient
   private var __serializedSize: Int = -1
@@ -947,7 +960,7 @@ public class EnumValueOptions private constructor(
   /**
    * Provides a message for deprecation
    */
-  @GeneratedProperty(1)
+  @get:GeneratedProperty(1)
   public val deprecationMessage: String
     get() = _deprecationMessage.value()
 
@@ -993,7 +1006,7 @@ public class EnumValueOptions private constructor(
       if (unknownFields.isEmpty()) ")" else ", unknownFields=$unknownFields)"
 
   public fun toBuilder(): Builder =
-    Builder.from(this)
+    Builder().from(_deprecationMessage, unknownFields)
 
   public fun copy(builder: Builder.() -> Unit): EnumValueOptions =
     toBuilder().apply { builder() }.build()
@@ -1016,13 +1029,14 @@ public class EnumValueOptions private constructor(
         unknownFields
       )
 
-    public companion object Factory {
-      @OnlyForUseByGeneratedProtoCode
-      internal fun from(msg: EnumValueOptions): Builder =
-        Builder().also {
-          it._deprecationMessageRef = msg._deprecationMessage
-          it.unknownFields = msg.unknownFields
-        }
+    @OnlyForUseByGeneratedProtoCode
+    internal fun from(
+      _deprecationMessage: LazyReference<Bytes, String>?,
+      unknownFields: UnknownFieldSet
+    ): Builder {
+      _deprecationMessageRef = _deprecationMessage
+      this.unknownFields = unknownFields
+      return this
     }
   }
 
@@ -1063,7 +1077,7 @@ public class EnumValueOptions private constructor(
 
 @GeneratedMessage("protokt.v1.ServiceOptions")
 public class ServiceOptions private constructor(
-  override val unknownFields: UnknownFieldSet = UnknownFieldSet.empty()
+  override val unknownFields: UnknownFieldSet
 ) : AbstractMessage() {
   @Transient
   private var __serializedSize: Int = -1
@@ -1094,7 +1108,7 @@ public class ServiceOptions private constructor(
     "ServiceOptions(${if (unknownFields.isEmpty()) ")" else "unknownFields=$unknownFields)"}"
 
   public fun toBuilder(): Builder =
-    Builder.from(this)
+    Builder().from(unknownFields)
 
   public fun copy(builder: Builder.() -> Unit): ServiceOptions =
     toBuilder().apply { builder() }.build()
@@ -1108,12 +1122,10 @@ public class ServiceOptions private constructor(
         unknownFields
       )
 
-    public companion object Factory {
-      @OnlyForUseByGeneratedProtoCode
-      internal fun from(msg: ServiceOptions): Builder =
-        Builder().also {
-          it.unknownFields = msg.unknownFields
-        }
+    @OnlyForUseByGeneratedProtoCode
+    internal fun from(unknownFields: UnknownFieldSet): Builder {
+      this.unknownFields = unknownFields
+      return this
     }
   }
 
@@ -1150,7 +1162,7 @@ public class ServiceOptions private constructor(
 public class MethodOptions private constructor(
   private val _requestMarshaller: LazyReference<Bytes, String>,
   private val _responseMarshaller: LazyReference<Bytes, String>,
-  override val unknownFields: UnknownFieldSet = UnknownFieldSet.empty()
+  override val unknownFields: UnknownFieldSet
 ) : AbstractMessage() {
   @Transient
   private var __serializedSize: Int = -1
@@ -1158,14 +1170,14 @@ public class MethodOptions private constructor(
   /**
    * Provides a custom request marshaller for the generated method descriptor. Substitutes the provided expression directly for `com.toasttab.protokt.grpc.KtMarshaller(<request_type>)`
    */
-  @GeneratedProperty(1)
+  @get:GeneratedProperty(1)
   public val requestMarshaller: String
     get() = _requestMarshaller.value()
 
   /**
    * Provides a custom response marshaller for the generated method descriptor. Substitutes the provided expression directly for `com.toasttab.protokt.grpc.KtMarshaller(<response_type>)`
    */
-  @GeneratedProperty(2)
+  @get:GeneratedProperty(2)
   public val responseMarshaller: String
     get() = _responseMarshaller.value()
 
@@ -1220,7 +1232,7 @@ public class MethodOptions private constructor(
       if (unknownFields.isEmpty()) ")" else ", unknownFields=$unknownFields)"
 
   public fun toBuilder(): Builder =
-    Builder.from(this)
+    Builder().from(_requestMarshaller, _responseMarshaller, unknownFields)
 
   public fun copy(builder: Builder.() -> Unit): MethodOptions =
     toBuilder().apply { builder() }.build()
@@ -1252,14 +1264,16 @@ public class MethodOptions private constructor(
         unknownFields
       )
 
-    public companion object Factory {
-      @OnlyForUseByGeneratedProtoCode
-      internal fun from(msg: MethodOptions): Builder =
-        Builder().also {
-          it._requestMarshallerRef = msg._requestMarshaller
-          it._responseMarshallerRef = msg._responseMarshaller
-          it.unknownFields = msg.unknownFields
-        }
+    @OnlyForUseByGeneratedProtoCode
+    internal fun from(
+      _requestMarshaller: LazyReference<Bytes, String>?,
+      _responseMarshaller: LazyReference<Bytes, String>?,
+      unknownFields: UnknownFieldSet
+    ): Builder {
+      _requestMarshallerRef = _requestMarshaller
+      _responseMarshallerRef = _responseMarshaller
+      this.unknownFields = unknownFields
+      return this
     }
   }
 

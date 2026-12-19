@@ -101,6 +101,7 @@ private class OneofGenerator(
                 PropertySpec.builder(v.fieldName, v.type)
                     .addAnnotation(
                         AnnotationSpec.builder(GeneratedProperty::class)
+                            .useSiteTarget(AnnotationSpec.UseSiteTarget.GET)
                             .addMember("${v.number}")
                             .build()
                     )
@@ -195,6 +196,7 @@ private class OneofGenerator(
                 PropertySpec.builder(v.fieldName, String::class)
                     .addAnnotation(
                         AnnotationSpec.builder(GeneratedProperty::class)
+                            .useSiteTarget(AnnotationSpec.UseSiteTarget.GET)
                             .addMember("${v.number}")
                             .build()
                     )
