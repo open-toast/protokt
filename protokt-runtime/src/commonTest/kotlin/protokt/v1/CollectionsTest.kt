@@ -18,6 +18,7 @@ package protokt.v1
 import kotlin.test.Test
 import kotlin.test.assertEquals
 import kotlin.test.assertFails
+import kotlin.test.assertNull
 import kotlin.test.assertTrue
 
 class CollectionsTest {
@@ -74,4 +75,38 @@ class CollectionsTest {
         assertEquals(expected.hashCode(), entry.hashCode())
         assertEquals(expected.toString(), entry.toString())
     }
+
+    @Test
+    fun frozenListEqualsDoesNotExposeItsBackingList() {
+        val frozen = DefaultCollectionFactory.freezeList(listOf(1, 2, 3))
+        val capturing = CapturingEquals()
+
+        frozen.equals(capturing)
+
+        assertNull(capturing.captured)
+        assertEquals(listOf(1, 2, 3), frozen)
+    }
+
+    @Test
+    fun frozenMapEqualsDoesNotExposeItsBackingMap() {
+        val frozen = DefaultCollectionFactory.freezeMap(mapOf(1 to "one"))
+        val capturing = CapturingEquals()
+
+        frozen.equals(capturing)
+
+        assertNull(capturing.captured)
+        assertEquals(mapOf(1 to "one"), frozen)
+    }
+}
+
+private class CapturingEquals {
+    var captured: Any? = null
+
+    override fun equals(other: Any?): Boolean {
+        captured = other
+        return false
+    }
+
+    override fun hashCode() =
+        0
 }
