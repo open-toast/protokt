@@ -217,6 +217,32 @@ class WrapperTypesTest {
     }
 
     @Test
+    fun `a wrapped oneof value converts on access and reserializes unchanged`() {
+        val oneByteUuid = byteArrayOf(0x12, 0x01, 0x00)
+
+        val deserialized = assertDoesNotThrow<OneofWrappers> { OneofWrappers.deserialize(oneByteUuid) }
+
+        assertThat(deserialized.serializedSize()).isEqualTo(oneByteUuid.size)
+        assertThat(deserialized.serialize()).isEqualTo(oneByteUuid)
+        assertThrows<IllegalArgumentException> { (deserialized.wrappedOneof as WrappedOneof.UuidOneof).uuidOneof }
+    }
+
+    @Test
+    fun `a wrapped oneof alternative behaves like a data class`() {
+        val other = UUID.randomUUID()
+        val alternative = WrappedOneof.UuidOneof(model.uuid)
+        val (component) = alternative
+
+        assertThat(component).isEqualTo(model.uuid)
+        assertThat(alternative).isEqualTo(WrappedOneof.UuidOneof(model.uuid))
+        assertThat(alternative.hashCode()).isEqualTo(WrappedOneof.UuidOneof(model.uuid).hashCode())
+        assertThat(alternative).isNotEqualTo(WrappedOneof.UuidOneof(other))
+        assertThat(alternative.copy()).isEqualTo(alternative)
+        assertThat(alternative.copy(uuidOneof = other)).isEqualTo(WrappedOneof.UuidOneof(other))
+        assertThat(alternative.toString()).isEqualTo("UuidOneof(uuidOneof=${model.uuid})")
+    }
+
+    @Test
     fun `round trip should preserve id oneof`() {
         val deserialized = OneofWrappers.deserialize(
             OneofWrappers {

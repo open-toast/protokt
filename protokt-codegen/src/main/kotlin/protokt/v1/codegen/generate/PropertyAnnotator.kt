@@ -18,8 +18,10 @@ package protokt.v1.codegen.generate
 import com.squareup.kotlinpoet.CodeBlock
 import com.squareup.kotlinpoet.ParameterizedTypeName.Companion.parameterizedBy
 import com.squareup.kotlinpoet.TypeName
+import com.squareup.kotlinpoet.asClassName
 import com.squareup.kotlinpoet.asTypeName
 import protokt.v1.Bytes
+import protokt.v1.StringConverter
 import protokt.v1.codegen.generate.CodeGenerator.Context
 import protokt.v1.codegen.generate.Deprecation.renderOptions
 import protokt.v1.codegen.generate.Implements.overrides
@@ -181,11 +183,19 @@ internal sealed class CachingFieldInfo {
     /** Whether the cached LazyReference is nullable (message-typed wrappers are nullable because absence = null). */
     open val nullable: Boolean get() = false
 
-    data class PlainString(override val nullable: Boolean) : CachingFieldInfo()
+    abstract val converterClassName: com.squareup.kotlinpoet.ClassName
+
+    abstract val wireTypeName: com.squareup.kotlinpoet.TypeName
+
+    data class PlainString(override val nullable: Boolean) : CachingFieldInfo() {
+        override val converterClassName = StringConverter::class.asClassName()
+
+        override val wireTypeName = Bytes::class.asTypeName()
+    }
 
     data class Converted(
-        val converterClassName: com.squareup.kotlinpoet.ClassName,
-        val wireTypeName: com.squareup.kotlinpoet.TypeName,
+        override val converterClassName: com.squareup.kotlinpoet.ClassName,
+        override val wireTypeName: com.squareup.kotlinpoet.TypeName,
         val fieldType: protokt.v1.reflect.FieldType,
         override val nullable: Boolean
     ) : CachingFieldInfo()
