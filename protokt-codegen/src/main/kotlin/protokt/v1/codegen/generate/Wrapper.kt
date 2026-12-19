@@ -159,8 +159,9 @@ internal object Wrapper {
 
     fun StandardField.repeatedCachingFieldInfo(ctx: Context): RepeatedCachingInfo? {
         if (!repeated || isMap) return null
-        if (type == FieldType.String) return RepeatedCachingInfo.PlainString
-        if (!wrapped) return null
+        if (!wrapped) {
+            return if (type == FieldType.String) RepeatedCachingInfo.PlainString else null
+        }
         return withWrapper(ctx.info.context) { details ->
             RepeatedCachingInfo.Converted(
                 details.converter::class.asClassName(),
