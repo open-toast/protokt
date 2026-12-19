@@ -18,9 +18,6 @@ package protokt.v1
 import org.khronos.webgl.Int8Array
 import org.khronos.webgl.Uint8Array
 
-internal fun Uint8Array.asByteArray() =
-    Int8Array(buffer, byteOffset, length).unsafeCast<ByteArray>()
-
 internal fun ByteArray.asUint8Array() =
     Uint8Array(
         unsafeCast<Int8Array>().buffer,
