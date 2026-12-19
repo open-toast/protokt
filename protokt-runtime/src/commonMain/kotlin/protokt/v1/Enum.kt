@@ -15,6 +15,7 @@
 
 package protokt.v1
 
+@SubclassOptInRequired(OnlyForUseByGeneratedProtoCode::class)
 abstract class Enum {
     abstract val value: Int
     abstract val name: String

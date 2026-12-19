@@ -13,6 +13,8 @@
  * limitations under the License.
  */
 
+@file:OptIn(OnlyForUseByGeneratedProtoCode::class)
+
 package protokt.v1.buf.validate
 
 import build.buf.protovalidate.Config
@@ -22,6 +24,7 @@ import com.google.protobuf.Descriptors.Descriptor
 import protokt.v1.Beta
 import protokt.v1.GeneratedMessage
 import protokt.v1.Message
+import protokt.v1.OnlyForUseByGeneratedProtoCode
 import protokt.v1.google.protobuf.RuntimeContext
 import java.util.concurrent.ConcurrentHashMap
 import kotlin.reflect.full.findAnnotation

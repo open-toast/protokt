@@ -15,7 +15,7 @@
 
 package protokt.v1
 
-@OnlyForUseByGeneratedProtoCode
+@SubclassOptInRequired(ProtoktExtensionApi::class)
 interface CollectionFactory {
     fun <T> listBuilder(): ListBuilder<T>
     fun <K, V> mapBuilder(): MapBuilder<K, V>

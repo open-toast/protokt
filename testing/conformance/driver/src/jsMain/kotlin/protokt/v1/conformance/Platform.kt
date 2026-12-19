@@ -13,6 +13,8 @@
  * limitations under the License.
  */
 
+@file:OptIn(Beta::class)
+
 package protokt.v1.conformance
 
 import kotlinx.coroutines.CoroutineScope
@@ -23,6 +25,7 @@ import kotlinx.io.readByteArray
 import org.khronos.webgl.ArrayBufferView
 import org.khronos.webgl.Int8Array
 import org.khronos.webgl.Uint8Array
+import protokt.v1.Beta
 import protokt.v1.Bytes
 import protokt.v1.Deserializer
 import protokt.v1.Message

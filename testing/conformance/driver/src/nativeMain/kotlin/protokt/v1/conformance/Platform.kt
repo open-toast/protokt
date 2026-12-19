@@ -15,7 +15,8 @@
 
 @file:OptIn(
     kotlinx.cinterop.ExperimentalForeignApi::class,
-    kotlinx.cinterop.UnsafeNumber::class
+    kotlinx.cinterop.UnsafeNumber::class,
+    Beta::class
 )
 
 package protokt.v1.conformance
@@ -36,6 +37,7 @@ import platform.posix.getenv
 import platform.posix.read
 import platform.posix.stdout
 import platform.posix.write
+import protokt.v1.Beta
 import protokt.v1.Bytes
 import protokt.v1.Deserializer
 import protokt.v1.Message

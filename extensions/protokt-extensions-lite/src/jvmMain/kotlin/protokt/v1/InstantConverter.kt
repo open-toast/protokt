@@ -18,6 +18,7 @@ package protokt.v1
 import protokt.v1.google.protobuf.Timestamp
 import java.time.Instant
 
+@OnlyForUseByGeneratedProtoCode
 object InstantConverter : Converter<Timestamp, Instant> {
     override val wireType = Timestamp::class
 

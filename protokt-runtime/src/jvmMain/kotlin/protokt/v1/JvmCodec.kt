@@ -19,6 +19,7 @@ import java.io.InputStream
 import java.io.OutputStream
 import java.nio.ByteBuffer
 
+@SubclassOptInRequired(ProtoktExtensionApi::class)
 interface JvmCodec : Codec {
     fun serialize(message: Message, outputStream: OutputStream)
 

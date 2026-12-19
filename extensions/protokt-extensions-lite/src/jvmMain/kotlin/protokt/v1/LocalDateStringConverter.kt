@@ -17,6 +17,7 @@ package protokt.v1
 
 import java.time.LocalDate
 
+@OnlyForUseByGeneratedProtoCode
 object LocalDateStringConverter : Converter<String, LocalDate> {
     override val wireType = String::class
 

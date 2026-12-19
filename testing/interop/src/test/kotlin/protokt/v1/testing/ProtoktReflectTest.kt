@@ -13,6 +13,8 @@
  * limitations under the License.
  */
 
+@file:OptIn(Beta::class, OnlyForUseByGeneratedProtoCode::class)
+
 package protokt.v1.testing
 
 import com.google.common.truth.Truth.assertThat
@@ -30,7 +32,9 @@ import org.junit.jupiter.params.ParameterizedTest
 import org.junit.jupiter.params.provider.MethodSource
 import org.junit.jupiter.params.provider.ValueSource
 import proto3_unittest.UnittestProto3
+import protokt.v1.Beta
 import protokt.v1.Bytes
+import protokt.v1.OnlyForUseByGeneratedProtoCode
 import protokt.v1.ProtoktDecodeException
 import protokt.v1.UnknownField
 import protokt.v1.UnknownFieldSet

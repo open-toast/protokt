@@ -35,7 +35,6 @@ class UnknownFieldSet private constructor(
     fun size() =
         fieldMap.entries.sumOf { (fieldNumber, field) -> field.size(fieldNumber) }
 
-    @OnlyForUseByGeneratedProtoCode
     fun forEach(action: (UInt, Field) -> Unit) {
         fieldMap.forEach { (k, v) -> action(k, v) }
     }
@@ -61,6 +60,7 @@ class UnknownFieldSet private constructor(
             builder?.build() ?: EMPTY
     }
 
+    @OnlyForUseByGeneratedProtoCode
     class Builder {
         private val fields = linkedMapOf<UInt, Field.Builder>()
 
@@ -85,12 +85,10 @@ class UnknownFieldSet private constructor(
         val fixed64 = freezeList(orderedValues.filterIsInstance<Fixed64Val>())
         val lengthDelimited = freezeList(orderedValues.filterIsInstance<LengthDelimitedVal>())
 
-        @OnlyForUseByGeneratedProtoCode
-        fun size(fieldNumber: UInt) =
+        internal fun size(fieldNumber: UInt) =
             orderedValues.sumOf { sizeOf(WireFormat.makeTag(fieldNumber, it.wireType)) + it.size() }
 
-        @OnlyForUseByGeneratedProtoCode
-        fun write(fieldNumber: UInt, serializer: Writer) {
+        internal fun write(fieldNumber: UInt, serializer: Writer) {
             orderedValues.forEach { it.write(fieldNumber, serializer) }
         }
 

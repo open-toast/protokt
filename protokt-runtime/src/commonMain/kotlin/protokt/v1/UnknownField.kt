@@ -25,18 +25,22 @@ class UnknownField private constructor(
 ) {
     companion object {
         @JvmStatic
+        @OnlyForUseByGeneratedProtoCode
         fun varint(fieldNumber: UInt, varint: Long) =
             UnknownField(fieldNumber, VarintVal(varint.toULong()))
 
         @JvmStatic
+        @OnlyForUseByGeneratedProtoCode
         fun fixed32(fieldNumber: UInt, fixed32: UInt) =
             UnknownField(fieldNumber, Fixed32Val(fixed32))
 
         @JvmStatic
+        @OnlyForUseByGeneratedProtoCode
         fun fixed64(fieldNumber: UInt, fixed64: ULong) =
             UnknownField(fieldNumber, Fixed64Val(fixed64))
 
         @JvmStatic
+        @OnlyForUseByGeneratedProtoCode
         fun lengthDelimited(fieldNumber: UInt, bytes: ByteArray) =
             lengthDelimited(fieldNumber, Bytes.from(bytes))
 
@@ -50,7 +54,7 @@ sealed interface UnknownValue {
 }
 
 @JvmInline
-value class VarintVal(
+value class VarintVal internal constructor(
     val value: ULong
 ) : UnknownValue {
     override fun size() =
@@ -58,7 +62,7 @@ value class VarintVal(
 }
 
 @JvmInline
-value class Fixed32Val(
+value class Fixed32Val internal constructor(
     val value: UInt
 ) : UnknownValue {
     override fun size() =
@@ -66,7 +70,7 @@ value class Fixed32Val(
 }
 
 @JvmInline
-value class Fixed64Val(
+value class Fixed64Val internal constructor(
     val value: ULong
 ) : UnknownValue {
     override fun size() =
@@ -74,7 +78,7 @@ value class Fixed64Val(
 }
 
 @JvmInline
-value class LengthDelimitedVal(
+value class LengthDelimitedVal internal constructor(
     val value: Bytes
 ) : UnknownValue {
     override fun size() =

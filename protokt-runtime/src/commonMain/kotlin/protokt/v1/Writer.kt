@@ -15,7 +15,7 @@
 
 package protokt.v1
 
-@OnlyForUseByGeneratedProtoCode
+@ProtoktExtensionApi
 interface Writer {
     fun writeFixed32(i: UInt)
     fun writeUInt32(i: UInt)

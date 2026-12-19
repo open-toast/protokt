@@ -18,6 +18,7 @@ package protokt.v1
 import java.nio.ByteBuffer
 import java.util.UUID
 
+@OnlyForUseByGeneratedProtoCode
 object UuidBytesConverter : Converter<Bytes, UUID> {
     override val wireType = Bytes::class
 

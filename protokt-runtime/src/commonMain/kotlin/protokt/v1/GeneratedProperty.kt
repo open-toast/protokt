@@ -15,6 +15,7 @@
 
 package protokt.v1
 
+@OnlyForUseByGeneratedProtoCode
 @Target(AnnotationTarget.PROPERTY)
 annotation class GeneratedProperty(
     /**

@@ -44,7 +44,7 @@ private val UNPACKED_CODEGEN_ATTRIBUTE = Attribute.of("unpackedCodegen", Boolean
  * Unzip an application distribution and chmox +x the launchers.
  */
 @DisableCachingByDefault(because = "Not worth caching")
-abstract class UnzipDistTransform : TransformAction<TransformParameters.None> {
+internal abstract class UnzipDistTransform : TransformAction<TransformParameters.None> {
     @get:InputArtifact
     @get:PathSensitive(PathSensitivity.NAME_ONLY)
     abstract val zippedFile: Provider<FileSystemLocation>

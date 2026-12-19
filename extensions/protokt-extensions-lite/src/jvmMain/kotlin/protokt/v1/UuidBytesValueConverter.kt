@@ -18,6 +18,7 @@ package protokt.v1
 import protokt.v1.google.protobuf.BytesValue
 import java.util.UUID
 
+@OnlyForUseByGeneratedProtoCode
 object UuidBytesValueConverter : Converter<BytesValue, UUID> {
     override val wireType = BytesValue::class
 

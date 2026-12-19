@@ -15,7 +15,7 @@
 
 package protokt.v1
 
-@OnlyForUseByGeneratedProtoCode
+@ProtoktExtensionApi
 interface Reader {
     val lastTag: UInt
 

@@ -13,9 +13,12 @@
  * limitations under the License.
  */
 
+@file:OptIn(OnlyForUseByGeneratedProtoCode::class)
+
 package protokt.v1.testing
 
 import protokt.v1.Message
+import protokt.v1.OnlyForUseByGeneratedProtoCode
 
 interface IModel3 : Message {
     val id: String?

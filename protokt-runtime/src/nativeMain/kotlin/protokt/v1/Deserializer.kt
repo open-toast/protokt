@@ -15,6 +15,7 @@
 
 package protokt.v1
 
+@SubclassOptInRequired(OnlyForUseByGeneratedProtoCode::class)
 actual interface Deserializer<T : Message> {
     actual fun deserialize(bytes: Bytes): T
 

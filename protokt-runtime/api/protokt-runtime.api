@@ -166,7 +166,6 @@ public final class protokt/v1/ExtensionKt {
 
 public final class protokt/v1/Fixed32Val : protokt/v1/UnknownValue {
 	public static final synthetic fun box-impl (I)Lprotokt/v1/Fixed32Val;
-	public static fun constructor-impl (I)I
 	public fun equals (Ljava/lang/Object;)Z
 	public static fun equals-impl (ILjava/lang/Object;)Z
 	public static final fun equals-impl0 (II)Z
@@ -182,7 +181,6 @@ public final class protokt/v1/Fixed32Val : protokt/v1/UnknownValue {
 
 public final class protokt/v1/Fixed64Val : protokt/v1/UnknownValue {
 	public static final synthetic fun box-impl (J)Lprotokt/v1/Fixed64Val;
-	public static fun constructor-impl (J)J
 	public fun equals (Ljava/lang/Object;)Z
 	public static fun equals-impl (JLjava/lang/Object;)Z
 	public static final fun equals-impl0 (JJ)Z
@@ -255,7 +253,6 @@ public final class protokt/v1/LazyReference {
 
 public final class protokt/v1/LengthDelimitedVal : protokt/v1/UnknownValue {
 	public static final synthetic fun box-impl (Lprotokt/v1/Bytes;)Lprotokt/v1/LengthDelimitedVal;
-	public static fun constructor-impl (Lprotokt/v1/Bytes;)Lprotokt/v1/Bytes;
 	public fun equals (Ljava/lang/Object;)Z
 	public static fun equals-impl (Lprotokt/v1/Bytes;Ljava/lang/Object;)Z
 	public static final fun equals-impl0 (Lprotokt/v1/Bytes;Lprotokt/v1/Bytes;)Z
@@ -295,6 +292,9 @@ public abstract interface annotation class protokt/v1/OnlyForUseByGeneratedProto
 public final class protokt/v1/ProtoktDecodeException : java/lang/RuntimeException {
 	public fun <init> (Ljava/lang/String;)V
 	public fun <init> (Ljava/lang/String;Ljava/lang/Throwable;)V
+}
+
+public abstract interface annotation class protokt/v1/ProtoktExtensionApi : java/lang/annotation/Annotation {
 }
 
 public abstract interface class protokt/v1/Reader {
@@ -405,9 +405,7 @@ public final class protokt/v1/UnknownFieldSet$Field {
 	public final fun getLengthDelimited ()Ljava/util/List;
 	public final fun getVarint ()Ljava/util/List;
 	public fun hashCode ()I
-	public final fun size-WZ4Q5Ns (I)I
 	public fun toString ()Ljava/lang/String;
-	public final fun write-qim9Vi0 (ILprotokt/v1/Writer;)V
 }
 
 public abstract interface class protokt/v1/UnknownValue {
@@ -416,7 +414,6 @@ public abstract interface class protokt/v1/UnknownValue {
 
 public final class protokt/v1/VarintVal : protokt/v1/UnknownValue {
 	public static final synthetic fun box-impl (J)Lprotokt/v1/VarintVal;
-	public static fun constructor-impl (J)J
 	public fun equals (Ljava/lang/Object;)Z
 	public static fun equals-impl (JLjava/lang/Object;)Z
 	public static final fun equals-impl0 (JJ)Z

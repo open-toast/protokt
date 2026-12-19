@@ -15,6 +15,7 @@
 
 package protokt.v1
 
+@OnlyForUseByGeneratedProtoCode
 object InetSocketAddressConverter : Converter<InetSocketAddress, java.net.InetSocketAddress> {
     override val wireType = InetSocketAddress::class
 

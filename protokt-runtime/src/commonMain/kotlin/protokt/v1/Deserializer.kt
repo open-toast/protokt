@@ -15,6 +15,7 @@
 
 package protokt.v1
 
+@SubclassOptInRequired(OnlyForUseByGeneratedProtoCode::class)
 expect interface Deserializer<T : Message> {
     fun deserialize(reader: Reader): T
 
