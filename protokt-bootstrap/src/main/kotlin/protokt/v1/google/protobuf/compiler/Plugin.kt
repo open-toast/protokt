@@ -26,7 +26,6 @@ import protokt.v1.Bytes
 import protokt.v1.Collections.freezeList
 import protokt.v1.Collections.listBuilder
 import protokt.v1.Enum
-import protokt.v1.EnumDeserializer
 import protokt.v1.GeneratedMessage
 import protokt.v1.GeneratedProperty
 import protokt.v1.LazyConvertingList
@@ -49,6 +48,7 @@ import kotlin.Suppress
 import kotlin.ULong
 import kotlin.Unit
 import kotlin.collections.List
+import kotlin.jvm.JvmField
 import kotlin.jvm.JvmStatic
 import kotlin.jvm.Transient
 
@@ -734,27 +734,36 @@ public class CodeGeneratorResponse private constructor(
   /**
    * Sync with code_generator.h.
    */
-  public sealed class Feature(
+  public class Feature private constructor(
     override val `value`: Int,
-    override val name: String
+    override val name: String,
+    public val kind: Kind
   ) : Enum() {
-    public object NONE : Feature(0, "NONE")
+    public enum class Kind {
+      NONE,
+      PROTO3_OPTIONAL,
+      SUPPORTS_EDITIONS,
+      UNRECOGNIZED
+    }
 
-    public object PROTO3_OPTIONAL : Feature(1, "PROTO3_OPTIONAL")
+    public companion object {
+      @JvmField
+      public val NONE: Feature = Feature(0, "NONE", Kind.NONE)
 
-    public object SUPPORTS_EDITIONS : Feature(2, "SUPPORTS_EDITIONS")
+      @JvmField
+      public val PROTO3_OPTIONAL: Feature = Feature(1, "PROTO3_OPTIONAL", Kind.PROTO3_OPTIONAL)
 
-    public class UNRECOGNIZED internal constructor(
-      `value`: Int
-    ) : Feature(value, "UNRECOGNIZED")
+      @JvmField
+      public val SUPPORTS_EDITIONS: Feature =
+        Feature(2, "SUPPORTS_EDITIONS", Kind.SUPPORTS_EDITIONS)
 
-    public companion object Deserializer : EnumDeserializer<Feature> {
-      override fun deserialize(`value`: Int): Feature =
+      @JvmStatic
+      public fun deserialize(`value`: Int): Feature =
         when (value) {
           0 -> NONE
           1 -> PROTO3_OPTIONAL
           2 -> SUPPORTS_EDITIONS
-          else -> UNRECOGNIZED(value)
+          else -> Feature(value, "UNRECOGNIZED", Kind.UNRECOGNIZED)
         }
     }
   }

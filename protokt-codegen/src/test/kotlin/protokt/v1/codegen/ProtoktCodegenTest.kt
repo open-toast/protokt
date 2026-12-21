@@ -36,7 +36,7 @@ class ProtoktCodegenTest : AbstractProtoktCodegenTest() {
     }
 
     @Test
-    fun `generated enum unrecognized constructor is internal`() {
+    fun `generated enum constructor is private`() {
         val generated =
             runPlugin("test.proto", transform = { this + "\nenum TestEnum { TEST_ENUM_UNSPECIFIED = 0; }\n" })
                 .orFail()
@@ -44,7 +44,8 @@ class ProtoktCodegenTest : AbstractProtoktCodegenTest() {
                 .fileList
                 .joinToString("\n") { it.content }
 
-        assertThat(generated).contains("public class UNRECOGNIZED internal constructor(")
+        assertThat(generated).contains("public class TestEnum private constructor(")
+        assertThat(generated).contains("public enum class Kind {")
         assertThat(generated).contains("@file:OptIn(protokt.v1.OnlyForUseByGeneratedProtoCode::class)")
     }
 }

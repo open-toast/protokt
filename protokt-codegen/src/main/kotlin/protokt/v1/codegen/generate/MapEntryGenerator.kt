@@ -267,7 +267,7 @@ private class MapEntryGenerator(
             return CodeBlock.of("%T.readValidatedBytes($READER)", StringConverter::class)
         }
         // Wrapped field or other: read the wire value directly
-        return CodeBlock.of("$READER.%L", field.readFn())
+        return field.read()
     }
 
     // Wire-type helper: construct on zero tag

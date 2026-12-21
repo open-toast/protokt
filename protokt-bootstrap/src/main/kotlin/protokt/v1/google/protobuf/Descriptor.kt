@@ -26,7 +26,6 @@ import protokt.v1.Bytes
 import protokt.v1.Collections.freezeList
 import protokt.v1.Collections.listBuilder
 import protokt.v1.Enum
-import protokt.v1.EnumDeserializer
 import protokt.v1.GeneratedMessage
 import protokt.v1.GeneratedProperty
 import protokt.v1.LazyConvertingList
@@ -50,50 +49,86 @@ import kotlin.Suppress
 import kotlin.ULong
 import kotlin.Unit
 import kotlin.collections.List
+import kotlin.jvm.JvmField
 import kotlin.jvm.JvmStatic
 import kotlin.jvm.Transient
 
 /**
  * The protocol compiler can output a FileDescriptorSet containing the .proto files it parses.
  */
-public sealed class Edition(
+public class Edition private constructor(
   override val `value`: Int,
-  override val name: String
+  override val name: String,
+  public val kind: Kind
 ) : Enum() {
-  public object EDITION_UNKNOWN : Edition(0, "EDITION_UNKNOWN")
+  public enum class Kind {
+    EDITION_UNKNOWN,
+    EDITION_LEGACY,
+    EDITION_PROTO2,
+    EDITION_PROTO3,
+    EDITION_2023,
+    EDITION_2024,
+    EDITION_2026,
+    EDITION_UNSTABLE,
+    EDITION_1_TEST_ONLY,
+    EDITION_2_TEST_ONLY,
+    EDITION_99997_TEST_ONLY,
+    EDITION_99998_TEST_ONLY,
+    EDITION_99999_TEST_ONLY,
+    EDITION_MAX,
+    UNRECOGNIZED
+  }
 
-  public object EDITION_LEGACY : Edition(900, "EDITION_LEGACY")
+  public companion object {
+    @JvmField
+    public val EDITION_UNKNOWN: Edition = Edition(0, "EDITION_UNKNOWN", Kind.EDITION_UNKNOWN)
 
-  public object EDITION_PROTO2 : Edition(998, "EDITION_PROTO2")
+    @JvmField
+    public val EDITION_LEGACY: Edition = Edition(900, "EDITION_LEGACY", Kind.EDITION_LEGACY)
 
-  public object EDITION_PROTO3 : Edition(999, "EDITION_PROTO3")
+    @JvmField
+    public val EDITION_PROTO2: Edition = Edition(998, "EDITION_PROTO2", Kind.EDITION_PROTO2)
 
-  public object EDITION_2023 : Edition(1000, "EDITION_2023")
+    @JvmField
+    public val EDITION_PROTO3: Edition = Edition(999, "EDITION_PROTO3", Kind.EDITION_PROTO3)
 
-  public object EDITION_2024 : Edition(1001, "EDITION_2024")
+    @JvmField
+    public val EDITION_2023: Edition = Edition(1_000, "EDITION_2023", Kind.EDITION_2023)
 
-  public object EDITION_2026 : Edition(1002, "EDITION_2026")
+    @JvmField
+    public val EDITION_2024: Edition = Edition(1_001, "EDITION_2024", Kind.EDITION_2024)
 
-  public object EDITION_UNSTABLE : Edition(9999, "EDITION_UNSTABLE")
+    @JvmField
+    public val EDITION_2026: Edition = Edition(1_002, "EDITION_2026", Kind.EDITION_2026)
 
-  public object EDITION_1_TEST_ONLY : Edition(1, "EDITION_1_TEST_ONLY")
+    @JvmField
+    public val EDITION_UNSTABLE: Edition = Edition(9_999, "EDITION_UNSTABLE", Kind.EDITION_UNSTABLE)
 
-  public object EDITION_2_TEST_ONLY : Edition(2, "EDITION_2_TEST_ONLY")
+    @JvmField
+    public val EDITION_1_TEST_ONLY: Edition =
+      Edition(1, "EDITION_1_TEST_ONLY", Kind.EDITION_1_TEST_ONLY)
 
-  public object EDITION_99997_TEST_ONLY : Edition(99997, "EDITION_99997_TEST_ONLY")
+    @JvmField
+    public val EDITION_2_TEST_ONLY: Edition =
+      Edition(2, "EDITION_2_TEST_ONLY", Kind.EDITION_2_TEST_ONLY)
 
-  public object EDITION_99998_TEST_ONLY : Edition(99998, "EDITION_99998_TEST_ONLY")
+    @JvmField
+    public val EDITION_99997_TEST_ONLY: Edition =
+      Edition(99_997, "EDITION_99997_TEST_ONLY", Kind.EDITION_99997_TEST_ONLY)
 
-  public object EDITION_99999_TEST_ONLY : Edition(99999, "EDITION_99999_TEST_ONLY")
+    @JvmField
+    public val EDITION_99998_TEST_ONLY: Edition =
+      Edition(99_998, "EDITION_99998_TEST_ONLY", Kind.EDITION_99998_TEST_ONLY)
 
-  public object EDITION_MAX : Edition(2147483647, "EDITION_MAX")
+    @JvmField
+    public val EDITION_99999_TEST_ONLY: Edition =
+      Edition(99_999, "EDITION_99999_TEST_ONLY", Kind.EDITION_99999_TEST_ONLY)
 
-  public class UNRECOGNIZED internal constructor(
-    `value`: Int
-  ) : Edition(value, "UNRECOGNIZED")
+    @JvmField
+    public val EDITION_MAX: Edition = Edition(2_147_483_647, "EDITION_MAX", Kind.EDITION_MAX)
 
-  public companion object Deserializer : EnumDeserializer<Edition> {
-    override fun deserialize(`value`: Int): Edition =
+    @JvmStatic
+    public fun deserialize(`value`: Int): Edition =
       when (value) {
         0 -> EDITION_UNKNOWN
         900 -> EDITION_LEGACY
@@ -109,7 +144,7 @@ public sealed class Edition(
         99_998 -> EDITION_99998_TEST_ONLY
         99_999 -> EDITION_99999_TEST_ONLY
         2_147_483_647 -> EDITION_MAX
-        else -> UNRECOGNIZED(value)
+        else -> Edition(value, "UNRECOGNIZED", Kind.UNRECOGNIZED)
       }
   }
 }
@@ -117,30 +152,41 @@ public sealed class Edition(
 /**
  * Describes a complete .proto file.
  */
-public sealed class SymbolVisibility(
+public class SymbolVisibility private constructor(
   override val `value`: Int,
-  override val name: String
+  override val name: String,
+  public val kind: Kind
 ) : Enum() {
-  public object VISIBILITY_UNSET : SymbolVisibility(0, "VISIBILITY_UNSET")
+  public enum class Kind {
+    VISIBILITY_UNSET,
+    VISIBILITY_LOCAL,
+    VISIBILITY_EXPORT,
+    UNRECOGNIZED
+  }
 
-  public object VISIBILITY_LOCAL : SymbolVisibility(1, "VISIBILITY_LOCAL")
+  public companion object {
+    @JvmField
+    public val VISIBILITY_UNSET: SymbolVisibility =
+      SymbolVisibility(0, "VISIBILITY_UNSET", Kind.VISIBILITY_UNSET)
 
-  /**
-   * Names of files imported by this file.
-   */
-  public object VISIBILITY_EXPORT : SymbolVisibility(2, "VISIBILITY_EXPORT")
+    @JvmField
+    public val VISIBILITY_LOCAL: SymbolVisibility =
+      SymbolVisibility(1, "VISIBILITY_LOCAL", Kind.VISIBILITY_LOCAL)
 
-  public class UNRECOGNIZED internal constructor(
-    `value`: Int
-  ) : SymbolVisibility(value, "UNRECOGNIZED")
+    /**
+     * Names of files imported by this file.
+     */
+    @JvmField
+    public val VISIBILITY_EXPORT: SymbolVisibility =
+      SymbolVisibility(2, "VISIBILITY_EXPORT", Kind.VISIBILITY_EXPORT)
 
-  public companion object Deserializer : EnumDeserializer<SymbolVisibility> {
-    override fun deserialize(`value`: Int): SymbolVisibility =
+    @JvmStatic
+    public fun deserialize(`value`: Int): SymbolVisibility =
       when (value) {
         0 -> VISIBILITY_UNSET
         1 -> VISIBILITY_LOCAL
         2 -> VISIBILITY_EXPORT
-        else -> UNRECOGNIZED(value)
+        else -> SymbolVisibility(value, "UNRECOGNIZED", Kind.UNRECOGNIZED)
       }
   }
 }
@@ -771,7 +817,7 @@ public class FileDescriptorProto private constructor(
           }
 
           112u -> {
-            edition = reader.readEnum(Edition)
+            edition = Edition.deserialize(reader.readInt32())
           }
 
           122u -> {
@@ -1181,7 +1227,7 @@ public class DescriptorProto private constructor(
           }
 
           88u -> {
-            visibility = reader.readEnum(SymbolVisibility)
+            visibility = SymbolVisibility.deserialize(reader.readInt32())
           }
 
           else -> {
@@ -1660,7 +1706,7 @@ public class ExtensionRangeOptions private constructor(
           }
 
           24u -> {
-            verification = reader.readEnum(VerificationState)
+            verification = VerificationState.deserialize(reader.readInt32())
           }
 
           402u -> {
@@ -1694,27 +1740,34 @@ public class ExtensionRangeOptions private constructor(
   /**
    * The verification state of the extension range.
    */
-  public sealed class VerificationState(
+  public class VerificationState private constructor(
     override val `value`: Int,
-    override val name: String
+    override val name: String,
+    public val kind: Kind
   ) : Enum() {
-    /**
-     * All the extensions of the range must be declared.
-     */
-    public object DECLARATION : VerificationState(0, "DECLARATION")
+    public enum class Kind {
+      DECLARATION,
+      UNVERIFIED,
+      UNRECOGNIZED
+    }
 
-    public object UNVERIFIED : VerificationState(1, "UNVERIFIED")
+    public companion object {
+      /**
+       * All the extensions of the range must be declared.
+       */
+      @JvmField
+      public val DECLARATION: VerificationState =
+        VerificationState(0, "DECLARATION", Kind.DECLARATION)
 
-    public class UNRECOGNIZED internal constructor(
-      `value`: Int
-    ) : VerificationState(value, "UNRECOGNIZED")
+      @JvmField
+      public val UNVERIFIED: VerificationState = VerificationState(1, "UNVERIFIED", Kind.UNVERIFIED)
 
-    public companion object Deserializer : EnumDeserializer<VerificationState> {
-      override fun deserialize(`value`: Int): VerificationState =
+      @JvmStatic
+      public fun deserialize(`value`: Int): VerificationState =
         when (value) {
           0 -> DECLARATION
           1 -> UNVERIFIED
-          else -> UNRECOGNIZED(value)
+          else -> VerificationState(value, "UNRECOGNIZED", Kind.UNRECOGNIZED)
         }
     }
   }
@@ -2301,11 +2354,11 @@ public class FieldDescriptorProto private constructor(
           }
 
           32u -> {
-            label = reader.readEnum(Label)
+            label = Label.deserialize(reader.readInt32())
           }
 
           40u -> {
-            type = reader.readEnum(Type)
+            type = Type.deserialize(reader.readInt32())
           }
 
           50u -> {
@@ -2347,67 +2400,105 @@ public class FieldDescriptorProto private constructor(
       Builder().apply(dsl).build()
   }
 
-  public sealed class Type(
+  public class Type private constructor(
     override val `value`: Int,
-    override val name: String
+    override val name: String,
+    public val kind: Kind
   ) : Enum() {
-    /**
-     * 0 is reserved for errors. Order is weird for historical reasons.
-     */
-    public object DOUBLE : Type(1, "DOUBLE")
+    public enum class Kind {
+      DOUBLE,
+      FLOAT,
+      INT64,
+      UINT64,
+      INT32,
+      FIXED64,
+      FIXED32,
+      BOOL,
+      STRING,
+      GROUP,
+      MESSAGE,
+      BYTES,
+      UINT32,
+      ENUM,
+      SFIXED32,
+      SFIXED64,
+      SINT32,
+      SINT64,
+      UNRECOGNIZED
+    }
 
-    public object FLOAT : Type(2, "FLOAT")
+    public companion object {
+      /**
+       * 0 is reserved for errors. Order is weird for historical reasons.
+       */
+      @JvmField
+      public val DOUBLE: Type = Type(1, "DOUBLE", Kind.DOUBLE)
 
-    /**
-     * Not ZigZag encoded.  Negative numbers take 10 bytes.  Use TYPE_SINT64 if negative values are likely.
-     */
-    public object INT64 : Type(3, "INT64")
+      @JvmField
+      public val FLOAT: Type = Type(2, "FLOAT", Kind.FLOAT)
 
-    public object UINT64 : Type(4, "UINT64")
+      /**
+       * Not ZigZag encoded.  Negative numbers take 10 bytes.  Use TYPE_SINT64 if negative values are likely.
+       */
+      @JvmField
+      public val INT64: Type = Type(3, "INT64", Kind.INT64)
 
-    /**
-     * Not ZigZag encoded.  Negative numbers take 10 bytes.  Use TYPE_SINT32 if negative values are likely.
-     */
-    public object INT32 : Type(5, "INT32")
+      @JvmField
+      public val UINT64: Type = Type(4, "UINT64", Kind.UINT64)
 
-    public object FIXED64 : Type(6, "FIXED64")
+      /**
+       * Not ZigZag encoded.  Negative numbers take 10 bytes.  Use TYPE_SINT32 if negative values are likely.
+       */
+      @JvmField
+      public val INT32: Type = Type(5, "INT32", Kind.INT32)
 
-    public object FIXED32 : Type(7, "FIXED32")
+      @JvmField
+      public val FIXED64: Type = Type(6, "FIXED64", Kind.FIXED64)
 
-    public object BOOL : Type(8, "BOOL")
+      @JvmField
+      public val FIXED32: Type = Type(7, "FIXED32", Kind.FIXED32)
 
-    public object STRING : Type(9, "STRING")
+      @JvmField
+      public val BOOL: Type = Type(8, "BOOL", Kind.BOOL)
 
-    /**
-     * Tag-delimited aggregate. Group type is deprecated and not supported after google.protobuf. However, Proto3 implementations should still be able to parse the group wire format and treat group fields as unknown fields.  In Editions, the group wire format can be enabled via the `message_encoding` feature.
-     */
-    public object GROUP : Type(10, "GROUP")
+      @JvmField
+      public val STRING: Type = Type(9, "STRING", Kind.STRING)
 
-    public object MESSAGE : Type(11, "MESSAGE")
+      /**
+       * Tag-delimited aggregate. Group type is deprecated and not supported after google.protobuf. However, Proto3 implementations should still be able to parse the group wire format and treat group fields as unknown fields.  In Editions, the group wire format can be enabled via the `message_encoding` feature.
+       */
+      @JvmField
+      public val GROUP: Type = Type(10, "GROUP", Kind.GROUP)
 
-    /**
-     * New in version 2.
-     */
-    public object BYTES : Type(12, "BYTES")
+      @JvmField
+      public val MESSAGE: Type = Type(11, "MESSAGE", Kind.MESSAGE)
 
-    public object UINT32 : Type(13, "UINT32")
+      /**
+       * New in version 2.
+       */
+      @JvmField
+      public val BYTES: Type = Type(12, "BYTES", Kind.BYTES)
 
-    public object ENUM : Type(14, "ENUM")
+      @JvmField
+      public val UINT32: Type = Type(13, "UINT32", Kind.UINT32)
 
-    public object SFIXED32 : Type(15, "SFIXED32")
+      @JvmField
+      public val ENUM: Type = Type(14, "ENUM", Kind.ENUM)
 
-    public object SFIXED64 : Type(16, "SFIXED64")
+      @JvmField
+      public val SFIXED32: Type = Type(15, "SFIXED32", Kind.SFIXED32)
 
-    public object SINT32 : Type(17, "SINT32")
+      @JvmField
+      public val SFIXED64: Type = Type(16, "SFIXED64", Kind.SFIXED64)
 
-    public object SINT64 : Type(18, "SINT64")
+      @JvmField
+      public val SINT32: Type = Type(17, "SINT32", Kind.SINT32)
 
-    public class UNRECOGNIZED internal constructor(
-      `value`: Int
-    ) : Type(value, "UNRECOGNIZED")
+      @JvmField
+      public val SINT64: Type = Type(18, "SINT64", Kind.SINT64)
 
-    public companion object Deserializer : EnumDeserializer<Type> {
-      override fun deserialize(`value`: Int): Type =
+      @JvmStatic
+      public fun deserialize(`value`: Int): Type =
         when (value) {
           1 -> DOUBLE
           2 -> FLOAT
@@ -2427,38 +2518,46 @@ public class FieldDescriptorProto private constructor(
           16 -> SFIXED64
           17 -> SINT32
           18 -> SINT64
-          else -> UNRECOGNIZED(value)
+          else -> Type(value, "UNRECOGNIZED", Kind.UNRECOGNIZED)
         }
     }
   }
 
-  public sealed class Label(
+  public class Label private constructor(
     override val `value`: Int,
-    override val name: String
+    override val name: String,
+    public val kind: Kind
   ) : Enum() {
-    /**
-     * 0 is reserved for errors
-     */
-    public object OPTIONAL : Label(1, "OPTIONAL")
+    public enum class Kind {
+      OPTIONAL,
+      REPEATED,
+      REQUIRED,
+      UNRECOGNIZED
+    }
 
-    public object REPEATED : Label(3, "REPEATED")
+    public companion object {
+      /**
+       * 0 is reserved for errors
+       */
+      @JvmField
+      public val OPTIONAL: Label = Label(1, "OPTIONAL", Kind.OPTIONAL)
 
-    /**
-     * The required label is only allowed in google.protobuf.  In proto3 and Editions it's explicitly prohibited.  In Editions, the `field_presence` feature can be used to get this behavior.
-     */
-    public object REQUIRED : Label(2, "REQUIRED")
+      @JvmField
+      public val REPEATED: Label = Label(3, "REPEATED", Kind.REPEATED)
 
-    public class UNRECOGNIZED internal constructor(
-      `value`: Int
-    ) : Label(value, "UNRECOGNIZED")
+      /**
+       * The required label is only allowed in google.protobuf.  In proto3 and Editions it's explicitly prohibited.  In Editions, the `field_presence` feature can be used to get this behavior.
+       */
+      @JvmField
+      public val REQUIRED: Label = Label(2, "REQUIRED", Kind.REQUIRED)
 
-    public companion object Deserializer : EnumDeserializer<Label> {
-      override fun deserialize(`value`: Int): Label =
+      @JvmStatic
+      public fun deserialize(`value`: Int): Label =
         when (value) {
           1 -> OPTIONAL
           3 -> REPEATED
           2 -> REQUIRED
-          else -> UNRECOGNIZED(value)
+          else -> Label(value, "UNRECOGNIZED", Kind.UNRECOGNIZED)
         }
     }
   }
@@ -2860,7 +2959,7 @@ public class EnumDescriptorProto private constructor(
           }
 
           48u -> {
-            visibility = reader.readEnum(SymbolVisibility)
+            visibility = SymbolVisibility.deserialize(reader.readInt32())
           }
 
           else -> {
@@ -4210,7 +4309,7 @@ public class FileOptions private constructor(
           }
 
           72u -> {
-            optimizeFor = reader.readEnum(OptimizeMode)
+            optimizeFor = OptimizeMode.deserialize(reader.readInt32())
           }
 
           80u -> {
@@ -4308,30 +4407,38 @@ public class FileOptions private constructor(
   /**
    * Generated classes can be optimized for speed or code size.
    */
-  public sealed class OptimizeMode(
+  public class OptimizeMode private constructor(
     override val `value`: Int,
-    override val name: String
+    override val name: String,
+    public val kind: Kind
   ) : Enum() {
-    public object SPEED : OptimizeMode(1, "SPEED")
+    public enum class Kind {
+      SPEED,
+      CODE_SIZE,
+      LITE_RUNTIME,
+      UNRECOGNIZED
+    }
 
-    /**
-     * etc.
-     */
-    public object CODE_SIZE : OptimizeMode(2, "CODE_SIZE")
+    public companion object {
+      @JvmField
+      public val SPEED: OptimizeMode = OptimizeMode(1, "SPEED", Kind.SPEED)
 
-    public object LITE_RUNTIME : OptimizeMode(3, "LITE_RUNTIME")
+      /**
+       * etc.
+       */
+      @JvmField
+      public val CODE_SIZE: OptimizeMode = OptimizeMode(2, "CODE_SIZE", Kind.CODE_SIZE)
 
-    public class UNRECOGNIZED internal constructor(
-      `value`: Int
-    ) : OptimizeMode(value, "UNRECOGNIZED")
+      @JvmField
+      public val LITE_RUNTIME: OptimizeMode = OptimizeMode(3, "LITE_RUNTIME", Kind.LITE_RUNTIME)
 
-    public companion object Deserializer : EnumDeserializer<OptimizeMode> {
-      override fun deserialize(`value`: Int): OptimizeMode =
+      @JvmStatic
+      public fun deserialize(`value`: Int): OptimizeMode =
         when (value) {
           1 -> SPEED
           2 -> CODE_SIZE
           3 -> LITE_RUNTIME
-          else -> UNRECOGNIZED(value)
+          else -> OptimizeMode(value, "UNRECOGNIZED", Kind.UNRECOGNIZED)
         }
     }
   }
@@ -4979,7 +5086,7 @@ public class FieldOptions private constructor(
           }
 
           8u -> {
-            ctype = reader.readEnum(CType)
+            ctype = CType.deserialize(reader.readInt32())
           }
 
           16u -> {
@@ -4995,7 +5102,7 @@ public class FieldOptions private constructor(
           }
 
           48u -> {
-            jstype = reader.readEnum(JSType)
+            jstype = JSType.deserialize(reader.readInt32())
           }
 
           80u -> {
@@ -5011,14 +5118,14 @@ public class FieldOptions private constructor(
           }
 
           136u -> {
-            retention = reader.readEnum(OptionRetention)
+            retention = OptionRetention.deserialize(reader.readInt32())
           }
 
           152u -> {
             targets =
               (targets ?: listBuilder()).apply {
                 reader.readRepeated(false) {
-                  add(reader.readEnum(OptionTargetType))
+                  add(OptionTargetType.deserialize(reader.readInt32()))
                 }
               }
           }
@@ -5027,7 +5134,7 @@ public class FieldOptions private constructor(
             targets =
               (targets ?: listBuilder()).apply {
                 reader.readRepeated(true) {
-                  add(reader.readEnum(OptionTargetType))
+                  add(OptionTargetType.deserialize(reader.readInt32()))
                 }
               }
           }
@@ -5073,67 +5180,83 @@ public class FieldOptions private constructor(
       Builder().apply(dsl).build()
   }
 
-  public sealed class CType(
+  public class CType private constructor(
     override val `value`: Int,
-    override val name: String
+    override val name: String,
+    public val kind: Kind
   ) : Enum() {
-    /**
-     * Default mode.
-     */
-    public object STRING : CType(0, "STRING")
+    public enum class Kind {
+      STRING,
+      CORD,
+      STRING_PIECE,
+      UNRECOGNIZED
+    }
 
-    /**
-     * The option [ctype=CORD] may be applied to a non-repeated field of type "bytes". It indicates that in C++, the data should be stored in a Cord instead of a string.  For very large strings, this may reduce memory fragmentation. It may also allow better performance when parsing from a Cord, or when parsing with aliasing enabled, as the parsed Cord may then alias the original buffer.
-     */
-    public object CORD : CType(1, "CORD")
+    public companion object {
+      /**
+       * Default mode.
+       */
+      @JvmField
+      public val STRING: CType = CType(0, "STRING", Kind.STRING)
 
-    public object STRING_PIECE : CType(2, "STRING_PIECE")
+      /**
+       * The option [ctype=CORD] may be applied to a non-repeated field of type "bytes". It indicates that in C++, the data should be stored in a Cord instead of a string.  For very large strings, this may reduce memory fragmentation. It may also allow better performance when parsing from a Cord, or when parsing with aliasing enabled, as the parsed Cord may then alias the original buffer.
+       */
+      @JvmField
+      public val CORD: CType = CType(1, "CORD", Kind.CORD)
 
-    public class UNRECOGNIZED internal constructor(
-      `value`: Int
-    ) : CType(value, "UNRECOGNIZED")
+      @JvmField
+      public val STRING_PIECE: CType = CType(2, "STRING_PIECE", Kind.STRING_PIECE)
 
-    public companion object Deserializer : EnumDeserializer<CType> {
-      override fun deserialize(`value`: Int): CType =
+      @JvmStatic
+      public fun deserialize(`value`: Int): CType =
         when (value) {
           0 -> STRING
           1 -> CORD
           2 -> STRING_PIECE
-          else -> UNRECOGNIZED(value)
+          else -> CType(value, "UNRECOGNIZED", Kind.UNRECOGNIZED)
         }
     }
   }
 
-  public sealed class JSType(
+  public class JSType private constructor(
     override val `value`: Int,
-    override val name: String
+    override val name: String,
+    public val kind: Kind
   ) : Enum() {
-    /**
-     * Use the default type.
-     */
-    public object JS_NORMAL : JSType(0, "JS_NORMAL")
+    public enum class Kind {
+      JS_NORMAL,
+      JS_STRING,
+      JS_NUMBER,
+      UNRECOGNIZED
+    }
 
-    /**
-     * Use JavaScript strings.
-     */
-    public object JS_STRING : JSType(1, "JS_STRING")
+    public companion object {
+      /**
+       * Use the default type.
+       */
+      @JvmField
+      public val JS_NORMAL: JSType = JSType(0, "JS_NORMAL", Kind.JS_NORMAL)
 
-    /**
-     * Use JavaScript numbers.
-     */
-    public object JS_NUMBER : JSType(2, "JS_NUMBER")
+      /**
+       * Use JavaScript strings.
+       */
+      @JvmField
+      public val JS_STRING: JSType = JSType(1, "JS_STRING", Kind.JS_STRING)
 
-    public class UNRECOGNIZED internal constructor(
-      `value`: Int
-    ) : JSType(value, "UNRECOGNIZED")
+      /**
+       * Use JavaScript numbers.
+       */
+      @JvmField
+      public val JS_NUMBER: JSType = JSType(2, "JS_NUMBER", Kind.JS_NUMBER)
 
-    public companion object Deserializer : EnumDeserializer<JSType> {
-      override fun deserialize(`value`: Int): JSType =
+      @JvmStatic
+      public fun deserialize(`value`: Int): JSType =
         when (value) {
           0 -> JS_NORMAL
           1 -> JS_STRING
           2 -> JS_NUMBER
-          else -> UNRECOGNIZED(value)
+          else -> JSType(value, "UNRECOGNIZED", Kind.UNRECOGNIZED)
         }
     }
   }
@@ -5141,27 +5264,38 @@ public class FieldOptions private constructor(
   /**
    * If set to RETENTION_SOURCE, the option will be omitted from the binary.
    */
-  public sealed class OptionRetention(
+  public class OptionRetention private constructor(
     override val `value`: Int,
-    override val name: String
+    override val name: String,
+    public val kind: Kind
   ) : Enum() {
-    public object RETENTION_UNKNOWN : OptionRetention(0, "RETENTION_UNKNOWN")
+    public enum class Kind {
+      RETENTION_UNKNOWN,
+      RETENTION_RUNTIME,
+      RETENTION_SOURCE,
+      UNRECOGNIZED
+    }
 
-    public object RETENTION_RUNTIME : OptionRetention(1, "RETENTION_RUNTIME")
+    public companion object {
+      @JvmField
+      public val RETENTION_UNKNOWN: OptionRetention =
+        OptionRetention(0, "RETENTION_UNKNOWN", Kind.RETENTION_UNKNOWN)
 
-    public object RETENTION_SOURCE : OptionRetention(2, "RETENTION_SOURCE")
+      @JvmField
+      public val RETENTION_RUNTIME: OptionRetention =
+        OptionRetention(1, "RETENTION_RUNTIME", Kind.RETENTION_RUNTIME)
 
-    public class UNRECOGNIZED internal constructor(
-      `value`: Int
-    ) : OptionRetention(value, "UNRECOGNIZED")
+      @JvmField
+      public val RETENTION_SOURCE: OptionRetention =
+        OptionRetention(2, "RETENTION_SOURCE", Kind.RETENTION_SOURCE)
 
-    public companion object Deserializer : EnumDeserializer<OptionRetention> {
-      override fun deserialize(`value`: Int): OptionRetention =
+      @JvmStatic
+      public fun deserialize(`value`: Int): OptionRetention =
         when (value) {
           0 -> RETENTION_UNKNOWN
           1 -> RETENTION_RUNTIME
           2 -> RETENTION_SOURCE
-          else -> UNRECOGNIZED(value)
+          else -> OptionRetention(value, "UNRECOGNIZED", Kind.UNRECOGNIZED)
         }
     }
   }
@@ -5169,36 +5303,68 @@ public class FieldOptions private constructor(
   /**
    * This indicates the types of entities that the field may apply to when used as an option. If it is unset, then the field may be freely used as an option on any kind of entity.
    */
-  public sealed class OptionTargetType(
+  public class OptionTargetType private constructor(
     override val `value`: Int,
-    override val name: String
+    override val name: String,
+    public val kind: Kind
   ) : Enum() {
-    public object TARGET_TYPE_UNKNOWN : OptionTargetType(0, "TARGET_TYPE_UNKNOWN")
+    public enum class Kind {
+      TARGET_TYPE_UNKNOWN,
+      TARGET_TYPE_FILE,
+      TARGET_TYPE_EXTENSION_RANGE,
+      TARGET_TYPE_MESSAGE,
+      TARGET_TYPE_FIELD,
+      TARGET_TYPE_ONEOF,
+      TARGET_TYPE_ENUM,
+      TARGET_TYPE_ENUM_ENTRY,
+      TARGET_TYPE_SERVICE,
+      TARGET_TYPE_METHOD,
+      UNRECOGNIZED
+    }
 
-    public object TARGET_TYPE_FILE : OptionTargetType(1, "TARGET_TYPE_FILE")
+    public companion object {
+      @JvmField
+      public val TARGET_TYPE_UNKNOWN: OptionTargetType =
+        OptionTargetType(0, "TARGET_TYPE_UNKNOWN", Kind.TARGET_TYPE_UNKNOWN)
 
-    public object TARGET_TYPE_EXTENSION_RANGE : OptionTargetType(2, "TARGET_TYPE_EXTENSION_RANGE")
+      @JvmField
+      public val TARGET_TYPE_FILE: OptionTargetType =
+        OptionTargetType(1, "TARGET_TYPE_FILE", Kind.TARGET_TYPE_FILE)
 
-    public object TARGET_TYPE_MESSAGE : OptionTargetType(3, "TARGET_TYPE_MESSAGE")
+      @JvmField
+      public val TARGET_TYPE_EXTENSION_RANGE: OptionTargetType =
+        OptionTargetType(2, "TARGET_TYPE_EXTENSION_RANGE", Kind.TARGET_TYPE_EXTENSION_RANGE)
 
-    public object TARGET_TYPE_FIELD : OptionTargetType(4, "TARGET_TYPE_FIELD")
+      @JvmField
+      public val TARGET_TYPE_MESSAGE: OptionTargetType =
+        OptionTargetType(3, "TARGET_TYPE_MESSAGE", Kind.TARGET_TYPE_MESSAGE)
 
-    public object TARGET_TYPE_ONEOF : OptionTargetType(5, "TARGET_TYPE_ONEOF")
+      @JvmField
+      public val TARGET_TYPE_FIELD: OptionTargetType =
+        OptionTargetType(4, "TARGET_TYPE_FIELD", Kind.TARGET_TYPE_FIELD)
 
-    public object TARGET_TYPE_ENUM : OptionTargetType(6, "TARGET_TYPE_ENUM")
+      @JvmField
+      public val TARGET_TYPE_ONEOF: OptionTargetType =
+        OptionTargetType(5, "TARGET_TYPE_ONEOF", Kind.TARGET_TYPE_ONEOF)
 
-    public object TARGET_TYPE_ENUM_ENTRY : OptionTargetType(7, "TARGET_TYPE_ENUM_ENTRY")
+      @JvmField
+      public val TARGET_TYPE_ENUM: OptionTargetType =
+        OptionTargetType(6, "TARGET_TYPE_ENUM", Kind.TARGET_TYPE_ENUM)
 
-    public object TARGET_TYPE_SERVICE : OptionTargetType(8, "TARGET_TYPE_SERVICE")
+      @JvmField
+      public val TARGET_TYPE_ENUM_ENTRY: OptionTargetType =
+        OptionTargetType(7, "TARGET_TYPE_ENUM_ENTRY", Kind.TARGET_TYPE_ENUM_ENTRY)
 
-    public object TARGET_TYPE_METHOD : OptionTargetType(9, "TARGET_TYPE_METHOD")
+      @JvmField
+      public val TARGET_TYPE_SERVICE: OptionTargetType =
+        OptionTargetType(8, "TARGET_TYPE_SERVICE", Kind.TARGET_TYPE_SERVICE)
 
-    public class UNRECOGNIZED internal constructor(
-      `value`: Int
-    ) : OptionTargetType(value, "UNRECOGNIZED")
+      @JvmField
+      public val TARGET_TYPE_METHOD: OptionTargetType =
+        OptionTargetType(9, "TARGET_TYPE_METHOD", Kind.TARGET_TYPE_METHOD)
 
-    public companion object Deserializer : EnumDeserializer<OptionTargetType> {
-      override fun deserialize(`value`: Int): OptionTargetType =
+      @JvmStatic
+      public fun deserialize(`value`: Int): OptionTargetType =
         when (value) {
           0 -> TARGET_TYPE_UNKNOWN
           1 -> TARGET_TYPE_FILE
@@ -5210,7 +5376,7 @@ public class FieldOptions private constructor(
           7 -> TARGET_TYPE_ENUM_ENTRY
           8 -> TARGET_TYPE_SERVICE
           9 -> TARGET_TYPE_METHOD
-          else -> UNRECOGNIZED(value)
+          else -> OptionTargetType(value, "UNRECOGNIZED", Kind.UNRECOGNIZED)
         }
     }
   }
@@ -5339,7 +5505,7 @@ public class FieldOptions private constructor(
             }
 
             24u -> {
-              edition = reader.readEnum(Edition)
+              edition = Edition.deserialize(reader.readInt32())
             }
 
             else -> {
@@ -5556,11 +5722,11 @@ public class FieldOptions private constructor(
             }
 
             8u -> {
-              editionIntroduced = reader.readEnum(Edition)
+              editionIntroduced = Edition.deserialize(reader.readInt32())
             }
 
             16u -> {
-              editionDeprecated = reader.readEnum(Edition)
+              editionDeprecated = Edition.deserialize(reader.readInt32())
             }
 
             26u -> {
@@ -5568,7 +5734,7 @@ public class FieldOptions private constructor(
             }
 
             32u -> {
-              editionRemoved = reader.readEnum(Edition)
+              editionRemoved = Edition.deserialize(reader.readInt32())
             }
 
             42u -> {
@@ -6505,7 +6671,7 @@ public class MethodOptions private constructor(
           }
 
           272u -> {
-            idempotencyLevel = reader.readEnum(IdempotencyLevel)
+            idempotencyLevel = IdempotencyLevel.deserialize(reader.readInt32())
           }
 
           282u -> {
@@ -6539,27 +6705,37 @@ public class MethodOptions private constructor(
   /**
    * Is this method side-effect-free (or safe in HTTP parlance), or idempotent, or neither? HTTP based RPC implementation may choose GET verb for safe methods, and PUT verb for idempotent methods instead of the default POST.
    */
-  public sealed class IdempotencyLevel(
+  public class IdempotencyLevel private constructor(
     override val `value`: Int,
-    override val name: String
+    override val name: String,
+    public val kind: Kind
   ) : Enum() {
-    public object IDEMPOTENCY_UNKNOWN : IdempotencyLevel(0, "IDEMPOTENCY_UNKNOWN")
+    public enum class Kind {
+      IDEMPOTENCY_UNKNOWN,
+      NO_SIDE_EFFECTS,
+      IDEMPOTENT,
+      UNRECOGNIZED
+    }
 
-    public object NO_SIDE_EFFECTS : IdempotencyLevel(1, "NO_SIDE_EFFECTS")
+    public companion object {
+      @JvmField
+      public val IDEMPOTENCY_UNKNOWN: IdempotencyLevel =
+        IdempotencyLevel(0, "IDEMPOTENCY_UNKNOWN", Kind.IDEMPOTENCY_UNKNOWN)
 
-    public object IDEMPOTENT : IdempotencyLevel(2, "IDEMPOTENT")
+      @JvmField
+      public val NO_SIDE_EFFECTS: IdempotencyLevel =
+        IdempotencyLevel(1, "NO_SIDE_EFFECTS", Kind.NO_SIDE_EFFECTS)
 
-    public class UNRECOGNIZED internal constructor(
-      `value`: Int
-    ) : IdempotencyLevel(value, "UNRECOGNIZED")
+      @JvmField
+      public val IDEMPOTENT: IdempotencyLevel = IdempotencyLevel(2, "IDEMPOTENT", Kind.IDEMPOTENT)
 
-    public companion object Deserializer : EnumDeserializer<IdempotencyLevel> {
-      override fun deserialize(`value`: Int): IdempotencyLevel =
+      @JvmStatic
+      public fun deserialize(`value`: Int): IdempotencyLevel =
         when (value) {
           0 -> IDEMPOTENCY_UNKNOWN
           1 -> NO_SIDE_EFFECTS
           2 -> IDEMPOTENT
-          else -> UNRECOGNIZED(value)
+          else -> IdempotencyLevel(value, "UNRECOGNIZED", Kind.UNRECOGNIZED)
         }
     }
   }
@@ -7196,35 +7372,35 @@ public class FeatureSet private constructor(
           }
 
           8u -> {
-            fieldPresence = reader.readEnum(FieldPresence)
+            fieldPresence = FieldPresence.deserialize(reader.readInt32())
           }
 
           16u -> {
-            enumType = reader.readEnum(EnumType)
+            enumType = EnumType.deserialize(reader.readInt32())
           }
 
           24u -> {
-            repeatedFieldEncoding = reader.readEnum(RepeatedFieldEncoding)
+            repeatedFieldEncoding = RepeatedFieldEncoding.deserialize(reader.readInt32())
           }
 
           32u -> {
-            utf8Validation = reader.readEnum(Utf8Validation)
+            utf8Validation = Utf8Validation.deserialize(reader.readInt32())
           }
 
           40u -> {
-            messageEncoding = reader.readEnum(MessageEncoding)
+            messageEncoding = MessageEncoding.deserialize(reader.readInt32())
           }
 
           48u -> {
-            jsonFormat = reader.readEnum(JsonFormat)
+            jsonFormat = JsonFormat.deserialize(reader.readInt32())
           }
 
           56u -> {
-            enforceNamingStyle = reader.readEnum(EnforceNamingStyle)
+            enforceNamingStyle = EnforceNamingStyle.deserialize(reader.readInt32())
           }
 
           64u -> {
-            defaultSymbolVisibility = reader.readEnum(VisibilityFeature.DefaultSymbolVisibility)
+            defaultSymbolVisibility = VisibilityFeature.DefaultSymbolVisibility.deserialize(reader.readInt32())
           }
 
           else -> {
@@ -7242,183 +7418,255 @@ public class FeatureSet private constructor(
       Builder().apply(dsl).build()
   }
 
-  public sealed class FieldPresence(
+  public class FieldPresence private constructor(
     override val `value`: Int,
-    override val name: String
+    override val name: String,
+    public val kind: Kind
   ) : Enum() {
-    public object FIELD_PRESENCE_UNKNOWN : FieldPresence(0, "FIELD_PRESENCE_UNKNOWN")
+    public enum class Kind {
+      FIELD_PRESENCE_UNKNOWN,
+      EXPLICIT,
+      IMPLICIT,
+      LEGACY_REQUIRED,
+      UNRECOGNIZED
+    }
 
-    public object EXPLICIT : FieldPresence(1, "EXPLICIT")
+    public companion object {
+      @JvmField
+      public val FIELD_PRESENCE_UNKNOWN: FieldPresence =
+        FieldPresence(0, "FIELD_PRESENCE_UNKNOWN", Kind.FIELD_PRESENCE_UNKNOWN)
 
-    public object IMPLICIT : FieldPresence(2, "IMPLICIT")
+      @JvmField
+      public val EXPLICIT: FieldPresence = FieldPresence(1, "EXPLICIT", Kind.EXPLICIT)
 
-    public object LEGACY_REQUIRED : FieldPresence(3, "LEGACY_REQUIRED")
+      @JvmField
+      public val IMPLICIT: FieldPresence = FieldPresence(2, "IMPLICIT", Kind.IMPLICIT)
 
-    public class UNRECOGNIZED internal constructor(
-      `value`: Int
-    ) : FieldPresence(value, "UNRECOGNIZED")
+      @JvmField
+      public val LEGACY_REQUIRED: FieldPresence =
+        FieldPresence(3, "LEGACY_REQUIRED", Kind.LEGACY_REQUIRED)
 
-    public companion object Deserializer : EnumDeserializer<FieldPresence> {
-      override fun deserialize(`value`: Int): FieldPresence =
+      @JvmStatic
+      public fun deserialize(`value`: Int): FieldPresence =
         when (value) {
           0 -> FIELD_PRESENCE_UNKNOWN
           1 -> EXPLICIT
           2 -> IMPLICIT
           3 -> LEGACY_REQUIRED
-          else -> UNRECOGNIZED(value)
+          else -> FieldPresence(value, "UNRECOGNIZED", Kind.UNRECOGNIZED)
         }
     }
   }
 
-  public sealed class EnumType(
+  public class EnumType private constructor(
     override val `value`: Int,
-    override val name: String
+    override val name: String,
+    public val kind: Kind
   ) : Enum() {
-    public object ENUM_TYPE_UNKNOWN : EnumType(0, "ENUM_TYPE_UNKNOWN")
+    public enum class Kind {
+      ENUM_TYPE_UNKNOWN,
+      OPEN,
+      CLOSED,
+      UNRECOGNIZED
+    }
 
-    public object OPEN : EnumType(1, "OPEN")
+    public companion object {
+      @JvmField
+      public val ENUM_TYPE_UNKNOWN: EnumType =
+        EnumType(0, "ENUM_TYPE_UNKNOWN", Kind.ENUM_TYPE_UNKNOWN)
 
-    public object CLOSED : EnumType(2, "CLOSED")
+      @JvmField
+      public val OPEN: EnumType = EnumType(1, "OPEN", Kind.OPEN)
 
-    public class UNRECOGNIZED internal constructor(
-      `value`: Int
-    ) : EnumType(value, "UNRECOGNIZED")
+      @JvmField
+      public val CLOSED: EnumType = EnumType(2, "CLOSED", Kind.CLOSED)
 
-    public companion object Deserializer : EnumDeserializer<EnumType> {
-      override fun deserialize(`value`: Int): EnumType =
+      @JvmStatic
+      public fun deserialize(`value`: Int): EnumType =
         when (value) {
           0 -> ENUM_TYPE_UNKNOWN
           1 -> OPEN
           2 -> CLOSED
-          else -> UNRECOGNIZED(value)
+          else -> EnumType(value, "UNRECOGNIZED", Kind.UNRECOGNIZED)
         }
     }
   }
 
-  public sealed class RepeatedFieldEncoding(
+  public class RepeatedFieldEncoding private constructor(
     override val `value`: Int,
-    override val name: String
+    override val name: String,
+    public val kind: Kind
   ) : Enum() {
-    public object REPEATED_FIELD_ENCODING_UNKNOWN : RepeatedFieldEncoding(0, "REPEATED_FIELD_ENCODING_UNKNOWN")
+    public enum class Kind {
+      REPEATED_FIELD_ENCODING_UNKNOWN,
+      PACKED,
+      EXPANDED,
+      UNRECOGNIZED
+    }
 
-    public object PACKED : RepeatedFieldEncoding(1, "PACKED")
+    public companion object {
+      @JvmField
+      public val REPEATED_FIELD_ENCODING_UNKNOWN: RepeatedFieldEncoding =
+        RepeatedFieldEncoding(0, "REPEATED_FIELD_ENCODING_UNKNOWN", Kind.REPEATED_FIELD_ENCODING_UNKNOWN)
 
-    public object EXPANDED : RepeatedFieldEncoding(2, "EXPANDED")
+      @JvmField
+      public val PACKED: RepeatedFieldEncoding = RepeatedFieldEncoding(1, "PACKED", Kind.PACKED)
 
-    public class UNRECOGNIZED internal constructor(
-      `value`: Int
-    ) : RepeatedFieldEncoding(value, "UNRECOGNIZED")
+      @JvmField
+      public val EXPANDED: RepeatedFieldEncoding =
+        RepeatedFieldEncoding(2, "EXPANDED", Kind.EXPANDED)
 
-    public companion object Deserializer : EnumDeserializer<RepeatedFieldEncoding> {
-      override fun deserialize(`value`: Int): RepeatedFieldEncoding =
+      @JvmStatic
+      public fun deserialize(`value`: Int): RepeatedFieldEncoding =
         when (value) {
           0 -> REPEATED_FIELD_ENCODING_UNKNOWN
           1 -> PACKED
           2 -> EXPANDED
-          else -> UNRECOGNIZED(value)
+          else -> RepeatedFieldEncoding(value, "UNRECOGNIZED", Kind.UNRECOGNIZED)
         }
     }
   }
 
-  public sealed class Utf8Validation(
+  public class Utf8Validation private constructor(
     override val `value`: Int,
-    override val name: String
+    override val name: String,
+    public val kind: Kind
   ) : Enum() {
-    public object UTF8_VALIDATION_UNKNOWN : Utf8Validation(0, "UTF8_VALIDATION_UNKNOWN")
+    public enum class Kind {
+      UTF8_VALIDATION_UNKNOWN,
+      VERIFY,
+      NONE,
+      UNRECOGNIZED
+    }
 
-    public object VERIFY : Utf8Validation(2, "VERIFY")
+    public companion object {
+      @JvmField
+      public val UTF8_VALIDATION_UNKNOWN: Utf8Validation =
+        Utf8Validation(0, "UTF8_VALIDATION_UNKNOWN", Kind.UTF8_VALIDATION_UNKNOWN)
 
-    public object NONE : Utf8Validation(3, "NONE")
+      @JvmField
+      public val VERIFY: Utf8Validation = Utf8Validation(2, "VERIFY", Kind.VERIFY)
 
-    public class UNRECOGNIZED internal constructor(
-      `value`: Int
-    ) : Utf8Validation(value, "UNRECOGNIZED")
+      @JvmField
+      public val NONE: Utf8Validation = Utf8Validation(3, "NONE", Kind.NONE)
 
-    public companion object Deserializer : EnumDeserializer<Utf8Validation> {
-      override fun deserialize(`value`: Int): Utf8Validation =
+      @JvmStatic
+      public fun deserialize(`value`: Int): Utf8Validation =
         when (value) {
           0 -> UTF8_VALIDATION_UNKNOWN
           2 -> VERIFY
           3 -> NONE
-          else -> UNRECOGNIZED(value)
+          else -> Utf8Validation(value, "UNRECOGNIZED", Kind.UNRECOGNIZED)
         }
     }
   }
 
-  public sealed class MessageEncoding(
+  public class MessageEncoding private constructor(
     override val `value`: Int,
-    override val name: String
+    override val name: String,
+    public val kind: Kind
   ) : Enum() {
-    public object MESSAGE_ENCODING_UNKNOWN : MessageEncoding(0, "MESSAGE_ENCODING_UNKNOWN")
+    public enum class Kind {
+      MESSAGE_ENCODING_UNKNOWN,
+      LENGTH_PREFIXED,
+      DELIMITED,
+      UNRECOGNIZED
+    }
 
-    public object LENGTH_PREFIXED : MessageEncoding(1, "LENGTH_PREFIXED")
+    public companion object {
+      @JvmField
+      public val MESSAGE_ENCODING_UNKNOWN: MessageEncoding =
+        MessageEncoding(0, "MESSAGE_ENCODING_UNKNOWN", Kind.MESSAGE_ENCODING_UNKNOWN)
 
-    public object DELIMITED : MessageEncoding(2, "DELIMITED")
+      @JvmField
+      public val LENGTH_PREFIXED: MessageEncoding =
+        MessageEncoding(1, "LENGTH_PREFIXED", Kind.LENGTH_PREFIXED)
 
-    public class UNRECOGNIZED internal constructor(
-      `value`: Int
-    ) : MessageEncoding(value, "UNRECOGNIZED")
+      @JvmField
+      public val DELIMITED: MessageEncoding = MessageEncoding(2, "DELIMITED", Kind.DELIMITED)
 
-    public companion object Deserializer : EnumDeserializer<MessageEncoding> {
-      override fun deserialize(`value`: Int): MessageEncoding =
+      @JvmStatic
+      public fun deserialize(`value`: Int): MessageEncoding =
         when (value) {
           0 -> MESSAGE_ENCODING_UNKNOWN
           1 -> LENGTH_PREFIXED
           2 -> DELIMITED
-          else -> UNRECOGNIZED(value)
+          else -> MessageEncoding(value, "UNRECOGNIZED", Kind.UNRECOGNIZED)
         }
     }
   }
 
-  public sealed class JsonFormat(
+  public class JsonFormat private constructor(
     override val `value`: Int,
-    override val name: String
+    override val name: String,
+    public val kind: Kind
   ) : Enum() {
-    public object JSON_FORMAT_UNKNOWN : JsonFormat(0, "JSON_FORMAT_UNKNOWN")
+    public enum class Kind {
+      JSON_FORMAT_UNKNOWN,
+      ALLOW,
+      LEGACY_BEST_EFFORT,
+      UNRECOGNIZED
+    }
 
-    public object ALLOW : JsonFormat(1, "ALLOW")
+    public companion object {
+      @JvmField
+      public val JSON_FORMAT_UNKNOWN: JsonFormat =
+        JsonFormat(0, "JSON_FORMAT_UNKNOWN", Kind.JSON_FORMAT_UNKNOWN)
 
-    public object LEGACY_BEST_EFFORT : JsonFormat(2, "LEGACY_BEST_EFFORT")
+      @JvmField
+      public val ALLOW: JsonFormat = JsonFormat(1, "ALLOW", Kind.ALLOW)
 
-    public class UNRECOGNIZED internal constructor(
-      `value`: Int
-    ) : JsonFormat(value, "UNRECOGNIZED")
+      @JvmField
+      public val LEGACY_BEST_EFFORT: JsonFormat =
+        JsonFormat(2, "LEGACY_BEST_EFFORT", Kind.LEGACY_BEST_EFFORT)
 
-    public companion object Deserializer : EnumDeserializer<JsonFormat> {
-      override fun deserialize(`value`: Int): JsonFormat =
+      @JvmStatic
+      public fun deserialize(`value`: Int): JsonFormat =
         when (value) {
           0 -> JSON_FORMAT_UNKNOWN
           1 -> ALLOW
           2 -> LEGACY_BEST_EFFORT
-          else -> UNRECOGNIZED(value)
+          else -> JsonFormat(value, "UNRECOGNIZED", Kind.UNRECOGNIZED)
         }
     }
   }
 
-  public sealed class EnforceNamingStyle(
+  public class EnforceNamingStyle private constructor(
     override val `value`: Int,
-    override val name: String
+    override val name: String,
+    public val kind: Kind
   ) : Enum() {
-    public object ENFORCE_NAMING_STYLE_UNKNOWN : EnforceNamingStyle(0, "ENFORCE_NAMING_STYLE_UNKNOWN")
+    public enum class Kind {
+      ENFORCE_NAMING_STYLE_UNKNOWN,
+      STYLE2024,
+      STYLE_LEGACY,
+      STYLE2026,
+      UNRECOGNIZED
+    }
 
-    public object STYLE2024 : EnforceNamingStyle(1, "STYLE2024")
+    public companion object {
+      @JvmField
+      public val ENFORCE_NAMING_STYLE_UNKNOWN: EnforceNamingStyle =
+        EnforceNamingStyle(0, "ENFORCE_NAMING_STYLE_UNKNOWN", Kind.ENFORCE_NAMING_STYLE_UNKNOWN)
 
-    public object STYLE_LEGACY : EnforceNamingStyle(2, "STYLE_LEGACY")
+      @JvmField
+      public val STYLE2024: EnforceNamingStyle = EnforceNamingStyle(1, "STYLE2024", Kind.STYLE2024)
 
-    public object STYLE2026 : EnforceNamingStyle(3, "STYLE2026")
+      @JvmField
+      public val STYLE_LEGACY: EnforceNamingStyle =
+        EnforceNamingStyle(2, "STYLE_LEGACY", Kind.STYLE_LEGACY)
 
-    public class UNRECOGNIZED internal constructor(
-      `value`: Int
-    ) : EnforceNamingStyle(value, "UNRECOGNIZED")
+      @JvmField
+      public val STYLE2026: EnforceNamingStyle = EnforceNamingStyle(3, "STYLE2026", Kind.STYLE2026)
 
-    public companion object Deserializer : EnumDeserializer<EnforceNamingStyle> {
-      override fun deserialize(`value`: Int): EnforceNamingStyle =
+      @JvmStatic
+      public fun deserialize(`value`: Int): EnforceNamingStyle =
         when (value) {
           0 -> ENFORCE_NAMING_STYLE_UNKNOWN
           1 -> STYLE2024
           2 -> STYLE_LEGACY
           3 -> STYLE2026
-          else -> UNRECOGNIZED(value)
+          else -> EnforceNamingStyle(value, "UNRECOGNIZED", Kind.UNRECOGNIZED)
         }
     }
   }
@@ -7507,45 +7755,62 @@ public class FeatureSet private constructor(
         Builder().apply(dsl).build()
     }
 
-    public sealed class DefaultSymbolVisibility(
+    public class DefaultSymbolVisibility private constructor(
       override val `value`: Int,
-      override val name: String
+      override val name: String,
+      public val kind: Kind
     ) : Enum() {
-      public object DEFAULT_SYMBOL_VISIBILITY_UNKNOWN : DefaultSymbolVisibility(0, "DEFAULT_SYMBOL_VISIBILITY_UNKNOWN")
+      public enum class Kind {
+        DEFAULT_SYMBOL_VISIBILITY_UNKNOWN,
+        EXPORT_ALL,
+        EXPORT_TOP_LEVEL,
+        LOCAL_ALL,
+        STRICT,
+        UNRECOGNIZED
+      }
 
-      /**
-       * Default pre-EDITION_2024, all UNSET visibility are export.
-       */
-      public object EXPORT_ALL : DefaultSymbolVisibility(1, "EXPORT_ALL")
+      public companion object {
+        @JvmField
+        public val DEFAULT_SYMBOL_VISIBILITY_UNKNOWN: DefaultSymbolVisibility =
+          DefaultSymbolVisibility(0, "DEFAULT_SYMBOL_VISIBILITY_UNKNOWN", Kind.DEFAULT_SYMBOL_VISIBILITY_UNKNOWN)
 
-      /**
-       * All top-level symbols default to export, nested default to local.
-       */
-      public object EXPORT_TOP_LEVEL : DefaultSymbolVisibility(2, "EXPORT_TOP_LEVEL")
+        /**
+         * Default pre-EDITION_2024, all UNSET visibility are export.
+         */
+        @JvmField
+        public val EXPORT_ALL: DefaultSymbolVisibility =
+          DefaultSymbolVisibility(1, "EXPORT_ALL", Kind.EXPORT_ALL)
 
-      /**
-       * All symbols default to local.
-       */
-      public object LOCAL_ALL : DefaultSymbolVisibility(3, "LOCAL_ALL")
+        /**
+         * All top-level symbols default to export, nested default to local.
+         */
+        @JvmField
+        public val EXPORT_TOP_LEVEL: DefaultSymbolVisibility =
+          DefaultSymbolVisibility(2, "EXPORT_TOP_LEVEL", Kind.EXPORT_TOP_LEVEL)
 
-      /**
-       * All symbols local by default. Nested types cannot be exported. With special case caveat for message { enum {} reserved 1 to max; } This is the recommended setting for new protos.
-       */
-      public object STRICT : DefaultSymbolVisibility(4, "STRICT")
+        /**
+         * All symbols default to local.
+         */
+        @JvmField
+        public val LOCAL_ALL: DefaultSymbolVisibility =
+          DefaultSymbolVisibility(3, "LOCAL_ALL", Kind.LOCAL_ALL)
 
-      public class UNRECOGNIZED internal constructor(
-        `value`: Int
-      ) : DefaultSymbolVisibility(value, "UNRECOGNIZED")
+        /**
+         * All symbols local by default. Nested types cannot be exported. With special case caveat for message { enum {} reserved 1 to max; } This is the recommended setting for new protos.
+         */
+        @JvmField
+        public val STRICT: DefaultSymbolVisibility =
+          DefaultSymbolVisibility(4, "STRICT", Kind.STRICT)
 
-      public companion object Deserializer : EnumDeserializer<DefaultSymbolVisibility> {
-        override fun deserialize(`value`: Int): DefaultSymbolVisibility =
+        @JvmStatic
+        public fun deserialize(`value`: Int): DefaultSymbolVisibility =
           when (value) {
             0 -> DEFAULT_SYMBOL_VISIBILITY_UNKNOWN
             1 -> EXPORT_ALL
             2 -> EXPORT_TOP_LEVEL
             3 -> LOCAL_ALL
             4 -> STRICT
-            else -> UNRECOGNIZED(value)
+            else -> DefaultSymbolVisibility(value, "UNRECOGNIZED", Kind.UNRECOGNIZED)
           }
       }
     }
@@ -7699,11 +7964,11 @@ public class FeatureSetDefaults private constructor(
           }
 
           32u -> {
-            minimumEdition = reader.readEnum(Edition)
+            minimumEdition = Edition.deserialize(reader.readInt32())
           }
 
           40u -> {
-            maximumEdition = reader.readEnum(Edition)
+            maximumEdition = Edition.deserialize(reader.readInt32())
           }
 
           else -> {
@@ -7858,7 +8123,7 @@ public class FeatureSetDefaults private constructor(
             }
 
             24u -> {
-              edition = reader.readEnum(Edition)
+              edition = Edition.deserialize(reader.readInt32())
             }
 
             34u -> {
@@ -8660,7 +8925,7 @@ public class GeneratedCodeInfo private constructor(
             }
 
             40u -> {
-              semantic = reader.readEnum(Semantic)
+              semantic = Semantic.deserialize(reader.readInt32())
             }
 
             else -> {
@@ -8681,36 +8946,44 @@ public class GeneratedCodeInfo private constructor(
     /**
      * Represents the identified object's effect on the element in the original .proto file.
      */
-    public sealed class Semantic(
+    public class Semantic private constructor(
       override val `value`: Int,
-      override val name: String
+      override val name: String,
+      public val kind: Kind
     ) : Enum() {
-      /**
-       * There is no effect or the effect is indescribable.
-       */
-      public object NONE : Semantic(0, "NONE")
+      public enum class Kind {
+        NONE,
+        SET,
+        ALIAS,
+        UNRECOGNIZED
+      }
 
-      /**
-       * The element is set or otherwise mutated.
-       */
-      public object SET : Semantic(1, "SET")
+      public companion object {
+        /**
+         * There is no effect or the effect is indescribable.
+         */
+        @JvmField
+        public val NONE: Semantic = Semantic(0, "NONE", Kind.NONE)
 
-      /**
-       * An alias to the element is returned.
-       */
-      public object ALIAS : Semantic(2, "ALIAS")
+        /**
+         * The element is set or otherwise mutated.
+         */
+        @JvmField
+        public val SET: Semantic = Semantic(1, "SET", Kind.SET)
 
-      public class UNRECOGNIZED internal constructor(
-        `value`: Int
-      ) : Semantic(value, "UNRECOGNIZED")
+        /**
+         * An alias to the element is returned.
+         */
+        @JvmField
+        public val ALIAS: Semantic = Semantic(2, "ALIAS", Kind.ALIAS)
 
-      public companion object Deserializer : EnumDeserializer<Semantic> {
-        override fun deserialize(`value`: Int): Semantic =
+        @JvmStatic
+        public fun deserialize(`value`: Int): Semantic =
           when (value) {
             0 -> NONE
             1 -> SET
             2 -> ALIAS
-            else -> UNRECOGNIZED(value)
+            else -> Semantic(value, "UNRECOGNIZED", Kind.UNRECOGNIZED)
           }
       }
     }

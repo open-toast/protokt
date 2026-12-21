@@ -97,7 +97,4 @@ interface Reader {
 
     fun readUInt32(): UInt =
         readInt32().toUInt()
-
-    fun <T : Enum> readEnum(e: EnumDeserializer<T>): T =
-        e.deserialize(readInt32())
 }

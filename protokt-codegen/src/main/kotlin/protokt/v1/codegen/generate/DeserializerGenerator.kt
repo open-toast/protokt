@@ -269,7 +269,7 @@ private class DeserializerGenerator(
     private fun cachingDeserialize(info: CachingFieldInfo, field: StandardField) =
         when (info) {
             is CachingFieldInfo.PlainString -> CodeBlock.of("%T.readValidatedBytes($READER)", StringConverter::class)
-            is CachingFieldInfo.Converted -> CodeBlock.of("$READER.%L", field.readFn())
+            is CachingFieldInfo.Converted -> field.read()
         }
 
     private fun repeatedCachingDeserialize(
@@ -286,7 +286,7 @@ private class DeserializerGenerator(
                 CodeBlock.of("%T.readValidatedBytes($READER)", StringConverter::class)
 
             is RepeatedCachingInfo.Converted ->
-                CodeBlock.of("$READER.%L", field.readFn())
+                field.read()
         }
 
         return buildCodeBlock {
@@ -300,7 +300,7 @@ private class DeserializerGenerator(
     }
 
     private fun mapCachingDeserialize(info: MapCachingInfo, field: StandardField): CodeBlock {
-        val read = CodeBlock.of("$READER.%L", interceptRead(field, field.readFn()))
+        val read = interceptRead(field, field.read())
 
         return buildCodeBlock {
             add("\n(%N ?: %M())", field.fieldName, mapBuilderFactory)
@@ -379,7 +379,7 @@ private class DeserializerGenerator(
 }
 
 internal fun deserialize(f: StandardField, ctx: Context, packed: Boolean = false): CodeBlock {
-    val read = CodeBlock.of("$READER.%L", interceptRead(f, f.readFn()))
+    val read = interceptRead(f, f.read())
     val wrappedRead = wrapField(f, ctx, read) ?: read
 
     return when {
@@ -412,7 +412,14 @@ private fun deserializeMap(f: StandardField, read: CodeBlock): CodeBlock =
         endControlFlowWithoutNewline()
     }
 
-internal fun StandardField.readFn() =
+internal fun StandardField.read() =
+    if (type == Enum) {
+        CodeBlock.of("%T.deserialize($READER.readInt32())", className)
+    } else {
+        CodeBlock.of("$READER.%L", readFn())
+    }
+
+private fun StandardField.readFn() =
     when (type) {
         SFixed32 -> CodeBlock.of("readSFixed32()")
 
@@ -429,7 +436,7 @@ internal fun StandardField.readFn() =
         // by default for DOUBLE we get readDouble, for BOOL we get readBool(), etc.
         else -> buildCodeBlock {
             add("read${type::class.simpleName}(")
-            if (type == Enum || type == FieldType.Message) {
+            if (type == FieldType.Message) {
                 add("%T", className)
             }
             add(")")
