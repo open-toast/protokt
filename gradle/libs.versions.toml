@@ -51,6 +51,7 @@ wire = "6.4.6"
 
 # test
 androidx-datastore = "1.1.7"
+bouncycastle = "1.87"
 buf = "1.47.2"
 okio = "3.17.0"
 classgraph = "4.8.184"
@@ -113,6 +114,7 @@ protoGoogleCommonProtos = { module = "com.google.api.grpc:proto-google-common-pr
 # test
 androidx-datastore-core = { module = "androidx.datastore:datastore-core", version.ref = "androidx-datastore" }
 androidx-datastore-core-okio = { module = "androidx.datastore:datastore-core-okio", version.ref = "androidx-datastore" }
+bouncycastle-pg = { module = "org.bouncycastle:bcpg-jdk18on", version.ref = "bouncycastle" }
 classgraph = { module = "io.github.classgraph:classgraph", version.ref = "classgraph" }
 okio-fakefilesystem = { module = "com.squareup.okio:okio-fakefilesystem", version.ref = "okio" }
 grpc-kotlin-stub = { module = "io.grpc:grpc-kotlin-stub", version.ref = "grpc-kotlin" }

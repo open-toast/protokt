@@ -19,11 +19,13 @@ import com.vanniktech.maven.publish.KotlinMultiplatform
 import com.vanniktech.maven.publish.MavenPublishBaseExtension
 import org.gradle.api.Project
 import org.gradle.api.publish.PublishingExtension
+import org.gradle.api.publish.maven.tasks.AbstractPublishToMaven
 import org.gradle.api.publish.maven.tasks.PublishToMavenRepository
 import org.gradle.kotlin.dsl.apply
 import org.gradle.kotlin.dsl.configure
 import org.gradle.kotlin.dsl.the
 import org.gradle.kotlin.dsl.withType
+import org.gradle.plugins.signing.Sign
 import org.gradle.plugins.signing.SigningExtension
 import protokt.v1.gradle.KotlinPlugins
 
@@ -97,6 +99,10 @@ fun Project.enablePublishing(defaultJars: Boolean = true) {
 
         configure<SigningExtension> {
             useInMemoryPgpKeys(Pgp.key, Pgp.password)
+        }
+
+        tasks.withType<AbstractPublishToMaven>().configureEach {
+            mustRunAfter(tasks.withType<Sign>())
         }
     }
 

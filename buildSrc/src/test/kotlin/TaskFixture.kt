@@ -17,6 +17,7 @@ import org.gradle.testkit.runner.BuildResult
 import org.gradle.testkit.runner.GradleRunner
 import org.gradle.testkit.runner.TaskOutcome
 import java.io.File
+import java.util.Properties
 
 internal class TaskFixture(
     private val projectDir: File,
@@ -31,9 +32,11 @@ internal class TaskFixture(
             writeText(content)
         }
 
-    fun buildScript(tasks: String) {
+    fun buildScript(tasks: String, classpath: List<File> = listOf(taskClasses)) {
+        val entries = classpath.joinToString { "\"${it.scriptPath()}\"" }
+
         write("settings.gradle.kts", "rootProject.name = \"fixture\"\nbuildCache { local { directory = File(\"${cacheDir.scriptPath()}\") } }\n")
-        write("build.gradle.kts", "buildscript { dependencies { classpath(files(\"${taskClasses.scriptPath()}\")) } }\n\n$tasks\n")
+        write("build.gradle.kts", "buildscript { dependencies { classpath(files($entries)) } }\n\n$tasks\n")
     }
 
     fun run(task: String, environment: Map<String, String> = emptyMap()): TaskOutcome? =
@@ -63,3 +66,10 @@ internal fun File.scriptPath() =
     absolutePath.replace("\\", "/")
 
 private val taskClasses = File(VerifyBootstrap::class.java.protectionDomain.codeSource.location.toURI())
+
+internal val buildLogicClasspath =
+    Properties()
+        .apply { VerifyBootstrap::class.java.classLoader.getResourceAsStream("plugin-under-test-metadata.properties")!!.use(::load) }
+        .getProperty("implementation-classpath")
+        .split(File.pathSeparator)
+        .map(::File)
