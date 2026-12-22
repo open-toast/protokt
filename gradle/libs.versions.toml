@@ -15,7 +15,7 @@
 autoService = "1.1.1"
 grpc-java = "1.83.1"
 grpc-kotlin = "1.5.0"
-kotlinLogging = "8.0.4"
+kotlinLogging = "8.0.7"
 kotlinPoet = "2.3.0"
 kotlinx-collectionsImmutable = "0.4.0"
 kotlinx-coroutines = "1.11.0"
