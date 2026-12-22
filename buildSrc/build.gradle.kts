@@ -53,6 +53,7 @@ dependencies {
     }
 
     testImplementation(gradleTestKit())
+    testImplementation(libs.bouncycastle.pg)
     testImplementation(libs.junit.jupiter)
     testImplementation(libs.truth)
     testRuntimeOnly(libs.junit.platformLauncher)
