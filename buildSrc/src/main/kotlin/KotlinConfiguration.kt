@@ -15,7 +15,10 @@
 
 import org.gradle.api.Project
 import org.gradle.api.plugins.JavaPluginExtension
+import org.gradle.api.provider.Provider
 import org.gradle.jvm.toolchain.JavaLanguageVersion
+import org.gradle.jvm.toolchain.JavaLauncher
+import org.gradle.jvm.toolchain.JavaToolchainService
 import org.gradle.kotlin.dsl.assign
 import org.gradle.kotlin.dsl.configure
 import org.gradle.kotlin.dsl.the
@@ -39,3 +42,8 @@ fun Project.configureJvmToolchain() {
         jvmToolchain(libs.versions.java.get().toInt())
     }
 }
+
+fun Project.classgraphJavaLauncher(): Provider<JavaLauncher> =
+    the<JavaToolchainService>().launcherFor {
+        languageVersion.set(JavaLanguageVersion.of(libs.versions.classgraphJava.get().toInt()))
+    }

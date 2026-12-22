@@ -36,13 +36,15 @@ fun getContextReflectively(converters: Iterable<Converter<*, *>>) =
 
 private fun getDescriptors() =
     ClassGraph()
+        .enableClasspath()
+        .enableClassInfo()
         .enableAnnotationInfo()
         .scan()
         .use {
             it.getClassesWithAnnotation(GeneratedFileDescriptor::class.java)
                 .map { info ->
                     @Suppress("UNCHECKED_CAST")
-                    info.loadClass().kotlin as KClass<Any>
+                    Class.forName(info.name).kotlin as KClass<Any>
                 }
         }
         .asSequence()

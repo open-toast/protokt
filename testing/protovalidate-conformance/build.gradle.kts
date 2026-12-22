@@ -72,6 +72,7 @@ val conformance by tasks.registering(ProtovalidateConformance::class) {
     harness = installProtovalidateConformance.flatMap { it.executable }
     runnerDistribution.from(distribution)
     runner = layout.file(distribution.map { it.resolve("bin/${project.name}") })
+    javaLauncher = classgraphJavaLauncher()
     expectedFailures = layout.projectDirectory.file("expected_failures.yaml")
     enableNativeRules = providers.environmentVariable("ENABLE_NATIVE_RULES")
     suiteTimeout = "60s"

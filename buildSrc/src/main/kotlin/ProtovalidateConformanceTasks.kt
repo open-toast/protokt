@@ -23,12 +23,14 @@ import org.gradle.api.tasks.Input
 import org.gradle.api.tasks.InputFile
 import org.gradle.api.tasks.InputFiles
 import org.gradle.api.tasks.Internal
+import org.gradle.api.tasks.Nested
 import org.gradle.api.tasks.Optional
 import org.gradle.api.tasks.OutputDirectory
 import org.gradle.api.tasks.OutputFile
 import org.gradle.api.tasks.PathSensitive
 import org.gradle.api.tasks.PathSensitivity
 import org.gradle.api.tasks.TaskAction
+import org.gradle.jvm.toolchain.JavaLauncher
 import org.gradle.process.ExecOperations
 import org.gradle.work.DisableCachingByDefault
 import java.io.ByteArrayOutputStream
@@ -101,6 +103,10 @@ abstract class ProtovalidateConformance @Inject constructor(
     @get:Internal
     abstract val runner: RegularFileProperty
 
+    @get:Nested
+    @get:Optional
+    abstract val javaLauncher: Property<JavaLauncher>
+
     @get:InputFile
     @get:PathSensitive(PathSensitivity.NONE)
     abstract val expectedFailures: RegularFileProperty
@@ -122,6 +128,7 @@ abstract class ProtovalidateConformance @Inject constructor(
             execOperations.exec {
                 environment("JAVA_OPTS", "-Xmx64M")
                 environment("GOMEMLIMIT", "40MiB")
+                javaLauncher.orNull?.let { environment("JAVA_HOME", it.metadata.installationPath.asFile.absolutePath) }
                 enableNativeRules.orNull?.let { environment("ENABLE_NATIVE_RULES", it) }
                 commandLine(
                     harness.get().asFile.absolutePath,
