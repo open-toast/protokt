@@ -25,6 +25,7 @@ import protokt.v1.google.protobuf.Empty
 object DynamicConcreteMessageDeserializer {
     private val messageClasses by lazy {
         ClassGraph()
+            .enableClasspath()
             .enableClassInfo()
             .acceptPackages(
                 "protokt.v1.buf.validate.conformance.*",
@@ -33,7 +34,7 @@ object DynamicConcreteMessageDeserializer {
             .scan()
             .use { result ->
                 val messageClasses = result.allClasses.filter { it.implementsInterface(Message::class.java) }
-                messageClasses.mapTo(ArrayList(messageClasses.size)) { it.loadClass() }
+                messageClasses.mapTo(ArrayList(messageClasses.size)) { Class.forName(it.name) }
             }
     }
 

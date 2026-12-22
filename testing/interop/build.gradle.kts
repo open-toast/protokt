@@ -41,3 +41,7 @@ dependencies {
     testImplementation(libs.classgraph)
     testImplementation(libs.protobuf.java)
 }
+
+tasks.test {
+    javaLauncher = classgraphJavaLauncher()
+}
