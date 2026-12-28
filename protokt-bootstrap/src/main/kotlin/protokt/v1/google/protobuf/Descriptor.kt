@@ -7001,6 +7001,8 @@ public class FeatureSet private constructor(
   public val enforceNamingStyle: EnforceNamingStyle?,
   @GeneratedProperty(8)
   public val defaultSymbolVisibility: VisibilityFeature.DefaultSymbolVisibility?,
+  @GeneratedProperty(9)
+  public val enforceProtoLimits: ProtoLimitsFeature.EnforceProtoLimits?,
   override val unknownFields: UnknownFieldSet = UnknownFieldSet.empty()
 ) : AbstractMessage() {
   @Transient
@@ -7031,6 +7033,9 @@ public class FeatureSet private constructor(
     }
     if (defaultSymbolVisibility != null) {
       result += sizeOf(64u) + sizeOf(defaultSymbolVisibility)
+    }
+    if (enforceProtoLimits != null) {
+      result += sizeOf(72u) + sizeOf(enforceProtoLimits)
     }
     result += unknownFields.size()
     return result
@@ -7070,6 +7075,9 @@ public class FeatureSet private constructor(
     if (defaultSymbolVisibility != null) {
       writer.writeTag(64u).write(defaultSymbolVisibility)
     }
+    if (enforceProtoLimits != null) {
+      writer.writeTag(72u).write(enforceProtoLimits)
+    }
     writer.writeUnknown(unknownFields)
   }
 
@@ -7083,6 +7091,7 @@ public class FeatureSet private constructor(
       other.jsonFormat == this.jsonFormat &&
       other.enforceNamingStyle == this.enforceNamingStyle &&
       other.defaultSymbolVisibility == this.defaultSymbolVisibility &&
+      other.enforceProtoLimits == this.enforceProtoLimits &&
       other.unknownFields == unknownFields
 
   override fun hashCode(): Int {
@@ -7095,6 +7104,7 @@ public class FeatureSet private constructor(
     result = 31 * result + jsonFormat.hashCode()
     result = 31 * result + enforceNamingStyle.hashCode()
     result = 31 * result + defaultSymbolVisibility.hashCode()
+    result = 31 * result + enforceProtoLimits.hashCode()
     return result
   }
 
@@ -7107,7 +7117,8 @@ public class FeatureSet private constructor(
       "messageEncoding=$messageEncoding, " +
       "jsonFormat=$jsonFormat, " +
       "enforceNamingStyle=$enforceNamingStyle, " +
-      "defaultSymbolVisibility=$defaultSymbolVisibility" +
+      "defaultSymbolVisibility=$defaultSymbolVisibility, " +
+      "enforceProtoLimits=$enforceProtoLimits" +
       if (unknownFields.isEmpty()) ")" else ", unknownFields=$unknownFields)"
 
   public fun toBuilder(): Builder =
@@ -7134,6 +7145,8 @@ public class FeatureSet private constructor(
 
     public var defaultSymbolVisibility: VisibilityFeature.DefaultSymbolVisibility? = null
 
+    public var enforceProtoLimits: ProtoLimitsFeature.EnforceProtoLimits? = null
+
     public var unknownFields: UnknownFieldSet = UnknownFieldSet.empty()
 
     public fun build(): FeatureSet =
@@ -7146,6 +7159,7 @@ public class FeatureSet private constructor(
         jsonFormat,
         enforceNamingStyle,
         defaultSymbolVisibility,
+        enforceProtoLimits,
         unknownFields
       )
 
@@ -7161,6 +7175,7 @@ public class FeatureSet private constructor(
           it.jsonFormat = msg.jsonFormat
           it.enforceNamingStyle = msg.enforceNamingStyle
           it.defaultSymbolVisibility = msg.defaultSymbolVisibility
+          it.enforceProtoLimits = msg.enforceProtoLimits
           it.unknownFields = msg.unknownFields
         }
     }
@@ -7177,6 +7192,7 @@ public class FeatureSet private constructor(
       var jsonFormat: JsonFormat? = null
       var enforceNamingStyle: EnforceNamingStyle? = null
       var defaultSymbolVisibility: VisibilityFeature.DefaultSymbolVisibility? = null
+      var enforceProtoLimits: ProtoLimitsFeature.EnforceProtoLimits? = null
       var unknownFields: UnknownFieldSet.Builder? = null
 
       while (true) {
@@ -7191,6 +7207,7 @@ public class FeatureSet private constructor(
               jsonFormat,
               enforceNamingStyle,
               defaultSymbolVisibility,
+              enforceProtoLimits,
               UnknownFieldSet.from(unknownFields)
             )
           }
@@ -7225,6 +7242,10 @@ public class FeatureSet private constructor(
 
           64u -> {
             defaultSymbolVisibility = reader.readEnum(VisibilityFeature.DefaultSymbolVisibility)
+          }
+
+          72u -> {
+            enforceProtoLimits = reader.readEnum(ProtoLimitsFeature.EnforceProtoLimits)
           }
 
           else -> {
@@ -7545,6 +7566,122 @@ public class FeatureSet private constructor(
             2 -> EXPORT_TOP_LEVEL
             3 -> LOCAL_ALL
             4 -> STRICT
+            else -> UNRECOGNIZED(value)
+          }
+      }
+    }
+  }
+
+  @GeneratedMessage("google.protobuf.FeatureSet.ProtoLimitsFeature")
+  public class ProtoLimitsFeature private constructor(
+    override val unknownFields: UnknownFieldSet = UnknownFieldSet.empty()
+  ) : AbstractMessage() {
+    @Transient
+    private var __serializedSize: Int = -1
+
+    private fun __computeSerializedSize(): Int =
+      unknownFields.size()
+
+    override fun serializedSize(): Int {
+      var size = __serializedSize
+      if (size == -1) {
+        size = __computeSerializedSize()
+        __serializedSize = size
+      }
+      return size
+    }
+
+    override fun serialize(writer: Writer) {
+      writer.writeUnknown(unknownFields)
+    }
+
+    override fun equals(other: Any?): Boolean =
+      other is ProtoLimitsFeature && other.unknownFields == unknownFields
+
+    override fun hashCode(): Int =
+      unknownFields.hashCode()
+
+    override fun toString(): String =
+      "ProtoLimitsFeature(${if (unknownFields.isEmpty()) ")" else "unknownFields=$unknownFields)"}"
+
+    public fun toBuilder(): Builder =
+      Builder.from(this)
+
+    public fun copy(builder: Builder.() -> Unit): ProtoLimitsFeature =
+      toBuilder().apply { builder() }.build()
+
+    @BuilderDsl
+    public class Builder : BuilderScope {
+      public var unknownFields: UnknownFieldSet = UnknownFieldSet.empty()
+
+      public fun build(): ProtoLimitsFeature =
+        ProtoLimitsFeature(
+          unknownFields
+        )
+
+      public companion object Factory {
+        @OnlyForUseByGeneratedProtoCode
+        internal fun from(msg: ProtoLimitsFeature): Builder =
+          Builder().also {
+            it.unknownFields = msg.unknownFields
+          }
+      }
+    }
+
+    public companion object Deserializer : AbstractDeserializer<ProtoLimitsFeature>() {
+      @JvmStatic
+      override fun deserialize(reader: Reader): ProtoLimitsFeature {
+        var unknownFields: UnknownFieldSet.Builder? = null
+
+        while (true) {
+          when (reader.readTag()) {
+            0u -> {
+              return ProtoLimitsFeature(
+                UnknownFieldSet.from(unknownFields)
+              )
+            }
+
+            else -> {
+              unknownFields =
+                (unknownFields ?: UnknownFieldSet.Builder()).also {
+                  it.add(reader.readUnknown())
+                }
+            }
+          }
+        }
+      }
+
+      @JvmStatic
+      public operator fun invoke(dsl: Builder.() -> Unit): ProtoLimitsFeature =
+        Builder().apply(dsl).build()
+    }
+
+    public sealed class EnforceProtoLimits(
+      override val `value`: Int,
+      override val name: String
+    ) : Enum() {
+      public object PROTO_LIMITS_UNKNOWN : EnforceProtoLimits(0, "PROTO_LIMITS_UNKNOWN")
+
+      /**
+       * Default pre-EDITION_2026: there are no limit enforcement at the protoc level. Practical limits still exist, but they will tend to fail while compiling protoc-generated code, and these limits tend to be language or toolchain specific.
+       */
+      public object LEGACY_NO_EXPLICIT_LIMITS : EnforceProtoLimits(1, "LEGACY_NO_EXPLICIT_LIMITS")
+
+      /**
+       * A set of limits enforced by Edition 2026 by default. For a detailed list of all the limits please consult the Edition 2026 documentation.
+       */
+      public object PROTO_LIMITS2026 : EnforceProtoLimits(2, "PROTO_LIMITS2026")
+
+      public class UNRECOGNIZED internal constructor(
+        `value`: Int
+      ) : EnforceProtoLimits(value, "UNRECOGNIZED")
+
+      public companion object Deserializer : EnumDeserializer<EnforceProtoLimits> {
+        override fun deserialize(`value`: Int): EnforceProtoLimits =
+          when (value) {
+            0 -> PROTO_LIMITS_UNKNOWN
+            1 -> LEGACY_NO_EXPLICIT_LIMITS
+            2 -> PROTO_LIMITS2026
             else -> UNRECOGNIZED(value)
           }
       }
@@ -8022,6 +8159,22 @@ public class SourceCodeInfo private constructor(
      *  Each element is a field number or an index.  They form a path from the root FileDescriptorProto to the place where the definition appears. For example, this path:   [ 4, 3, 2, 7, 1 ] refers to:   file.message_type(3)  // 4, 3       .field(7)         // 2, 7       .name()           // 1 This is because FileDescriptorProto.message_type has field number 4:   repeated DescriptorProto message_type = 4; and DescriptorProto.field has field number 2:   repeated FieldDescriptorProto field = 2; and FieldDescriptorProto.name has field number 1:   optional string name = 1;
      *
      *  Thus, the above path gives the location of a field name.  If we removed the last element:   [ 4, 3, 2, 7 ] this path refers to the whole field declaration (from the beginning of the label to the terminating semicolon).
+     *
+     *  For options, the path refers to the interpreted option in the descriptor. E.g., for a custom option `(my_opt) = "foo"` on a message using extension number 10101, the path is:   [ 4, 3, 7, 10101 ] refers to:   file.message_type(3)     // 4, 3       .options()           // 7       .my_opt()            // 10101
+     *
+     *  Option parts, e.g. name and value are also appended using field numbers from `UninterpretedOption`, which deviates from the actual FileDescriptorProto path and uses negative values. E.g., for `(my_opt) = "foo"` the name `(my_opt)` is:   [ 4, 3, 7, 10101, -2 ] where -2 is negative of `UninterpretedOption.name`. The value "foo" is:   [ 4, 3, 7, 10101, -7 ] where -7 is the negative of `UninterpretedOption.string_value`.
+     *
+     *  For complex options (e.g., "(my_opt) = {a: 100}"), the path will include -UninterpretedOption.aggregate_value (field number -8) as a marker for each level of nesting.
+     *
+     *  For example, given:   option (my_opt) = {a: 100};
+     *
+     *  The path for the `a` identifier would look like:   [ 4, 3, 7, 10101, -8, 1, -2 ]
+     *
+     *  And for the value 100:   [ 4, 3, 7, 10101, -8, 1, -4 ]
+     *
+     *  Where:   -8: UninterpretedOption.aggregate_value marker    1: The field number of "a" inside "my_opt"   -2: UninterpretedOption.name   -4: UninterpretedOption.positive_int_value
+     *
+     *  We use negative values for UninterpretedOption due to keep it backward compatible with pre-existing undocumented behavior where options using dot-notation (e.g. `(my_opt).a = 100`) also produce a path like [ 4, 3, 7, 10101, 1] that spans the entire option.
      */
     @GeneratedProperty(1)
     public val path: List<Int>,
