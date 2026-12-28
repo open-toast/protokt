@@ -61,7 +61,7 @@ junit = "6.1.0"
 truth = "1.4.5"
 
 # third party
-protoGoogleCommonProtos = "2.73.0"
+protoGoogleCommonProtos = "2.85.0"
 
 [plugins]
 buildConfig = { id = "com.github.gmazzo.buildconfig", version.ref = "buildConfig" }
