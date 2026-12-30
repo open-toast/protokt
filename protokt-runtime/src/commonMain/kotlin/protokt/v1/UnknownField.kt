@@ -23,6 +23,10 @@ class UnknownField private constructor(
     val fieldNumber: UInt,
     val value: UnknownValue
 ) {
+    init {
+        require(fieldNumber in 1u..MAX_FIELD_NUMBER) { "Field number out of range: $fieldNumber" }
+    }
+
     companion object {
         @JvmStatic
         fun varint(fieldNumber: UInt, varint: Long) =
@@ -44,6 +48,8 @@ class UnknownField private constructor(
             UnknownField(fieldNumber, LengthDelimitedVal(bytes))
     }
 }
+
+private const val MAX_FIELD_NUMBER = 536870911u
 
 sealed interface UnknownValue {
     fun size(): Int
